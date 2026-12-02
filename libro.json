@@ -12,8 +12,16 @@
  "generado": "2026-12-02",
  "idioma": "es",
  "portal": {
-  "area": [],
-  "palabras": [],
+  "area": [
+   "Matemáticas",
+   "Sistemas Dinámicos"
+  ],
+  "palabras": [
+   "Julia",
+   "Mandelbrot",
+   "Fractal",
+   "Sistemas de Funciones Iteradas"
+  ],
   "portada": ""
  },
  "cifras": {

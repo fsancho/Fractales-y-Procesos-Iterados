@@ -13,7 +13,7 @@ titulo = "Fractales y Procesos Iterados"
 # (se muestra bajo el título de la portada; puede llevar HTML sencillo)
 subtitulo = "Conceptos básicos sobre procesos iterativos que conducen a la descripción de conjuntos fractales y el estudio de espacios fractales"
 autor = "Juan Carlos García Vázquez"
-autor_url = "https://www.us.es/trabaja-en-la-us/directorio/juan-carlos-garcia-vazquez"
+autor_url = ""
 # (el año del © en el pie de las páginas)
 anio = "2026"
 afiliacion = "Dpt. Análisis Matemático (Universidad de Sevilla)"
@@ -68,6 +68,6 @@ lectores = ""
 [portal]
 # la ficha del libro en el portal de libros (libro.json): sus materias (el portal lo pone en el grupo de cada una; una o
 # dos), palabras para buscarlo y una imagen de portada
-area = []
-palabras = []
+area = ["Matemáticas", "Sistemas Dinámicos"]
+palabras = ["Julia", "Mandelbrot", "Fractal", "Sistemas de Funciones Iteradas"]
 portada = ""
