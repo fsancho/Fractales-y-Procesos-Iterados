@@ -22,14 +22,14 @@
    "Fractal",
    "Sistemas de Funciones Iteradas"
   ],
-  "portada": ""
+  "portada": "img/portada.jpg"
  },
  "cifras": {
   "capitulos": 41,
   "conceptos": 296,
   "bloques_ejecutables": 0,
   "practicas": 0,
-  "imagenes": 97
+  "imagenes": 99
  },
  "bloques": [
   {

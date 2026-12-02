@@ -1529,5 +1529,29 @@
    "Temas/P5_El_Laplaciano_en_los_Conjuntos_Postcriticamente_Finit/index.html"
   ],
   "contexto": []
+ },
+ "img/portada.jpg": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/imagenes/portada/ (plantilla del sistema)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Portada de la ficha del libro en el portal (300×400, la que se publica). Se rehace con: node herramientas/imagenes/portada/pintar.mjs herramientas/imagenes/portada/portada.html img/portada.jpg \"siglas=FyPI&l1=Fractales%20y&l2=Procesos%20Iterados&l3=&autor=Juan%20Carlos%20Garc%C3%ADa%20V%C3%A1zquez&anio=Anno%20MMXXVI\" 300",
+  "revisado": true,
+  "paginas": [],
+  "contexto": []
+ },
+ "img/portada_original.png": {
+  "tipo": "ilustracion",
+  "origen": "propia",
+  "autor": "Fernando Sancho Caparrini",
+  "fuente": "herramientas/imagenes/portada/ (plantilla del sistema)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Original (900×1200) de la portada: se guarda sin publicar ([web] excluir). Se rehace con: node herramientas/imagenes/portada/pintar.mjs herramientas/imagenes/portada/portada.html img/portada_original.png \"siglas=FyPI&l1=Fractales%20y&l2=Procesos%20Iterados&l3=&autor=Juan%20Carlos%20Garc%C3%ADa%20V%C3%A1zquez&anio=Anno%20MMXXVI\"",
+  "revisado": true,
+  "paginas": [],
+  "contexto": []
  }
 }
