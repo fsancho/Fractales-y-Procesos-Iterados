@@ -1,0 +1,20 @@
+\begin{tikzpicture}[scale=5.2]
+\fill[gray!12] (0,0) -- (1,0) -- (0.5,0.8660) -- cycle;
+\fill[blue!25] (0.5000,0.8660) -- (0.2500,0.4330) -- (0.7500,0.4330) -- cycle;
+\fill[red!25] (0.2500,0.4330) -- (0.0000,0.0000) -- (0.5000,0.0000) -- cycle;
+\fill[green!25] (0.7500,0.4330) -- (0.5000,0.0000) -- (1.0000,0.0000) -- cycle;
+\draw (0,0) -- (1,0) -- (0.5,0.8660) -- cycle;
+\draw[blue!70!black] (0.5000,0.8660) -- (0.2500,0.4330) -- (0.7500,0.4330) -- cycle;
+\draw[red!70!black] (0.2500,0.4330) -- (0.0000,0.0000) -- (0.5000,0.0000) -- cycle;
+\draw[green!45!black] (0.7500,0.4330) -- (0.5000,0.0000) -- (1.0000,0.0000) -- cycle;
+\node[blue!70!black] at (0.5,0.57) {\small $f_1(T)$};
+\node[red!70!black] at (0.25,0.14) {\small $f_2(T)$};
+\node[green!45!black] at (0.75,0.14) {\small $f_3(T)$};
+\foreach \p in {(0.5,0.8660),(0,0),(1,0),(0.5,0),(0.75,0.4330),(0.25,0.4330)} \fill \p circle (0.25pt);
+\node[above] at (0.5,0.8660) {\small $p_1$};
+\node[below left] at (0,0) {\small $p_2$};
+\node[below right] at (1,0) {\small $p_3$};
+\node[below] at (0.5,0) {\small $q_1$};
+\node[right] at (0.75,0.4330) {\small $q_2$};
+\node[left] at (0.25,0.4330) {\small $q_3$};
+\end{tikzpicture}

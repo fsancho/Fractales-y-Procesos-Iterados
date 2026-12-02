@@ -1,0 +1,20 @@
+\begin{tikzpicture}[xscale=9,yscale=3.2]
+\draw[gray!70, line width=0.3pt] (0,0) -- (1.02,0);
+\draw[gray!70, line width=0.3pt] (0,0) -- (0,1.12);
+\foreach \x in {0,1} {\draw[gray!70] (\x,0) -- (\x,-0.04) node[below] {\scriptsize $\x$};}
+\draw[gray!70] (0,1) -- (-0.012,1) node[left] {\scriptsize $1$};
+\draw[orange!85!black, line width=0.7pt] (0,0.3) -- (0.35,1) -- (0.6,1) -- (1,0.2);
+\draw[green!45!black, line width=0.7pt] (0,0) -- (0.1,0) -- (0.35,1) -- (0.6,1) -- (0.85,0) -- (1,0);
+\draw[red!70!black, line width=0.7pt] (0,0) -- (0.225,0) -- (0.35,1) -- (0.6,1) -- (0.725,0) -- (1,0);
+\draw[blue!70!black, line width=0.7pt] (0,0) -- (0.2875,0) -- (0.35,1) -- (0.6,1) -- (0.6625,0) -- (1,0);
+\draw[black, line width=1.6pt] (0.35,1) -- (0.6,1);
+\draw[black, line width=1.6pt] (0.35,0) -- (0.6,0);
+\node[below] at (0.475,-0.02) {\small $F$};
+\draw[black, dashed, line width=0.3pt] (0.35,0) -- (0.35,1);
+\draw[black, dashed, line width=0.3pt] (0.6,0) -- (0.6,1);
+\node[orange!85!black, right] at (0.02,0.43) {\scriptsize $h_2$};
+\node[green!45!black, left] at (0.19,0.45) {\scriptsize $h_4$};
+\node[red!70!black, left] at (0.285,0.72) {\scriptsize $h_8$};
+\node[blue!70!black, right] at (0.355,0.2) {\scriptsize $h_{16}$};
+\node[black, above] at (0.475,1.01) {\scriptsize $\chi_F$};
+\end{tikzpicture}

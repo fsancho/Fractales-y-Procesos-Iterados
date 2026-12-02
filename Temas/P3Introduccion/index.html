@@ -1,0 +1,41 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Introducción
+
+En los temas 1 y 2 hemos aprendido a *construir* fractales y medidas sobre ellos: el atractor de un IFS y la medida invariante de un IFS probabilístico. En este tema aprendemos a *medirlos*. La herramienta es la dimensión, que asigna a cada conjunto un número real que mide cómo de “grande” o de “irregular” es, y que para los conjuntos clásicos (puntos, curvas, superficies, abiertos de $\mathbb R^d$) da el valor esperado $0,1,2,\dots,d$. El resultado central del tema es el *teorema de Moran*: si un IFS de semejanzas de razones $r_1,\dots,r_N$ cumple la condición del conjunto abierto, la dimensión de su atractor es la única solución $s$ de la ecuación
+
+$$ r_1^s+r_2^s+\cdots+r_N^s=1. $$
+
+Así, el conjunto de Cantor tiene dimensión $\frac{\log2}{\log3}\approx0{,}631$, la curva de Koch $\frac{\log4}{\log3}\approx1{,}262$ y el triángulo de Sierpinski $\frac{\log3}{\log2}\approx1{,}585$.
+
+**Medir a distintas escalas.**  Todas las nociones de dimensión responden a la misma idea. Para cada escala $\varepsilon > 0$ medimos el conjunto $X$ de algún modo, ignorando los detalles de tamaño menor que $\varepsilon$, y obtenemos un número $M_\varepsilon(X)$. Por ejemplo, $M_\varepsilon(X)$ puede ser el menor número de bolas de radio $\varepsilon$ que recubren $X$. Después estudiamos cómo crece $M_\varepsilon(X)$ cuando $\varepsilon\to0$. Si se tiene una ley de potencias
+
+$$ M_\varepsilon(X)\sim c\,\varepsilon^{-s}, $$
+
+diremos que $s$ es la dimensión de $X$. Tomando logaritmos, $\log M_\varepsilon(X)\simeq\log c+s\log\frac1\varepsilon$, y
+
+$$ s=\lim_{\varepsilon\to0}\frac{\log M_\varepsilon(X)}{\log(1/\varepsilon)}. $$
+
+Para un segmento de longitud $1$ hacen falta del orden de $\varepsilon^{-1}$ bolas de radio $\varepsilon$, para un cuadrado del orden de $\varepsilon^{-2}$ y para un cubo del orden de $\varepsilon^{-3}$. Para el conjunto de Cantor, a la escala $\varepsilon=3^{-n}$ hacen falta del orden de $2^n=\varepsilon^{-\log2/\log3}$ bolas. El exponente no es entero, y es una forma de cuantificar que el conjunto de Cantor es “más grande que un punto y más pequeño que un segmento”.
+
+**¿Qué propiedades debe tener una dimensión?.**  Es razonable pedir a una noción de dimensión $\dim$ que cumpla:
+
+1. *Monotonía*: si $X\subset Y$, entonces $\dim X\le\dim Y$.
+2. *Estabilidad*: $\dim(X\cup Y)=\max\{\dim X,\dim Y\}$. Mejor aún, *estabilidad numerable*: $\dim\bigcup_nX_n=\sup_n\dim X_n$.
+3. *Invariancia*: $\dim f(X)=\dim X$ si $f$ es bi-lipschitziana, y $\dim f(X)\le\dim X$ si $f$ es lipschitziana.
+4. Los conjuntos numerables tienen dimensión $0$.
+5. Los abiertos de $\mathbb R^d$ tienen dimensión $d$, y las subvariedades diferenciables de dimensión $m$ tienen dimensión $m$.
+
+Estudiaremos dos dimensiones. La *dimensión por cajas* (o de Minkowski) recubre el conjunto con bolas *del mismo tamaño*. Es fácil de calcular y de estimar con el ordenador, pero no cumple todas las propiedades anteriores: el conjunto numerable $\{1/n:n\in\mathbb N\}$ tiene dimensión por cajas $\frac12$, y $\mathbb Q\cap[0,1]$ tiene dimensión por cajas $1$. La *dimensión de Hausdorff* permite recubrimientos por conjuntos de tamaños distintos, se define a partir de una familia de medidas, y cumple todas las propiedades anteriores, pero es más difícil de calcular. Siempre se tiene $\dim_H X\leq\underline{\dim}_B X\leq\overline{\dim}_B X$, y en los conjuntos autosemejantes que cumplen la condición del conjunto abierto las tres coinciden.
+
+Al final del tema compararemos estas dimensiones con la *dimensión topológica*, que es siempre un número entero y solo depende de la topología del conjunto, y veremos la definición de fractal que propuso Mandelbrot: un conjunto cuya dimensión de Hausdorff supera a su dimensión topológica.
+
+**Un poco de historia.**  La idea de medir un conjunto “a escala $\varepsilon$” con el volumen de su $\varepsilon$-entorno se remonta a H. Minkowski (1901), en sus trabajos sobre la longitud y el área de curvas y superficies, y G. Bouligand la convirtió en 1928 en una dimensión [@bouligand]. F. Hausdorff [@hausdorff1919] introdujo en 1918 las medidas $\mathcal H^s$ para cualquier $s\geq0$ real, a partir de una construcción de C. Carathéodory (1914), y calculó con ellas la dimensión del conjunto de Cantor. A. S. Besicovitch desarrolló la teoría en los años 1920–1950. P. A. P. Moran [@moran] probó en 1946 la fórmula $\sum r_i^s=1$ para ciertas construcciones de tipo Cantor en el plano, y J. E. Hutchinson [@hutchinson] formuló en 1981 la condición del conjunto abierto y el teorema en la forma que estudiaremos. A. Schief [@schief] probó en 1994 que la condición del conjunto abierto es también *necesaria* para que el atractor tenga medida de Hausdorff positiva en su dimensión.
+
+**Referencias.**  Seguimos los capítulos 2, 3, 4, 9 y 11 del libro de K. Falconer [@falconerfg], el capítulo 3 de las notas de M. Pollicott [@pollicott] y los apuntes del curso pasado. Para la teoría de la medida pueden consultarse los libros de G. A. Edgar [@edgar] y C. A. Rogers [@rogers], y para un tratamiento más avanzado los de P. Mattila [@mattila] y C. J. Bishop y Y. Peres [@bishopperes].
+
+!!!note: Notación
+    En todo el tema, $|U|=\operatorname{diam} U=\sup\{|x-y|:x,y\in U\}$ es el diámetro de $U\subset\mathbb R^d$ (con $|\emptyset|=0$), $B(x,r)$ es la bola abierta de centro $x$ y radio $r$, $\overline B(x,r)$ la cerrada, y $\mathcal L^d$ es la medida de Lebesgue en $\mathbb R^d$. Escribimos $\omega_d=\mathcal L^d(B(0,1))$ para el volumen de la bola unidad. Para $X\subset\mathbb R^d$ y $\varepsilon > 0$, $X_\varepsilon=\{x\in\mathbb R^d:\operatorname{dist}(x,X) < \varepsilon\}$ es el $\varepsilon$-entorno de $X$.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

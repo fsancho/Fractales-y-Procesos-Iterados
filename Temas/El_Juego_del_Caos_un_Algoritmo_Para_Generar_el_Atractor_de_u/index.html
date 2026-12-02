@@ -1,0 +1,560 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# El juego del caos: un algoritmo para generar el atractor de un IFS
+
+A continuación vamos a utilizar una sucesión $\omega=(\omega_1,\omega_2,\omega_3,\dots)$ en el espacio de códigos $\Sigma$ para generar un  sistema dinámico discreto sobre $X$.
+
+Sea $(f_j)_{j=1}^N$ un IFS sobre $(X,d)$.  Sea $K=K(f_1,\dots,f_N)$ el atractor del IFS. Sea $x_0\in X$ arbitrario y
+
+$$ \omega=\omega_1\omega_2\dots=(\omega_n)=(\omega_1,\omega_2,\dots) $$
+
+ un elemento de $\Sigma$. Consideramos ahora la sucesión $(x_n)$ definida por recurrencia del siguiente modo:
+$x_1=f_{\omega_1}(x_0),x_2=f_{\omega_2}(x_1)$ y en general para $n\in\mathbb N$  vamos a poner
+
+$$ x_n=f_{\omega_n}(x_{n-1})=f_{\omega_n}\circ f_{\omega_{n-1}}\cdots\circ f_{\omega_1}(x_0)=f_{\omega_n\dots\omega_1}(x_0). $$
+
+A veces escribiré $(x_n^\omega)$  para remarcar que la sucesión está asociada al código $\omega\in \Sigma$.
+
+
+!!!def:#
+    Si $(x_n)\subset X$ es un sucesión definimos
+
+    $$ CP((x_n))=\{x\in X: \exists (x_{n_k}) \text{ subsucesión de $(x_n)$}, x_{n_k}\to x.\}. $$
+
+!!!note: Comentario
+    Un punto $x$ tal que existe una subsucesión $(x_{n_k})\subset (x_n)$ que es convergente a $x$ se dice que es un cluster point de la sucesión.
+
+
+
+
+
+!!!lema:#
+    Para todo $x_0\in X$ y $\omega=(\omega_n)\in \Sigma$, se tiene que  $CP((x_n^\omega))\subset K$.
+
+!!!demo
+    Veamos que en realidad el comportamiento asintótico de $(x_n)$ no depende del $x_0$ inicial. En efecto, sea $y_0\in X$ otro punto distinto de $x_0$  y sea $(y_n)$ la sucesión generada por el mismo procedimiento empezando por $y_0$ usando la palabra $\omega\in \Sigma$:
+
+    $$ y_n=f_{\omega_n}(y_{n-1}). $$
+
+    	Entonces
+
+    $$ y_n=f_{\omega_n}\circ f_{\omega_{n-1}}\circ\dots \circ f_{\omega_1}(y_0) $$
+
+    	y del mismo modo
+
+    $$ x_n=f_{\omega_n}\circ f_{\omega_{n-1}}\circ\dots \circ f_{\omega_1}(x_0) $$
+
+    	Observemos que
+
+    $$ d(x_n,y_n)\leq c_{\omega_n}\cdots c_{\omega_1} d(x_0,y_0)\leq  c^n d(x_0,y_0). $$
+
+    	Esto prueba que las dos sucesiones tienen exactamente el mismo comportamiento asintótico y tienen exactamente los mismos cluster points, es decir $CP(x_n^\omega)=CP(y_n^\omega).$
+
+    	Podemos suponer entonces sin pérdida de generalidad que $x_0\in K$.  Como $f_j(K)\subset K$ para todo $j\in\{1,\dots,N\}$ tenemos que $x_n\in K$ para todo $n$. Esto demuestra que $CP(x_n)\subset K$ puesto que $K$ es un compacto.
+
+!!!note: Comentario
+    Si $x_0\in K$ entonces $CP((x_n))\subset \overline{(x_n)_{n=1}^\infty}\subset K$.
+
+
+En el siguiente teorema vamos a demostrar que para todo punto $y$ del atractor  $K$ existe   $\omega\in \Sigma$ de modo que $y\in  CP(x_n^\omega)$.
+
+
+!!!teorema:#
+    Sea $(f_j)_{j=1}^N$ un IFS sobre $(X,d)$ y $K$ el atractor. Todo punto de $K$ es límite de una subsucesión de $(x_n)$  definida como antes para una cierta elección de  $\omega\in \Sigma$.
+
+!!!demo
+    Sea $y_0\in K$. Busquemos $x_0$ y $\omega=(\omega_n)\in\Sigma$  tal que la correspondiente sucesión $(x_n^\omega)$ tenga a $y_0$ como cluster point.
+
+    	La aplicación de códigos $\pi:\Sigma\to K$ que estudiamos en la sección anterior es sobreyectiva y por lo tanto existe $\gamma=(\gamma_n)\in \Sigma$ de tal modo que $\pi(\gamma)=y_0$. Esto, como sabemos, equivale a que
+
+    $$ \{y_0\}=\bigcap_{n=1}^\infty f_{\gamma_1}\circ \cdots\circ f_{\gamma_n}(K) $$
+
+    	Sea $c=\max\{c_1,\dots,c_N\} < 1$. Consideramos el código
+
+    $$ \omega=(\gamma_1,\gamma_2,\gamma_1,\gamma_3,\gamma_2,\gamma_1,\gamma_4,\gamma_3,\gamma_2,\gamma_1,\dots)\in \Sigma. $$
+
+    	Sea $x_0\in K$ punto cualquiera. Probemos que la correspondiente sucesión $(x_n^\omega)$ generada a partir de $\omega$ y de $x_0\in K$  tiene a $y_0$ como cluster point. Claramente $x_1=f_{\gamma_1}(x_0)$. Evaluamos la distancia de $x_1$ a $y_0$. Como $y_0\in f_{\gamma_1}(K)$ existe $z_0\in K$ tal que $y_0=f_{\gamma_1}(z_0)$ y por lo tanto
+
+    $$ d(y_0,x_1)=d(f_{\gamma_1}(z_0),f_{\gamma_1}(x_0))\leq c \, \text{diam}(K). $$
+
+    	Ahora considero $x_3=f_{\gamma_1}\circ f_{\gamma_2}\circ f_{\gamma_1}(x_0).$ Evaluemos $d(y_0,x_3)$. Como $y_0\in f_{\gamma_1}\circ f_{\gamma_2} (K)$ existe $z_1\in K$ de tal modo que $y_0=f_{\gamma_1}\circ f_{\gamma_2}(z_1).$ Por lo tanto
+
+    $$ d(y_0,x_3)\leq c^2 \text{diam}(K). $$
+
+    	Ahora, ponemos $x_6=f_{\gamma_1}\circ f_{\gamma_2}\circ f_{\gamma_3}(x_3)$ y evaluamos $d(y_0,x_6)$. Como $y_0\in f_{\gamma_1}\circ f_{\gamma_2}\circ f_{\gamma_3}(K)$ existe $z_2\in K$ tal que $y_0=f_{\gamma_1}\circ f_{\gamma_2}\circ f_{\gamma_3}(z_2)$ y obviamente
+
+    $$ d(y_0,x_6)\leq c^3 \text{diam}(K). $$
+
+    	En general, tenemos que
+
+    $$ y_0,x_{1+2+\cdots+n}\in f_{\gamma_1}\circ \cdots \circ f_{\gamma_n}(K) $$
+
+    	y por ello
+
+    $$ d(y_0,x_{1+2+\cdots+n})\leq c^n \text{diam}(K). $$
+
+    	Hemos demostrado que $y_0$ es el límite de la subsucesión $(x_{n_k})$ con $n_k=1+2+\cdots +k$.
+
+
+
+
+Fijada $\omega\in\Sigma$ y $x_0\in K$,
+la sucesión $(x_n^\omega)$  queda determinada por la recurrencia
+
+$$ x_{n}=f_{\omega_n } (x_{n-1}). $$
+
+En cada momento de la iteración, para construir el término en el paso $n$,    miramos al código $\omega=(\omega_1,\omega_2,\cdots)\in \Sigma$ que se ha fijado de antemano.  Nos planteamos a continuación que ocurre si elegimos al azar en cada paso la aplicación que debemos aplicar.
+
+
+Vamos a presentar el proceso mediante un  juego, popularmente conocido como ‘‘juego del caos". Supongamos que fijamos tres puntos $A,B,C$ en $\mathbb{R}^2$ que forman un triángulo equilátero, digamos: $A=(0,0)$, $B=(1,0)$, $\displaystyle C=\left({1\over 2}, {\sqrt{3}\over 2}\right)$.
+
+
+Elegimos un punto arbitrario $(x_0,y_0)=P\in \mathbb{R}^2$. Supongamos que tenemos un dado equilibrado que lanzamos y realizamos la siguiente operación:
+
+- Si obtenemos la puntuación    1 ó 2, elegimos el punto $A$ y definimos un nuevo punto $(x_1,y_1)$ como el punto medio entre $A$ y $P$.
+- Si obtenemos la puntuación  3 ó 4, elegimos el punto $B$ y definimos $(x_1,y_1)$ como el punto medio entre $B$ y $P$.
+- Si obtenemos la puntuación   5 ó 6, elegimos el punto $C$ y definimos $(x_1,y_1)$ como el punto medio entre $C$ y $P$.
+
+
+
+El proceso anterior define un paso en nuestro proceso. En un segundo paso, de nuevo tiramos el dado y actuamos siguiendo la regla anterior, cambiando el punto $(x_0,y_0)$ por $(x_1,y_1)$ para obtener un nuevo punto $(x_2,y_2)$ en el plano. Realizamos este juego sucesivamente obteniendo así una sucesión de puntos $(x_n,y_n)$.
+
+Podemos representar en el plano los puntos de la sucesión aleatoria $\{(x_n,y_n)\}$ obtenida mediante tal procedimiento en la siguiente dirección:
+[http://thewessens.net/ClassroomApps/Main/chaosgame.html](http://thewessens.net/ClassroomApps/Main/chaosgame.html).
+
+Nos preguntamos cómo se distribuyen los puntos  $(x_n,y_n)$ en el plano.  La respuesta tiene mucho que ver con el triángulo de Sierpinski. En efecto, observa que si $P$ tiene coordenadas $P=(x,y)$, las transformaciones anteriores tienen la siguiente representación:
+
+
+- Si calculamos el punto medio entre $A$ y $P$ se obtiene las coordenadas
+  	$\displaystyle \left({x\over 2}, {y\over 2}\right)$.
+- Si se calcula el punto medio entre $B$ y $P$ se obtiene las coordenadas $\displaystyle \left({x+1\over 2}, {y\over 2}\right)$.
+- Por último, si se calcula el punto medio entre $C$ y $P$ se obtiene las coordenadas $\displaystyle \left({x\over 2}+{1\over 4}, {y\over 2}+{\sqrt{3}\over 4}\right)$.
+
+Las tres operaciones anteriores forman el IFS   que da lugar al triángulo de Sierpinski.
+
+En la figura [[##fig-caos]] podemos ver el comportamiento de una sucesión construida de forma aleatoria para estas aplicaciones $\{f_1,f_2,f_3\}$  tomando cada una de ellas con probabilidad $1/3$ y con punto inicial $(x_0,y_0)=(1,1)$.
+
+![](img/tikz-1.svg) ![](img/tikz-2.svg) ![](img/tikz-3.svg) ![Figura [fig-caos]: Los $n$ primeros puntos del juego del caos para el triángulo de Sierpinski, con $x_0=(1,1)$ y probabilidades $\frac13,\frac13,\frac13$. Cada punto $x_k=f_j(x_{k-1})$ se ha coloreado según el vértice elegido: $A$ (azul), $B$ (rojo) o $C$ (verde). En (a) se ve cómo los primeros puntos, que todavía no están en el triángulo de Sierpinski, se acercan a él muy deprisa: $d(x_n,K)\leq 2^{-n}d(x_0,K)$.](img/tikz-4.svg)
+
+
+Obviamente, el uso de un dado equilibrado en el juego anterior  simplemente sirve para asegurar que la  elección  de cada uno de los vértices  $\{A,B,C\}$ en cada paso se hace  con probabilidad $1\over 3$ lo que equivale a elegir cada una de las funciones $f_1,f_2,f_3$ con la misma probabilidad. Sin embargo, las probabilidades con las que se eligen cada vértice podrían modificarse  como uno quiera.
+
+
+Sea $(X,d)$ un espacio métrico completo. Sea $\{f_1,...,f_N\}$ un IFS de funciones contractivas  y $\{p_1,...,p_N\}\subset (0,1)$ tal que $\displaystyle \sum_{j=1}^N p_j=1$ una distribución de probabilidad.
+
+!!!def:#
+    El sistema $\{f_1,\dots,f_N;p_1,\dots,p_N\}$ se llama sistema probabilístico de funciones iteradas   en el espacio métrico $(X,d)$ o IFS probabilístico.
+
+
+Sea $x_0\in X$ arbitrario. Vamos a construir aleatoriamente una sucesión en $X$. Para obtener $x_1$, elegimos una aplicación  $g_1$ de $\{f_1,\dots, f_N\}$ de acuerdo con nuestro sistema de probabilidades, es decir,
+
+
+$$ x_1=g_1(x_0) $$
+
+donde  la probababilidad de que $g_1$ sea $f_j$ es igual a $p_j$.
+
+Construido el término $x_{n-1}$ de la sucesión, elegimos de nuevo $g_n\in\{f_1,\dots,f_N\}$ de acuerdo a nuestra distribución de probabilidad y definimos
+
+$$ x_{n}=g_n(x_{n-1}). $$
+
+donde, de nuevo, la probabilidad de que $g_n=f_j$ es $p_j$. Las elecciones son independientes unas de otras.  Realizamos este procedimiento  indefinidamente y obtenemos una sucesión aleatoria $(x_n)$.  ¿Qué relación tiene  la sucesión $(x_n)$ con el   atractor  $K$ del IFS $\{f_1,\dots,f_N\}$?
+
+Queremos demostrar el siguiente resultado.
+
+!!!teorema:#
+    Sea $(X,d)$ un espacio métrico completo.
+    	Sea $\{f_1,\dots,f_N; p_1,\dots,p_N\}$ un IFS probabilístico. Sea $K$ el atractor de $\{f_1,\dots,f_N\}$ y $x_0\in X$ un punto arbitrario.   Consideremos la sucesión  aleatoria $(x_n)$  definida  anteriormente.
+    	Entonces, con probabilidad $1$, $CP((x_n))=K$.
+    	En caso que $x_0\in K$ se cumple con probabilidad $1$ que
+
+    $$ K=\overline{\{x_n: n\in\mathbb{N}\}}. $$
+
+
+
+Para demostrar el resultado anterior debemos aclarar varias cosas. Primero de todo, queremos definir una medida de probabilidad natural sobre el espacio de medida $(\Sigma,\mathcal B(\Sigma))$,
+donde $\mathcal B(\Sigma)$ es la $\sigma$-álgebra de Borel de $\Sigma$,
+ para poder hablar con  rigor de lo que significa elegir aleatoriamente un código $\omega$ en $\Sigma$.  Esto se puede hacer con rigor utilizando  el teorema de extensión de Caratheodory.
+
+
+
+
+
+
+
+!!!teorema:#
+    Sea $X$ un conjunto no vacío. Sea $\mathcal F$ un álgebra sobre el conjunto $X$ y sea $\mu_0:\mathcal F\to[0,+\infty]$ una premedida. Existe una medida $\mu:\sigma(\mathcal F)\to[0,+\infty]$ tal que $\mu|_{\mathcal F}=\mu_0$. Además la medida es única si la premedida es $\sigma$-finita.
+
+
+   En nuestro caso el álgebra $\mathcal F$ sobre $\Sigma$ es la familia de uniones finitas de  cilindros. Un cilindro en $\Sigma$ es un conjunto de la forma
+
+
+$$ C(\omega_1,\omega_2,\dots, \omega_n)=\{\gamma=(\gamma_n)\in \Sigma: \gamma_j=\omega_j: 1\le j\le n\}. $$
+
+Los cilindros son a la vez abiertos y cerrados en la topología de $\Sigma$ y generan la $\sigma$-álgebra de Borel $\mathcal B(\Sigma)$ sobre $\Sigma$.
+
+Si
+   $\{p_1,\dots, p_N\}$ son los pesos de nuestro IFS probabilístico, que recordemos que son números positivos   tales que $p_1+p_2+\cdots+p_N=1$, dados $\omega_1,\dots, \omega_n\in\{1,2,\dots,N\}$
+ponemos
+
+$$ \mu_0(C(\omega_1,\omega_2,\cdots,  \omega_n))=p_{\omega_1}p_{\omega_2}\dots p_{\omega_n}. $$
+
+Tenemos pues un peso natural para cada cilindro. Nuestra álgebra $\mathcal F$ es la familia de uniones finitas de cilindros como ya hemos adelantado. Observemos que el total   es una unión finita de cilindros y   dados dos cilindros, o son disjuntos, o bien uno es subconjunto del otro.  También es muy sencillo ver que el complementario de un cilindro es una unión finita de cilindros.
+
+Todo elemento $A\in\mathcal F$ es una unión finita de cilindros. Como un cilindro de longitud $n$ es la unión disjunta de los $N$ cilindros de longitud $n+1$ que lo prolongan, podemos escribir $A$ como unión *disjunta* de cilindros de una misma longitud $m$:
+
+$$ A=\bigsqcup_{(\omega_1,\dots,\omega_m)\in I}C(\omega_1,\dots,\omega_m),\qquad I\subset\{1,\dots,N\}^m, $$
+
+y definimos
+
+$$ \mu_0(A)=\sum_{(\omega_1,\dots,\omega_m)\in I}p_{\omega_1}\cdots p_{\omega_m}. $$
+
+El valor no depende de $m$: al pasar de $m$ a $m+1$, cada sumando $p_{\omega_1}\cdots p_{\omega_m}$ se sustituye por $\sum_{j=1}^Np_{\omega_1}\cdots p_{\omega_m}p_j$, que vale lo mismo porque $p_1+\cdots+p_N=1$. Así $\mu_0$ está bien definida sobre $\mathcal F$, $\mu_0(\Sigma)=1$ y $\mu_0$ es finitamente aditiva (dos uniones disjuntas se escriben con cilindros de una misma longitud).
+
+!!!note: Comentario
+    La intersección de dos cilindros o es el vacío o es uno de los dos cilindros, así que la colección de cilindros forma lo que llamamos  un $\pi$-sistema en $X$.
+     Si $X$ es un  conjunto cualquiera, un $\pi$-sistema sobre $X$ es una familia $\mathcal I$ de subconjuntos de $X$ estables por intersecciones finitas. Sea $\sigma(\mathcal I)$ la $\sigma$-álgebra generada por $\mathcal I$. Se tiene el siguiente resultado que puede ser de utilidad más adelante.
+
+    !!!teorema:#
+        Sean $\mu_1$ y $\mu_2$ medidas de probabilidad sobre $(X,\sigma(\mathcal I))$. Si $\mu_1=\mu_2$ sobre $\mathcal I$, entonces
+        	$\mu_1=\mu_2$ sobre $\sigma(\mathcal I)$.
+
+    Así que si  dos medidas de probabilidad definidas sobre $\mathcal B(\Sigma)$ coinciden sobre los cilindros entonces son la misma.
+
+
+
+Un conjunto de la forma
+
+$$ C(\omega_{k+1},\omega_{k+2},\dots, \omega_{k+n})=\{\gamma=(\gamma_n)\in \Sigma: \gamma_{k+i}=\omega_{k+i}: 1\le i\le n\} $$
+
+es una unión finita de cilindros y algunos también lo llaman cilindro. En este tipo de conjuntos, se fijan las posiciones de las letras que aparecen en los lugares $k+1,k+2,\dots,k+n$.
+
+!!!ejercicio:#
+    La medida $\mu_0$   de
+    	$C(\omega_{k+1},\omega_{k+2},\dots, \omega_{k+n})$  	es
+
+    $$ \mu_0(C(\omega_{k+1},\omega_{k+2},\dots, \omega_{k+n}))=p_{\omega_{k+1}}\cdots p_{\omega_{k+n}}. $$
+
+
+
+Quiero probar ahora la aditividad numerable de $\mu_0$ sobre uniones numerables disjuntas de elementos de $\mathcal F$ que caigan en $\mathcal F$.  Con eso tendríamos que $\mu_0$ es una premedida sobre $\mathcal F$.
+La condición de que $\mu_0$ sea numerablemente aditiva sobre el álgebra $\mathcal F$ es equivalente a la continuidad desde arriba en el vacío.
+
+!!!proposicion:#
+    Las dos condiciones siguientes son equivalentes:
+
+    1. $\mu_0$ es numerablemente aditiva sobre $\mathcal F$.
+    2. Para toda sucesión $(B_n)$ decreciente de conjuntos en $\mathcal F$ tales que
+        $\bigcap_{n=1}^\infty B_n=\emptyset$  entonces $\displaystyle \lim_{n\to+\infty}\mu_0(B_n)=0.$
+
+
+
+
+!!!demo
+    Ejercicio.
+
+ Ahora bien, nuestro espacio $\Sigma$ es un compacto  y los cilindros son abiertos y cerrados a la vez, luego son compactos. Cualquier elemento del álgebra es una unión finita de cilindros, luego es un compacto. Supongamos que tenemos $(B_n)$ colección decreciente de conjuntos en $\mathcal F$ tales que
+ $\displaystyle \bigcap_{n=1}^\infty B_n=\emptyset$  y que sin embargo $\displaystyle \lim_{n\to+\infty} \mu_0(B_n)=\varepsilon > 0$. Esto implica que cada $B_n$ es un conjunto no vacío. Por la propiedad de la intersección finita (los $B_n$ forman una familia decreciente de conjuntos compactos), la intersección de toda la familia no puede ser el vacío. Esto es una contradicción.
+
+Usando el Teorema de Caratheodory sobre la premedida $\mu_0$, puedo asegurar que existe en nuestro caso una medida de probabilidad $\mathbb P$ sobre la $\sigma$-álgebra generada por los cilindros, que en este caso es la $\sigma$-álgebra de Borel de $\Sigma$, que extiende a $\mu_0$.  A partir de este momento, denotamos por $\mathbb P$ a dicha extensión bien definida sobre cada Boreliano de $\Sigma$.
+
+
+
+
+	Con objeto de simplificar la notación, dada $\alpha=(\alpha_1,\dots, \alpha_l)\in W_*$  una palabra finita de elementos de $\{1,\dots, N\}$ denotamos:
+
+
+$$ \begin{aligned}
+	 C_k(\alpha)&=\{\gamma=(\gamma_n)\in \Sigma: \gamma=\beta\alpha\tau, \beta\in\{1,...,N\}^k, \tau\in \Sigma\}\\
+	 &=\{\gamma\in \Sigma: \gamma_{k+j}=\alpha_j, \forall j=1,\dots,l\}
+	 \end{aligned} $$
+
+
+
+	Es decir, los elementos de $C_k(\alpha)$ son sucesiones infinitas del tipo
+
+
+$$ \gamma=\beta\alpha\tau=(\beta_1,\dots,\beta_{k}, \alpha_1,\dots,\alpha_l, \tau_1,\dots, \tau_n,\dots) $$
+
+
+
+	Los conjuntos del tipo $C_k(\alpha)$   se llaman a veces conjuntos elementales de  $\Sigma$.  Los cilindros son ejemplos de conjuntos elementales.
+
+Como ya sabemos por un ejercicio previo, si $\alpha=(\alpha_1,\dots,\alpha_l)$ entonces:
+
+$$ \mathbb P(C_k(\alpha))=p_{\alpha_1}\dots p_{\alpha_l}. $$
+
+!!!def:#
+    Dados $C_k(\alpha)$ y $C_l(\beta)$ dos conjuntos elementales, diremos que tienen soportes  disjuntos si
+
+    $$ [k+1, k+|\alpha|] \cap [l+1,l+|\beta|]=\emptyset $$
+
+     donde por $|\alpha|$ denotamos al cardinal  de $\alpha$.
+
+
+
+
+!!!def:#
+    Dado $\alpha=(\alpha_1,\dots, \alpha_l)$  con  $\alpha_n\in\{1,\dots, N\}$ para todo $1\leq n\leq l$ y dado $\gamma=(\gamma_n)\in \Sigma$, diremos que $\alpha$ *ocurre* en $\gamma$ si $\gamma\in C_k(\alpha)$ para algún $k\in\{0\}\cup \mathbb{N}$.
+
+
+
+
+
+!!!note: Comentario
+    $\alpha$ ocurre en $\gamma$ si y solo si     para algún $k$ entero no negativo:
+
+    $$ \gamma=\beta\alpha\tau:=(\beta_1,..., \beta_{k}, \alpha_1,...,\alpha_l, \tau_1,\dots, \tau_n,\dots ). $$
+
+    	Si $\gamma$ es de esta forma, la sucesión $(x_n^\gamma)$ generada
+    	por el código $\gamma$    a partir del punto inicial $x_0\in X$,  tiene un término de la forma:
+
+    $$ x_{k+l} = f_{\alpha_l}\circ \cdots \circ f_{\alpha_1}(x_k). $$
+
+    	Esto será importante para nosotros.
+
+
+
+Recordemos la definición de independencia.
+
+
+
+!!!def:#
+    Una colección de medibles $(A_n)$  en un espacio de probabilidad  cualquiera $(X,\Sigma,\mu)$  se dicen independientes si
+
+    $$ \mu(A_{n_1}\cap \cdots \cap A_{n_k})=\prod_{i=1}^k \mathbb \mu(A_{n_i}) $$
+
+    	para toda colección finita $\{A_{n_1}, \cdots, A_{n_k}\}\subset \{A_n: n\in\mathbb{N}\}$.
+
+
+
+
+
+!!!ejemplo:#
+    En  nuestro espacio de probabilidad $(\Sigma,\mathcal B(\Sigma),\mathbb P)$  construido a partir de la distribución $\{p_1,p_2, \dots, p_N\}$,
+    los conjuntos elementales $C_k(\alpha)$ y $C_l(\beta)$ con soportes disjuntos son sucesos independientes, esto es:
+
+    $$ \mathbb P(C_k(\alpha)\cap C_l(\beta))= \mathbb P(C_k(\alpha))\cdot \mathbb P(C_l(\beta)). $$
+
+    	De igual forma, se puede comprobar que si $C_{k_n}(\alpha_n)$ es una sucesión de conjuntos elementales con soportes disjuntos dos a dos, entonces la colección $\{C_{k_n}(\alpha_n)\}_n$ es una colección de sucesos independientes  en $(\Sigma,\mathcal B(\Sigma),\mathbb P)$.
+
+Para colecciones de sucesos independientes tenemos el siguiente resultado conocido como Lema de Borel-Cantelli.
+
+!!!teorema:#
+    Consideremos  $(\Sigma,\mathcal B(\Sigma),\mathbb P)$  espacio de probabilidad y $(A_n)$ una sucesión de sucesos independientes.
+    	Si $\displaystyle \sum_{n=1}^\infty \mathbb P(A_n)=+\infty$ entonces se cumple que
+
+    $$ \mathbb P\left(\limsup_n A_n\right)=1 $$
+
+    	donde
+
+    $$ \limsup_n A_n:=\bigcap_{n=1}^\infty \bigcup_{k\ge n} A_k=\{\gamma\in \Sigma: \gamma \mbox{ est\'a en una cantidad infinita de } A_n\}. $$
+
+
+
+
+
+!!!demo
+    Denotamos por $A^c=\Sigma\setminus A$. Usaremos la desigualdad $1-x\le e^{-x}$ para todo $x\ge 0$.
+
+    Observemos que $\displaystyle \left(\bigcup_{k\ge n} A_k\right)_n$ forman una sucesión decreciente de conjuntos medibles. Por tanto:
+
+    $$ \begin{aligned}
+	\mathbb P\left(\limsup_n A_n\right)&=\lim_n \mathbb P\left(\bigcup_{k\ge n} A_k\right)\\
+		&=\lim_n \left[1-\mathbb P\left(\left(\bigcup_{k\ge n} A_k\right)^c\right)\right]\\
+	&= {1- \lim_n \mathbb P\left(\bigcap_{k\ge n} A_k^c\right).}
+\end{aligned} $$
+
+    Por otro lado, debido al hecho de que los sucesos $(A_n)$ son independientes  (y por tanto los sucesos $(A_n^c)$ también lo son) se obtiene para todo $m > n$:
+
+    $$ \begin{aligned}
+	\mathbb P\left(\bigcap_{k\ge n} A_k^c\right)&\le   \mathbb P\left(\bigcap_{k=n}^m A_k^c\right)\\
+	&= \prod_{k=n}^m \mathbb P(A_k^c)\\
+	&=\prod_{k=n}^m (1-\mathbb P(A_k))\\
+	& \leq \prod_{k=n}^m e^{-\mathbb P(A_k)}\\
+	&=  e^{-\sum_{k=n}^m \mathbb P(A_k)}
+\end{aligned} $$
+
+    Tomando límites cuando $m\to \infty$ se deduce que $\displaystyle \mathbb P\left(\bigcap_{k\ge n} A_k^c\right)=0$ y se concluye la demostración del lema.
+
+El siguiente lema es fundamental.
+
+!!!lema:#
+    Sea  $\alpha=(\alpha_1,\dots,\alpha_l)$ una cadena finita cualquiera de elementos de $\{1,...,N\}$. Se cumple que
+
+    $$ \mathbb P\left(\{\gamma=(\gamma_n)\in \Sigma: \, \alpha \mbox{ ocurre en } \gamma \} \right)=1. $$
+
+!!!demo
+    Observemos que
+
+    $$ \{\gamma=(\gamma_n)\in \Sigma: \ \alpha \mbox{ ocurre en } \gamma \} =\bigcup_{k=0}^\infty C_k(\alpha)\supset \bigcup_{k=0}^\infty C_{kl}(\alpha) $$
+
+    donde $l$ es la longitud de $\alpha$, $l=|\alpha|$.
+
+    Además
+
+    $$ \{\gamma\in \Sigma: \gamma\in C_{kl}(\alpha)  \mbox{ para infinitos $k$}\}\subset \bigcup_{k=0}^\infty C_{kl}(\alpha) $$
+
+    Por tanto, si probamos que
+
+    $$ \mathbb P(\{\gamma\in \Sigma: \gamma\in C_{kl}(\alpha)  \mbox{ para infinitos $k$}\})=1 $$
+
+     la demostración estaría completa.
+
+    Dada una secuencia finita $\alpha=\{\alpha_1,\dots,\alpha_l\}$, denotemos
+
+    $$ p_\alpha:=p_{\alpha_1}\cdots p_{\alpha_l}. $$
+
+    Nótese que los conjuntos $\{C_{kl}(\alpha): k\ge 0\}$ forman una sucesión de conjuntos elementales de $\Sigma$ con soportes disjuntos dos a dos. Por tanto,   forman una sucesión de sucesos independientes.  Además, para todo $k\in\mathbb{N}$ se cumple:
+
+    $$ \mathbb P(C_{kl}(\alpha))=p_\alpha $$
+
+    y claramente
+
+    $$ \sum_{k=0}^\infty \mathbb P(C_{kl}(\alpha))=\sum_{k=1}^\infty p_\alpha=+\infty. $$
+
+    Como consecuencia del Lemma de Borel-Cantelli se cumple que
+
+    $$ \mathbb P(\limsup_k C_{kl}(\alpha))=1, $$
+
+    o equivalentemente
+
+    $$ \mathbb P(\{\gamma\in \Sigma: \gamma\in C_{kl}(\alpha)  \mbox{ para infinitos $k$}\}=1. $$
+
+
+
+
+Podemos decir que fijada una secuencia finita $\alpha$, la probabilidad de que  $\alpha$ aparezca en  $\gamma=(\gamma_n)\in \Sigma$ tiene probabilidad $1$.
+En realidad, la demostración del lema nos permite afirmar algo más que enuncio como corolario.
+
+!!!corolario:#
+    Dada $\alpha\in W_*$ una cadena finita de elementos de $\{1,\cdots,N\}$ y dado $k\in\mathbb{N}$, entonces:
+
+    $$ \mathbb P(\{\gamma\in \Sigma:  \gamma\in C_l(\alpha) \mbox{ para alg\'un $l\ge k$}\}=1. $$
+
+Ahora bien, el conjunto
+$W_*$  de palabras finitas es un conjunto numerable. La intersección numerable de conjuntos de probabilidad $1$ es un conjunto de probabilidad $1$. En efecto, si $\mathbb P(A_n)=1$ para todo $n\in\mathbb N$ tenemos que
+
+$$ \mathbb P\left(\bigcap_{n=1}^\infty A_n\right)=1-\mathbb P\left(\left(\bigcap_{n=1}^\infty A_n\right)^c\right)=1-\mathbb P\left(\bigcup_{n=1}^\infty A_n^c\right)=1 $$
+
+pues los $A_n^c$ son conjuntos de probabilidad nula. Por lo tanto tenemos el siguiente resultado.
+
+
+!!!teorema:#
+    $\displaystyle \mathbb P(\{\gamma\in \Sigma: \gamma \text{ contiene todas las palabras finitas }\})=1$.
+    Más aún,
+
+    $$ \mathbb P[\bigcap_{k=1}^\infty \bigcap_{\alpha\in W_*} \{\gamma: \gamma\in C_l(\alpha) \text{ para algún } l\geq k\}]=1. $$
+
+Ahora vamos a demostrar el teorema que nos propusimos.  Sea $K$ el atractor del IFS probabilístico $((f_j)_{j=1}^N,(p_j)_{j=1}^N)$ sobre $X$.
+
+
+!!!teorema:#
+    Sea $x_0\in X$. Se tiene que $\mathbb P[\{\gamma\in\Sigma:  K=CP((x_n^\gamma)]=1$.
+
+!!!demo
+    Sea $c=\max\{c_1,\dots,c_N\}$ donde $c_j$ es la constante de contractividad de la aplicación $f_j$.
+    Nótese que si $y_0$ es otro punto arbitrario de $X$, para todo $n\in\mathbb{N}$ y  $\omega_1,\dots,\omega_n\in\{1,\dots,N\}$ se cumple
+
+    $$ d(f_{\omega_n}\circ f_{\omega_{n-1}}\circ \cdots\circ  f_{\omega_1}(x_0), f_{\omega_n}\circ f_{\omega_{n-1}}\circ \cdots\circ  f_{\omega_1}(y_0))\le c^n d(x_0,y_0)\to 0. $$
+
+    Por tanto,   $CP((x_n))$ no depende del punto inicial considerado. Podemos suponer que el punto inicial $x_0\in K$, atractor del sistema que  verifica
+
+    $$ K=f_1(K)\cup\cdots \cup f_N(K). $$
+
+    De esta forma podemos asegurar que $(x_n)\subset K$ y por tanto ($K$ es compacto), cualquier cluster point se queda contenido en $K$.
+
+    Sea $\gamma\in\Sigma$ tal que $\gamma$ contiene todas las palabras finitas en el alfabeto $\{1,\dots,N\}$ lo lejos que queramos en la cadena. Este conjunto tiene probabilidad $1$ como sabemos por el lema anterior. Vamos a demostrar que $CP{(x_n^\gamma)}=K.$
+
+    Tomemos $w\in K$ y $\epsilon > 0$. Buscamos probar que existe un elemento de  $\{x_n^\gamma:n\in\mathbb N\}\cap B(w,\epsilon)$ con subíndice tan grande como yo quiera. Con esto tengo probado que existe una subsucesión de $(x_n^\gamma)$ que es convergente a $w$.
+
+    Sabemos que existe $\omega=(\omega_n)\in \Sigma$ tal que $\pi(\omega)=w$,  es decir:
+
+    $$ \{w\}=\bigcap_{n=1}^\infty f_{\omega_1}\circ f_{\omega_2}\circ \dots \circ f_{\omega_n} (K) $$
+
+    Como $w\in f_{\omega_1}\circ f_{\omega_2}\circ\cdots \circ f_{\omega_n} (K)$ para todo $n\in\mathbb{N}$ y los diámetros de la sucesión de conjuntos $f_{\omega_1}\circ f_{\omega_2}\circ\cdots\circ f_{\omega_n} (K)$ convergen a cero, existe $n_0\in\mathbb{N}$ tal que para todo $n\ge n_0$,
+
+    $$ f_{\omega_1}\circ f_{\omega_2}\circ\cdots \circ f_{\omega_n} (K)\subset B(w,\epsilon). $$
+
+    Fijemos $n\ge n_0$ y sea
+    $\alpha=(\omega_{n}, \omega_{n-1}\dots,\omega_1)$ (las primeras $n$ componentes de $\omega$ en orden inverso). Sabemos que  $\alpha$ ocurre en $\gamma$, es decir, $\gamma=\beta\alpha\tau$, donde $\beta=(\beta_1,\dots, \beta_{k})$ para algún $k\in\mathbb{N}$. Por tanto, el término $k+n$ de la sucesión $(x_n)$ es el siguiente:
+
+    $$ x_{k+n}=f_{\omega_1} \circ f_{\omega_2}\circ \dots \circ f_{\omega_{n}} (x_{k}) \in f_{\omega_1}\circ f_{\omega_2}\circ \cdots\circ f_{\omega_{n}} (K)\subset B(w,\epsilon) $$
+
+    y por tanto $x_{k+n}\in B(w,\epsilon)$.  Pero además es que podemos tomar $k$ tan grande como queramos.  Esto demuestra que $CP((x_n^\gamma))=K$.
+
+    Finalmente, si $x_0\in K$, entonces $(x_n)\subset K$ y, como $K$ es cerrado, $K=CP((x_n^\gamma))\subset\overline{\{x_n^\gamma:n\in\mathbb N\}}\subset K$. Así $K=\overline{\{x_n^\gamma: n\in\mathbb N\}}$ con probabilidad $1$.
+
+
+
+
+!!!note: Comentario
+    La demostración no usa los valores concretos de las probabilidades, solo que todas son positivas: el conjunto que dibuja el juego del caos es siempre el atractor $K$. Lo que sí depende de las probabilidades es *con qué frecuencia* visita la sucesión cada parte de $K$ (figura [[##fig-caos-prob]]). Esto es lo que mide la medida invariante de las secciones siguientes.
+
+![](img/tikz-5.svg) ![Figura [fig-caos-prob]: $8\,000$ puntos del juego del caos para el triángulo de Sierpinski con dos elecciones de probabilidades. En los dos casos los puntos se acumulan en el mismo conjunto, el triángulo de Sierpinski, pero con densidades muy distintas: en (b) la mayoría de los puntos caen cerca del vértice $A$. Las probabilidades no cambian el atractor, pero sí la *medida* que el juego del caos dibuja sobre él, que estudiaremos en las secciones siguientes.](img/tikz-6.svg)
+
+!!!ejercicio:#
+    1. *Un código determinista que dibuja todo el atractor.* Sea $\omega\in\Sigma$ la sucesión que se obtiene escribiendo una detrás de otra todas las palabras finitas: primero las de longitud $1$, después las de longitud $2$ en orden lexicográfico, etc. (para $N=2$: $1,2,11,12,21,22,111,\dots$). Prueba que $CP((x_n^\omega))=K$ para todo $x_0\in X$.
+    2. Prueba que, en general, $CP((x_n^\gamma))=K$ si y solo si toda palabra finita aparece en $\gamma$ infinitas veces, *siempre que* las $f_j$ sean inyectivas y $f_i(K)\cap f_j(K)=\emptyset$ para $i\neq j$. Muestra con el IFS $\{\frac x2,\frac x2+\frac12,\frac x2+\frac14\}$ en $[0,1]$ que sin la hipótesis de disjunción la condición no es necesaria.
+    3. Sea $\{f_1,f_2\}$ el IFS del conjunto de Cantor $\mathbf C$ y $x_0=\frac12$. Prueba que $x_n\notin\mathbf C$ para todo $n$ y para todo código, pero que $d(x_n,\mathbf C)\leq\frac{3^{-n}}{6}$. Así, la proporción de términos de la sucesión que están en $\mathbf C$ es $0$, aunque todos sus puntos de acumulación están en $\mathbf C$.
+    4. Sea $\alpha$ una palabra de longitud $l$ y sea $T_\alpha(\gamma)=\min\{k\geq0:\gamma\in C_k(\alpha)\}$ el instante en que aparece $\alpha$ por primera vez. Prueba que $\mathbb P(T_\alpha > ml)\leq(1-p_\alpha)^m$ y deduce que $\mathbb E[T_\alpha]\leq l/p_\alpha$. Para el triángulo de Sierpinski con probabilidades $\frac13$, ¿cuántos pasos hacen falta en media para visitar las $3^k$ celdas de nivel $k$, aproximadamente?
+
+Sea $(X,d)$ un espacio métrico completo y $\{f_1,\dots f_N; \ p_1,\cdots, p_N\}$ un IFS probabilístico. Sea $K\in\mathcal K(X)$ el atractor del sistema.
+
+Sea $x_0\in X$ punto arbitrario y  construimos la  sucesión  aleatoria en $X$ dada por el juego del caos, esto es,
+dado $n\in\mathbb{N}$, elegimos $g_n\in\{f_1,...,f_N\}$ de acuerdo a la distribución de probabilidad $\{p_1,\dots,p_N\}$ y ponemos
+
+$$ x_{n}=g_n(x_{n-1}). $$
+
+Supongamos que $B$ es un conjunto de Borel en el espacio métrico $(X,d)$. Queremos medir cuántos puntos de la sucesión aleatoria anterior caen en $B$.  Para ello queremos controlar el cociente:
+
+$$ \nu_n(B)=  {\vert\{k\in\{1,\dots, n\}: x_k\in B \}\vert    \over n}. $$
+
+y su posible límite en el infinito si este límite existiera:
+
+$$ \lim_{n\to+\infty} \nu_n(B)=\lim_n  {\vert\{k\in\{1,\dots, n\}: x_k\in B \}\vert    \over n}. $$
+
+Por simplificar la notación, dado $B\subset X$ denotamos por
+
+
+$$ \nu(B):=\lim_{n\to+\infty} \nu_n(B) $$
+
+siempre que el límite anterior exista.
+
+
+
+Dado el estudio del comportamiento de la sucesión aleatoria $(x_n^\omega)$ realizado, sería lógico pensar que se puedan cumplir las  siguientes propiedades:
+
+- $\nu(X)=1$. Es evidente, ya que $f_j:X\to X$ para todo $1\le j\le N$ y por tanto toda la sucesión $(x_n)$ se queda contenida en $X$.
+- Para todo $\varepsilon > 0$, $\nu(K(\varepsilon))=1$, donde $K(\varepsilon)$ es el aumentado de $K$. En efecto, $d(x_n,K)\leq c^nd(x_0,K)$, así que todos los términos salvo un número finito están en $K(\varepsilon)$.
+- $\nu(B)=0$ si $d(B,K) > 0$, por el mismo motivo.
+
+Observemos que *no* se puede pedir $\nu(K)=1$ si $x_0\notin K$: en el apartado 3 del ejercicio anterior, con el conjunto de Cantor y $x_0=\frac12$, ningún término de la sucesión está en $K$ y $\nu(K)=0$. Por eso, en el teorema que sigue, la convergencia de las frecuencias se pide solo para conjuntos $B$ con $\nu_0(\partial B)=0$, condición que $B=K$ no cumple.
+
+Probaremos en las siguientes secciones que las frecuencias $\nu_n$ convergen, en un sentido adecuado, a una medida de Borel $\nu_0$ con soporte el conjunto $K$. Además, $\nu_0$ es invariante por el sistema iterado $\{f_1,\dots,f_N; p_1,\dots,p_N\}$ en el sentido de los dos teoremas siguientes.
+
+
+
+
+
+
+!!!teorema:#
+    Sea $(X,d)$ un espacio métrico compacto  y $\{f_1,\dots f_N; \ p_1,\dots, p_N\}$ un IFS probabilístico. Entonces existe una única $\nu_0$  medida de probabilidad de Borel en $X$ tal que
+
+    $$ \nu_0(A)=p_1\nu_0(f_1^{-1}(A))+p_2\nu_0(f_2^{-1}(A))+\cdots +p_N\nu_0(f_N^{-1}(A)) \tag{1} $$
+
+    	para todo $A$ Borel de $X$.
+
+La  medida de probabilidad $\nu_0$  del teorema anterior se conoce como atractor o  medida fractal asociada al IFS con probabilidades $\{f_1,\dots f_N; \ p_1,\dots, p_N\}$.
+
+!!!teorema:#
+    Sea $\nu_0$ la medida fractal obtenida en el teorema anterior. Entonces, con probabilidad $1$,
+
+    $$ \nu_0(B):=\lim_n {|\{k\in\{1,\dots,n\}: x_k\in B\}|\over n} $$
+
+    	para todo $B$ conjunto de Borel en $X$ con $\nu_0(\partial B)=0$.
+
+
+
+Para poner en pie las demostraciones de estos teoremas nos hace falta conocer con detalle la estructura del espacio de las medidas de probabilidad de Borel sobre el espacio métrico $(X,d)$.
+
+!!!note: Comentario
+    La demostración de esta sección usa el lema de Borel–Cantelli. Hay una demostración todavía más elemental, y una versión *determinista* del juego del caos en la que sólo importa que la sucesión de símbolos contenga todas las palabras finitas; véase el trabajo [1](../Propuestas_de_Trabajo/index.html#mdp-tr-caos).

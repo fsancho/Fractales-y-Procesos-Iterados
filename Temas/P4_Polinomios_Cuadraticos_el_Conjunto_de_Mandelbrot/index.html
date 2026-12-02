@@ -1,0 +1,282 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Polinomios cuadráticos: el conjunto de Mandelbrot
+
+## Reducción a la familia $z^2+c$
+
+A partir de ahora nos centramos en los polinomios
+
+$$ f_c(z)=z^2+c,\qquad c\in\mathbb C. $$
+
+No perdemos generalidad.
+
+!!!proposicion:#prop-reduccion
+    Todo polinomio de grado $2$, $f(z)=az^2+bz+e$, es conjugado mediante una afinidad a un único $f_c$. En concreto, $h^{-1}\circ f_c\circ h=f$ con
+
+    $$ h(z)=az+\frac b2\qquad\text{y}\qquad c=ae+\frac b2-\frac{b^2}4. $$
+
+    En consecuencia, $\mathcal J(f)=h^{-1}(\mathcal J(f_c))$ es semejante a $\mathcal J(f_c)$.
+
+!!!demo
+    Basta comprobar que $f_c\circ h=h\circ f$: los dos miembros valen $a^2z^2+abz+\frac{b^2}4+c$ y $a^2z^2+abz+ae+\frac b2$, respectivamente. Si $f_c$ y $f_{c'}$ son conjugados por $h(z)=\alpha z+\beta$, de $f_c(\alpha z+\beta)=\alpha f_{c'}(z)+\beta$ se obtiene $\alpha^2=\alpha$ y $2\alpha\beta=0$, luego $\alpha=1$, $\beta=0$ y $c=c'$. La última afirmación es la proposición [4](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-prop-conjJ).
+
+Así, estudiar los conjuntos de Julia de $f_c$ para todos los $c\in\mathbb C$ equivale a estudiar los de todos los polinomios cuadráticos. El parámetro $c$ tiene un significado dinámico: es el *valor crítico*, la imagen del único punto crítico $0$.
+
+Tendremos que trabajar con la inversa de $f_c$. Para $z\neq c$, la ecuación $f_c(u)=z$ tiene dos soluciones $\pm\sqrt{z-c}$, las *dos ramas* de $f_c^{-1}(z)$. Para $z=c$ solo hay una, $u=0$. Si $U$ es un abierto simplemente conexo que no contiene a $c$, hay dos funciones holomorfas $\pm g$ en $U$ con $g(z)^2=z-c$ (existe una raíz cuadrada holomorfa de $z-c$, que no se anula en $U$), y $f_c^{-1}(U)$ consta de dos partes, $g(U)$ y $-g(U)$, que $f_c$ lleva biyectivamente sobre $U$. Esta observación es la clave de toda la sección.
+
+## Preimágenes de dominios y de curvas
+
+En todo este apartado $f=f_c$.
+
+!!!lema:#lem-dominios Preimágenes de dominios
+    Sea $U\subset\mathbb C$ un abierto conexo.
+
+    1. Si $c\in U$, entonces $f^{-1}(U)$ es conexo y contiene a $0$.
+    2. Si $U$ es simplemente conexo y $c\notin U$, entonces $f^{-1}(U)=V_1\cup V_2$, con $V_1,V_2$ abiertos conexos disjuntos, $V_2=-V_1$, $0\notin V_1\cup V_2$, y $f$ es una biyección holomorfa de cada $V_i$ sobre $U$. Sus inversas $g_i\colon U\to V_i$ son las dos ramas de $f^{-1}$ en $U$.
+
+!!!demo
+    (1) Sea $z\in f^{-1}(U)$. Como $U$ es abierto y conexo, es conexo por caminos (poligonales), y podemos unir $f(z)$ con $c$ mediante un camino $\sigma\colon[0,1]\to U$ que solo pasa por $c$ en $t=1$. En $[0,1)$ la función $\sigma(t)-c$ no se anula y tiene una raíz cuadrada continua $s(t)$ con $s(0)=z$ (se toma $s(t)=|\sigma(t)-c|^{1/2}e^{i\theta(t)/2}$ con $\theta$ un argumento continuo de $\sigma-c$, eligiendo el signo para que $s(0)=z$). Como $|s(t)|=|\sigma(t)-c|^{1/2}\to0$, $s$ se extiende con $s(1)=0$. Así $s$ es un camino en $f^{-1}(U)$ (porque $f(s(t))=\sigma(t)\in U$) que une $z$ con $0$. Todos los puntos de $f^{-1}(U)$ se unen con $0$, que está en $f^{-1}(U)$ porque $f(0)=c\in U$.
+
+    (2) Sea $g$ una raíz cuadrada holomorfa de $z-c$ en $U$. Entonces $f^{-1}(U)=g(U)\cup(-g(U))$. Los conjuntos $V_1=g(U)$ y $V_2=-g(U)$ son conexos y abiertos ($g$ es inyectiva y holomorfa, luego abierta). Son disjuntos: si $g(z)=-g(z')$, elevando al cuadrado $z=z'$, y entonces $g(z)=0$, es decir, $z=c\in U$, contradicción. Por la misma razón $0\notin V_1\cup V_2$. Por último, $f\circ g=\mathrm{id}_U$ y $g\circ f=\mathrm{id}$ en $V_1$, y lo mismo con $-g$ en $V_2$.
+
+La versión con curvas es el lema 14.13 de Falconer, y es la que da las figuras [[##fig-lazos]] y [2](../P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html#figura_figtrayectorias). Llamamos *curva de Jordan* a una curva cerrada simple $\gamma\subset\mathbb C$. Por el teorema de la curva de Jordan, $\mathbb C\setminus\gamma$ tiene exactamente dos componentes conexas, una acotada, el *interior* $\operatorname{Int}\gamma$, y otra no acotada, el *exterior* $\operatorname{Ext}\gamma$, y $\gamma$ es la frontera de las dos. El índice de $\gamma$ respecto de un punto vale $\pm1$ en el interior y $0$ en el exterior. Además $\operatorname{Int}\gamma$ es simplemente conexo.
+
+!!!lema:#lem-curvas Falconer, lema 14.13
+    Sea $\gamma$ una curva de Jordan que no pasa por $c$.
+
+    1. Si $c\in\operatorname{Int}\gamma$, entonces $f^{-1}(\gamma)$ es una curva de Jordan, $0\in\operatorname{Int} f^{-1}(\gamma)$, y $f$ lleva $\operatorname{Int} f^{-1}(\gamma)$ sobre $\operatorname{Int}\gamma$ y $\operatorname{Ext} f^{-1}(\gamma)$ sobre $\operatorname{Ext}\gamma$.
+    2. Si $c\in\operatorname{Ext}\gamma$, entonces $f^{-1}(\gamma)$ está formado por dos curvas de Jordan disjuntas $\gamma'$ y $-\gamma'$, cada una exterior a la otra, $f^{-1}(\operatorname{Int}\gamma)=\operatorname{Int}\gamma'\cup\operatorname{Int}(-\gamma')$, y $f$ es una biyección holomorfa de cada uno de estos interiores sobre $\operatorname{Int}\gamma$.
+
+!!!demo
+    Sea $\sigma\colon[0,1]\to\gamma$ una parametrización, inyectiva en $[0,1)$ con $\sigma(0)=\sigma(1)$. Como $\sigma-c$ no se anula, tiene una raíz cuadrada continua $s\colon[0,1]\to\mathbb C$, y la otra es $-s$. Al dar una vuelta, el argumento de $\sigma-c$ aumenta en $2\pi n$, con $n$ el índice de $\gamma$ respecto de $c$, y el de $s$ en $\pi n$. Por tanto $s(1)=(-1)^ns(0)$. Los puntos de $f^{-1}(\gamma)$ son los $\pm s(t)$, y $s(t)\neq-s(t')$ (si no, $\sigma(t)=\sigma(t')$, luego $t=t'$ y $s(t)=0$, es decir, $c\in\gamma$).
+
+    (1) Si $c\in\operatorname{Int}\gamma$, entonces $n=\pm1$ y $s(1)=-s(0)$. La curva que recorre $s$ y después $-s$ es cerrada, e inyectiva salvo en los extremos, luego es una curva de Jordan $\gamma_1=f^{-1}(\gamma)$. Los conjuntos $f^{-1}(\operatorname{Int}\gamma)$ y $f^{-1}(\operatorname{Ext}\gamma)$ son abiertos disjuntos cuya unión es $\mathbb C\setminus\gamma_1$, de modo que cada componente de $\mathbb C\setminus\gamma_1$ está contenida en uno de ellos. Por el lema [[##lem-dominios]](1), $f^{-1}(\operatorname{Int}\gamma)$ es conexo, contiene a $0$ y está acotado. Como $f^{-1}(\operatorname{Ext}\gamma)$ contiene un entorno de $\infty$, la componente no acotada $\operatorname{Ext}\gamma_1$ está en $f^{-1}(\operatorname{Ext}\gamma)$. Por tanto $f^{-1}(\operatorname{Int}\gamma)=\operatorname{Int}\gamma_1$ y $f^{-1}(\operatorname{Ext}\gamma)=\operatorname{Ext}\gamma_1$.
+
+    (2) Si $c\in\operatorname{Ext}\gamma$, entonces $n=0$ y $s(1)=s(0)$: $\gamma'=s([0,1])$ y $-\gamma'$ son dos curvas de Jordan disjuntas. No puede ser $-\gamma'\subset\operatorname{Int}\gamma'$: por simetría sería también $\gamma'\subset\operatorname{Int}(-\gamma')=-\operatorname{Int}\gamma'$, de donde $\operatorname{Int}(-\gamma')\subset\operatorname{Int}\gamma'\subset\operatorname{Int}(-\gamma')$, los interiores coincidirían y las curvas también. Luego cada una es exterior a la otra. Como antes, $f^{-1}(\operatorname{Int}\gamma)$ es una unión de componentes acotadas de $\mathbb C\setminus(\gamma'\cup-\gamma')$, que son $\operatorname{Int}\gamma'$ y $\operatorname{Int}(-\gamma')$, y es simétrico y no vacío, luego es la unión de los dos. Por el lema [[##lem-dominios]](2) aplicado a $U=\operatorname{Int}\gamma$ (simplemente conexo y sin $c$), $f^{-1}(\operatorname{Int}\gamma)$ tiene exactamente dos componentes, cada una aplicada biyectivamente sobre $\operatorname{Int}\gamma$, y son $\operatorname{Int}\gamma'$ e $\operatorname{Int}(-\gamma')$.
+
+Si $c\in\gamma$, $f^{-1}(\gamma)$ es un “ocho”, una curva cerrada con un único punto doble en el origen.
+
+## El teorema fundamental
+
+El siguiente teorema es el resultado central de la sección 14.2 de Falconer. Muestra que la topología de $\mathcal J(f_c)$ está determinada por la órbita del punto crítico $0$.
+
+!!!teorema:#thm-fundamental Teorema fundamental del conjunto de Mandelbrot
+    Sea $c\in\mathbb C$.
+
+    1. Si la órbita $\{f_c^k(0)\}_{k\geq1}$ está acotada, entonces $K(f_c)$ y $\mathcal J(f_c)$ son conexos.
+    2. Si la órbita $\{f_c^k(0)\}_{k\ge1}$ no está acotada, entonces $K(f_c)=\mathcal J(f_c)$ es homeomorfo al conjunto de Cantor y, en particular, totalmente disconexo. Más aún, $\mathcal J(f_c)$ es el atractor del IFS formado por las dos ramas de $f_c^{-1}$, que son contracciones para una métrica adecuada, y $f_c\colon\mathcal J\to\mathcal J$ es conjugada al shift $\sigma\colon\Sigma\to\Sigma$ del espacio de códigos con dos símbolos.
+
+La demostración de Falconer usa los lazos $f_c^{-k}(C)$, preimágenes de una circunferencia grande $C$ (figura [[##fig-lazos]]). Nosotros usaremos los abiertos que encierran: fijamos $R > \max\{2,|c|\}$, que es un radio de escape (comentario [1](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-rem-escapecuadratico)), y ponemos
+
+$$ U_k=\{z\in\mathbb C:\ |f_c^k(z)| < R\}=f_c^{-k}(D(0,R)),\qquad k\geq0. $$
+
+!!!lema:#lem-Uk
+    Con la notación anterior:
+
+    1. $\overline{U_{k+1}}\subset U_k$ para todo $k$, y $K(f_c)=\bigcap_kU_k=\bigcap_k\overline{U_k}$.
+    2. $\widehat{\mathbb C}\setminus U_k$ es conexo para todo $k$.
+    3. $0\in U_k$ si y solo si $|f_c^k(0)| < R$. En consecuencia, la órbita de $0$ está acotada si y solo si $0\in U_k$ para todo $k$.
+    4. Si $0\in U_j$ para $j=1,\dots,k$, entonces $U_0,U_1,\dots,U_k$ son conexos y simplemente conexos.
+
+!!!demo
+    Escribimos $f=f_c$. (1) Si $|f^k(z)|\geq R$, por el comentario [1](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-rem-escapecuadratico) $|f^{k+1}(z)|\geq R(R-1) > R$. Así $\{|f^{k+1}|\le R\}\subset U_k$, y $\overline{U_{k+1}}\subset\{|f^{k+1}|\leq R\}$. Un punto de $K$ tiene todos sus iterados en $D(0,R)$ (si alguno tuviese módulo $\geq R$, la órbita escaparía), luego $K\subset\bigcap U_k$, y el otro contenido es evidente.
+
+    (2) Sea $P=f^k$, un polinomio de grado $2^k$. El abierto $\{|P| > R\}$ contiene a $\{|z| > R'\}$ para $R'$ grande, que es conexo. Ninguna de sus componentes conexas $V$ está acotada: si lo estuviese, $|P|=R$ en $\partial V$, $|P| > R$ en $V$, y $P$ no se anularía en $\overline V$, de modo que $1/P$ sería holomorfa en $V$, continua en $\overline V$, con $|1/P| < 1/R$ en $V$ y $=1/R$ en el borde, lo que contradice el principio del módulo máximo. Luego toda componente corta a $\{|z| > R'\}$ y, por tanto, $\{|P| > R\}$ es conexo. Además $\{|P|\geq R\}$ es la clausura de $\{|P| > R\}$, porque $P$ es abierta: todo entorno de un punto con $|P|=R$ tiene imagen que contiene puntos de módulo $ > R$. La clausura de un conexo es conexa, y añadir $\infty$ no cambia esto.
+
+    (3) es la definición de $U_k$ y el apartado (1).
+
+    (4) $U_0=D(0,R)$ es conexo. Si $U_{j-1}$ es conexo y $0\in U_j$, entonces $c=f(0)\in U_{j-1}$ y, por el lema [[##lem-dominios]](1), $U_j=f^{-1}(U_{j-1})$ es conexo. Un abierto conexo de $\mathbb C$ cuyo complementario en $\widehat{\mathbb C}$ es conexo es simplemente conexo, por (2).
+
+Para la parte (1) del teorema usaremos un hecho de topología del plano.
+
+!!!lema:#lem-topologia
+    1. Si $(L_k)$ es una sucesión decreciente de compactos conexos no vacíos de $\mathbb C$, entonces $\bigcap_kL_k$ es un compacto conexo no vacío.
+    2. (Unicoherencia de la esfera.) Si $A,B\subset\widehat{\mathbb C}$ son cerrados conexos con $A\cup B=\widehat{\mathbb C}$, entonces $A\cap B$ es conexo.
+
+!!!demo
+    (1) $L=\bigcap L_k$ es compacto y no vacío por el teorema de Cantor de compactos encajados. Si $L=A\cup B$ con $A,B$ cerrados disjuntos no vacíos, existen abiertos disjuntos $V_A\supset A$ y $V_B\supset B$. Los compactos $L_k\setminus(V_A\cup V_B)$ son decrecientes con intersección vacía, luego alguno es vacío. Entonces $L_k\subset V_A\cup V_B$ y $L_k$ corta a los dos abiertos, lo que contradice que $L_k$ sea conexo.
+
+    (2) Es un resultado clásico de topología del plano, consecuencia del teorema de Janiszewski. Véase el libro de M. H. A. Newman [@newman]. No lo demostramos.
+
+!!!demo: Demostración del teorema [[##thm-fundamental]], parte (1)
+    Si la órbita de $0$ está acotada, por el lema [[##lem-Uk]] todos los $U_k$ son conexos, y $\overline{U_k}$ es una sucesión decreciente de compactos conexos con intersección $K(f_c)$. Por el lema [[##lem-topologia]](1), $K(f_c)$ es conexo. Para $\mathcal J$, aplicamos la unicoherencia a $A=K(f_c)$ y a $B=\overline{A(\infty)}\cup\{\infty\}=A(\infty)\cup\mathcal J\cup\{\infty\}$, que son cerrados de $\widehat{\mathbb C}$, conexos ($A(\infty)$ es conexo por la proposición [1](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-prop-compacto)) y con unión $\widehat{\mathbb C}$. Su intersección es $K\cap\overline{A(\infty)}=\partial K=\mathcal J$, que es por tanto conexo.
+
+![](img/tikz-1.svg width=48%) ![Figura [fig-lazos]: Las preimágenes $f_c^{-k}(C)$ de la circunferencia $C=\{|z|=2\}$ (alternando los colores azul y rojo) y el conjunto de Julia (en negro). Izquierda: $c=-0{,}3+0{,}3i\in\mathcal M$; cada $f_c^{-k}(C)$ es una única curva de Jordan, contenida en el interior de la anterior, y las curvas se acercan a $\mathcal J(f_c)$, que es conexo. Derecha: $c=-0{,}9+0{,}5i\notin\mathcal M$; $f_c^2(0)$ ya está fuera de $C$, y a partir de ese momento cada curva tiene como preimagen dos curvas disjuntas. Se forma una jerarquía de lazos dentro de lazos, como en la construcción del conjunto de Cantor, y $\mathcal J(f_c)$ es totalmente disconexo. (Compárese con la figura 14.3 de Falconer.)](img/tikz-2.svg  width=48%)
+
+Para la parte (2), Falconer argumenta que $\mathcal J$ está dentro de “una jerarquía de pares de lazos dentro de lazos, como un conjunto de Cantor”, y de ahí concluye que es totalmente disconexo. Falta probar que los diámetros de los lazos tienden a cero, y para eso hay que ver que las ramas de $f_c^{-1}$ contraen. No contraen la distancia euclídea (lo hacen solo si $|c|$ es grande, sección [El caso $|c|$ grande: un IFS de contracciones euclídeas](../P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html#el_caso_c_grande_un_ifs_de_contracciones_eucl%C3%ADdeas)), pero sí la métrica hiperbólica del dominio $U_{p-1}$. Así la demostración se convierte en una aplicación del teorema de Hutchinson.
+
+## Recordatorio: la métrica hiperbólica
+
+En el disco unidad $\mathbb D$ consideramos la densidad $\lambda_\mathbb D(z)=\dfrac2{1-|z|^2}$. Para un camino $\gamma$ de clase $C^1$ a trozos en $\mathbb D$ definimos su longitud hiperbólica $L_\mathbb D(\gamma)=\int_\gamma\lambda_\mathbb D(z)|dz|$, y la *distancia hiperbólica* $\rho_\mathbb D(z,w)$ es el ínfimo de las longitudes hiperbólicas de los caminos en $\mathbb D$ que unen $z$ con $w$. Se tiene $\rho_\mathbb D(0,r)=\log\frac{1+r}{1-r}$. La métrica $\rho_\mathbb D$ genera la topología usual de $\mathbb D$, sus bolas cerradas son compactas y, por tanto, $(\mathbb D,\rho_\mathbb D)$ es completo. El lema de Schwarz-Pick, en forma infinitesimal, dice que si $F\colon\mathbb D\to\mathbb D$ es holomorfa,
+
+$$ \lambda_\mathbb D(F(z))\,|F'(z)|\leq\lambda_\mathbb D(z),\qquad\text{es decir,}\qquad\frac{|F'(z)|}{1-|F(z)|^2}\leq\frac1{1-|z|^2}, $$
+
+de donde $L_\mathbb D(F\circ\gamma)\leq L_\mathbb D(\gamma)$ y $\rho_\mathbb D(F(z),F(w))\leq\rho_\mathbb D(z,w)$. En particular, los automorfismos de $\mathbb D$ son isometrías de $\rho_\mathbb D$.
+
+Si $W\subsetneq\mathbb C$ es un abierto simplemente conexo, el teorema de la aplicación de Riemann da un biholomorfismo $\varphi\colon W\to\mathbb D$, y definimos $\rho_W(z,w)=\rho_\mathbb D(\varphi(z),\varphi(w))$. No depende de $\varphi$, porque dos aplicaciones de Riemann difieren en un automorfismo de $\mathbb D$. De nuevo $\rho_W$ genera la topología usual de $W$, y toda $F\colon W\to W$ holomorfa cumple $\rho_W(F(z),F(w))\leq\rho_W(z,w)$.
+
+!!!lema:#lem-contraccion Contracción hiperbólica
+    Sean $W\subsetneq\mathbb C$ un abierto simplemente conexo y $g\colon W\to W$ holomorfa tal que $g(W)$ está contenido en un compacto $L\subset W$. Existe $r < 1$ tal que
+
+    $$ \rho_W(g(z),g(w))\leq r\,\rho_W(z,w)\qquad\text{para todo }z,w\in W. $$
+
+!!!demo
+    Pasando a $\mathbb D$ con una aplicación de Riemann, basta probarlo para $W=\mathbb D$ y $L=\overline D(0,r)$ con $r < 1$ (el compacto $\varphi(L)$ está contenido en algún disco $\overline D(0,r)$). Sea $F\colon\mathbb D\to D(0,r)$ holomorfa. En $D(0,r)$ consideramos su propia métrica hiperbólica, de densidad $\lambda_r(z)=\frac1r\lambda_\mathbb D(z/r)=\frac{2r}{r^2-|z|^2}$, que se obtiene de la de $\mathbb D$ con el cambio de escala $z\mapsto z/r$. Así $\rho_{D(0,r)}(a,b)=\rho_\mathbb D(a/r,b/r)$.
+
+    *Primero*, $\rho_{D(0,r)}(F(z),F(w))\leq\rho_\mathbb D(z,w)$: basta aplicar Schwarz-Pick a $F/r\colon\mathbb D\to\mathbb D$.
+
+    *Segundo*, $\rho_\mathbb D(a,b)\leq r\,\rho_{D(0,r)}(a,b)$ para $a,b\in D(0,r)$. En efecto, el cociente de densidades
+
+    $$ \frac{\lambda_\mathbb D(z)}{\lambda_r(z)}=\frac{r^2-|z|^2}{r(1-|z|^2)} $$
+
+    es una función decreciente de $|z|^2$ (porque $r^2 < 1$), y su máximo, en $z=0$, vale $r$. Para todo camino $\gamma$ contenido en $D(0,r)$ que une $a$ con $b$, $L_\mathbb D(\gamma)\leq r\int_\gamma\lambda_r|dz|$, y tomando ínfimos se obtiene la desigualdad.
+
+    Combinando las dos, $\rho_\mathbb D(F(z),F(w))\leq r\rho_{D(0,r)}(F(z),F(w))\leq r\rho_\mathbb D(z,w)$.
+
+!!!demo: Demostración del teorema [[##thm-fundamental]], parte (2)
+    Escribimos $f=f_c$. Si la órbita de $0$ no está acotada, por el lema [[##lem-Uk]] existe un menor $p\geq1$ con $0\notin U_p$ ($0\in U_0=D(0,R)$). Sea $W=U_{p-1}$. Por el lema [[##lem-Uk]](4), $W$ es conexo y simplemente conexo. Además $c\notin W$, porque $c=f(0)\in U_{p-1}$ equivaldría a $0\in U_p$. Por el lema [[##lem-dominios]](2),
+
+    $$ U_p=f^{-1}(W)=V_1\cup V_2\quad\text{(unión disjunta)}, $$
+
+    y las dos ramas de la inversa $g_i\colon W\to V_i$, $i=1,2$, son holomorfas e inyectivas. Como $g_i(W)=V_i\subset U_p\subset\overline{U_p}$ y $\overline{U_p}$ es un compacto contenido en $W$ (lema [[##lem-Uk]](1)), el lema [[##lem-contraccion]] dice que $g_1$ y $g_2$ son contracciones de $(W,\rho_W)$ con una constante común $r < 1$.
+
+    Sea $X=\overline{U_p}$ con la métrica $\rho_W$. Es un espacio métrico compacto (es compacto en la topología usual, que coincide con la de $\rho_W$), luego completo, y $g_i(X)\subset U_p\subset X$. Así $\{g_1,g_2\}$ es un IFS sobre $(X,\rho_W)$ en el sentido del tema 1, y tiene un único atractor $A\in\mathcal K(X)$. Ahora bien, $K=K(f)\subset U_p\subset X$ es compacto y no vacío, y como $K\subset W$ y $f^{-1}(K)=K$,
+
+    $$ K=f^{-1}(K)=g_1(K)\cup g_2(K), $$
+
+    porque las preimágenes de un punto de $W$ son exactamente sus imágenes por $g_1$ y $g_2$. Por la unicidad del atractor, $K=A$.
+
+    Las piezas $g_1(K)\subset V_1$ y $g_2(K)\subset V_2$ son disjuntas y, como las $g_i$ son inyectivas, también lo son los conjuntos $K_\omega=g_\omega(K)$ para palabras distintas de la misma longitud. Por los resultados del tema 1 sobre el espacio de códigos, la aplicación $\pi\colon\Sigma\to K$ es continua, sobreyectiva e inyectiva, y por tanto un homeomorfismo ($\Sigma$ es compacto). Como $\Sigma$ es homeomorfo al conjunto de Cantor, $K$ también lo es. En particular $K$ tiene interior vacío, y $\mathcal J=\partial K=K$. Por último, si $\omega=\omega_1\omega_2\cdots$, entonces $\pi(\omega)=g_{\omega_1}(\pi(\sigma\omega))$, y aplicando $f$ a los dos lados,
+
+    $$ f(\pi(\omega))=\pi(\sigma(\omega)), $$
+
+    es decir, $\pi$ conjuga $f|_{\mathcal J}$ con el shift $\sigma$.
+
+!!!note: Comentario
+    La demostración da más información.
+
+    - Los puntos periódicos de $f_c$ son los $\pi(\dot\omega)$, imágenes de las sucesiones periódicas, que son los puntos fijos de las composiciones $g_\omega$ del IFS. Todos son repulsores: si $x=g_\omega(x)$ con $|\omega|=p$, la densidad de $\rho_W$ se simplifica en el punto fijo, de modo que $|g_\omega'(x)|\le r^p$ y $|(f_c^p)'(x)|=1/|g_\omega'(x)|\geq r^{-p} > 1$. Que sean densos en $\mathcal J$ es el resultado del tema 1 de que el atractor es la clausura de los puntos fijos de las composiciones. En este caso el teorema [2](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-thm-repulsores) se obtiene sin usar el teorema de Montel ni el de Fatou-Shishikura.
+    - Si $c\notin\mathcal M$, $f_c$ no tiene ciclos atractores (todos sus ciclos son repulsores). Esto es coherente con el teorema [1](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-thm-criticos): el punto crítico escapa a $\infty$.
+
+## Polinomios de grado arbitrario: el teorema de Fatou
+
+El teorema [[##thm-fundamental]] es un caso particular de un resultado de Fatou para polinomios de cualquier grado, que Gamelin presenta en la sección XII.4. Como antes, el papel principal lo tienen las órbitas de los puntos críticos.
+
+!!!teorema:#thm-fatougrado Fatou
+    Sea $P$ un polinomio de grado $d\geq2$.
+
+    1. $\mathcal J(P)$ es conexo si y solo si las órbitas de todos los puntos críticos de $P$ están acotadas.
+    2. Si las órbitas de todos los puntos críticos de $P$ tienden a $\infty$, entonces $K(P)=\mathcal J(P)$ es totalmente disconexo y $\mathcal F(P)=A(\infty)$.
+
+Si $d=2$ hay un solo punto crítico y se obtiene la dicotomía del teorema [[##thm-fundamental]]. Si $d\geq3$ y unos puntos críticos escapan y otros no, $\mathcal J(P)$ no es conexo, pero tampoco tiene por qué ser totalmente disconexo. B. Branner y J. H. Hubbard estudiaron este caso para polinomios cúbicos.
+
+Demostramos (2) con el argumento de Gamelin, que solo usa el teorema de Montel y da una prueba alternativa de la parte (2) del teorema [[##thm-fundamental]] sin métricas hiperbólicas. Recordemos que un compacto $L$ es *totalmente disconexo* si y solo si para todo $z_0\in L$ y todo $\varepsilon > 0$ existe $E\subset L$ abierto y cerrado en $L$ con $z_0\in E$ y $\operatorname{diam} E < \varepsilon$.
+
+!!!demo: Demostración de (2)
+    Sea $r$ un radio de escape de $P$ (lema [1](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-lem-escape)), fijemos $R > r$ y sea, como en el lema [[##lem-Uk]], $W_k=P^{-k}(D(0,R))=\{|P^k| < R\}$. Los $W_k$ son decrecientes, $K=\bigcap_kW_k$, y por el principio del módulo máximo $\widehat{\mathbb C}\setminus W_k$ es conexo, de modo que cada componente conexa de $W_k$ es simplemente conexa (la demostración del lema [[##lem-Uk]](2) vale para cualquier polinomio). Además $W_k$ tiene un número finito de componentes, porque $P^k$ lleva cada una de ellas de forma propia sobre $D(0,R)$ y cada una contiene alguna preimagen de $0$.
+
+    Como todos los puntos críticos escapan, existe $N$ tal que ningún punto crítico está en $W_N$. Tampoco hay en $W_N$ valores críticos de ningún iterado $P^k$: estos son los puntos $P^{j}(q)$ con $q$ crítico y $j\ge1$, y si $|P^N(q)|\geq R$ también $|P^N(P^j(q))|\geq R$.
+
+    Sea $z_0\in K$. Como $P^k(z_0)\in K\subset W_N$ para todo $k$, hay una componente $V$ de $W_N$ que contiene a $P^k(z_0)$ para infinitos $k$. Para cada uno de esos $k$, el lema [4](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-lem-ramas) da una rama holomorfa $g_k\colon V\to\mathbb C$ de $P^{-k}$ con $g_k(P^k(z_0))=z_0$. Como $P^k(g_k(w))=w\in W_N$, se tiene $g_k(V)\subset W_{N+k}\subset D(0,R)$, y la familia $\{g_k\}$ está uniformemente acotada. Por el teorema de Montel, una subsucesión converge uniformemente sobre los compactos de $V$ a una función holomorfa $g$.
+
+    *$g$ es constante.* Para todo $w\in V$, $g(w)=\lim g_{k_j}(w)$ es límite de puntos de $W_{N+k_j}$, luego está en $\bigcap_kW_k=K$. Si además $w\in V\cap A(\infty)$, los puntos $g_{k}(w)$ están en $A(\infty)$, y $g(w)\in\overline{A(\infty)}\cap K=\mathcal J$. El abierto $V\cap A(\infty)$ no es vacío: contiene los puntos de $V$ con $r < |P^N| < R$, que existen porque $P^N(V)=D(0,R)$. Si $g$ no fuese constante, $g(V\cap A(\infty))$ sería un abierto no vacío contenido en $\mathcal J$, lo que contradice que $\mathcal J$ tiene interior vacío (proposición [1](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-prop-compacto)). Luego $g$ es constante en $V\cap A(\infty)$ y, por el principio de identidad, en $V$. El conjunto $K\cap V$ es compacto (es cerrado en $K$, porque $V$ es abierto y cerrado en $W_N$) y contiene a los puntos $P^{k_j}(z_0)$. Por la convergencia uniforme en él, $g(P^{k_j}(z_0))-g_{k_j}(P^{k_j}(z_0))\to0$, es decir, el valor constante de $g$ es $z_0$.
+
+    *Conjuntos abiertos y cerrados pequeños.* Sea $r < R' < R$ y sea $E_0=V\cap P^{-N}(\overline D(0,R'))$, que es compacto, contiene a $K\cap V$, y su frontera está contenida en $P^{-N}(\{|w|=R'\})\subset A(\infty)$. Los compactos $E_j=g_{k_j}(E_0)$ contienen a $z_0=g_{k_j}(P^{k_j}(z_0))$, y $\operatorname{diam} E_j\to0$ porque $g_{k_j}\to z_0$ uniformemente en $E_0$. Como $g_{k_j}$ es holomorfa e inyectiva, $\partial E_j\subset g_{k_j}(\partial E_0)\subset A(\infty)$ (la cuenca de $\infty$ es completamente invariante). Así $K\cap E_j=K\cap\operatorname{int}E_j$ es a la vez cerrado y abierto en $K$, contiene a $z_0$ y tiene diámetro tan pequeño como queramos. Por tanto $K$ es totalmente disconexo. En particular tiene interior vacío, $\mathcal J=\partial K=K$ y $\mathcal F=A(\infty)$.
+
+!!!demo: Esbozo de la demostración de (1)
+    Si todos los puntos críticos están en $K$, todos los valores críticos de $P$ están en cada $W_k$. Se prueba entonces por inducción que cada $W_k$ es conexo (y simplemente conexo). Si $W_k$ lo es, cada componente $V_i$ de $W_{k+1}=P^{-1}(W_k)$ es simplemente conexa, y $P\colon V_i\to W_k$ es propia de cierto grado $d_i$, con $\sum_id_i=d$. Vía aplicaciones de Riemann, $P|_{V_i}$ es un producto de Blaschke finito de grado $d_i$, que tiene exactamente $d_i-1$ puntos críticos. Como los $d-1$ puntos críticos de $P$ están en $W_{k+1}$, $\sum_i(d_i-1)=d-1$, luego hay una sola componente. Esto es la fórmula de Riemann-Hurwitz, y Gamelin lo argumenta deformando curvas de nivel. Entonces $K=\bigcap\overline{W_k}$ es conexo, y $\mathcal J$ también por la unicoherencia, como en la parte (1) del teorema [[##thm-fundamental]]. Recíprocamente, si un punto crítico $q$ escapa, sea $k$ el primer índice con $q\in W_k\setminus W_{k+1}$. Cerca de $q$ la curva de nivel $\{|P^{k+1}|=R\}$ que pasa por $q$ tiene un punto doble, y $W_{k+1}$ se parte en al menos dos componentes, cada una de las cuales contiene puntos de $\mathcal J$. Los detalles están en Gamelin, sección XII.4.
+
+!!!note: Comentario
+    Si $P$ es cuadrático y $c\notin\mathcal M$, el teorema da que $\mathcal J$ es totalmente disconexo. Como además es compacto, perfecto (proposición [1](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-prop-perfecto)) y metrizable, un teorema clásico de Brouwer dice que es homeomorfo al conjunto de Cantor. La demostración con el teorema de Hutchinson que dimos antes da esto directamente, junto con la conjugación con el shift.
+
+## El conjunto de Mandelbrot
+
+!!!def:#
+    El *conjunto de Mandelbrot* es
+
+    $$ \mathcal M=\{c\in\mathbb C:\ \mathcal J(f_c)\text{ es conexo}\}. $$
+
+Por el teorema [[##thm-fundamental]], $\mathcal J(f_c)$ es conexo cuando la órbita de $0$ está acotada y totalmente disconexo (con más de un punto) cuando no lo está. Hay una dicotomía: *el conjunto de Julia de un polinomio cuadrático es conexo o es un polvo de Cantor*, y no hay casos intermedios. (Para polinomios de grado $\geq3$ no ocurre así: el conjunto de Julia puede tener infinitas componentes conexas sin ser totalmente disconexo.) Además obtenemos una descripción mucho más útil de $\mathcal M$.
+
+!!!corolario:#cor-Mcritico
+    $$ \mathcal M=\{c\in\mathbb C:\ \{f_c^k(0)\}_{k\geq1}\text{ está acotada}\}=\{c\in\mathbb C:\ f_c^k(0)\not\to\infty\}=\{c\in\mathbb C:\ 0\in K(f_c)\}. $$
+
+!!!proposicion:#prop-Mpropiedades
+    1. Si $|c| > 2$, entonces $c\notin\mathcal M$. Si $|f_c^k(0)| > 2$ para algún $k$, entonces $c\notin\mathcal M$. Así
+
+       $$ \mathcal M=\{c\in\mathbb C:\ |f_c^k(0)|\le2\ \text{para todo }k\geq1\}=\bigcap_{k\ge1}\{c:\ |f_c^k(0)|\leq2\}. $$
+    2. $\mathcal M$ es un compacto contenido en $\overline D(0,2)$ y es simétrico respecto del eje real.
+    3. $\mathcal M\cap\mathbb R=[-2,\frac14]$.
+    4. $\overline D(0,\frac14)\subset\mathcal M$.
+    5. $\mathbb C\setminus\mathcal M$ es conexo (Gamelin, XII.5).
+
+!!!demo
+    (1) Si $|c| > 2$, entonces $f_c(0)=c$ cumple $|c| > 2$ y $|c|\geq|c|$, y por el comentario [1](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-rem-escapecuadratico) la órbita escapa. Si $|c|\leq2$ y $|f_c^k(0)| > 2\geq|c|$ para algún $k$, la órbita también escapa. Recíprocamente, si la órbita de $0$ está acotada, por lo anterior ha de ser $|f_c^k(0)|\leq2$ para todo $k$.
+
+    (2) Cada $c\mapsto f_c^k(0)$ es un polinomio en $c$ (por ejemplo, $f_c^2(0)=c^2+c$), de modo que $\mathcal M$ es una intersección de cerrados, y está acotado por (1). Como $f_{\bar c}^k(0)=\overline{f_c^k(0)}$, $\mathcal M$ es simétrico.
+
+    (3) Si $c > \frac14$ es real, $f_c(x)-x=x^2-x+c > 0$ para todo $x$ real, y la órbita de $0$ es estrictamente creciente. No puede tener límite finito $L$, porque sería un punto fijo real, y por tanto tiende a $+\infty$. Si $c < -2$, $|c| > 2$. Sea $c\in[-2,\frac14]$ y sea $\beta=\frac{1+\sqrt{1-4c}}2\ge\frac12$ el mayor punto fijo real. Para $x\in[-\beta,\beta]$ se tiene $f_c(x)\in[c,\beta^2+c]=[c,\beta]$, y $c\geq-\beta$ (si $c\geq0$ es obvio, y si $c\in[-2,0)$, la desigualdad $\sqrt{1-4c}\geq-2c-1$ equivale, elevando al cuadrado cuando el segundo miembro es positivo, a $4c(c+2)\le0$). Luego $[-\beta,\beta]$ es invariante, contiene a $0$, y la órbita de $0$ está acotada.
+
+    (4) Si $|c|\leq\frac14$ y $|z|\leq\frac12$, entonces $|f_c(z)|\leq\frac14+\frac14=\frac12$. El disco $\overline D(0,\frac12)$ es invariante y contiene a $0$.
+
+    (5) Sea $U$ una componente conexa acotada de $\mathbb C\setminus\mathcal M$. Entonces $\partial U\subset\mathcal M$, y por (1), $|f_c^k(0)|\leq2$ para $c\in\partial U$ y todo $k$. Como $c\mapsto f_c^k(0)$ es un polinomio en $c$, el principio del módulo máximo da $|f_c^k(0)|\le2$ en $U$ para todo $k$, de modo que $U\subset\mathcal M$, contradicción. Así todas las componentes de $\mathbb C\setminus\mathcal M$ son no acotadas, y como $\{|c| > 2\}\subset\mathbb C\setminus\mathcal M$ es conexo y las corta a todas, $\mathbb C\setminus\mathcal M$ es conexo. Es el mismo argumento con el que probamos que $A(\infty)$ es conexo (proposición [1](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-prop-compacto)), ahora en el plano de parámetros.
+
+**Algoritmo de escape para dibujar $\mathcal M$.**  La proposición [[##prop-Mpropiedades]](1) es la base de todas las imágenes de $\mathcal M$. Fijamos un número máximo de iteraciones $k_0$ (de unos cientos). Para cada $c$ de una malla calculamos $f_c(0),f_c^2(0),\dots$ hasta que, o bien $|f_c^k(0)| > 2$, y entonces $c\notin\mathcal M$ con seguridad, o bien llegamos a $k_0$, y entonces declaramos (provisionalmente) que $c\in\mathcal M$. Los puntos de fuera se suelen colorear según el primer $k$ con $|f_c^k(0)| > 2$, lo que produce las conocidas imágenes de colores. La figura [[##fig-mandelbrot]] se ha obtenido así, señalando los puntos de la malla que están en la frontera, junto con los puntos de fuera de $\mathcal M$ muy próximos a $\mathcal M$ según el *estimador de distancia* de Milnor (trabajo [6](../P4_Propuestas_de_Trabajo/index.html#mdp-tr-dibujar)).
+
+![Figura [fig-mandelbrot]: El conjunto de Mandelbrot $\mathcal M$ (se dibuja su frontera). Los números indican el periodo del ciclo atractor de $f_c$ en algunas componentes de su interior: el cardioide principal (periodo $1$, proposición [[##prop-cardioide]]), el disco $|c+1| < \frac14$ (periodo $2$, proposición [[##prop-periodo2]]) y algunos de los “brotes” que salen de ellos. Cerca de $c\approx-1{,}755$, en el “pelo” del eje real, se ve una pequeña copia de $\mathcal M$ cuyo cardioide tiene periodo $3$. Compárese con las figuras 14.2 y 14.8 de Falconer.](img/tikz-3.svg width=75%)
+
+**El cardioide principal y el disco de periodo $2$.**  Las regiones más visibles de $\mathcal M$ se describen explícitamente (Falconer, ejercicios 14.15 y 14.16).
+
+!!!proposicion:#prop-cardioide
+    $f_c$ tiene un punto fijo atractor si y solo si $c$ pertenece a la región encerrada por el *cardioide principal*
+
+    $$ \mu(e^{i\theta})=\frac{e^{i\theta}}2-\frac{e^{2i\theta}}4=\frac12e^{i\theta}\Big(1-\frac12e^{i\theta}\Big),\qquad0\leq\theta\leq2\pi. $$
+
+    Esa región, $\mu(\mathbb D)$, está contenida en $\mathcal M$.
+
+!!!demo
+    Los puntos fijos de $f_c$ son las raíces de $z^2-z+c=0$, y el multiplicador de un punto fijo $z$ es $\lambda=2z$. Así, $f_c$ tiene un punto fijo de multiplicador $\lambda$ si y solo si $z=\lambda/2$ es raíz, es decir, si y solo si
+
+    $$ c=z-z^2=\frac\lambda2-\frac{\lambda^2}4=\mu(\lambda). $$
+
+    Por tanto, $f_c$ tiene un punto fijo atractor si y solo si $c\in\mu(\mathbb D)$. La aplicación $\mu$ es inyectiva en $\overline{\mathbb D}\setminus\{1\}$: si $\mu(\lambda_1)=\mu(\lambda_2)$, entonces $(\lambda_1-\lambda_2)\big(\frac12-\frac{\lambda_1+\lambda_2}4\big)=0$, y $\lambda_1+\lambda_2=2$ con $|\lambda_i|\leq1$ obliga a $\lambda_1=\lambda_2=1$. Por tanto, $\mu$ lleva $\mathbb D$ biyectivamente sobre la región encerrada por la curva $\mu(\partial\mathbb D)$, que es un cardioide con la cúspide en $\mu(1)=\frac14$. Si $f_c$ tiene un punto fijo atractor, por el teorema [1](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-thm-criticos) la órbita de $0$ converge a él, está acotada y $c\in\mathcal M$.
+
+!!!proposicion:#prop-periodo2
+    $f_c$ tiene un ciclo atractor de periodo $2$ si y solo si $|c+1| < \frac14$.
+
+!!!demo
+    Se comprueba que
+
+    $$ f_c^2(z)-z=(z^2-z+c)(z^2+z+c+1). $$
+
+    Los puntos de periodo exactamente $2$ son las raíces $z_1,z_2$ del segundo factor (si no coinciden con raíces del primero), que cumplen $z_1+z_2=-1$ y $z_1z_2=c+1$. El multiplicador del ciclo es $(f_c^2)'(z_1)=f_c'(z_1)f_c'(z_2)=4z_1z_2=4(c+1)$, y el ciclo es atractor si y solo si $|c+1| < \frac14$. (Si $z_1=z_2$, el ciclo degenera en un punto fijo; esto ocurre para $c=-\frac34$, el punto donde el disco toca al cardioide.)
+
+Del mismo modo, para cada periodo $p$ el conjunto de los $c$ para los que $f_c$ tiene un ciclo atractor de periodo $p$ es un abierto contenido en $\mathcal M$. Sus componentes conexas se llaman *componentes hiperbólicas* de $\mathcal M$, y la figura [[##fig-mandelbrot]] muestra el periodo de algunas. Cada componente hiperbólica es llevada biyectivamente sobre $\mathbb D$ por la aplicación que asocia a $c$ el multiplicador de su ciclo atractor (Douady-Hubbard).
+
+**Lo que se sabe (y lo que no) sobre $\mathcal M$.**  Las imágenes de $\mathcal M$ muestran un cardioide principal al que se pegan infinitos “brotes” circulares, de cada uno de los cuales salen nuevos brotes, y así sucesivamente. Además, de los brotes salen “pelos” ramificados que llevan copias en miniatura de todo $\mathcal M$. Citamos sin demostración algunos resultados.
+
+- $\mathcal M$ es conexo y su complementario en $\widehat{\mathbb C}$ es simplemente conexo (A. Douady y J. H. Hubbard, 1982 [@douadyhubbard82]). Las imágenes por ordenador parecen mostrar islas separadas, pero están unidas por filamentos invisibles a esa resolución.
+- La frontera $\partial\mathcal M$ tiene dimensión de Hausdorff $2$ (M. Shishikura, 1998 [@shishikura98]). Falconer afirma además que tiene área nula, pero en realidad no se sabe: es un problema abierto si $\partial\mathcal M$ tiene medida de Lebesgue positiva.
+- *Conjetura MLC* (Mandelbrot locally connected): $\mathcal M$ es localmente conexo. Por un teorema de Carathéodory, es equivalente a que la aplicación conforme de $\widehat{\mathbb C}\setminus\overline{\mathbb D}$ sobre $\widehat{\mathbb C}\setminus\mathcal M$ (que existe porque $\widehat{\mathbb C}\setminus\mathcal M$ es simplemente conexo) se extienda continuamente a la circunferencia unidad. Así es como la formula Gamelin. Está probada en muchos puntos (J.-C. Yoccoz, M. Lyubich), pero no en general. Implicaría la *conjetura de hiperbolicidad*: las componentes hiperbólicas son densas en $\mathcal M$, de modo que el interior de $\mathcal M$ estaría formado solo por componentes hiperbólicas. Falconer menciona esta conjetura en la sección 14.3.
+- El área de $\mathcal M$ no se conoce exactamente. Las estimaciones numéricas dan aproximadamente $1{,}5066$.
+
+!!!ejercicio:#
+    1. (Falconer 14.3) Sea $f(z)=z^2+2iz+b$. Usando $h(z)=z+i$, prueba que $\mathcal J(f)$ es conexo si y solo si $b+1+i\in\mathcal M$.
+    2. (Falconer 14.4 y 14.9) Prueba que si $|c|\leq\frac14$ entonces $\overline D(0,\frac12)\subset K(f_c)$. Prueba también que si $|z|\geq2$ y $|c|\le\frac14$, entonces $|f_c(z)|\geq\frac32|z|$, y deduce que $K(f_c)\subset D(0,2)$. ¿Qué dice esto de la posición de $\mathcal J(f_c)$?
+    3. (Falconer 14.10) Prueba que si $|c+1|\leq\frac1{20}$ y $|z|\leq\frac1{10}$, entonces $|f_c^2(z)|\leq\frac1{10}$. Deduce que $\overline D(-1,\frac1{20})\subset\mathcal M$.
+    4. (Falconer 14.7) Prueba que si $c > \frac14$ es real, ningún número real está en $\mathcal J(f_c)$. Usando la simetría de $\mathcal J(f_c)$ respecto del origen, deduce de nuevo que $c\notin\mathcal M$.
+    5. Prueba que para $c=-2$ la órbita de $0$ es $0,-2,2,2,\dots$, y que para $c=i$ es $0,i,-1+i,-i,-1+i,\dots$. En ambos casos el punto crítico es *preperiódico* (cae en un ciclo sin ser periódico). Estos parámetros se llaman *puntos de Misiurewicz* y están en $\partial\mathcal M$. Para $c=i$, el conjunto de Julia es una *dendrita* (figura [3](../P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html#figura_figgaleria)(h)).
+    6. Calcula $f_c^3(z)-z$ y factorízalo como $(z^2-z+c)\,Q(z)$ con $Q$ de grado $6$. Prueba que los centros de las componentes hiperbólicas de periodo $3$ (los $c$ con $f_c^3(0)=0$, $c\neq0$) son las raíces de $c^3+2c^2+c+1=0$, y calcúlalas numéricamente. Localízalas en la figura [[##fig-mandelbrot]].
+    7. (Gamelin, XII.5.1 y XII.5.2.) Prueba que si $|f_c^n(0)| > 2$, entonces $|f_c^k(0)|$ es estrictamente creciente para $k\geq n$. Prueba que si $|c|\le2$, entonces $\mathcal J(f_c)\subset\overline D(0,2)$.
+    8. (Gamelin, XII.5.7.) Prueba que todo polinomio cuadrático es conjugado a uno de la forma $Q_\lambda(z)=\lambda z+z^2$, donde $\lambda$ es el multiplicador de un punto fijo, y que $Q_\lambda$ y $Q_\mu$ son conjugados si y solo si $\lambda=\mu$ o $\lambda=2-\mu$. ¿Qué relación hay entre $\lambda$ y el parámetro $c$ de $f_c$? (Compárala con la proposición [[##prop-cardioide]].)
+    9. (Componentes hiperbólicas; Gamelin, XII.5.8–10.) Sea $\mathcal W$ el conjunto de los $c$ para los que $f_c$ tiene un ciclo atractor en $\mathbb C$.
+
+       1. Prueba que $\mathcal W$ es abierto y está contenido en $\mathcal M$. (Indicación: un punto periódico atractor de periodo $n$ es un cero simple de $f_c^n(z)-z$, que depende analíticamente de $c$ por el teorema de la función implícita o por el de Hurwitz.)
+       2. Prueba que si $f_c$ tiene un ciclo atractor de periodo $n$, entonces $f_c^{kn+j}(0)$ converge, para cada $j$, a un punto $z_j(c)$ del ciclo, y que los $z_j(c)$ dependen analíticamente de $c$.
+       3. Sea $W$ la componente conexa del interior de $\mathcal M$ que contiene a un $c_0\in\mathcal W$. Prueba que $f_c$ tiene un ciclo atractor del mismo periodo para todo $c\in W$, de modo que $W$ es una componente hiperbólica. (Indicación: las funciones $c\mapsto f_c^k(0)$ están uniformemente acotadas en $W$ y forman una familia normal.)
+    10. (Gamelin, XII.5.5.) Calcula los centros de las componentes hiperbólicas de periodo $4$ (soluciones de $f_c^4(0)=0$ que no lo son de $f_c^2(0)=0$) y sitúalos en la figura [[##fig-mandelbrot]].
+    11. (Gamelin, XII.4.2.) Sea $P$ un polinomio mónico de grado $d\geq2$ cuyos puntos críticos tienen todos órbita acotada, y sea $\Phi$ la aplicación de Riemann de $A(\infty)\cup\{\infty\}$ sobre $\{|\zeta| > 1\}\cup\{\infty\}$ con $\Phi(\infty)=\infty$ y $\Phi'(\infty) > 0$. Prueba que $\Phi\circ P\circ\Phi^{-1}(\zeta)=\zeta^d$. (Indicación: $F=\Phi\circ P\circ\Phi^{-1}$ es una aplicación propia de grado $d$ del exterior del disco en sí mismo; usa el principio de reflexión de Schwarz para extenderla a $\widehat{\mathbb C}$ y prueba que es una función racional con $F^{-1}(\infty)=\{\infty\}$ y $F^{-1}(0)=\{0\}$.) La función $\Phi$ es la *coordenada de Böttcher* del trabajo [4](../P4_Propuestas_de_Trabajo/index.html#mdp-tr-conexion).
+    12. Sea $d\geq2$ y $P_c(z)=z^d+c$. Prueba que el teorema [[##thm-fundamental]] sigue siendo cierto para $P_c$: $\mathcal J(P_c)$ es conexo si la órbita de $0$ está acotada, y es homeomorfo al conjunto de Cantor (atractor de un IFS de $d$ ramas de $P_c^{-1}$) si no lo está. El conjunto de los $c$ para los que $\mathcal J(P_c)$ es conexo se llama *conjunto de Multibrot* de grado $d$. Prueba que es invariante por la rotación $c\mapsto e^{2\pi i/(d-1)}c$. (Para polinomios cúbicos generales, con dos puntos críticos, la situación es mucho más rica: véase el comentario tras el corolario [[##cor-Mcritico]].)
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

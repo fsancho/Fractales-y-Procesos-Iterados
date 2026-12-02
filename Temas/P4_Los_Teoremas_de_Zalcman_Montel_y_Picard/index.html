@@ -1,0 +1,80 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Los teoremas de Zalcman, Montel y Picard
+
+En esta sección demostramos el teorema de Montel de los tres valores omitidos (teorema [1](../P4_Introduccion/index.html#mdp-thm-montel3)), siguiendo la sección XII.2 del libro de T. W. Gamelin [@gamelin]. La única herramienta es el teorema de Marty, que los alumnos conocen de [@vc], junto con un ingenioso argumento de reescalado debido a L. Zalcman [@zalcman75]. Con el mismo lema demostraremos en la sección siguiente que los puntos periódicos repulsores son densos en $\mathcal J(f)$, sin usar resultados de finitud de ciclos no repulsores. Recordemos que la derivada esférica de una función meromorfa es $f^\sharp=\frac{2|f'|}{1+|f|^2}$, extendida a los polos por continuidad.
+
+!!!lema:#lem-cadena Regla de la cadena para la derivada esférica
+    Si $f$ es meromorfa y $h$ es holomorfa, entonces $(f\circ h)^\sharp(\zeta)=f^\sharp(h(\zeta))\,|h'(\zeta)|$.
+
+!!!demo
+    Fuera de los polos es la regla de la cadena: $\frac{2|f'(h(\zeta))||h'(\zeta)|}{1+|f(h(\zeta))|^2}$. En los polos se sigue por continuidad.
+
+En particular, si $h(\zeta)=z_0+\rho\zeta$ es una homotecia, $(f\circ h)^\sharp(\zeta)=\rho\,f^\sharp(z_0+\rho\zeta)$. Reescalar el dominio por un factor $\rho$ pequeño multiplica las derivadas esféricas por $\rho$. Esta es la idea del lema de Zalcman: si una familia no es normal, por Marty sus derivadas esféricas explotan en algún punto, y eligiendo bien el reescalado se puede “ampliar” la explosión hasta obtener una función límite no constante en todo $\mathbb C$.
+
+!!!teorema:#thm-zalcman Lema de Zalcman
+    Sea $\mathcal G$ una familia de funciones meromorfas en un abierto $D\subset\mathbb C$ que no es normal en el punto $z_0\in D$ (es decir, no es normal en ningún entorno de $z_0$). Existen funciones $g_n\in\mathcal G$, puntos $z_n\to z_0$ y números $\rho_n > 0$ con $\rho_n\to0$ tales que las funciones reescaladas
+
+    $$ G_n(\zeta)=g_n(z_n+\rho_n\zeta) $$
+
+    convergen uniformemente sobre los compactos de $\mathbb C$, en la métrica cordal, a una función $G$ meromorfa y no constante en $\mathbb C$ que cumple $G^\sharp(\zeta)\leq1$ para todo $\zeta\in\mathbb C$ y $G^\sharp(0)=1$.
+
+!!!demo
+    Como $\mathcal G$ no es normal en $D(z_0,1/n)$, por el teorema de Marty las derivadas esféricas de $\mathcal G$ no están localmente acotadas en ese disco, y existen $g_n\in\mathcal G$ y $w_n$ con $|w_n-z_0| < 1/n$ y $g_n^\sharp(w_n) > n$. Ponemos
+
+    $$ r_n=|w_n-z_0|+g_n^\sharp(w_n)^{-1/2}\longrightarrow0, $$
+
+    de modo que $\overline D(z_0,r_n)\subset D$ para $n$ grande, y definimos
+
+    $$ R_n=\max_{|z-z_0|\leq r_n}\ g_n^\sharp(z)\,\big(r_n-|z-z_0|\big). $$
+
+    El máximo existe por continuidad y se alcanza en un punto $z_n$ con $|z_n-z_0| < r_n$ (en el borde la función vale $0$). En particular $z_n\to z_0$. Además $R_n\geq g_n^\sharp(w_n)(r_n-|w_n-z_0|)=g_n^\sharp(w_n)^{1/2}\to\infty$. Ponemos
+
+    $$ \rho_n=\frac1{g_n^\sharp(z_n)}=\frac{r_n-|z_n-z_0|}{R_n}\to0. $$
+
+    El disco de centro $z_n$ y radio $r_n-|z_n-z_0|=\rho_nR_n$ está contenido en $\overline D(z_0,r_n)$, de modo que $G_n(\zeta)=g_n(z_n+\rho_n\zeta)$ está definida para $|\zeta| < R_n$, y por el lema [[##lem-cadena]] y la definición de $R_n$,
+
+    $$ G_n^\sharp(\zeta)=\rho_n\,g_n^\sharp(z_n+\rho_n\zeta)\leq\frac{\rho_nR_n}{r_n-|z_n+\rho_n\zeta-z_0|}\leq\frac{\rho_nR_n}{r_n-|z_n-z_0|-\rho_n|\zeta|}=\frac1{1-|\zeta|/R_n}. $$
+
+    Fijado $R > 0$, para $n$ grande $R_n > 2R$ y $G_n^\sharp\le2$ en $\{|\zeta|\le R\}$. Por el teorema de Marty, $\{G_n\}$ es normal en cada disco $D(0,R)$, y con el método diagonal obtenemos una subsucesión, que seguimos llamando $G_n$, que converge uniformemente sobre los compactos de $\mathbb C$ a una función $G$, meromorfa o $\equiv\infty$. Las derivadas esféricas convergen uniformemente sobre compactos (lema de convergencia de las derivadas esféricas de [@vc]), luego $G^\sharp(\zeta)=\lim G_n^\sharp(\zeta)\leq\lim\frac1{1-|\zeta|/R_n}=1$ y $G^\sharp(0)=\lim\rho_ng_n^\sharp(z_n)=1$. Como $G^\sharp(0)\neq0$, $G$ no es constante (y en particular no es $\equiv\infty$, que tiene derivada esférica nula).
+
+!!!note: Comentario
+    El recíproco es trivial, y el lema caracteriza las familias no normales: si existieran tales $g_n,z_n,\rho_n$ y la familia fuese normal en un entorno de $z_0$, una subsucesión de $g_n$ convergería uniformemente cerca de $z_0$ a una función $g$, y entonces $G_n(\zeta)=g_n(z_n+\rho_n\zeta)\to g(z_0)$, constante. Así, *una familia es normal si y solo si ningún reescalado de una sucesión de la familia produce en el límite una función no constante*. Zalcman [@zalcman75] lo usó para dar forma rigurosa al *principio heurístico de Bloch*: una propiedad que obliga a ser constante a las funciones enteras define, en un abierto, una familia normal.
+
+Necesitamos también una versión meromorfa del teorema de Hurwitz.
+
+!!!lema:#lem-hurwitzmer Hurwitz para funciones meromorfas
+    Sea $\Omega\subset\mathbb C$ un abierto conexo, sean $h_n$ meromorfas en $\Omega$ que no toman el valor $a\in\widehat{\mathbb C}$, y supongamos que $h_n\to h$ uniformemente sobre compactos en la métrica cordal. Entonces $h\equiv a$ o $h$ no toma el valor $a$.
+
+!!!demo
+    Componiendo con una transformación de Möbius $T$ con $T(a)=\infty$ (que es lipschitziana en $(\widehat{\mathbb C},\chi)$ junto con su inversa, lema de [@vc]), podemos suponer $a=\infty$. Las $h_n$ son entonces holomorfas, y por el teorema de [@vc] sobre límites de funciones holomorfas en $C(\Omega,\widehat{\mathbb C})$, $h$ es holomorfa o $h\equiv\infty$. En el primer caso $h$ no toma el valor $\infty$.
+
+!!!teorema:#thm-montel3dem Teorema de Montel de los tres valores omitidos
+    Una familia de funciones meromorfas en un abierto $D\subset\mathbb C$ que omiten tres valores fijos $a,b,e\in\widehat{\mathbb C}$ es normal.
+
+!!!demo
+    La normalidad es local, así que podemos suponer que $D$ es un disco. Componiendo con la transformación de Möbius que lleva $a,b,e$ en $0,1,\infty$ (lo que no altera la normalidad), podemos suponer que las funciones de la familia $\mathcal G$ omiten $0$, $1$ e $\infty$. Son entonces holomorfas y no se anulan en el disco $D$, que es simplemente conexo, luego tienen raíces holomorfas de todos los órdenes. Para cada $k\geq1$ sea $\mathcal G_k$ la familia formada eligiendo, para cada $g\in\mathcal G$, una raíz $2^k$-ésima holomorfa $h$ de $g$. Las funciones de $\mathcal G_k$ omiten $0$, $\infty$ y las $2^k$ raíces $2^k$-ésimas de la unidad (si $h(z)^{2^k}=1$, sería $g(z)=1$).
+
+    Si $\mathcal G_k$ fuese normal, también lo sería $\mathcal G$: si $h_n\to h$ uniformemente sobre compactos en la métrica cordal, entonces $h_n^{2^k}\to h^{2^k}$, porque $w\mapsto w^{2^k}$ es continua en el compacto $\widehat{\mathbb C}$ y, por tanto, uniformemente continua.
+
+    Supongamos que $\mathcal G$ no es normal. Entonces ninguna $\mathcal G_k$ es normal, y el lema de Zalcman (aplicado en un punto en el que $\mathcal G_k$ no es normal) da, para cada $k$, una función $H_k$ meromorfa y no constante en $\mathbb C$, con $H_k^\sharp\le1$ y $H_k^\sharp(0)=1$, que es límite de reescalados de funciones de $\mathcal G_k$. Los reescalados omiten los mismos valores que las funciones de $\mathcal G_k$, y por el lema [[##lem-hurwitzmer]] (aplicado a cada valor omitido, y teniendo en cuenta que $H_k$ no es constante), $H_k$ omite $0$, $\infty$ y las raíces $2^k$-ésimas de la unidad. Como $H_k^\sharp\leq1$ en todo $\mathbb C$, el teorema de Marty dice que $\{H_k\}$ es normal en $\mathbb C$, y una subsucesión converge uniformemente sobre compactos a una función $H$ con $H^\sharp(0)=\lim H_k^\sharp(0)=1$, luego no constante. Fijado $j$, las $H_k$ con $k\geq j$ omiten las raíces $2^j$-ésimas de la unidad (que son raíces $2^k$-ésimas), y de nuevo por el lema [[##lem-hurwitzmer]], $H$ omite $0$, $\infty$ y todas las raíces de la unidad de orden potencia de $2$. Así $H$ es entera y su imagen $H(\mathbb C)$ es un abierto conexo (aplicación abierta) que no contiene ningún punto de un subconjunto denso de la circunferencia unidad. Un abierto que corta a la circunferencia contiene un arco de ella y, por tanto, una de esas raíces. Luego $H(\mathbb C)$ no corta a $\partial\mathbb D$, y por conexión $H(\mathbb{C})\subset\mathbb{D}$ o $H(\mathbb{C})\subset\mathbb{C}\setminus\overline{\mathbb{D}}$. En el primer caso $H$ es constante por el teorema de Liouville. En el segundo, $1/H$ es entera y acotada, y también es constante. Esto contradice que $H$ no sea constante.
+
+!!!corolario:#cor-picard Pequeño teorema de Picard
+    Una función entera no constante toma todos los valores complejos salvo, a lo sumo, uno.
+
+!!!demo
+    Sea $g$ entera y supongamos que omite dos valores $a\neq b$ de $\mathbb C$. Fijemos $z_1\in\mathbb C$. Las funciones $h_n(z)=g(z_1+nz)$, $z\in\mathbb D$, omiten $a$, $b$ e $\infty$, luego forman una familia normal. Una subsucesión $h_{n_k}$ converge uniformemente sobre los compactos de $\mathbb D$ a una función holomorfa $h$ o a $\infty$. Lo segundo es imposible, porque $h_n(0)=g(z_1)$ para todo $n$. Por el teorema de Weierstrass, $h_{n_k}'(0)=n_kg'(z_1)\to h'(0)$, que es finito, luego $g'(z_1)=0$. Como $z_1$ es arbitrario, $g$ es constante.
+
+!!!note: Comentario
+    Es el mismo argumento con el que en [@vc] se dedujo el teorema de Liouville del teorema de Montel “acotado”. Gamelin deduce también el *gran teorema de Picard*: si $f$ es meromorfa en un entorno perforado de $z_0$ y omite tres valores, entonces $z_0$ es una singularidad evitable o un polo (ejercicio). Es una enorme generalización del teorema de Casorati-Weierstrass. Por ejemplo, $e^{1/z}$ omite en $0$ los valores $0$ e $\infty$ y toma todos los demás infinitas veces en cualquier entorno de $0$.
+
+!!!ejercicio:#
+    1. (Gran teorema de Picard; Gamelin, XII.2.) Sea $f$ holomorfa en $\{0 < |z| < \delta\}$ y supongamos que omite los valores $0$ y $1$. Sea $\varepsilon_n\downarrow0$ y $g_n(z)=f(\varepsilon_nz)$ en $\{0 < |z| < \delta\}$. Prueba que $\{g_n\}$ es normal y que, si una subsucesión converge a una función holomorfa $g$, entonces $f$ está acotada en una sucesión de circunferencias $|z|=\varepsilon_n\rho$ y, por el principio del máximo, en un entorno perforado de $0$. Concluye que $0$ es evitable o un polo.
+    2. (Teorema de Schottky.) Prueba que para cada $\alpha > 0$ y $0 < \beta < 1$ existe $C(\alpha,\beta)$ tal que si $f$ es holomorfa en $\mathbb D$, omite $0$ y $1$, y $|f(0)|\leq\alpha$, entonces $|f(z)|\leq C(\alpha,\beta)$ para $|z|\leq\beta$. (Indicación: la familia de esas funciones es normal y no puede contener sucesiones que tiendan a $\infty$.) Compáralo con el comentario sobre el teorema de Schottky de [@vc].
+    3. Sean $E_0,E_1,E_2$ tres compactos disjuntos de $\widehat{\mathbb C}$ y sea $\mathcal G$ una familia de funciones meromorfas en $D$ tal que cada $g\in\mathcal G$ omite al menos un punto de cada $E_i$. Prueba que $\mathcal G$ es normal.
+    4. Prueba que la familia $\{nz\}_{n\ge1}$ no es normal en $\mathbb D$ y sigue explícitamente la demostración del lema de Zalcman: calcula $R_n$, $z_n$, $\rho_n$ y la función límite $G$. Haz lo mismo con $\{z^n\}$ en un entorno de $z=1$.
+    5. (Gamelin, ejercicio XII.2.4.) Sea $f$ holomorfa en $\{0 < |z| < 1\}$ y $f_n(z)=f(z/n)$. Prueba que $\{f_n\}$ es normal en $\{0 < |z| < 1\}$ si y solo si la singularidad de $f$ en $0$ es evitable o un polo.
+    6. Prueba que la función entera $ze^z$ no omite ningún valor finito, pero que omite el valor $0$ en $\infty$ (es decir, $ze^z\neq0$ para $|z|$ grande). Prueba que $e^{1/z}+e^{-1/z}$ solo omite el valor $\infty$ en $z=0$.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

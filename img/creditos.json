@@ -1,0 +1,1533 @@
+{
+ "Temas/Complementos/img/tikz-40.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-40.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Complementos/index.html"
+  ],
+  "contexto": [
+   "En el ejercicio siguiente usaremos los *círculos de Ford*. Para cada fracción irreducible $p/q\\in[0,1]$, el círculo de Ford $C(p/q)$ es la circunferencia de centro $\\frac pq+\\frac{i}{2q^2}$ y radio $\\frac1{2q^2}$, tangente al eje real en $p/q$. Los círculos $C(0/1)$ y $C(1/1)$ tienen radio $\\frac12$ y son tangentes en $v=\\frac12+\\frac i2$. Llamamos $T$ al *triángulo curvilíneo* cerrado limitado po"
+  ],
+  "alt": "Figura [fig-apolonio1]: El triángulo curvilíneo $T$ limitado por $C(0/1)$, $C(1/1)$ y $[0,1]$, y sus imágenes por las tres aplicaciones del ejercicio: $F_1(T)$ (azul), $F_2(T)$ (rojo) y $G(T)$ (verde). Las tres son triángulos curvilíneos del mismo tipo, y lo que queda fuera de ellas en $T$ es el disco abierto limitado por el círculo de Ford $C(\\frac12)$. Aquí $p=\\frac25+\\frac15i$ y $q=\\frac35+\\frac15i$ son los puntos de tangencia de $C(\\frac12)$ con $C(\\frac01)$ y $C(\\frac11)$.",
+  "existe": true
+ },
+ "Temas/Complementos/img/tikz-41.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-41.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Complementos/index.html"
+  ],
+  "contexto": [
+   "9. *Curvaturas enteras.* El teorema de Descartes dice que si cuatro circunferencias (o rectas) son tangentes dos a dos, sus curvaturas cumplen $(k_1+k_2+k_3+k_4)^2=2(k_1^2+k_2^2+k_3^2+k_4^2)$, donde una recta tiene curvatura $0$. Prueba que todas las circunferencias del empaquetamiento de $T$ tienen curvatura entera. Calcula las curvaturas de las primeras. ![](img/tikz-41.svg) ![](img/tikz-42.svg)"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Complementos/img/tikz-42.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-42.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Complementos/index.html"
+  ],
+  "contexto": [
+   "9. *Curvaturas enteras.* El teorema de Descartes dice que si cuatro circunferencias (o rectas) son tangentes dos a dos, sus curvaturas cumplen $(k_1+k_2+k_3+k_4)^2=2(k_1^2+k_2^2+k_3^2+k_4^2)$, donde una recta tiene curvatura $0$. Prueba que todas las circunferencias del empaquetamiento de $T$ tienen curvatura entera. Calcula las curvaturas de las primeras. ![](img/tikz-41.svg) ![](img/tikz-42.svg)"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Complementos/img/tikz-43.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-43.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Complementos/index.html"
+  ],
+  "contexto": [
+   "9. *Curvaturas enteras.* El teorema de Descartes dice que si cuatro circunferencias (o rectas) son tangentes dos a dos, sus curvaturas cumplen $(k_1+k_2+k_3+k_4)^2=2(k_1^2+k_2^2+k_3^2+k_4^2)$, donde una recta tiene curvatura $0$. Prueba que todas las circunferencias del empaquetamiento de $T$ tienen curvatura entera. Calcula las curvaturas de las primeras. ![](img/tikz-41.svg) ![](img/tikz-42.svg)"
+  ],
+  "alt": "Figura [fig-apolonio2]: El IFS débilmente contractivo $\\{F_1,F_2,G\\}$ sobre el triángulo curvilíneo $T$. En (a) y (b), los colores indican la primera aplicación: $F_1$ (azul), $F_2$ (rojo) y $G$ (verde). En (c), en azul los círculos de Ford, que son las imágenes de $C(\\frac12)$ por palabras en $F_1$ y $F_2$ (los que tocan el segmento $[0,1]$), y en gris el resto. El atractor es lo que queda al quitar los interiores de todos los círculos. Obsérvese cómo las piezas se estrechan muy despacio cerca de los puntos parabólicos $0$ y $v$.",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/helecho_caos.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Generada con img/figuras.jl (juego del caos, 7000 puntos, con semilla). Sustituye al dibujo TikZ tikz-23, demasiado grande para convertirlo.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "Para dibujarlo hay dos métodos. El *determinista* parte de un compacto $H$ con $F(H)\\subset H$ y dibuja $F^{(n)}(H)$, que decrece hacia $K$. Por ejemplo, sirve la envolvente convexa $H$ del helecho, porque cada $f_j$ es afín y lleva $H$ a la envolvente convexa de $f_j(K)\\subset K$. El problema es que $F^{(n)}(H)$ tiene $4^n$ piezas. El método *aleatorio*, o *juego del caos*, parte de un punto $x_0"
+  ],
+  "alt": "Figura [fig-helecho]: El helecho de Barnsley. En (a)–(d), los primeros pasos del algoritmo determinista partiendo de la envolvente convexa $H$ del helecho. Los colores indican la pieza: $f_1$ (azul, el tallo), $f_2$ (rojo), $f_3$ (verde) y $f_4$ (naranja). En (e), cada punto $x_{k+1}=f_j(x_k)$ del juego del caos se ha coloreado según la aplicación $f_j$ usada, de modo que se ven las cuatro piezas $f_j(K)$.",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/takagi_familia.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Generada con img/figuras.jl (las sumas de la serie de Takagi con factor d). Sustituye al dibujo TikZ tikz-18, demasiado grande para convertirlo.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "![](img/tikz-12.svg) ![](img/tikz-13.svg) ![](img/tikz-14.svg) ![Figura [fig-takagi]: La curva de Takagi como atractor del IFS afín $\\{w_1,w_2\\}$. Los pasos $E_n$ son las gráficas de las sumas parciales de la serie de Takagi. En (d), en azul la pieza $w_1(K)$ y en rojo $w_2(K)$, que se tocan en el punto $(\\frac12,\\frac12)$.](img/tikz-15.svg) ![](img/tikz-16.svg) ![](img/tikz-17.svg) ![Figura [fig-"
+  ],
+  "alt": "Figura [fig-takagi2]: La curva de Takagi y sus parientes. Todas las curvas se han dibujado como $E_n=F^{(n)}(E_0)$ con $n=11$ o $12$.",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-10.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-10.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "Como $F(T)\\subset T$, el atractor es $\\bigcap_nF^{(n)}(T)$: en cada paso se quita de cada triángulo el triángulo central (figura [[##fig-sierpinski-pasos]]). Volveremos con detalle al triángulo de Sierpinski en el ejemplo [[##ej-sierpinski]], al estudiar el espacio de códigos. ![](img/tikz-9.svg) ![](img/tikz-10.svg) ![Figura [fig-sierpinski-pasos]: Los tres primeros pasos de la construcción del t"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-11.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-11.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "Como $F(T)\\subset T$, el atractor es $\\bigcap_nF^{(n)}(T)$: en cada paso se quita de cada triángulo el triángulo central (figura [[##fig-sierpinski-pasos]]). Volveremos con detalle al triángulo de Sierpinski en el ejemplo [[##ej-sierpinski]], al estudiar el espacio de códigos. ![](img/tikz-9.svg) ![](img/tikz-10.svg) ![Figura [fig-sierpinski-pasos]: Los tres primeros pasos de la construcción del t"
+  ],
+  "alt": "Figura [fig-sierpinski-pasos]: Los tres primeros pasos de la construcción del triángulo de Sierpinski partiendo del triángulo relleno $T$.",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-12.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-12.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "que es continua y no es derivable en ningún punto (T. Takagi, 1903 [@takagi]). Es un conjunto autoafín que no es autosimilar. Este tipo de construcción es la base de las *funciones fractales de interpolación* de M. F. Barnsley (*Fractal functions and interpolation* [@barnsley86], Constr. Approx. 2 (1986), 303–329). La figura [[##fig-takagi2]] muestra cómo actúan $w_1$ y $w_2$, las piezas de segund"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-13.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-13.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "que es continua y no es derivable en ningún punto (T. Takagi, 1903 [@takagi]). Es un conjunto autoafín que no es autosimilar. Este tipo de construcción es la base de las *funciones fractales de interpolación* de M. F. Barnsley (*Fractal functions and interpolation* [@barnsley86], Constr. Approx. 2 (1986), 303–329). La figura [[##fig-takagi2]] muestra cómo actúan $w_1$ y $w_2$, las piezas de segund"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-14.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-14.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "que es continua y no es derivable en ningún punto (T. Takagi, 1903 [@takagi]). Es un conjunto autoafín que no es autosimilar. Este tipo de construcción es la base de las *funciones fractales de interpolación* de M. F. Barnsley (*Fractal functions and interpolation* [@barnsley86], Constr. Approx. 2 (1986), 303–329). La figura [[##fig-takagi2]] muestra cómo actúan $w_1$ y $w_2$, las piezas de segund"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-15.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-15.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "que es continua y no es derivable en ningún punto (T. Takagi, 1903 [@takagi]). Es un conjunto autoafín que no es autosimilar. Este tipo de construcción es la base de las *funciones fractales de interpolación* de M. F. Barnsley (*Fractal functions and interpolation* [@barnsley86], Constr. Approx. 2 (1986), 303–329). La figura [[##fig-takagi2]] muestra cómo actúan $w_1$ y $w_2$, las piezas de segund"
+  ],
+  "alt": "Figura [fig-takagi]: La curva de Takagi como atractor del IFS afín $\\{w_1,w_2\\}$. Los pasos $E_n$ son las gráficas de las sumas parciales de la serie de Takagi. En (d), en azul la pieza $w_1(K)$ y en rojo $w_2(K)$, que se tocan en el punto $(\\frac12,\\frac12)$.",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-16.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-16.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "![](img/tikz-12.svg) ![](img/tikz-13.svg) ![](img/tikz-14.svg) ![Figura [fig-takagi]: La curva de Takagi como atractor del IFS afín $\\{w_1,w_2\\}$. Los pasos $E_n$ son las gráficas de las sumas parciales de la serie de Takagi. En (d), en azul la pieza $w_1(K)$ y en rojo $w_2(K)$, que se tocan en el punto $(\\frac12,\\frac12)$.](img/tikz-15.svg) ![](img/tikz-16.svg) ![](img/tikz-17.svg) ![Figura [fig-"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-17.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-17.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "![](img/tikz-12.svg) ![](img/tikz-13.svg) ![](img/tikz-14.svg) ![Figura [fig-takagi]: La curva de Takagi como atractor del IFS afín $\\{w_1,w_2\\}$. Los pasos $E_n$ son las gráficas de las sumas parciales de la serie de Takagi. En (d), en azul la pieza $w_1(K)$ y en rojo $w_2(K)$, que se tocan en el punto $(\\frac12,\\frac12)$.](img/tikz-15.svg) ![](img/tikz-16.svg) ![](img/tikz-17.svg) ![Figura [fig-"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-19.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-19.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "Para dibujarlo hay dos métodos. El *determinista* parte de un compacto $H$ con $F(H)\\subset H$ y dibuja $F^{(n)}(H)$, que decrece hacia $K$. Por ejemplo, sirve la envolvente convexa $H$ del helecho, porque cada $f_j$ es afín y lleva $H$ a la envolvente convexa de $f_j(K)\\subset K$. El problema es que $F^{(n)}(H)$ tiene $4^n$ piezas. El método *aleatorio*, o *juego del caos*, parte de un punto $x_0"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-20.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-20.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "Para dibujarlo hay dos métodos. El *determinista* parte de un compacto $H$ con $F(H)\\subset H$ y dibuja $F^{(n)}(H)$, que decrece hacia $K$. Por ejemplo, sirve la envolvente convexa $H$ del helecho, porque cada $f_j$ es afín y lleva $H$ a la envolvente convexa de $f_j(K)\\subset K$. El problema es que $F^{(n)}(H)$ tiene $4^n$ piezas. El método *aleatorio*, o *juego del caos*, parte de un punto $x_0"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-21.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-21.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "Para dibujarlo hay dos métodos. El *determinista* parte de un compacto $H$ con $F(H)\\subset H$ y dibuja $F^{(n)}(H)$, que decrece hacia $K$. Por ejemplo, sirve la envolvente convexa $H$ del helecho, porque cada $f_j$ es afín y lleva $H$ a la envolvente convexa de $f_j(K)\\subset K$. El problema es que $F^{(n)}(H)$ tiene $4^n$ piezas. El método *aleatorio*, o *juego del caos*, parte de un punto $x_0"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-22.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-22.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "Para dibujarlo hay dos métodos. El *determinista* parte de un compacto $H$ con $F(H)\\subset H$ y dibuja $F^{(n)}(H)$, que decrece hacia $K$. Por ejemplo, sirve la envolvente convexa $H$ del helecho, porque cada $f_j$ es afín y lleva $H$ a la envolvente convexa de $f_j(K)\\subset K$. El problema es que $F^{(n)}(H)$ tiene $4^n$ piezas. El método *aleatorio*, o *juego del caos*, parte de un punto $x_0"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-24.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-24.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "Las dos dimensiones son distintas, algo que no ocurre en los conjuntos autosimilares que cumplen la condición del conjunto abierto. La razón es que en las alfombras los rectángulos de la construcción tienen excentricidad cada vez mayor, y para recubrirlos de forma óptima hay que agruparlos de una forma que tiene en cuenta cómo están alineados. Estudiaremos la dimensión de Hausdorff y la dimensión "
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-25.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-25.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "Las dos dimensiones son distintas, algo que no ocurre en los conjuntos autosimilares que cumplen la condición del conjunto abierto. La razón es que en las alfombras los rectángulos de la construcción tienen excentricidad cada vez mayor, y para recubrirlos de forma óptima hay que agruparlos de una forma que tiene en cuenta cómo están alineados. Estudiaremos la dimensión de Hausdorff y la dimensión "
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-26.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-26.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "Las dos dimensiones son distintas, algo que no ocurre en los conjuntos autosimilares que cumplen la condición del conjunto abierto. La razón es que en las alfombras los rectángulos de la construcción tienen excentricidad cada vez mayor, y para recubrirlos de forma óptima hay que agruparlos de una forma que tiene en cuenta cómo están alineados. Estudiaremos la dimensión de Hausdorff y la dimensión "
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-27.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-27.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "Las dos dimensiones son distintas, algo que no ocurre en los conjuntos autosimilares que cumplen la condición del conjunto abierto. La razón es que en las alfombras los rectángulos de la construcción tienen excentricidad cada vez mayor, y para recubrirlos de forma óptima hay que agruparlos de una forma que tiene en cuenta cómo están alineados. Estudiaremos la dimensión de Hausdorff y la dimensión "
+  ],
+  "alt": "Figura [fig-bm]: La alfombra de Bedford–McMullen con $n=3$, $m=2$ y $D=\\{(0,0),(1,1),(2,0)\\}$. Los colores indican la pieza: $f_1(K)$ (azul), $f_2(K)$ (rojo) y $f_3(K)$ (verde).",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-6.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-6.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "$f_1$ y $f_4$ son homotecias, y $f_2$ y $f_3$ son homotecias compuestas con giros de $\\pm60^\\circ$. Las cuatro llevan el segmento $[0,1]$ a los cuatro lados de la poligonal $0,\\frac13,\\frac12+\\frac{\\sqrt3}6i,\\frac23,1$, y partiendo de $E_0=[0,1]$ las iteraciones $E_n=F^{(n)}(E_0)$ son las poligonales de la construcción clásica (figura [[##fig-koch-pasos]]). Volveremos a la curva de Koch en la secc"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-7.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-7.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "$f_1$ y $f_4$ son homotecias, y $f_2$ y $f_3$ son homotecias compuestas con giros de $\\pm60^\\circ$. Las cuatro llevan el segmento $[0,1]$ a los cuatro lados de la poligonal $0,\\frac13,\\frac12+\\frac{\\sqrt3}6i,\\frac23,1$, y partiendo de $E_0=[0,1]$ las iteraciones $E_n=F^{(n)}(E_0)$ son las poligonales de la construcción clásica (figura [[##fig-koch-pasos]]). Volveremos a la curva de Koch en la secc"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-8.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-8.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "$f_1$ y $f_4$ son homotecias, y $f_2$ y $f_3$ son homotecias compuestas con giros de $\\pm60^\\circ$. Las cuatro llevan el segmento $[0,1]$ a los cuatro lados de la poligonal $0,\\frac13,\\frac12+\\frac{\\sqrt3}6i,\\frac23,1$, y partiendo de $E_0=[0,1]$ las iteraciones $E_n=F^{(n)}(E_0)$ son las poligonales de la construcción clásica (figura [[##fig-koch-pasos]]). Volveremos a la curva de Koch en la secc"
+  ],
+  "alt": "Figura [fig-koch-pasos]: Los tres primeros pasos de la construcción de la curva de Koch. Cada color corresponde a la imagen por $f_1$ (azul), $f_2$ (rojo), $f_3$ (verde) y $f_4$ (naranja) del paso anterior.",
+  "existe": true
+ },
+ "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/img/tikz-9.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-9.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html"
+  ],
+  "contexto": [
+   "Como $F(T)\\subset T$, el atractor es $\\bigcap_nF^{(n)}(T)$: en cada paso se quita de cada triángulo el triángulo central (figura [[##fig-sierpinski-pasos]]). Volveremos con detalle al triángulo de Sierpinski en el ejemplo [[##ej-sierpinski]], al estudiar el espacio de códigos. ![](img/tikz-9.svg) ![](img/tikz-10.svg) ![Figura [fig-sierpinski-pasos]: Los tres primeros pasos de la construcción del t"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/El_Espacio_Mathcal_k_x_y_la_Distancia_de_Hausdorff/img/tikz-4.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-4.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Espacio_Mathcal_k_x_y_la_Distancia_de_Hausdorff/index.html"
+  ],
+  "contexto": [
+   "La figura [[##fig-hausdorff]] ilustra la definición con dos compactos del plano. ![](img/tikz-4.svg) ![Figura [fig-hausdorff]: La distancia de Hausdorff entre el compacto $A$ (una elipse rellena) y el compacto $B$ (una curva). En (a), $a^*\\in A$ es el punto más alejado de $B$ y $b^*\\in B$ el más alejado de $A$. Los segmentos marcan $d(A,B)\\approx1.44$ (discontinuo) y $d(B,A)\\approx1.32$ (punteado)"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/El_Espacio_Mathcal_k_x_y_la_Distancia_de_Hausdorff/img/tikz-5.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-5.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Espacio_Mathcal_k_x_y_la_Distancia_de_Hausdorff/index.html"
+  ],
+  "contexto": [
+   "La figura [[##fig-hausdorff]] ilustra la definición con dos compactos del plano. ![](img/tikz-4.svg) ![Figura [fig-hausdorff]: La distancia de Hausdorff entre el compacto $A$ (una elipse rellena) y el compacto $B$ (una curva). En (a), $a^*\\in A$ es el punto más alejado de $B$ y $b^*\\in B$ el más alejado de $A$. Los segmentos marcan $d(A,B)\\approx1.44$ (discontinuo) y $d(B,A)\\approx1.32$ (punteado)"
+  ],
+  "alt": "Figura [fig-hausdorff]: La distancia de Hausdorff entre el compacto $A$ (una elipse rellena) y el compacto $B$ (una curva). En (a), $a^*\\in A$ es el punto más alejado de $B$ y $b^*\\in B$ el más alejado de $A$. Los segmentos marcan $d(A,B)\\approx1.44$ (discontinuo) y $d(B,A)\\approx1.32$ (punteado). No son iguales, y $h(A,B)=\\max\\{d(A,B),d(B,A)\\}\\approx1.44$. En (b) se ven los conjuntos aumentados $A(\\varepsilon)$ y $B(\\varepsilon)$ con $\\varepsilon=h(A,B)$: es el menor $\\varepsilon$ para el que cada conjunto está contenido en el aumentado del otro (véase la proposición 3.1.  sobre conjuntos aumentados más adelante).",
+  "existe": true
+ },
+ "Temas/El_Espacio_de_Codigos_y_el_Atractor/img/tikz-28.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-28.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Espacio_de_Codigos_y_el_Atractor/index.html"
+  ],
+  "contexto": [
+   "![](img/tikz-28.svg)"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/El_Espacio_de_Codigos_y_el_Atractor/img/tikz-29.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-29.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Espacio_de_Codigos_y_el_Atractor/index.html"
+  ],
+  "contexto": [
+   "El conjunto de Cantor $\\mathcal C$ se construye poniendo $X=[0,1]$ y tomando las contracciones $f_1(x)=x/3$ y $f_2(x)=x/3+2/3$. $\\mathcal C=K$ es el atractor del sistema. ![](img/tikz-29.svg) Claramente aquí $K_1\\cap K_2=f_1(K)\\cap f_2(K)=\\emptyset$. La aplicación $\\pi:\\Sigma\\to K$ es por ello inyectiva y como también es sobreyectiva y es continua sobre un compacto, resulta que es un homeomorfismo"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/El_Espacio_de_Codigos_y_el_Atractor/img/tikz-30.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-30.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Espacio_de_Codigos_y_el_Atractor/index.html"
+  ],
+  "contexto": [
+   "$\\{\\omega,\\tau\\}=\\{\\alpha1\\dot{2},\\alpha 2\\dot{1}\\}$ o $\\{\\alpha 2\\dot{3},\\alpha 3\\dot{2}\\}$ o $\\{\\alpha 1\\dot{3},\\alpha3\\dot{1}\\}$. En particular, cada punto de $K$ tiene uno o dos códigos, y tiene dos exactamente cuando es de la forma $f_\\alpha(q_k)$, es decir, cuando es un vértice de alguna celda $K_\\alpha$ distinto de $p_1,p_2,p_3$. Véase la figura [[##fig-sierpinski]]. ![](img/tikz-30.svg) !["
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/El_Espacio_de_Codigos_y_el_Atractor/img/tikz-31.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-31.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Espacio_de_Codigos_y_el_Atractor/index.html"
+  ],
+  "contexto": [
+   "$\\{\\omega,\\tau\\}=\\{\\alpha1\\dot{2},\\alpha 2\\dot{1}\\}$ o $\\{\\alpha 2\\dot{3},\\alpha 3\\dot{2}\\}$ o $\\{\\alpha 1\\dot{3},\\alpha3\\dot{1}\\}$. En particular, cada punto de $K$ tiene uno o dos códigos, y tiene dos exactamente cuando es de la forma $f_\\alpha(q_k)$, es decir, cuando es un vértice de alguna celda $K_\\alpha$ distinto de $p_1,p_2,p_3$. Véase la figura [[##fig-sierpinski]]. ![](img/tikz-30.svg) !["
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/El_Espacio_de_Codigos_y_el_Atractor/img/tikz-32.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-32.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Espacio_de_Codigos_y_el_Atractor/index.html"
+  ],
+  "contexto": [
+   "$\\{\\omega,\\tau\\}=\\{\\alpha1\\dot{2},\\alpha 2\\dot{1}\\}$ o $\\{\\alpha 2\\dot{3},\\alpha 3\\dot{2}\\}$ o $\\{\\alpha 1\\dot{3},\\alpha3\\dot{1}\\}$. En particular, cada punto de $K$ tiene uno o dos códigos, y tiene dos exactamente cuando es de la forma $f_\\alpha(q_k)$, es decir, cuando es un vértice de alguna celda $K_\\alpha$ distinto de $p_1,p_2,p_3$. Véase la figura [[##fig-sierpinski]]. ![](img/tikz-30.svg) !["
+  ],
+  "alt": "Figura [fig-sierpinski]: El triángulo de Sierpinski, atractor del IFS $f_j(z)=\\frac{z+p_j}{2}$, $j=1,2,3$. Las piezas $K_i$ y $K_j$ solo se tocan en el punto medio $q_k$ del lado $p_ip_j$, que tiene dos códigos, $i\\dot j$ y $j\\dot i$. Los vértices $p_1,p_2,p_3$ tienen un único código.",
+  "existe": true
+ },
+ "Temas/El_Espacio_de_Codigos_y_el_Atractor/img/tikz-33.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-33.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Espacio_de_Codigos_y_el_Atractor/index.html"
+  ],
+  "contexto": [
+   "es el atractor del sistema. Se puede comprobar que $f_1(K)\\cap f_2(K)=\\{|c|^2\\}$, $f_1(0)=0, f_2(1)=1$ y $f_{11}(1)=f_2(0)=|c|^2$. entonces $\\pi^{-1}(0)=\\{\\dot{1}\\}$, $\\pi^{-1}(1)=\\{\\dot{2}\\}$ y $\\pi^{-1}(|c|^2)=\\{11\\dot{2},2\\dot{1}\\}$. Ver la página 17 del libro de J. Kigami. Véase la figura [[##fig-hata]]. ![](img/tikz-33.svg) ![](img/tikz-34.svg) ![Figura [fig-hata]: El árbol de Hata para $c=\\f"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/El_Espacio_de_Codigos_y_el_Atractor/img/tikz-34.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-34.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Espacio_de_Codigos_y_el_Atractor/index.html"
+  ],
+  "contexto": [
+   "es el atractor del sistema. Se puede comprobar que $f_1(K)\\cap f_2(K)=\\{|c|^2\\}$, $f_1(0)=0, f_2(1)=1$ y $f_{11}(1)=f_2(0)=|c|^2$. entonces $\\pi^{-1}(0)=\\{\\dot{1}\\}$, $\\pi^{-1}(1)=\\{\\dot{2}\\}$ y $\\pi^{-1}(|c|^2)=\\{11\\dot{2},2\\dot{1}\\}$. Ver la página 17 del libro de J. Kigami. Véase la figura [[##fig-hata]]. ![](img/tikz-33.svg) ![](img/tikz-34.svg) ![Figura [fig-hata]: El árbol de Hata para $c=\\f"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/El_Espacio_de_Codigos_y_el_Atractor/img/tikz-35.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-35.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Espacio_de_Codigos_y_el_Atractor/index.html"
+  ],
+  "contexto": [
+   "es el atractor del sistema. Se puede comprobar que $f_1(K)\\cap f_2(K)=\\{|c|^2\\}$, $f_1(0)=0, f_2(1)=1$ y $f_{11}(1)=f_2(0)=|c|^2$. entonces $\\pi^{-1}(0)=\\{\\dot{1}\\}$, $\\pi^{-1}(1)=\\{\\dot{2}\\}$ y $\\pi^{-1}(|c|^2)=\\{11\\dot{2},2\\dot{1}\\}$. Ver la página 17 del libro de J. Kigami. Véase la figura [[##fig-hata]]. ![](img/tikz-33.svg) ![](img/tikz-34.svg) ![Figura [fig-hata]: El árbol de Hata para $c=\\f"
+  ],
+  "alt": "Figura [fig-hata]: El árbol de Hata para $c=\\frac12+\\frac{\\sqrt3}{6}i$, atractor del IFS $f_1(z)=c\\overline z$, $f_2(z)=(1-|c|^2)\\overline z+|c|^2$. Aquí $|c|^2=\\frac13$, $f_1([0,1])=[0,c]$, $f_1([0,c])=[0,\\frac13]$, $f_2([0,1])=[\\frac13,1]$ y $f_2([0,c])$ es el segmento de $\\frac13$ a $f_2(c)=\\frac23-\\frac{\\sqrt3}{9}i$. Las piezas $K_1$ y $K_2$ solo se tocan en $|c|^2=\\frac13$, y $V_0=\\{0,1,c\\}$.",
+  "existe": true
+ },
+ "Temas/Estructuras_Autosimilares/img/tikz-36.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-36.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Estructuras_Autosimilares/index.html"
+  ],
+  "contexto": [
+   "En particular $K(1/2)=[0,1]$, y $K(\\alpha)$ es la curva de Koch para $\\alpha=\\frac{1}{2}+\\frac{\\sqrt 3}{6}i$. Como la relación de equivalencia “tener la misma imagen” es la misma para todo $\\alpha$, la aplicación $\\pi_\\alpha\\circ \\pi_{1/2}^{-1}$ está bien definida y es un homeomorfismo entre $[0,1]$ y $K(\\alpha)$ (ejercicio más abajo). Véase la figura [[##fig-koch]]. ![](img/tikz-36.svg) ![](img/t"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Estructuras_Autosimilares/img/tikz-37.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-37.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Estructuras_Autosimilares/index.html"
+  ],
+  "contexto": [
+   "En particular $K(1/2)=[0,1]$, y $K(\\alpha)$ es la curva de Koch para $\\alpha=\\frac{1}{2}+\\frac{\\sqrt 3}{6}i$. Como la relación de equivalencia “tener la misma imagen” es la misma para todo $\\alpha$, la aplicación $\\pi_\\alpha\\circ \\pi_{1/2}^{-1}$ está bien definida y es un homeomorfismo entre $[0,1]$ y $K(\\alpha)$ (ejercicio más abajo). Véase la figura [[##fig-koch]]. ![](img/tikz-36.svg) ![](img/t"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Estructuras_Autosimilares/img/tikz-38.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-38.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Estructuras_Autosimilares/index.html"
+  ],
+  "contexto": [
+   "En particular $K(1/2)=[0,1]$, y $K(\\alpha)$ es la curva de Koch para $\\alpha=\\frac{1}{2}+\\frac{\\sqrt 3}{6}i$. Como la relación de equivalencia “tener la misma imagen” es la misma para todo $\\alpha$, la aplicación $\\pi_\\alpha\\circ \\pi_{1/2}^{-1}$ está bien definida y es un homeomorfismo entre $[0,1]$ y $K(\\alpha)$ (ejercicio más abajo). Véase la figura [[##fig-koch]]. ![](img/tikz-36.svg) ![](img/t"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Estructuras_Autosimilares/img/tikz-39.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-39.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Estructuras_Autosimilares/index.html"
+  ],
+  "contexto": [
+   "En particular $K(1/2)=[0,1]$, y $K(\\alpha)$ es la curva de Koch para $\\alpha=\\frac{1}{2}+\\frac{\\sqrt 3}{6}i$. Como la relación de equivalencia “tener la misma imagen” es la misma para todo $\\alpha$, la aplicación $\\pi_\\alpha\\circ \\pi_{1/2}^{-1}$ está bien definida y es un homeomorfismo entre $[0,1]$ y $K(\\alpha)$ (ejercicio más abajo). Véase la figura [[##fig-koch]]. ![](img/tikz-36.svg) ![](img/t"
+  ],
+  "alt": "Figura [fig-koch]: La curva de Koch $K(\\alpha)$ para $\\alpha=\\frac12+\\frac{\\sqrt3}{6}i$, atractor del IFS $f_1(z)=\\alpha\\overline z$, $f_2(z)=(1-\\alpha)(\\overline z-1)+1$. Aquí $|\\alpha|^2=|1-\\alpha|^2=\\frac13$, así que $f_1(D)$ es el triángulo de vértices $0,\\frac13,\\alpha$ y $f_2(D)$ el de vértices $\\alpha,\\frac23,1$. Las aproximaciones $F^{(n)}([0,1])$ son las poligonales de vértices $f_w(0)$, $|w|=n$, seguidos del $1$. Las piezas $K_1$ y $K_2$ solo se tocan en $\\alpha$.",
+  "existe": true
+ },
+ "Temas/Introduccion/img/tikz-1.svg": {
+  "tipo": "grafica",
+  "origen": "propia",
+  "autor": "",
+  "fuente": "",
+  "licencia": "",
+  "accion": "",
+  "nota": "",
+  "propuesta": {},
+  "revisado": true,
+  "paginas": [
+   "Temas/Introduccion/index.html"
+  ],
+  "contexto": [
+   "con $0 < a < 1$, $b$ entero impar y $ab > 1+\\frac{3\\pi}{2}$ (G. H. Hardy probó en 1916 que basta $ab\\geq1$ [@hardy]). Su gráfica puede considerarse el primer fractal (figura [[##fig-weierstrass]]). Después llegaron el conjunto de Cantor (1883) [@cantor], la curva de von Koch (1904) [@koch] y el triángulo (1915) [@sierpinski1915] y la alfombra (1916) [@sierpinski1916] de Sierpinski. En 1918 F. Haus"
+  ],
+  "alt": "Figura [fig-weierstrass]: La suma de los seis primeros términos de la función de Weierstrass $W(x)=\\sum_{n\\geq0}a^n\\cos(b^n\\pi x)$ con $a=\\frac12$ y $b=3$ en el intervalo $[0,2]$ (un periodo).",
+  "existe": true
+ },
+ "Temas/Introduccion_IFS/img/tikz-2.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-2.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Introduccion_IFS/index.html"
+  ],
+  "contexto": [
+   "En la figura 2 podemos ver el proceso de aproximación al conjunto de Cantor partiendo del intervalo compacto $[0,1]$ como conjunto inicial y partiendo del conjunto compacto $\\{0\\}$. Podemos ver el resultado de las dos primeras iteraciones $F^{(1)}(A)$ y $F^{(2)}(A)$ con $A=[0,1]$ y $A=\\{0\\}$. ![](img/tikz-2.svg width=40% align=center) ![Las dos primeras iteraciones del IFS formado por $\\{x/3,x/3+2"
+  ],
+  "alt": "",
+  "existe": true
+ },
+ "Temas/Introduccion_IFS/img/tikz-3.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-3.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Introduccion_IFS/index.html"
+  ],
+  "contexto": [
+   "En la figura 2 podemos ver el proceso de aproximación al conjunto de Cantor partiendo del intervalo compacto $[0,1]$ como conjunto inicial y partiendo del conjunto compacto $\\{0\\}$. Podemos ver el resultado de las dos primeras iteraciones $F^{(1)}(A)$ y $F^{(2)}(A)$ con $A=[0,1]$ y $A=\\{0\\}$. ![](img/tikz-2.svg width=40% align=center) ![Las dos primeras iteraciones del IFS formado por $\\{x/3,x/3+2"
+  ],
+  "alt": "Las dos primeras iteraciones del IFS formado por $\\{x/3,x/3+2/3\\}$ aplicado al compacto $[0,1]$ a la izquierda y a $\\{0\\}$ a la derecha. La sucesión de iteraciones termina convergiendo en ambos casos al conjunto de Cantor $\\mathbf C$ respecto de la distancia de Hausdorff entre conjuntos.",
+  "existe": true
+ },
+ "Temas/El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/img/tikz-1.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-1.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/img/tikz-2.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-2.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/img/tikz-3.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-3.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/img/tikz-4.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-4.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/img/tikz-5.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-5.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/img/tikz-6.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-6.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre/img/tikz-7.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-7.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre/img/tikz-8.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-8.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Medida_Invariante_Asociada_a_un_ifs_Probabilistico/img/tikz-9.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-9.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Medida_Invariante_Asociada_a_un_ifs_Probabilistico/img/tikz-10.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-10.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/Convergencia_del_Juego_del_Caos_a_la_Medida_Invariante/img/tikz-11.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-11.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/Convergencia_del_Juego_del_Caos_a_la_Medida_Invariante/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P3La_Dimension_por_Cajas/img/tikz-1.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-1.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P3La_Dimension_por_Cajas/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P3La_Dimension_por_Cajas/img/tikz-2.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-2.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P3La_Dimension_por_Cajas/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P3La_Dimension_por_Cajas/img/tikz-3.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-3.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P3La_Dimension_por_Cajas/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P3Medidas_de_Hausdorff/img/tikz-4.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-4.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P3Medidas_de_Hausdorff/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P3Dimension_de_Atractores_el_Teorema_de_Moran/img/tikz-5.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-5.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P3Dimension_de_Atractores_el_Teorema_de_Moran/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P3Dimension_de_Atractores_el_Teorema_de_Moran/img/tikz-6.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-6.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P3Dimension_de_Atractores_el_Teorema_de_Moran/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P3Dimension_de_Atractores_el_Teorema_de_Moran/img/tikz-7.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-7.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P3Dimension_de_Atractores_el_Teorema_de_Moran/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P3Mas_Ejemplos_Conjuntos_Autoafines_Graficas_y_Conjuntos/img/tikz-8.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-8.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P3Mas_Ejemplos_Conjuntos_Autoafines_Graficas_y_Conjuntos/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P3Dimension_Topologica_y_la_Definicion_de_Fractal/img/tikz-9.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-9.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P3Dimension_Topologica_y_la_Definicion_de_Fractal/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P3Dimension_Topologica_y_la_Definicion_de_Fractal/img/tikz-10.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-10.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P3Dimension_Topologica_y_la_Definicion_de_Fractal/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/img/tikz-1.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-1.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/img/tikz-2.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-2.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/img/tikz-3.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-3.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/img/tikz-4.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-4.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/img/tikz-5.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-5.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/img/galeria-a.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Generada con img/figuras.jl: el conjunto de Julia de z² + c con c = −0,1 + 0,1i (galería, panel (a)), por la estimación de la distancia. Sustituye a los dibujos TikZ tikz-6 a tikz-13, que eran nubes de miles de puntos y salían vacíos al convertirlos.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/img/galeria-b.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Generada con img/figuras.jl: el conjunto de Julia de z² + c con c = −0,5 + 0,5i (galería, panel (b)), por la estimación de la distancia. Sustituye a los dibujos TikZ tikz-6 a tikz-13, que eran nubes de miles de puntos y salían vacíos al convertirlos.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/img/galeria-c.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Generada con img/figuras.jl: el conjunto de Julia de z² + c con c = −1 + 0,05i (galería, panel (c)), por la estimación de la distancia. Sustituye a los dibujos TikZ tikz-6 a tikz-13, que eran nubes de miles de puntos y salían vacíos al convertirlos.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/img/galeria-d.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Generada con img/figuras.jl: el conjunto de Julia de z² + c con c = −0,2 + 0,75i (galería, panel (d)), por la estimación de la distancia. Sustituye a los dibujos TikZ tikz-6 a tikz-13, que eran nubes de miles de puntos y salían vacíos al convertirlos.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/img/galeria-e.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Generada con img/figuras.jl: el conjunto de Julia de z² + c con c = 0,25 + 0,52i (galería, panel (e)), por la estimación de la distancia. Sustituye a los dibujos TikZ tikz-6 a tikz-13, que eran nubes de miles de puntos y salían vacíos al convertirlos.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/img/galeria-f.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Generada con img/figuras.jl: el conjunto de Julia de z² + c con c = −0,5 + 0,55i (galería, panel (f)), por la estimación de la distancia. Sustituye a los dibujos TikZ tikz-6 a tikz-13, que eran nubes de miles de puntos y salían vacíos al convertirlos.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/img/galeria-g.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Generada con img/figuras.jl: el conjunto de Julia de z² + c con c = 0,66i (galería, panel (g)), por la estimación de la distancia. Sustituye a los dibujos TikZ tikz-6 a tikz-13, que eran nubes de miles de puntos y salían vacíos al convertirlos.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/img/galeria-h.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Generada con img/figuras.jl: el conjunto de Julia de z² + c con c = i (galería, panel (h)), por la estimación de la distancia. Sustituye a los dibujos TikZ tikz-6 a tikz-13, que eran nubes de miles de puntos y salían vacíos al convertirlos.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_El_Modelo_Energia_y_Laplaciano_en_el_Intervalo/img/muelles.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/figuras.jl (Julia)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Generada con img/figuras.jl (los muelles de a a b y de a a x y x a b). Sustituye al dibujo TikZ tikz-1, que TikZJax no podía convertir (no tiene la decoración coil).",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_El_Modelo_Energia_y_Laplaciano_en_el_Intervalo/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/img/tikz-2.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-2.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/img/tikz-3.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-3.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/img/tikz-4.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-4.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/img/tikz-5.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-5.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/img/tikz-6.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-6.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/img/tikz-7.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-7.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/img/tikz-8.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-8.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/img/tikz-9.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-9.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/img/tikz-10.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-10.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/img/tikz-11.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-11.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/img/tikz-12.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-12.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/img/tikz-13.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-13.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/img/tikz-14.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-14.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/img/tikz-15.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-15.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/img/tikz-16.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-16.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/img/tikz-17.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-17.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/img/tikz-18.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-18.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/img/tikz-19.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-19.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html"
+  ],
+  "contexto": []
+ },
+ "Temas/P5_El_Laplaciano_en_los_Conjuntos_Postcriticamente_Finit/img/tikz-20.svg": {
+  "tipo": "diagrama",
+  "origen": "propia",
+  "autor": "Juan Carlos García Vázquez",
+  "fuente": "img/tikz-20.tex (TikZ)",
+  "licencia": "",
+  "accion": "mantener",
+  "nota": "Dibujo TikZ convertido a SVG al importar de LaTeX.",
+  "revisado": true,
+  "paginas": [
+   "Temas/P5_El_Laplaciano_en_los_Conjuntos_Postcriticamente_Finit/index.html"
+  ],
+  "contexto": []
+ }
+}

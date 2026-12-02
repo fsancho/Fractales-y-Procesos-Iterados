@@ -1,0 +1,136 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Dinámica de polinomios: primeras definiciones
+
+En todo el tema, salvo que se diga lo contrario, $f$ es un polinomio de grado $d\geq2$ con coeficientes complejos,
+
+$$ f(z)=a_dz^d+a_{d-1}z^{d-1}+\cdots+a_1z+a_0,\qquad a_d\neq0. $$
+
+La teoría es casi la misma para funciones racionales en $\widehat{\mathbb C}$ (Falconer lo comenta al principio del capítulo, y en [@vc] se trabajó en ese marco), pero para polinomios algunos argumentos son más sencillos porque $\infty$ es siempre un punto fijo muy atractor.
+
+## Órbitas, puntos periódicos y multiplicadores
+
+Escribimos $f^k=f\circ\cdots\circ f$ ($k$ veces) para el iterado $k$-ésimo, con $f^0=\mathrm{id}$. La *órbita* de $z$ es la sucesión $(f^k(z))_{k\geq0}$.
+
+!!!def:#
+    Un punto $w\in\mathbb C$ es *periódico* si $f^p(w)=w$ para algún $p\geq1$. El menor de tales $p$ es el *periodo* de $w$, y el conjunto $\{w,f(w),\dots,f^{p-1}(w)\}$ es su *ciclo* u *órbita periódica*. Si $p=1$, $w$ es un *punto fijo*. El número $\lambda=(f^p)'(w)$ es el *multiplicador* del ciclo, y diremos que el ciclo es
+
+    - *superatractor* si $\lambda=0$,
+    - *atractor* si $0\le|\lambda| < 1$,
+    - *indiferente* si $|\lambda|=1$ (*racionalmente indiferente* o *parabólico* si $\lambda$ es una raíz de la unidad, *irracionalmente indiferente* si no),
+    - *repulsor* si $|\lambda| > 1$.
+
+Por la regla de la cadena, si $w_j=f^j(w)$,
+
+$$ (f^p)'(w)=f'(w_{p-1})\,f'(w_{p-2})\cdots f'(w_0), $$
+
+que es un producto simétrico en los puntos del ciclo. Por eso el multiplicador es el mismo en todos los puntos del ciclo y tiene sentido hablar del multiplicador *del ciclo*.
+
+Si $w$ es un punto fijo atractor, el desarrollo $f(z)=w+\lambda(z-w)+O(|z-w|^2)$ muestra que, si $|\lambda| < \mu < 1$, existe $\delta > 0$ tal que $|f(z)-w|\leq\mu|z-w|$ para $|z-w|\le\delta$. Así $f$ lleva el disco $\overline D(w,\delta)$ en sí mismo y $f^k\to w$ uniformemente en él. Si $w$ es repulsor, los puntos próximos a $w$ se alejan de él: $|f(z)-w|\geq\mu|z-w|$ con $\mu > 1$ cerca de $w$.
+
+!!!def:#
+    Un punto $z\in\mathbb C$ es un *punto crítico* de $f$ si $f'(z)=0$, y $f(z)$ es entonces un *valor crítico*. Un polinomio de grado $d$ tiene a lo sumo $d-1$ puntos críticos distintos.
+
+Los puntos críticos son aquellos en los que $f$ no es localmente inyectiva, y tendrán un papel fundamental. Un punto fijo es superatractor si y solo si es un punto crítico.
+
+!!!def:#
+    Dos polinomios $f$ y $g$ son *conjugados* si existe una transformación afín $h(z)=\alpha z+\beta$, $\alpha\ne0$, tal que $g=h^{-1}\circ f\circ h$. Entonces $g^k=h^{-1}\circ f^k\circ h$ para todo $k$.
+
+La conjugación es un “cambio de coordenadas” que no altera la dinámica: $h$ lleva órbitas de $g$ en órbitas de $f$, puntos periódicos de $g$ en puntos periódicos de $f$ del mismo periodo y, como $(g^p)'(w)=(f^p)'(h(w))$, conserva los multiplicadores. Volveremos a ello en la proposición [[##prop-conjJ]].
+
+## El radio de escape
+
+El siguiente lema, muy sencillo, es la base de todo lo que sigue y de los algoritmos para dibujar conjuntos de Julia.
+
+!!!lema:#lem-escape Radio de escape
+    Existe $r > 0$ tal que $|f(z)|\geq2|z|$ si $|z|\geq r$. En consecuencia, si $|f^m(z)|\ge r$ para algún $m\ge0$, entonces $|f^{m+k}(z)|\geq2^kr$ para todo $k$, y $f^k(z)\to\infty$. Así, para cada $z\in\mathbb C$, o bien $f^k(z)\to\infty$, o bien la órbita $\{f^k(z):k\ge0\}$ está acotada (contenida en $D(0,r)$).
+
+!!!demo
+    Tomamos $r\geq1$ tan grande que, si $|z|\geq r$,
+
+    $$ \frac12|a_d||z|^d\geq2|z|\qquad\text{y}\qquad |a_{d-1}||z|^{d-1}+\cdots+|a_0|\leq\frac12|a_d||z|^d. $$
+
+    Esto es posible porque $d\geq2$ y el término de grado $d$ domina a los demás. Entonces, si $|z|\geq r$,
+
+    $$ |f(z)|\geq|a_d||z|^d-\big(|a_{d-1}||z|^{d-1}+\cdots+|a_0|\big)\geq\frac12|a_d||z|^d\geq2|z|. $$
+
+    Si $|f^m(z)|\geq r$, entonces $|f^{m+1}(z)|\geq2|f^m(z)|\ge 2r\geq r$, y por inducción $|f^{m+k}(z)|\geq 2^k|f^m(z)|\geq 2^kr$. Si la órbita no está contenida en $D(0,r)$, algún iterado tiene módulo $\geq r$ y la órbita tiende a $\infty$.
+
+!!!note:#rem-escapecuadratico
+    Para $f_c(z)=z^2+c$ podemos ser explícitos: si $|z| > 2$ y $|z|\geq|c|$, entonces $|f_c(z)|\geq|z|^2-|c|\geq|z|(|z|-1)$, y $|z|-1 > 1$. Iterando (los iterados siguen cumpliendo las dos condiciones) se obtiene $|f_c^k(z)|\geq(|z|-1)^k|z|\to\infty$. Así, *cualquier $r > \max\{2,|c|\}$ es un radio de escape para $f_c$*. Esto será importante en la sección [Polinomios cuadráticos: el conjunto de Mandelbrot](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html).
+
+## El conjunto de Julia lleno y el conjunto de Julia
+
+!!!def:#
+    El *conjunto de Julia lleno* de $f$ es
+
+    $$ K(f)=\{z\in\mathbb C: f^k(z)\not\to\infty\}=\{z\in\mathbb C:\ \text{la órbita de $z$ está acotada}\}. $$
+
+    El *conjunto de Julia* de $f$ es su frontera, $\mathcal J(f)=\partial K(f)$, y su complementario $\mathcal F(f)=\mathbb C\setminus\mathcal J(f)$ es el *conjunto de Fatou* o *conjunto estable*. La *cuenca de atracción de $\infty$* es $A(\infty)=\mathbb C\setminus K(f)=\{z: f^k(z)\to\infty\}$.
+
+Escribiremos $K$, $\mathcal J$ y $\mathcal F$ cuando $f$ esté claro. La igualdad de las dos descripciones de $K$ es el lema [[##lem-escape]]. Por definición, $z\in\mathcal J$ si y solo si en todo entorno de $z$ hay puntos $u$ con $f^k(u)\to\infty$ y puntos $v$ con $f^k(v)\not\to\infty$.
+
+!!!note: Notación
+    No confundir el conjunto de Julia lleno $K(f)$ con el espacio $\mathcal K(X)$ de los compactos no vacíos del tema 1, ni con el atractor $K$ de un IFS. Usamos la misma letra porque es la notación habitual en la literatura. En [@vc] el conjunto de Fatou de una función racional se denotó $\mathcal F(R)$ y el de Julia $\mathcal J(R)$. Mantenemos esa notación, y en la sección [Familias normales y el conjunto de Fatou](../P4_Familias_Normales_y_el_Conjunto_de_Fatou/index.html) veremos que coincide con la de aquí.
+
+!!!ejemplo:#
+    Para $f(z)=z^d$, $K(f)=\overline{\mathbb{D}}$ y $\mathcal{J}(f)=\partial\mathbb D$. Para $f(z)=z^2-2$ veremos en el ejemplo [[##ej-chebyshev]] que $K(f)=\mathcal{J}(f)=[-2,2]$. Este conjunto de Julia tiene interior vacío como subconjunto de $\mathbb C$, de modo que $K$ y $\mathcal J$ pueden coincidir.
+
+!!!proposicion:#prop-compacto
+    $K(f)$ y $\mathcal J(f)$ son compactos no vacíos, $\mathcal J(f)\subset K(f)$ y $\mathcal J(f)$ tiene interior vacío. Además, $A(\infty)$ es abierto y conexo, y $K(f)$ es *lleno*: $\mathbb C\setminus K(f)$ es conexo.
+
+!!!demo
+    Sea $r$ el radio de escape del lema [[##lem-escape]]. Entonces $K\subset D(0,r)$ y $K$ está acotado.
+
+    *$A(\infty)$ es abierto.* Si $z\in A(\infty)$, existe $m$ con $|f^m(z)| > r$. Por continuidad de $f^m$, $|f^m(u)| > r$ para todo $u$ en un disco centrado en $z$, y por el lema [[##lem-escape]] todos esos $u$ están en $A(\infty)$. Luego $K$ es cerrado y, por tanto, compacto. Su frontera $\mathcal J$ es un cerrado contenido en $K$ (porque $K$ es cerrado), luego también es compacto.
+
+    *No vacíos.* La ecuación $f(z)=z$ tiene solución $z_0\in\mathbb C$ (teorema fundamental del álgebra), y $z_0\in K$. Si $z_1\notin K$, el segmento que une $z_0$ con $z_1$ es conexo y corta a $K$ y a su complementario, luego corta a la frontera de $K$. Así $\mathcal J\neq\emptyset$. (Explícitamente, $z_0+t_0(z_1-z_0)\in\mathcal J$ si $t_0=\sup\{t\in[0,1]: z_0+t(z_1-z_0)\in K\}$.)
+
+    *Interior vacío.* Si $\mathcal J$ contuviese un abierto no vacío $U$, como $U\subset\mathcal J\subset K$ tendríamos $U\subset\operatorname{int}K$, y entonces $U\cap\partial K=\emptyset$, contradicción.
+
+    *$A(\infty)$ es conexo.* Sea $V$ una componente conexa de $A(\infty)$ y supongamos que $V$ está acotada. Como $A(\infty)$ es abierto, $V$ es abierta y $\partial V\subset\partial A(\infty)=\mathcal J\subset K$, de modo que $|f^k|\leq r$ en $\partial V$ para todo $k$. Por el principio del módulo máximo aplicado al polinomio $f^k$ en el abierto acotado $V$, $|f^k|\leq r$ en $V$ para todo $k$, y entonces $V\subset K$, contradicción. Luego todas las componentes de $A(\infty)$ son no acotadas. Pero $\{|z| > r\}\subset A(\infty)$ es conexo, y toda componente no acotada lo corta, luego lo contiene. Así hay una sola componente.
+
+!!!note: Comentario
+    El argumento del módulo máximo que acabamos de usar aparecerá varias veces: *si un abierto acotado $V$ tiene su frontera contenida en $K(f)$, entonces $V\subset K(f)$.* En particular, las componentes acotadas de $\mathbb C\setminus\mathcal J$ están contenidas en $\operatorname{int}K$ y $\mathcal F(f)=A(\infty)\cup\operatorname{int}K(f)$. Además (Gamelin, XII.3), *cada componente acotada $V$ de $\mathcal F(f)$ es simplemente conexa*. En efecto, $\widehat{\mathbb C}\setminus V$ es la unión de $E=\overline{A(\infty)}\cup\{\infty\}$, que es conexo, y de las demás componentes acotadas $W$ de $\mathcal F(f)$, cuyas fronteras están en $\mathcal J\subset E$, de modo que cada $\overline W$ es un conexo que corta a $E$. Así $\widehat{\mathbb C}\setminus V$ es conexo, y $V$ es simplemente conexo.
+
+!!!proposicion:#prop-invariancia Invariancia completa
+    $K(f)$, $\mathcal J(f)$, $\mathcal F(f)$ y $A(\infty)$ son completamente invariantes: si $X$ es cualquiera de ellos, $f(X)=X=f^{-1}(X)$.
+
+!!!demo
+    Es claro que la órbita de $z$ está acotada si y solo si lo está la de $f(z)$, de modo que $z\in K\iff f(z)\in K$, es decir, $f^{-1}(K)=K$. Como $f\colon\mathbb C\to\mathbb C$ es suprayectiva, $f(K)=f(f^{-1}(K))=K$. Lo mismo vale para $A(\infty)=\mathbb C\setminus K$.
+
+    Para $\mathcal J$ usamos que $f$ es continua y abierta. Si $z\in\mathcal J$, todo entorno $V$ de $f(z)$ contiene $f(U)$ para un entorno $U$ de $z$, y $U$ corta a $K$ y a $A(\infty)$, luego $V$ corta a $f(K)=K$ y a $f(A(\infty))=A(\infty)$: $f(z)\in\mathcal J$. Recíprocamente, si $f(z)\in\mathcal J$ y $U$ es un entorno de $z$, $f(U)$ es un entorno de $f(z)$ (aplicación abierta) y contiene puntos $u'\in K$ y $v'\in A(\infty)$. Si $u'=f(u)$ y $v'=f(v)$ con $u,v\in U$, por la invariancia de $K$ y $A(\infty)$ es $u\in K$ y $v\in A(\infty)$: $z\in\mathcal J$. Así $f^{-1}(\mathcal J)=\mathcal J$, y $f(\mathcal J)=\mathcal J$ por la suprayectividad. El conjunto de Fatou es el complementario de $\mathcal J$.
+
+!!!note: Comentario
+    En la demostración de Falconer se usa “*the mapping properties of polynomials*”: si $f(z_0)=z$ y $w_n\to z$, existen $v_n\to z_0$ con $f(v_n)=w_n$. Es exactamente el teorema de la aplicación abierta: para cada $\varepsilon > 0$, $f(D(z_0,\varepsilon))$ es un entorno de $z$, luego contiene a $w_n$ para $n$ grande.
+
+!!!proposicion:#prop-iterados
+    $K(f^p)=K(f)$ y $\mathcal J(f^p)=\mathcal J(f)$ para todo $p\geq1$.
+
+!!!demo
+    Por el lema [[##lem-escape]], $f^k(z)\to\infty$ si y solo si la órbita de $z$ no está acotada, y esto ocurre si y solo si $(f^p)^k(z)=f^{kp}(z)\to\infty$ (si $|f^{kp}(z)|\leq M$ para todo $k$, los demás iterados $f^{kp+j}(z)$, $0\le j < p$, están acotados por $\max_{0\le j < p}\max_{|u|\le M}|f^j(u)|$). Luego $f$ y $f^p$ tienen el mismo conjunto de Julia lleno y, por tanto, el mismo conjunto de Julia.
+
+!!!proposicion:#prop-conjJ Conjugación
+    Si $g=h^{-1}\circ f\circ h$ con $h(z)=\alpha z+\beta$, $\alpha\ne0$, entonces $K(g)=h^{-1}(K(f))$ y $\mathcal J(g)=h^{-1}(\mathcal J(f))$. En particular, $\mathcal J(g)$ y $\mathcal J(f)$ son semejantes.
+
+!!!demo
+    Como $g^k=h^{-1}\circ f^k\circ h$ y $h$ lleva conjuntos acotados en conjuntos acotados, la órbita de $z$ por $g$ está acotada si y solo si lo está la de $h(z)$ por $f$. Luego $K(g)=h^{-1}(K(f))$, y como $h$ es un homeomorfismo de $\mathbb C$, conserva las fronteras.
+
+!!!ejemplo:#ej-chebyshev El polinomio $z^2-2$ y los polinomios de Chebyshev
+    Sea $f(z)=z^2-2$. Si $z=2\cos\theta\in[-2,2]$, entonces $f(z)=4\cos^2\theta-2=2\cos2\theta\in[-2,2]$, y $[-2,2]\subset K(f)$. Sea ahora $\Phi(w)=w+\frac1w$ la transformación de Joukowski, que es una biyección holomorfa de $\{|w| > 1\}$ sobre $\mathbb C\setminus[-2,2]$ y cumple
+
+    $$ f(\Phi(w))=w^2+2+\frac1{w^2}-2=\Phi(w^2). $$
+
+    Así, si $z=\Phi(w)\notin[-2,2]$ con $|w| > 1$, se tiene $f^k(z)=\Phi(w^{2^k})\to\infty$. Por tanto $K(f)=[-2,2]$ y, como tiene interior vacío, $\mathcal J(f)=[-2,2]$. En la variable $\theta$, $f$ actúa sobre $\mathcal J$ como $\theta\mapsto2\theta$, igual que $z^2$ sobre la circunferencia: los iterados $f^k(2\cos\theta)=2\cos(2^k\theta)$ son, salvo cambio de escala, los polinomios de Chebyshev $T_{2^k}$. (Es el ejercicio del conjunto de Julia de $z^2-2$ de la hoja de [@vc].) El segmento $[-2,2]$ no es un fractal, y veremos que $c=-2$ es el extremo izquierdo del conjunto de Mandelbrot.
+
+!!!ejercicio:#
+    1. (Falconer 14.2) Describe el conjunto de Julia de $f(z)=z^2+4z+2$. (Indicación: escribe $z_1=z+2$.)
+    2. Prueba que $f(z)=a_dz^d+\cdots+a_0$ es conjugado mediante una afinidad a un polinomio *mónico y centrado*, $z^d+b_{d-2}z^{d-2}+\cdots+b_0$. ¿Cuántas afinidades hacen esto?
+    3. Sea $f$ un polinomio de grado $d\geq2$ y sea $w$ un punto fijo atractor. Prueba que $w\in\operatorname{int}K(f)\subset\mathcal F(f)$. Prueba que un punto fijo repulsor está en $\mathcal J(f)$ usando solo la definición $\mathcal J=\partial K$. (Indicación: si $w$ fuese interior a $K$, aplica las desigualdades de Cauchy a $f^k$ en un disco $D(w,\delta)\subset K$ y usa que $|(f^k)'(w)|=|\lambda|^k\to\infty$.)
+    4. Prueba que $\mathcal J(f_c)$ es simétrico respecto del origen y que $\mathcal J(f_{\bar c})=\overline{\mathcal J(f_c)}$ (conjugación compleja). (Este ejercicio también está en la hoja de [@vc].)
+    5. (Gamelin, XII.3.3.) Para $\lambda,\mu\neq0$, prueba que las aplicaciones $z\mapsto\lambda z$ y $z\mapsto\mu z$ de $\widehat{\mathbb C}$ son conjugadas mediante una transformación de Möbius si y solo si $\lambda=\mu$ o $\lambda=1/\mu$. (Indicación: una conjugación lleva puntos fijos en puntos fijos y conserva los multiplicadores.)
+    6. (Gamelin, XII.3.2.) Prueba que la función racional $R(z)=\frac{z^2}{z^2+1}$ es conjugada, mediante $z\mapsto1/z$, al polinomio $z^2+1$. Deduce que $\mathcal J(R)$ es la imagen de $\mathcal J(z^2+1)$ por $z\mapsto1/z$.
+    7. (Multiplicidad de un punto fijo; Gamelin, XII.3.15–17.) La *multiplicidad* de un punto fijo $z_0$ es el orden del cero de $f(z)-z$ en $z_0$. Prueba que es mayor que $1$ si y solo si el multiplicador vale $1$, que es un invariante por conjugación, y que una función racional de grado $d$ tiene exactamente $d+1$ puntos fijos en $\widehat{\mathbb C}$ contando multiplicidades (un polinomio de grado $d$ tiene $d$ en $\mathbb C$ y además $\infty$).
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

@@ -1,0 +1,282 @@
+{
+ "descripcion": "El ÍNDICE del códice: partes y capítulos, en orden. La sección «Contenido» de la portada se genera desde aquí (herramientas/indice/indice.jl; en el panel, página «Contenido»).",
+ "partes": [
+  {
+   "titulo": "Introducción",
+   "banda": true,
+   "capitulos": [
+    {
+     "carpeta": "Prefacio",
+     "titulo": "Prefacio",
+     "descripcion": "Las notas de la asignatura del Máster, sus dos objetivos y los trabajos propuestos",
+     "numerado": true
+    },
+    {
+     "carpeta": "Introduccion",
+     "titulo": "Introducción",
+     "descripcion": "Qué es un fractal, un poco de historia y el contenido del curso",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "IFS",
+   "capitulos": [
+    {
+     "carpeta": "Introduccion_IFS",
+     "titulo": "Introducción",
+     "descripcion": "La idea de un IFS: un conjunto que es unión de copias reducidas de sí mismo",
+     "numerado": true
+    },
+    {
+     "carpeta": "Previo_Sobre_Espacios_Metricos",
+     "titulo": "Previo sobre Espacios Métricos",
+     "descripcion": "Completitud, compacidad, conexión y el teorema de la contracción de Banach",
+     "numerado": true
+    },
+    {
+     "carpeta": "El_Espacio_Mathcal_k_x_y_la_Distancia_de_Hausdorff",
+     "titulo": "El espacio $\\mathcal K(X)$ y la distancia de Hausdorff",
+     "descripcion": "Los compactos no vacíos con la distancia de Hausdorff forman un espacio completo",
+     "numerado": true
+    },
+    {
+     "carpeta": "Sistemas_de_Funciones_Iteradas_el_Teorema_de_Hutchinson",
+     "titulo": "Sistemas de funciones iteradas: el teorema de  Hutchinson",
+     "descripcion": "El operador de Hutchinson es contractivo: todo IFS tiene un único atractor",
+     "numerado": true
+    },
+    {
+     "carpeta": "Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines",
+     "titulo": "Ejemplos de IFS. Conjuntos autosimilares y autoafines",
+     "descripcion": "Curva de Koch, triángulo de Sierpinski, curva de Takagi y helecho de Barnsley",
+     "numerado": true
+    },
+    {
+     "carpeta": "El_Espacio_de_Codigos_y_el_Atractor",
+     "titulo": "El espacio de códigos y el atractor",
+     "descripcion": "Las direcciones de los puntos del atractor y la aplicación de codificación",
+     "numerado": true
+    },
+    {
+     "carpeta": "Estructuras_Autosimilares",
+     "titulo": "Estructuras autosimilares",
+     "descripcion": "Conjunto postcrítico, aproximaciones por grafos y estructuras postcríticamente finitas",
+     "numerado": true
+    },
+    {
+     "carpeta": "Complementos",
+     "titulo": "Complementos",
+     "descripcion": "Teorema del collage, IFS con condensación, dependencia de parámetros y contracciones débiles",
+     "numerado": true
+    },
+    {
+     "carpeta": "Propuestas_de_Trabajos",
+     "titulo": "Propuestas de Trabajos",
+     "descripcion": "Trabajos para exponer: artículos y resultados que amplían los IFS",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Sistemas probabilísticos de funciones iteradas y medidas fractales",
+   "capitulos": [
+    {
+     "carpeta": "El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u",
+     "titulo": "El juego del caos: un algoritmo para generar el atractor de un IFS",
+     "descripcion": "Un algoritmo aleatorio que dibuja el atractor, y por qué funciona casi seguro",
+     "numerado": true
+    },
+    {
+     "carpeta": "El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre",
+     "titulo": "El espacio $\\mathcal M(X)$ de las medidas de probabilidad sobre $(X,d)$",
+     "descripcion": "Convergencia narrow, la métrica de Hutchinson (Kantorovich–Rubinstein) y la compacidad",
+     "numerado": true
+    },
+    {
+     "carpeta": "Medida_Invariante_Asociada_a_un_ifs_Probabilistico",
+     "titulo": "Medida invariante asociada a un IFS probabilístico",
+     "descripcion": "El operador de Markov, su único punto fijo y las medidas autosimilares de [0,1]",
+     "numerado": true
+    },
+    {
+     "carpeta": "Convergencia_del_Juego_del_Caos_a_la_Medida_Invariante",
+     "titulo": "Convergencia del juego del caos a la medida invariante",
+     "descripcion": "Las frecuencias del juego del caos tienden a la medida invariante: ley fuerte y teorema de Elton",
+     "numerado": true
+    },
+    {
+     "carpeta": "Propuestas_de_Trabajo",
+     "titulo": "Propuestas de trabajo",
+     "descripcion": "Trabajos para exponer sobre IFS probabilísticos y medidas autosimilares",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Dimensión Fractal",
+   "capitulos": [
+    {
+     "carpeta": "P3Introduccion",
+     "titulo": "Introducción",
+     "descripcion": "Medir los fractales a distintas escalas: qué se le pide a una dimensión",
+     "numerado": true
+    },
+    {
+     "carpeta": "P3La_Dimension_por_Cajas",
+     "titulo": "La dimensión por cajas",
+     "descripcion": "Definición, formas equivalentes, primeros ejemplos, propiedades y limitaciones",
+     "numerado": true
+    },
+    {
+     "carpeta": "P3Medidas_de_Hausdorff",
+     "titulo": "Medidas de Hausdorff",
+     "descripcion": "La construcción de Carathéodory, las medidas de Hausdorff y la dimensión de Hausdorff",
+     "numerado": true
+    },
+    {
+     "carpeta": "P3Tecnicas_Para_Calcular_la_Dimension_de_Hausdorff",
+     "titulo": "Técnicas para calcular la dimensión de Hausdorff",
+     "descripcion": "Distribución de masa, lema de Frostman, método de la energía y productos",
+     "numerado": true
+    },
+    {
+     "carpeta": "P3Dimension_de_Atractores_el_Teorema_de_Moran",
+     "titulo": "Dimensión de atractores: el teorema de Moran",
+     "descripcion": "La ecuación de Moran, la condición de abierto y la dimensión de los fractales clásicos",
+     "numerado": true
+    },
+    {
+     "carpeta": "P3Mas_Ejemplos_Conjuntos_Autoafines_Graficas_y_Conjuntos",
+     "titulo": "Más ejemplos: conjuntos autoafines, gráficas y conjuntos patológicos",
+     "descripcion": "Alfombras de Bedford–McMullen, gráficas de funciones y sumas de conjuntos de Cantor",
+     "numerado": true
+    },
+    {
+     "carpeta": "P3Dimension_Topologica_y_la_Definicion_de_Fractal",
+     "titulo": "Dimensión topológica y la definición de fractal",
+     "descripcion": "Dimensión de recubrimiento e inductivas, teorema de Szpilrajn y la definición de Mandelbrot",
+     "numerado": true
+    },
+    {
+     "carpeta": "P3Propuestas_de_Trabajo",
+     "titulo": "Propuestas de trabajo",
+     "descripcion": "Trabajos para exponer sobre dimensión fractal",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "Conjuntos de Julia y el conjunto de Mandelbrot",
+   "capitulos": [
+    {
+     "carpeta": "P4_Introduccion",
+     "titulo": "Introducción",
+     "descripcion": "De z² y sus perturbaciones a los conjuntos de Julia, y lo que se usa de variable compleja",
+     "numerado": true
+    },
+    {
+     "carpeta": "P4_Dinamica_de_Polinomios_Primeras_Definiciones",
+     "titulo": "Dinámica de polinomios: primeras definiciones",
+     "descripcion": "Órbitas, puntos periódicos, radio de escape y los conjuntos de Julia y de Fatou",
+     "numerado": true
+    },
+    {
+     "carpeta": "P4_Familias_Normales_y_el_Conjunto_de_Fatou",
+     "titulo": "Familias normales y el conjunto de Fatou",
+     "descripcion": "El conjunto de Julia, donde los iterados dejan de ser una familia normal",
+     "numerado": true
+    },
+    {
+     "carpeta": "P4_Los_Teoremas_de_Zalcman_Montel_y_Picard",
+     "titulo": "Los teoremas de Zalcman, Montel y Picard",
+     "descripcion": "El lema de Zalcman y, a partir de él, los teoremas de Montel y Picard",
+     "numerado": true
+    },
+    {
+     "carpeta": "P4_Propiedades_del_Conjunto_de_Julia",
+     "titulo": "Propiedades del conjunto de Julia",
+     "descripcion": "Órbitas inversas y repulsores densos, cuencas de atracción y dinámica caótica",
+     "numerado": true
+    },
+    {
+     "carpeta": "P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot",
+     "titulo": "Polinomios cuadráticos: el conjunto de Mandelbrot",
+     "descripcion": "La familia z² + c, el teorema fundamental y la forma del conjunto de Mandelbrot",
+     "numerado": true
+    },
+    {
+     "carpeta": "P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos",
+     "titulo": "Conjuntos de Julia de los polinomios cuadráticos",
+     "descripcion": "Conjuntos de Cantor, curvas de Jordan, basílicas y dendritas según el valor de c",
+     "numerado": true
+    },
+    {
+     "carpeta": "P4_Caracterizacion_de_los_Cuasicirculos_por_la_Dimension",
+     "titulo": "Caracterización de los cuasicírculos por la dimensión",
+     "descripcion": "El teorema de Falconer–Marsh y los conjuntos de Julia que son cuasicírculos",
+     "numerado": true
+    },
+    {
+     "carpeta": "P4_Propuestas_de_Trabajo",
+     "titulo": "Propuestas de trabajo",
+     "descripcion": "Trabajos para exponer sobre dinámica compleja",
+     "numerado": true
+    }
+   ]
+  },
+  {
+   "titulo": "El laplaciano en fractales: el triángulo de Sierpinski",
+   "capitulos": [
+    {
+     "carpeta": "P5_Introduccion",
+     "titulo": "Introducción",
+     "descripcion": "Difusión en medios fractales: qué es una función armónica en el triángulo de Sierpinski",
+     "numerado": true
+    },
+    {
+     "carpeta": "P5_El_Modelo_Energia_y_Laplaciano_en_el_Intervalo",
+     "titulo": "El modelo: energía y laplaciano en el intervalo",
+     "descripcion": "Muelles, energía discreta y el laplaciano como límite: el modelo que se imitará",
+     "numerado": true
+    },
+    {
+     "carpeta": "P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski",
+     "titulo": "Funciones armónicas en el triángulo de Sierpinski",
+     "descripcion": "Los grafos de aproximación, la regla 1/5–2/5 y la continuidad de las armónicas",
+     "numerado": true
+    },
+    {
+     "carpeta": "P5_La_Energia_y_la_Medida_en_el_Triangulo_de_Sierpinski",
+     "titulo": "La energía y la medida en el triángulo de Sierpinski",
+     "descripcion": "La forma de energía, la resistencia efectiva y la medida autosimilar",
+     "numerado": true
+    },
+    {
+     "carpeta": "P5_El_Laplaciano_en_el_Triangulo_de_Sierpinski",
+     "titulo": "El laplaciano en el triángulo de Sierpinski",
+     "descripcion": "Definición débil, teorema de Kigami y el problema de Dirichlet",
+     "numerado": true
+    },
+    {
+     "carpeta": "P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral",
+     "titulo": "Autovalores y autofunciones: la decimación espectral",
+     "descripcion": "Decimación espectral, el espectro de Dirichlet y la ley de Weyl",
+     "numerado": true
+    },
+    {
+     "carpeta": "P5_El_Laplaciano_en_los_Conjuntos_Postcriticamente_Finit",
+     "titulo": "El laplaciano en los conjuntos postcríticamente finitos",
+     "descripcion": "Formas de Dirichlet, estructuras armónicas y el laplaciano en conjuntos p.c.f.",
+     "numerado": true
+    },
+    {
+     "carpeta": "P5_Propuestas_de_Trabajo",
+     "titulo": "Propuestas de trabajo",
+     "descripcion": "Trabajos para exponer sobre análisis en fractales",
+     "numerado": true
+    }
+   ]
+  }
+ ]
+}

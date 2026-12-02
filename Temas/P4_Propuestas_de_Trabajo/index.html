@@ -1,0 +1,134 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Propuestas de trabajo
+
+Como en los temas anteriores, cada trabajo parte de uno o varios artículos o capítulos de libro, y la ficha indica qué parte leer y qué preguntas concretas resolver. Las fichas tienen la estructura habitual (**Referencias**, **Nivel** de $\star$ a $\star\star\star$, **Requisitos**, **Objetivo** y **Guion**). El entregable es, salvo que se diga otra cosa, un texto en LaTeX de unas 10 páginas con las demostraciones completas, escrito con la notación de estos apuntes, y una exposición de unos 20 minutos.
+
+!!!ejercicio:#tr-montel Trabajo: El lema de Zalcman y el principio de Bloch
+    **Referencias:** L. Zalcman [@zalcman75; @zalcman98]; T. W. Gamelin [@gamelin], sección XII.2 y sus ejercicios; J. L. Schiff [@schiff], capítulos 2 y 3.
+
+    **Nivel:** $\star\star$. **Requisitos:** tema 4 de Variable Compleja [@vc] (Montel, Marty); sección [Los teoremas de Zalcman, Montel y Picard](../P4_Los_Teoremas_de_Zalcman_Montel_y_Picard/index.html) de estos apuntes.
+
+    **Objetivo:** explotar el lema de Zalcman (teorema [1](../P4_Los_Teoremas_de_Zalcman_Montel_y_Picard/index.html#mdp-thm-zalcman)) más allá de lo que hemos necesitado.
+
+    **Guion:**
+
+    1. Demuestra el gran teorema de Picard y el teorema de Schottky (ejercicios de la sección [Los teoremas de Zalcman, Montel y Picard](../P4_Los_Teoremas_de_Zalcman_Montel_y_Picard/index.html)).
+    2. Demuestra el teorema de Bloch: existe $\beta > 0$ tal que si $f$ es holomorfa en $\mathbb D$ con $f'(0)=1$, la imagen $f(\mathbb D)$ contiene un disco de radio $\beta$ sobre el que una rama de $f^{-1}$ está definida (Gamelin, ejercicio XII.2.8).
+    3. Explica el *principio heurístico de Bloch* y la forma rigurosa que le da Zalcman en [@zalcman75]: una propiedad $\mathcal P$ que solo cumplen las funciones enteras constantes define, bajo ciertas condiciones, familias normales. Da dos ejemplos y un contraejemplo.
+    4. Demuestra la caracterización de la normalidad por reescalados (Gamelin, ejercicio XII.2.10).
+
+!!!ejercicio:#tr-repulsores Trabajo: Finitud de los ciclos no repulsores
+    **Referencias:** J. Milnor [@milnor], capítulo dedicado a la densidad de los ciclos repulsores; L. Carleson y T. W. Gamelin [@carlesongamelin], capítulo III; M. Shishikura [@shishikura87].
+
+    **Nivel:** $\star\star\star$. **Requisitos:** sección [Propiedades del conjunto de Julia](../P4_Propiedades_del_Conjunto_de_Julia/index.html) de estos apuntes.
+
+    **Objetivo:** completar la demostración de Falconer de la densidad de los puntos repulsores (comentario [3](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-rem-falconerrepulsores)), que necesita saber que los ciclos no repulsores son un número finito.
+
+    **Guion:**
+
+    1. Explica el argumento de perturbación de Fatou que prueba que una función racional de grado $d$ solo tiene un número finito de ciclos no repulsores. Ilústralo con $f_c$.
+    2. Enuncia la cota óptima de Shishikura ($2d-2$ ciclos no repulsores para funciones racionales, $d-1$ en $\mathbb C$ para polinomios) y explica en qué se diferencia del teorema [1](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-thm-criticos).
+    3. Compara esta demostración con la del teorema [2](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-thm-repulsores), basada en el lema de Zalcman. ¿Cuál da más información?
+
+!!!ejercicio:#tr-brolin Trabajo: La medida de Brolin y el juego del caos para conjuntos de Julia
+    **Referencias:** H. Brolin [@brolin], A. Freire, A. Lopes y R. Mañé [@flm]; M. Lyubich [@lyubich83].
+
+    **Nivel:** $\star\star$. **Requisitos:** tema 2 (IFS probabilísticos, el espacio $\mathcal M(X)$); comentario [1](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-rem-brolin) de estos apuntes.
+
+    **Objetivo:** relacionar el conjunto de Julia de un polinomio con las medidas invariantes del tema 2.
+
+    **Guion:**
+
+    1. Para $c\notin\mathcal M$, el conjunto $\mathcal J(f_c)$ es el atractor del IFS $\{g_1,g_2\}$ (teorema [1](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html#mdp-thm-fundamental)). Prueba que la medida invariante del IFS probabilístico $\{g_1,g_2;\frac12,\frac12\}$ es la imagen por $\pi$ de la medida de Bernoulli $(\frac12,\frac12)$ en $\Sigma$, y que es invariante por $f_c$ en el sentido $\mu(f_c^{-1}(B))=\mu(B)$.
+    2. Enuncia el teorema de Brolin (las medidas $d^{-k}\sum_{u\in f^{-k}(z)}\delta_u$ convergen a $\mu$) y explica la idea de su demostración con el potencial logarítmico y la función de Green de $A(\infty)$.
+    3. Prueba que, para $f(z)=z^2$, $\mu$ es la medida de Lebesgue normalizada de la circunferencia, y que para $z^2-2$ es la imagen de esa medida por $e^{i\theta}\mapsto2\cos\theta$ (la medida del arco seno en $[-2,2]$).
+    4. Programa la iteración inversa aleatoria para varios valores de $c$ y explica por qué la imagen tarda en “rellenar” algunas zonas de $\mathcal J$ (la medida $\mu$ es muy pequeña cerca de los puntos parabólicos).
+
+!!!ejercicio:#tr-conexion Trabajo: La conexión del conjunto de Mandelbrot
+    **Referencias:** A. Douady y J. H. Hubbard [@douadyhubbard82]; L. Carleson y T. W. Gamelin [@carlesongamelin], capítulo VIII.
+
+    **Nivel:** $\star\star\star$. **Requisitos:** sección [Polinomios cuadráticos: el conjunto de Mandelbrot](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html) de estos apuntes; aplicación de Riemann y funciones armónicas.
+
+    **Objetivo:** demostrar que $\mathcal M$ es conexo.
+
+    **Guion:**
+
+    1. Construye la *coordenada de Böttcher* $\phi_c$ de $f_c$ en un entorno de $\infty$: $\phi_c(f_c(z))=\phi_c(z)^2$ y $\phi_c(z)=z+O(1/z)$. Define la función de Green $G_c(z)=\lim_k2^{-k}\log|f_c^k(z)|$ y prueba que es continua, armónica en $A(\infty)$ y nula en $K(f_c)$.
+    2. Prueba que si $c\notin\mathcal M$, $\phi_c$ se extiende hasta el valor crítico $c$, y que la aplicación $\Phi(c)=\phi_c(c)$ es un biholomorfismo de $\mathbb C\setminus\mathcal M$ sobre $\mathbb C\setminus\overline{\mathbb D}$.
+    3. Deduce que $\widehat{\mathbb C}\setminus\mathcal M$ es simplemente conexo y que $\mathcal M$ es conexo.
+    4. Explica qué son los *rayos externos* de parámetros y qué relación tienen con la conjetura MLC.
+
+!!!ejercicio:#tr-ruelle Trabajo: La fórmula de Ruelle y el cálculo numérico de la dimensión
+    **Referencias:** D. Ruelle [@ruelle82]; K. Falconer [@falconerfg], capítulos 3 y 14; C. T. McMullen [@mcmullen98].
+
+    **Nivel:** $\star$ (apartados 1–3), $\star\star$ (apartado 4). **Requisitos:** tema 3 (dimensión por cajas); secciones [Polinomios cuadráticos: el conjunto de Mandelbrot](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html) y [Conjuntos de Julia de los polinomios cuadráticos](../P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html) de estos apuntes.
+
+    **Objetivo:** comprobar numéricamente las fórmulas de la dimensión de $\mathcal J(f_c)$.
+
+    **Guion:**
+
+    1. Programa el cálculo de la dimensión por cajas de un conjunto de puntos del plano (conteo de cuadrados de lado $2^{-n}$ y regresión lineal).
+    2. Aplícalo a $\mathcal J(f_c)$ para $c$ real pequeño ($c=0{,}05,0{,}1,0{,}15,0{,}2$) y compara con la aproximación de Ruelle $1+\frac{|c|^2}{4\log2}$.
+    3. Aplícalo a $\mathcal J(f_c)$ para $c=3,10,100$ y compara con las cotas del teorema [1](../P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html#mdp-thm-cgrande).
+    4. Explica la idea de la demostración de Ruelle: la dimensión es el cero de una *presión* $P(t)$ (fórmula de Bowen), y la presión depende de forma analítica de $c$. Compara con la ecuación de Moran $\sum r_i^s=1$ del tema 3.
+
+!!!ejercicio:#tr-dibujar Trabajo: Algoritmos para dibujar conjuntos de Julia y de Mandelbrot
+    **Referencias:** H.-O. Peitgen y P. H. Richter [@peitgenrichter]; H.-O. Peitgen, H. Jürgens y D. Saupe [@peitgenjurgenssaupe], capítulos 13 y 14; J. Milnor [@milnorhairiness].
+
+    **Nivel:** $\star$. **Requisitos:** secciones [Propiedades del conjunto de Julia](../P4_Propiedades_del_Conjunto_de_Julia/index.html) y [Polinomios cuadráticos: el conjunto de Mandelbrot](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html) de estos apuntes.
+
+    **Objetivo:** programar y comparar los métodos de dibujo, justificando cada uno con un resultado del tema.
+
+    **Guion:**
+
+    1. Iteración inversa (aleatoria y modificada). ¿Qué resultado garantiza que los puntos obtenidos están en $\mathcal J$ y que lo llenan?
+    2. Algoritmo de escape para $K(f_c)$ y para $\mathcal M$. Justifica el criterio $|z| > \max\{2,|c|\}$.
+    3. El *estimador de distancia* de Milnor: si $c\notin\mathcal M$, la distancia de $c$ a $\mathcal M$ es comparable a $\frac{|z_k|\log|z_k|}{|z_k'|}$ con $z_k=f_c^k(0)$ y $z_k'=\frac{d}{dc}z_k$. Úsalo para dibujar los “pelos” de $\mathcal M$.
+    4. Dibuja ampliaciones de $\mathcal M$ cerca de un punto de Misiurewicz (por ejemplo $c=i$) y del conjunto de Julia correspondiente cerca de $c$, y compáralas (véase el trabajo [[##tr-tanlei]]).
+
+!!!ejercicio:#tr-tanlei Trabajo: Semejanza entre el conjunto de Mandelbrot y los conjuntos de Julia
+    **Referencias:** Tan Lei [@tanlei].
+
+    **Nivel:** $\star\star\star$. **Requisitos:** secciones [Polinomios cuadráticos: el conjunto de Mandelbrot](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html) y [Conjuntos de Julia de los polinomios cuadráticos](../P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html).
+
+    **Objetivo:** entender el enunciado y las ideas del teorema de Tan Lei: si $c$ es un punto de Misiurewicz, las ampliaciones de $\mathcal M$ alrededor de $c$ y las de $\mathcal J(f_c)$ alrededor de $c$ convergen (en la distancia de Hausdorff del tema 1) al mismo conjunto límite, salvo un giro y un cambio de escala.
+
+    **Guion:**
+
+    1. Explica qué es un punto de Misiurewicz y prueba que la órbita de $0$ cae en un ciclo repulsor. Calcula el multiplicador para $c=i$ y $c=-2$.
+    2. Explica la autosemejanza asintótica de $\mathcal J(f_c)$ en el punto $c$: las ampliaciones $\rho^n(\mathcal J-c)$, con $\rho$ el multiplicador adecuado, convergen en la distancia de Hausdorff.
+    3. Enuncia el teorema de Tan Lei y comprueba numéricamente el resultado para $c=i$.
+
+!!!ejercicio:#tr-newton Trabajo: El método de Newton (Falconer, sección 14.5)
+    **Referencias:** K. Falconer [@falconerfg], sección 14.5; J. H. Curry, L. Garnett y D. Sullivan [@cgs]; J. Hubbard, D. Schleicher y S. Sutherland [@hss].
+
+    **Nivel:** $\star\star$. **Requisitos:** secciones [Familias normales y el conjunto de Fatou](../P4_Familias_Normales_y_el_Conjunto_de_Fatou/index.html) y [Propiedades del conjunto de Julia](../P4_Propiedades_del_Conjunto_de_Julia/index.html) de estos apuntes; funciones racionales en $\widehat{\mathbb C}$ (tema 4 de Variable Compleja).
+
+    **Objetivo:** estudiar la dinámica de la función racional $N_p(z)=z-p(z)/p'(z)$ asociada al método de Newton para un polinomio $p$.
+
+    **Guion:**
+
+    1. Prueba que las raíces simples de $p$ son puntos fijos superatractores de $N_p$ y que $\infty$ es un punto fijo repulsor. Para $p(z)=z^2-c$, prueba (Cayley) que $N_p$ es conjugada a $z^2$ por una transformación de Möbius y que $\mathcal J(N_p)$ es la mediatriz de $\pm\sqrt c$.
+    2. Para $p(z)=z^3-1$, prueba que $N_p$ conmuta con el giro de $120^\circ$ y que el conjunto de Julia es la frontera común de las tres cuencas. Dibújalo.
+    3. Prueba que para $p(z)=z^3-2z+2$ la función $N_p$ tiene un ciclo superatractor $\{0,1\}$, de modo que hay un abierto de puntos iniciales para los que el método de Newton no converge a ninguna raíz.
+    4. Explica el resultado de [@hss]: existe un conjunto finito y explícito de puntos iniciales desde los que el método de Newton encuentra todas las raíces de cualquier polinomio de grado $d$.
+
+!!!ejercicio:#tr-cuasicirculos Trabajo: Cuasicírculos y dimensión
+    **Referencias:** K. Falconer y D. T. Marsh [@falconermarsh]; K. Falconer [@falconerfg], sección 14.4.
+
+    **Nivel:** $\star\star$. **Requisitos:** tema 3; sección [Caracterización de los cuasicírculos por la dimensión](../P4_Caracterizacion_de_los_Cuasicirculos_por_la_Dimension/index.html).
+
+    **Objetivo:** completar la demostración del teorema [1](../P4_Caracterizacion_de_los_Cuasicirculos_por_la_Dimension/index.html#mdp-thm-cuasicirculos).
+
+    **Guion:**
+
+    1. Escribe con todos los detalles los pasos 1–3 de la demostración del teorema [1](../P4_Caracterizacion_de_los_Cuasicirculos_por_la_Dimension/index.html#mdp-thm-cuasicirculos).
+    2. Prueba que la curva de Koch cerrada y, en general, los “copos” autosemejantes que cumplen la condición del conjunto abierto son cuasicírculos.
+    3. Explica la versión del artículo para conjuntos totalmente disconexos (los conjuntos de Cantor autosemejantes): ¿cuándo son bi-lipschitz equivalentes dos de ellos? (No basta la dimensión.)
+
+!!!note: Comentario
+    Otros temas posibles para trabajos: los conjuntos de Julia de la exponencial $\lambda e^z$ (M. Misiurewicz [@misiurewicz] probó que $\mathcal J(e^z)=\mathbb C$); los conjuntos de Julia de área positiva de X. Buff y A. Chéritat [@buffcheritat] (solo la idea); y el teorema de Shishikura sobre la dimensión de $\partial\mathcal M$ [@shishikura98] (solo el enunciado y las ideas, basadas en la *implosión parabólica*). Una perspectiva histórica es la de D. S. Alexander [@alexander].
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

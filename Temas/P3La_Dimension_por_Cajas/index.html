@@ -1,0 +1,207 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# La dimensión por cajas
+
+## Definición
+
+!!!def:#
+    Sea $X\subset\mathbb R^d$ acotado y no vacío. Para $\varepsilon > 0$, sea $N_\varepsilon(X)$ el menor número de bolas abiertas de radio $\varepsilon$ con centro en puntos de $X$ que recubren $X$. Las *dimensiones por cajas superior e inferior* de $X$ son
+
+    $$ \overline{\dim}_B X=\limsup_{\varepsilon\to0^+}\frac{\log N_\varepsilon(X)}{\log(1/\varepsilon)},\qquad\underline{\dim}_B X=\liminf_{\varepsilon\to0^+}\frac{\log N_\varepsilon(X)}{\log(1/\varepsilon)}. $$
+
+    Si coinciden, su valor común es la *dimensión por cajas* de $X$, $\dim_B X=\lim_{\varepsilon\to0^+}\frac{\log N_\varepsilon(X)}{\log(1/\varepsilon)}$.
+
+Como $X$ es acotado, $N_\varepsilon(X)$ es finito (por compacidad de $\overline X$), y $\varepsilon\mapsto N_\varepsilon(X)$ es decreciente. Siempre $0\leq\underline{\dim}_B X\leq\overline{\dim}_B X$. Más adelante veremos ejemplos con $\underline{\dim}_B X < \overline{\dim}_B X$. Intuitivamente, si $\dim_B X=s$, para todo $\eta > 0$ y $\varepsilon$ suficientemente pequeño,
+
+$$ \varepsilon^{-(s-\eta)}\leq N_\varepsilon(X)\leq\varepsilon^{-(s+\eta)}. $$
+
+!!!note: Comentario: Límites superior e inferior
+    Recordemos que $\limsup_{\varepsilon\to0^+}g(\varepsilon)=\lim_{\varepsilon\to0^+}\sup_{0 < t < \varepsilon}g(t)=\inf_{\varepsilon > 0}\sup_{0 < t < \varepsilon}g(t)$, y que es el mayor de los límites $\lim g(t_n)$ a lo largo de sucesiones $t_n\to0^+$ para las que el límite existe. Así, $L=\limsup_{\varepsilon\to0^+}g(\varepsilon)$ si y solo si (i) para todo $\eta > 0$ existe $\varepsilon_0$ con $g(\varepsilon) < L+\eta$ si $0 < \varepsilon < \varepsilon_0$, y (ii) para todo $\eta > 0$ y todo $\varepsilon_0 > 0$ existe $0 < \varepsilon < \varepsilon_0$ con $g(\varepsilon) > L-\eta$. Análogamente para el límite inferior. Usaremos a menudo que $\limsup(g+h)\leq\limsup g+\limsup h$, que $\liminf(g+h)\geq\liminf g+\liminf h$, y que $\liminf g+\limsup h\le\limsup(g+h)$.
+
+El siguiente lema, aunque sencillo, se usa continuamente. Dice que cambiar la escala por un factor constante no altera las dimensiones.
+
+!!!lema:#lem-escala Cambio de escala
+    Sea $X$ acotado y sean $a,b > 0$ constantes y $\varphi$ una función con $a\,N_{b\varepsilon}(X)\leq\varphi(\varepsilon)$ para $\varepsilon$ pequeño. Entonces
+
+    $$ \overline{\dim}_B X\leq\limsup_{\varepsilon\to0^+}\frac{\log\varphi(\varepsilon)}{\log(1/\varepsilon)},\qquad\underline{\dim}_B X\leq\liminf_{\varepsilon\to0^+}\frac{\log\varphi(\varepsilon)}{\log(1/\varepsilon)}, $$
+
+    y lo mismo con las desigualdades invertidas si $\varphi(\varepsilon)\leq a\,N_{b\varepsilon}(X)$.
+
+!!!demo
+    Se tiene $\frac{\log N_{b\varepsilon}(X)}{\log(1/\varepsilon)}=\frac{\log N_{b\varepsilon}(X)}{\log(1/(b\varepsilon))}\cdot\frac{\log(1/(b\varepsilon))}{\log(1/\varepsilon)}$, y el segundo factor tiende a $1$. Como $\varepsilon\mapsto b\varepsilon$ es una biyección de $(0,+\infty)$ que conserva el límite $0^+$, el límite superior (inferior) del primer factor es $\overline{\dim}_B X$ ($\underline{\dim}_B X$). Finalmente, $\frac{\log a}{\log(1/\varepsilon)}\to0$.
+
+## Definiciones equivalentes
+
+La dimensión por cajas admite muchas definiciones equivalentes, y en cada problema conviene usar la más cómoda. De ahí viene el nombre de “dimensión por cajas”: se puede calcular contando cuadrados de una cuadrícula.
+
+!!!def:#
+    Sea $X\subset\mathbb R^d$ acotado y $\varepsilon > 0$.
+
+    1. $N^{\rm ext}_\varepsilon(X)$ es el menor número de bolas abiertas de radio $\varepsilon$, con centro en cualquier punto de $\mathbb R^d$, que recubren $X$.
+    2. $N^{\rm int}_\varepsilon(X)=N_\varepsilon(X)$ es el menor número de bolas abiertas de radio $\varepsilon$ con centro en $X$ que recubren $X$.
+    3. $N^{\rm diam}_\varepsilon(X)$ es el menor número de conjuntos de diámetro a lo sumo $\varepsilon$ que recubren $X$.
+    4. $N^{\rm net}_\varepsilon(X)$ es el mayor cardinal de un subconjunto $\{x_1,\dots,x_n\}\subset X$ *$\varepsilon$-separado*, es decir, con $|x_j-x_k|\geq\varepsilon$ si $j\neq k$.
+    5. $N^{\rm pack}_\varepsilon(X)$ es el mayor número de bolas abiertas de radio $\varepsilon$, disjuntas dos a dos y con centro en $X$.
+    6. $N^{\rm box}_\varepsilon(X)$ es el número de cubos de la *$\varepsilon$-malla* $\big\{\prod_{j=1}^d[m_j\varepsilon,(m_j+1)\varepsilon]:(m_1,\dots,m_d)\in\mathbb Z^d\big\}$ que cortan a $X$.
+
+!!!proposicion:#prop-equivalentes
+    Sea $X\subset\mathbb R^d$ acotado y $\varepsilon > 0$. Entonces:
+
+    1. $N^{\rm net}_{2\varepsilon}(X)=N^{\rm pack}_\varepsilon(X)\leq\dfrac{\mathcal L^d(X_\varepsilon)}{\omega_d\varepsilon^d}\leq2^dN^{\rm ext}_\varepsilon(X)$.
+    2. $N^{\rm ext}_\varepsilon(X)\leq N^{\rm int}_\varepsilon(X)\leq N^{\rm net}_\varepsilon(X)$.
+    3. $N^{\rm int}_{\varepsilon}(X)\leq N^{\rm diam}_{\varepsilon}(X)\leq N^{\rm ext}_{\varepsilon/2}(X)$.
+    4. $N^{\rm ext}_{\varepsilon\sqrt d}(X)\leq N^{\rm box}_\varepsilon(X)\leq2^dN^{\rm ext}_{\varepsilon/2}(X)$.
+
+!!!demo
+    (1) Si $x_1,\dots,x_n\in X$ están $2\varepsilon$-separados, las bolas $B(x_j,\varepsilon)$ son disjuntas (un punto común $z$ daría $|x_j-x_k|\le|x_j-z|+|z-x_k| < 2\varepsilon$). Recíprocamente, si las bolas $B(x_j,\varepsilon)$ son disjuntas, los centros están $2\varepsilon$-separados (si $|x_j-x_k| < 2\varepsilon$, el punto medio estaría en las dos bolas). Esto da la igualdad. Si $B(x_1,\varepsilon),\dots,B(x_n,\varepsilon)$ son disjuntas y con centro en $X$, están contenidas en $X_\varepsilon$, y sumando volúmenes $n\,\omega_d\varepsilon^d\leq\mathcal L^d(X_\varepsilon)$. Por último, si $X\subset\bigcup_{i=1}^mB(y_i,\varepsilon)$, entonces $X_\varepsilon\subset\bigcup_{i=1}^mB(y_i,2\varepsilon)$, y $\mathcal L^d(X_\varepsilon)\leq m\,\omega_d(2\varepsilon)^d$.
+
+    (2) La primera desigualdad es evidente. Para la segunda, sea $\{x_1,\dots,x_n\}\subset X$ un conjunto $\varepsilon$-separado *maximal* (existe porque, por (1), el cardinal de los conjuntos $\varepsilon$-separados está acotado por $\mathcal L^d(X_{\varepsilon/2})/(\omega_d(\varepsilon/2)^d)$). Todo $x\in X$ cumple $|x-x_j| < \varepsilon$ para algún $j$, ya que si no podríamos añadir $x$ al conjunto. Así las bolas $B(x_j,\varepsilon)$ recubren $X$.
+
+    (3) Si $U$ corta a $X$ y $|U|\le\varepsilon$, tomando $x\in U\cap X$ se tiene $U\subset\overline B(x,\varepsilon)$. Esto da $N^{\rm int}_{\varepsilon'}(X)\leq N^{\rm diam}_\varepsilon(X)$ para todo $\varepsilon' > \varepsilon$. (La diferencia entre bolas abiertas y cerradas es irrelevante para las dimensiones, por el lema [[##lem-escala]], y en lo sucesivo la ignoraremos.) Por otro lado, una bola de radio $\varepsilon/2$ tiene diámetro $\leq\varepsilon$.
+
+    (4) Cada cubo de la $\varepsilon$-malla tiene diámetro $\varepsilon\sqrt d$ y está contenido en la bola de radio $\varepsilon\sqrt d$ centrada en cualquiera de sus puntos. Para la otra desigualdad, la proyección de una bola abierta $B(y,\varepsilon/2)$ sobre cada eje es un intervalo abierto de longitud $\varepsilon$, que corta a lo sumo a dos intervalos de la forma $[m\varepsilon,(m+1)\varepsilon]$. Por tanto, cada bola corta a lo sumo a $2^d$ cubos de la malla.
+
+!!!corolario:#cor-equivalentes
+    En la definición de $\overline{\dim}_B X$ y $\underline{\dim}_B X$ se puede sustituir $N_\varepsilon(X)$ por cualquiera de los números $N^{\rm ext}_\varepsilon$, $N^{\rm diam}_\varepsilon$, $N^{\rm net}_\varepsilon$, $N^{\rm pack}_\varepsilon$ o $N^{\rm box}_\varepsilon$, y las bolas abiertas por bolas cerradas o por cubos.
+
+!!!demo
+    Por la proposición [[##prop-equivalentes]], cada uno de estos números está comprendido entre $a\,N_{b\varepsilon}(X)$ y $a'N_{b'\varepsilon}(X)$ para ciertas constantes positivas. Por ejemplo, de (1) y (2), $2^{-d}N^{\rm net}_{2\varepsilon}(X)\leq N_\varepsilon(X)\leq N^{\rm net}_\varepsilon(X)$, es decir, $N_{\varepsilon}(X)\le N^{\rm net}_\varepsilon(X)\le2^dN_{\varepsilon/2}(X)$. Basta aplicar el lema [[##lem-escala]].
+
+![](img/tikz-1.svg width=45%) ![Figura [fig-kochcajas]: Recuento de cajas para la curva de Koch. Arriba, la malla de lado $\varepsilon=3^{-2}$: la curva corta a $N^{\rm box}_\varepsilon=16$ cuadrados. Abajo, $\varepsilon=3^{-3}$ y $N^{\rm box}_\varepsilon=68$. Al dividir el lado por $3$ el número de cajas se multiplica aproximadamente por $4$, lo que corresponde a la dimensión $\frac{\log4}{\log3}$. (El cociente no es exactamente $4$ porque la malla no está “alineada” con la curva.)](img/tikz-2.svg width=45%)
+
+La proposición tiene otra consecuencia importante: la dimensión por cajas se puede calcular con el volumen de los $\varepsilon$-entornos. Esta fue la definición original de Minkowski y Bouligand.
+
+!!!teorema:#thm-minkowski Dimensión de Minkowski
+    Para todo $X\subset\mathbb R^d$ acotado,
+
+    $$ \overline{\dim}_B X=d-\liminf_{\varepsilon\to0^+}\frac{\log\mathcal L^d(X_\varepsilon)}{\log\varepsilon},\qquad\underline{\dim}_B X=d-\limsup_{\varepsilon\to0^+}\frac{\log\mathcal L^d(X_\varepsilon)}{\log\varepsilon}. $$
+
+!!!demo
+    Por la proposición [[##prop-equivalentes]](1) y (2),
+
+    $$ \omega_d\varepsilon^dN_{2\varepsilon}(X)\leq\omega_d\varepsilon^dN^{\rm net}_{2\varepsilon}(X)\leq\mathcal L^d(X_\varepsilon)\leq2^d\omega_d\varepsilon^dN_\varepsilon(X). $$
+
+    Tomando logaritmos y dividiendo por $\log(1/\varepsilon) > 0$,
+
+    $$ \frac{\log N_{2\varepsilon}(X)+\log\omega_d}{\log(1/\varepsilon)}-d\leq\frac{\log\mathcal L^d(X_\varepsilon)}{\log(1/\varepsilon)}\leq\frac{\log N_\varepsilon(X)+\log(2^d\omega_d)}{\log(1/\varepsilon)}-d. $$
+
+    Como $\frac{\log\mathcal L^d(X_\varepsilon)}{\log(1/\varepsilon)}=-\frac{\log\mathcal L^d(X_\varepsilon)}{\log\varepsilon}$, tomando límites superiores e inferiores y usando el lema [[##lem-escala]] se obtiene el resultado.
+
+!!!note: Comentario
+    Así, $\dim_B X=s$ significa que el volumen del $\varepsilon$-entorno decrece como $\varepsilon^{d-s}$: *la dimensión es $d$ menos el exponente de decrecimiento del volumen del entorno*. Si $\mathcal L^d(X) > 0$, entonces $\mathcal L^d(X_\varepsilon)\geq\mathcal L^d(X) > 0$ y $\dim_B X=d$. En particular, todo conjunto acotado con interior no vacío tiene dimensión por cajas $d$.
+
+Para calcular la dimensión basta a menudo recorrer una sucesión de escalas.
+
+!!!lema:#lem-sucesion
+    Sea $(\varepsilon_n)$ una sucesión estrictamente decreciente con límite $0$ y tal que $\varepsilon_{n+1}\geq c\,\varepsilon_n$ para cierta constante $0 < c < 1$. Entonces
+
+    $$ \overline{\dim}_B X=\limsup_{n\to\infty}\frac{\log N_{\varepsilon_n}(X)}{\log(1/\varepsilon_n)},\qquad\underline{\dim}_B X=\liminf_{n\to\infty}\frac{\log N_{\varepsilon_n}(X)}{\log(1/\varepsilon_n)}. $$
+
+    En particular, si el límite $\lim_n\frac{\log N_{\varepsilon_n}(X)}{\log(1/\varepsilon_n)}$ existe, existe $\dim_B X$ y vale lo mismo. Se puede tomar, por ejemplo, $\varepsilon_n=\lambda^n$ con $0 < \lambda < 1$.
+
+!!!demo
+    El límite superior a lo largo de la sucesión es, evidentemente, menor o igual que $\overline{\dim}_B X$. Recíprocamente, si $\varepsilon_{n+1}\leq\varepsilon < \varepsilon_n$, entonces $N_{\varepsilon_n}(X)\le N_\varepsilon(X)\leq N_{\varepsilon_{n+1}}(X)$ y
+
+    $$ \frac{\log N_\varepsilon(X)}{\log(1/\varepsilon)}\leq\frac{\log N_{\varepsilon_{n+1}}(X)}{\log(1/\varepsilon_n)}=\frac{\log N_{\varepsilon_{n+1}}(X)}{\log(1/\varepsilon_{n+1})}\cdot\frac{\log(1/\varepsilon_{n+1})}{\log(1/\varepsilon_{n})}, $$
+
+    y el último factor está entre $1$ y $1+\frac{\log(1/c)}{\log(1/\varepsilon_n)}\to1$. Tomando límites superiores se obtiene la igualdad para $\overline{\dim}_B$. Para $\underline{\dim}_B$ se razona igual con la desigualdad $\frac{\log N_\varepsilon(X)}{\log(1/\varepsilon)}\geq\frac{\log N_{\varepsilon_n}(X)}{\log(1/\varepsilon_{n})}\cdot\frac{\log(1/\varepsilon_{n})}{\log(1/\varepsilon_{n+1})}$.
+
+!!!note: Comentario
+    La hipótesis $\varepsilon_{n+1}\geq c\varepsilon_n$ se puede debilitar a $\frac{\log\varepsilon_{n+1}}{\log\varepsilon_n}\to1$, pero no se puede suprimir. Por ejemplo, para el conjunto $X$ del ejemplo [2](../P3Mas_Ejemplos_Conjuntos_Autoafines_Graficas_y_Conjuntos/index.html#mdp-ej-inferiorsuperior), con escalas $\varepsilon_n=3^{-m_{2n}}$ se obtiene el límite $0$, y con $\varepsilon_n=3^{-m_{2n+1}}$ el límite $\frac{\log2}{\log3}$.
+
+## Primeros ejemplos
+
+!!!ejemplo:#
+    Si $X=\{x\}$, $N_\varepsilon(X)=1$ y $\dim_B X=0$. Si $X$ es finito, $N_\varepsilon(X)=\operatorname{Card} X$ para $\varepsilon$ pequeño y $\dim_B X=0$.
+
+!!!ejemplo:# El cubo unidad
+    Sea $X=[0,1]^d$. Para la malla de lado $\varepsilon=1/k$, $N^{\rm box}_{1/k}(X)=k^d$, porque $X$ es la unión de $k^d$ cubos de la malla y corta además a algunos cubos adyacentes en su frontera. Con más cuidado, $k^d\le N^{\rm box}_{1/k}(X)\le(k+2)^d$. Por el lema [[##lem-sucesion]] con $\varepsilon_k=1/k$ (que cumple $\varepsilon_{k+1}\ge\frac12\varepsilon_k$), $\dim_B[0,1]^d=d$.
+
+!!!ejemplo:#ej-cantorcajas El conjunto de Cantor
+    Sea $C$ el conjunto de Cantor ternario, $C=\bigcap_nC_n$, donde $C_n$ es la unión de $2^n$ intervalos cerrados de longitud $3^{-n}$ (los intervalos de nivel $n$). Dos intervalos distintos de nivel $n$ están separados por una distancia al menos $3^{-n}$. Usamos $N^{\rm diam}$ y la sucesión $\varepsilon_n=3^{-n}$.
+
+    - Los $2^n$ intervalos de nivel $n$ recubren $C$ y tienen diámetro $3^{-n}$, luego $N^{\rm diam}_{3^{-n}}(C)\leq2^n$.
+    - Un conjunto de diámetro menor que $3^{-n}$ corta a lo sumo a uno de los intervalos de nivel $n$, y cada uno de ellos contiene puntos de $C$ (sus extremos), luego $N^{\rm diam}_{3^{-n-1}}(C)\geq2^n$.
+
+    Así $\frac{n\log2}{(n+1)\log3}\leq\frac{\log N^{\rm diam}_{3^{-n-1}}(C)}{\log3^{n+1}}$ y $\frac{\log N^{\rm diam}_{3^{-n}}(C)}{\log3^n}\leq\frac{\log2}{\log3}$, y por el lema [[##lem-sucesion]] y el corolario [[##cor-equivalentes]],
+
+    $$ \dim_B C=\frac{\log2}{\log3}. $$
+
+    Del mismo modo, el conjunto de Cantor $C_\lambda$ que se obtiene quitando en cada paso la proporción central $\lambda\in(0,1)$ de cada intervalo tiene $\dim_B C_\lambda=\frac{\log2}{\log\frac2{1-\lambda}}$ (ejercicio).
+
+!!!ejemplo:#ej-unosobren Un conjunto numerable con dimensión positiva
+    Sea $X=\{1/k:k\in\mathbb N\}$. La distancia entre $\frac1k$ y $\frac1{k+1}$ es $\frac1{k(k+1)}$. Dado $\varepsilon\in(0,\frac14)$, sea $n$ el mayor entero con $\frac1{n(n+1)}\ge2\varepsilon$, de modo que $n\simeq(2\varepsilon)^{-1/2}$. Los puntos $1,\frac12,\dots,\frac1n$ están $2\varepsilon$-separados, y cada bola de radio $\varepsilon$ contiene a lo sumo uno de ellos, luego $N_\varepsilon(X)\geq n$. Por otro lado, por la maximalidad de $n$ es $\frac1{(n+1)(n+2)} < 2\varepsilon$, es decir, $\frac1{n+1} < 2\varepsilon(n+2)$, de modo que los puntos restantes, que están en $[0,\frac1{n+1}]$, se recubren con a lo sumo $n+3$ intervalos de longitud $2\varepsilon$. Así $n\leq N^{\rm ext}_\varepsilon(X)\leq2n+3$. Como $\frac1{(n+1)(n+2)} < 2\varepsilon\le\frac1{n(n+1)}$, se tiene $n\simeq(2\varepsilon)^{-1/2}$, y
+
+    $$ \dim_B X=\frac12. $$
+
+    Es una propiedad poco deseable: $X$ es numerable, unión de puntos de dimensión $0$, y sin embargo tiene dimensión por cajas positiva.
+
+!!!ejemplo:#
+    Sea $X=\mathbb Q\cap[0,1]$. Como $\overline X=[0,1]$, la proposición [[##prop-propiedadescajas]](4) (más abajo) da $\dim_B X=1$, a pesar de que $X$ es numerable. La dimensión por cajas no ve la diferencia entre un conjunto y su clausura.
+
+## Propiedades de la dimensión por cajas
+
+!!!proposicion:#prop-propiedadescajas
+    Sean $X,Y\subset\mathbb R^d$ acotados.
+
+    1. (Monotonía.) Si $X\subset Y$, entonces $\overline{\dim}_B X\le\overline{\dim}_B Y$ y $\underline{\dim}_B X\le\underline{\dim}_B Y$.
+    2. (Imágenes hölderianas.) Si $f\colon X\to\mathbb R^m$ cumple $|f(x)-f(y)|\leq c|x-y|^\alpha$ con $\alpha > 0$, entonces $\overline{\dim}_B f(X)\leq\frac1\alpha\overline{\dim}_B X$ y $\underline{\dim}_B f(X)\leq\frac1\alpha\underline{\dim}_B X$. En particular, si $f$ es lipschitziana, las dimensiones de $f(X)$ son menores o iguales que las de $X$, y si $f$ es bi-lipschitziana, son iguales.
+    3. (Estabilidad finita de la dimensión superior.) $\overline{\dim}_B(X\cup Y)=\max\{\overline{\dim}_B X,\overline{\dim}_B Y\}$.
+    4. (Clausura.) $\overline{\dim}_B\overline X=\overline{\dim}_B X$ y $\underline{\dim}_B\overline X=\underline{\dim}_B X$.
+    5. (Abiertos.) Si $X$ tiene interior no vacío, o más en general $\mathcal L^d(X) > 0$, entonces $\dim_B X=d$. Siempre $\overline{\dim}_B X\leq d$.
+    6. (Productos.) Si $X\subset\mathbb R^d$ e $Y\subset\mathbb R^m$ son acotados,
+
+       $$ \begin{aligned}\underline{\dim}_B X+\underline{\dim}_B Y&\leq\underline{\dim}_B(X\times Y)\leq\underline{\dim}_B X+\overline{\dim}_B Y\\&\leq\overline{\dim}_B(X\times Y)\leq\overline{\dim}_B X+\overline{\dim}_B Y.\end{aligned} $$
+
+       En particular, si existen $\dim_B X$ y $\dim_B Y$, entonces $\dim_B(X\times Y)=\dim_B X+\dim_B Y$.
+
+!!!demo
+    (1) Todo recubrimiento de $Y$ recubre $X$, luego $N^{\rm ext}_\varepsilon(X)\leq N^{\rm ext}_\varepsilon(Y)$.
+
+    (2) Si $X\subset\bigcup_{j=1}^nB(x_j,\varepsilon)$ con $x_j\in X$, entonces $f(X)\subset\bigcup_jB(f(x_j),c\varepsilon^\alpha)$, de modo que $N_{c\varepsilon^\alpha}(f(X))\leq N_\varepsilon(X)$. Escribiendo $\delta=c\varepsilon^\alpha$, es decir, $\varepsilon=(\delta/c)^{1/\alpha}$,
+
+    $$ \frac{\log N_\delta(f(X))}{\log(1/\delta)}\leq\frac{\log N_{(\delta/c)^{1/\alpha}}(X)}{\log(1/(\delta/c)^{1/\alpha})}\cdot\frac{\frac1\alpha\log(c/\delta)}{\log(1/\delta)}, $$
+
+    y el último factor tiende a $\frac1\alpha$. Tomando límites superiores e inferiores cuando $\delta\to0$ se obtiene el resultado. Si $f$ es bi-lipschitziana, se aplica lo anterior a $f$ y a $f^{-1}\colon f(X)\to X$.
+
+    (3) Por monotonía, $\overline{\dim}_B(X\cup Y)\geq\max\{\overline{\dim}_B X,\overline{\dim}_B Y\}$. Por otro lado, $N_\varepsilon(X\cup Y)\le N_\varepsilon(X)+N_\varepsilon(Y)\le2\max\{N_\varepsilon(X),N_\varepsilon(Y)\}$, de donde
+
+    $$ \frac{\log N_\varepsilon(X\cup Y)}{\log(1/\varepsilon)}\leq\frac{\log2}{\log(1/\varepsilon)}+\max\Big\{\frac{\log N_\varepsilon(X)}{\log(1/\varepsilon)},\frac{\log N_\varepsilon(Y)}{\log(1/\varepsilon)}\Big\}, $$
+
+    y $\limsup\max\{g,h\}=\max\{\limsup g,\limsup h\}$.
+
+    (4) Por monotonía, las dimensiones de $X$ son menores o iguales que las de $\overline X$. Si $X\subset\bigcup_{j=1}^nB(x_j,\varepsilon)$, entonces $\overline X\subset\bigcup_j\overline B(x_j,\varepsilon)\subset\bigcup_jB(x_j,2\varepsilon)$, luego $N^{\rm ext}_{2\varepsilon}(\overline X)\leq N^{\rm ext}_\varepsilon(X)$, y se aplica el lema [[##lem-escala]].
+
+    (5) Es el comentario tras el teorema [[##thm-minkowski]]. Que $\overline{\dim}_B X\leq d$ se sigue de la monotonía, pues $X$ está contenido en un cubo.
+
+    (6) La $\varepsilon$-malla de $\mathbb R^{d+m}$ es el producto de las $\varepsilon$-mallas de $\mathbb R^d$ y de $\mathbb R^m$, y un cubo producto $Q\times Q'$ corta a $X\times Y$ si y solo si $Q$ corta a $X$ y $Q'$ corta a $Y$. Por tanto $N^{\rm box}_\varepsilon(X\times Y)=N^{\rm box}_\varepsilon(X)\,N^{\rm box}_\varepsilon(Y)$, y
+
+    $$ \frac{\log N^{\rm box}_\varepsilon(X\times Y)}{\log(1/\varepsilon)}=\frac{\log N^{\rm box}_\varepsilon(X)}{\log(1/\varepsilon)}+\frac{\log N^{\rm box}_\varepsilon(Y)}{\log(1/\varepsilon)}. $$
+
+    Las desigualdades se siguen de las propiedades de los límites superiores e inferiores de una suma recordadas antes.
+
+!!!note: Comentario: Lo que la dimensión por cajas no cumple
+    \
+
+    - *No es numerablemente estable*: $\{1/k\}$ y $\mathbb Q\cap[0,1]$ son uniones numerables de puntos y tienen dimensión positiva.
+    - *La dimensión inferior no es finitamente estable*: existen $X,Y$ con $\underline{\dim}_B(X\cup Y) > \max\{\underline{\dim}_B X,\underline{\dim}_B Y\}$ (ejercicio [[##ej-inferiornoestable]]).
+    - No está definida para conjuntos no acotados (aunque esto se arregla fácilmente), y *no proviene de una medida*.
+
+    Estas limitaciones motivan la dimensión de Hausdorff. Aun así, la dimensión por cajas es la que se estima en la práctica, contando cajas en una imagen, y para muchos conjuntos “regulares” (por ejemplo, los autosemejantes con la condición del conjunto abierto) coincide con la de Hausdorff.
+
+!!!note: Comentario: Estimación numérica de la dimensión
+    El lema [[##lem-sucesion]] sugiere un método para estimar la dimensión de un conjunto del que tenemos una aproximación por ordenador: contar el número $N_k$ de cuadrados de la malla de lado $2^{-k}$ que contienen puntos del conjunto, representar $\log_2N_k$ frente a $k$ y estimar la pendiente. La figura [[##fig-loglog]] lo hace para la curva de Koch y el triángulo de Sierpinski. Las pendientes estimadas, $1{,}307$ y $1{,}579$, se parecen a los valores exactos $1{,}262$ y $1{,}585$, pero el método es sensible a la elección de las escalas: a escalas grandes no se ve aún el comportamiento asintótico, y a escalas pequeñas la aproximación del conjunto por un número finito de puntos deja de ser fiel. Este es el método que usó L. F. Richardson en los años cincuenta para las costas y fronteras, que inspiró a Mandelbrot su célebre artículo *How long is the coast of Britain?* [@mandelbrotcoast].
+
+![Figura [fig-loglog]: Estimación numérica de la dimensión por cajas: $\log_2N_k$, donde $N_k$ es el número de cuadrados de la malla de lado $2^{-k}$ que cortan al conjunto, frente a $k$. Las rectas son los ajustes por mínimos cuadrados para $4\leq k\leq9$. Los valores exactos son $\log3/\log2\approx1{,}585$ (triángulo de Sierpinski, en azul) y $\log4/\log3\approx1{,}262$ (curva de Koch, en rojo).](img/tikz-3.svg width=50%)
+
+!!!ejercicio:#ej-inferiornoestable
+    1. Demuestra que $\dim_B[0,1]^d=d$ usando bolas en lugar de cubos.
+    2. Calcula la dimensión por cajas del conjunto de Cantor $C_\lambda$ (se quita la proporción central $\lambda$) y de la “polvareda de Cantor” $C\times C\subset\mathbb R^2$.
+    3. Calcula $\dim_B\{k^{-p}:k\in\mathbb N\}$ para $p > 0$ (debe salir $\frac1{1+p}$) y $\dim_B\{2^{-k}:k\in\mathbb N\}$ (debe salir $0$).
+    4. (Imágenes hölderianas y conjuntos de Cantor.) Sea $\rho=\frac{1-\lambda}2$, de modo que $C_\lambda=\{\sum_{k\ge1}b_k(1-\rho)\rho^{k-1}:b_k\in\{0,1\}\}$. Prueba que la aplicación $\sum_ka_k3^{-k}\mapsto\sum_k\frac{a_k}2(1-\rho)\rho^{k-1}$ ($a_k\in\{0,2\}$) lleva el conjunto de Cantor ternario sobre $C_\lambda$ y es hölderiana de exponente $\frac{\log(1/\rho)}{\log3}$. Comprueba la desigualdad de la proposición [[##prop-propiedadescajas]](2) en este caso.
+    5. Usando la construcción del ejemplo [2](../P3Mas_Ejemplos_Conjuntos_Autoafines_Graficas_y_Conjuntos/index.html#mdp-ej-inferiorsuperior), construye dos compactos $X,Y\subset[0,1]$ con $\underline{\dim}_B X=\underline{\dim}_B Y=0$ y $\underline{\dim}_B(X\cup Y) > 0$.
+    6. Prueba que si $f\colon[0,1]\to\mathbb R$ tiene derivada continua, su gráfica tiene dimensión por cajas $1$. (Véase la sección [Dimensión de gráficas de funciones](../P3Mas_Ejemplos_Conjuntos_Autoafines_Graficas_y_Conjuntos/index.html#dimensi%C3%B3n_de_gr%C3%A1ficas_de_funciones) para gráficas más irregulares.)
+    7. Sea $X\subset\mathbb R^d$ acotado y $f\colon\mathbb R^d\to\mathbb R^d$ un difeomorfismo de clase $C^1$. Prueba que $f(X)$ y $X$ tienen las mismas dimensiones por cajas.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

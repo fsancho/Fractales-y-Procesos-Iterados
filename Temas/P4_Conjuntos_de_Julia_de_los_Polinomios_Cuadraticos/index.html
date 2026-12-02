@@ -1,0 +1,141 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Conjuntos de Julia de los polinomios cuadráticos
+
+En esta sección (la 14.3 de Falconer) vemos cómo cambia la forma de $\mathcal J(f_c)$ según la región de $\mathcal M$ en la que esté $c$. El papel principal lo tienen los ciclos atractores. Por el teorema [1](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-thm-criticos), $f_c$ tiene a lo sumo uno, y si existe atrae al punto crítico $0$. Si $c\notin\mathcal M$, no hay ninguno.
+
+## El caso $|c|$ grande: un IFS de contracciones euclídeas
+
+Si $c\notin\mathcal M$, el teorema [1](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html#mdp-thm-fundamental) dice que $\mathcal J(f_c)$ es el atractor de las dos ramas de $f_c^{-1}$, que son contracciones para una métrica hiperbólica. Si $|c|$ es grande, las ramas son contracciones *euclídeas* con constantes de Lipschitz explícitas. Así podemos estimar la dimensión de $\mathcal J(f_c)$ con los resultados del tema 3 sobre atractores de IFS no lineales, que recordamos en la forma en que aparecen en Falconer (proposiciones 9.6 y 9.7).
+
+!!!proposicion:#prop-dimIFS Dimensión de atractores de IFS no lineales
+    Sea $D\subset\mathbb R^n$ cerrado y sean $S_1,\dots,S_m\colon D\to D$ con atractor $F$.
+
+    1. Si $|S_i(x)-S_i(y)|\leq r_i|x-y|$ con $0 < r_i < 1$, entonces $\dim_HF\leq\overline{\dim}_BF\leq s$, donde $s$ es la solución de $\sum_ir_i^s=1$.
+    2. Si $|S_i(x)-S_i(y)|\geq b_i|x-y|$ con $0 < b_i < 1$ y los conjuntos $S_1(F),\dots,S_m(F)$ son disjuntos, entonces $\dim_HF\geq t$, donde $t$ es la solución de $\sum_ib_i^t=1$.
+
+!!!demo: Idea de la demostración
+    (1) Para cada $k$, $F=\bigcup_{|\omega|=k}S_\omega(F)$ y $\operatorname{diam} S_\omega(F)\le r_\omega\operatorname{diam} F$, con $r_\omega=r_{\omega_1}\cdots r_{\omega_k}$. Como $\sum_{|\omega|=k}r_\omega^s=\big(\sum_ir_i^s\big)^k=1$, se tiene $\mathcal H^s_\delta(F)\leq\sum_{|\omega|=k}(r_\omega\operatorname{diam} F)^s=(\operatorname{diam} F)^s$ si $\delta\geq(\max_ir_i)^k\operatorname{diam} F$. Haciendo $k\to\infty$, $\mathcal H^s(F)\leq(\operatorname{diam} F)^s < \infty$ y $\dim_HF\leq s$. Para la dimensión por cajas se recubre $F$ con los $S_\omega(F)$ cuyo diámetro es comparable a $\delta$. (2) Se reparte la masa con $\mu(S_\omega(F))=b_\omega^t$ y se aplica el principio de distribución de masa del tema 3. La disjunción de las piezas garantiza que un conjunto pequeño $U$ solo corta a un número acotado de piezas de tamaño comparable a $\operatorname{diam} U$. Véase Falconer [@falconerfg], proposiciones 9.6 y 9.7.
+
+!!!teorema:#thm-cgrande Falconer, teorema 14.15
+    Sea $|c| > \frac14(5+2\sqrt6)=2{,}475\ldots$, y sean $\rho=\sqrt{2|c|}$ y $D=\overline D(0,\rho)$. Entonces las dos ramas $S_1,S_2$ de $f_c^{-1}$ están definidas en $D$, $S_i(D)\subset D$, las imágenes $S_1(D)$ y $S_2(D)$ son disjuntas, y
+
+    $$ \frac{|z_1-z_2|}{2(|c|+\rho)^{1/2}}\leq|S_i(z_1)-S_i(z_2)|\leq\frac{|z_1-z_2|}{2(|c|-\rho)^{1/2}}\qquad(z_1,z_2\in D), $$
+
+    con la constante de la derecha menor que $1$. En consecuencia, $\mathcal J(f_c)$ es el atractor del IFS $\{S_1,S_2\}$ en $D$, es totalmente disconexo y
+
+    $$ \frac{2\log2}{\log\big(4(|c|+\sqrt{2|c|})\big)}\leq\dim_H\mathcal J(f_c)\leq\overline{\dim}_B\mathcal J(f_c)\leq\frac{2\log2}{\log\big(4(|c|-\sqrt{2|c|})\big)}. $$
+
+    En particular, $\dim_H\mathcal J(f_c)=\dim_B\mathcal J(f_c)\simeq\dfrac{2\log2}{\log4|c|}$ cuando $|c|\to\infty$.
+
+!!!demo
+    Escribimos $f=f_c$.
+
+    *$f^{-1}(D)\subset D$.* Si $|f(z)|\leq\rho$, entonces $|z|^2=|f(z)-c|\leq\rho+|c|\leq2|c|=\rho^2$, porque $\rho\leq|c|$ (equivale a $|c|\geq2$).
+
+    *Las ramas.* Para $z\in D$, $z-c$ está en el disco cerrado $D_0=\overline D(-c,\rho)$, que no contiene al origen porque $|c| > \rho$. Como $D_0$ es convexo y no contiene a $0$, hay una raíz cuadrada holomorfa $h$ en un entorno de $D_0$, y $D_1=h(D_0)$, $D_2=-h(D_0)$ son compactos disjuntos (como en el lema [1](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html#mdp-lem-dominios)). Ponemos $S_1(z)=h(z-c)$ y $S_2(z)=-h(z-c)$, de modo que $S_1(D)=D_1$ y $S_2(D)=D_2$ son disjuntos, y $S_1(D)\cup S_2(D)=f^{-1}(D)\subset D$ (figura [[##fig-cantor]]).
+
+    *Las constantes de Lipschitz.* Para $z\in D$ se tiene $|c|-\rho\leq|z-c|\leq|c|+\rho$. Pongamos $m=(|c|-\rho)^{1/2}$ y $M=(|c|+\rho)^{1/2}$. Como $|S_i'(z)|=\frac1{2|z-c|^{1/2}}\leq\frac1{2m}$ y $D$ es convexo, integrando $S_i'$ a lo largo del segmento $[z_1,z_2]$ se obtiene $|S_i(z_1)-S_i(z_2)|\leq\frac{|z_1-z_2|}{2m}$. Por otro lado,
+
+    $$ |z_1-z_2|=|S_i(z_1)^2-S_i(z_2)^2|=|S_i(z_1)-S_i(z_2)|\,|S_i(z_1)+S_i(z_2)|\leq2M\,|S_i(z_1)-S_i(z_2)|. $$
+
+    La constante $\frac1{2m}$ es menor que $1$ si y solo si $|c|-\sqrt{2|c|} > \frac14$. Escribiendo $t=\sqrt{|c|}$, esto es $t^2-\sqrt2\,t-\frac14 > 0$, es decir, $t > \frac{\sqrt2+\sqrt3}2$, o sea, $|c| > \frac{(\sqrt2+\sqrt3)^2}4=\frac{5+2\sqrt6}4$. (Falconer obtiene las mismas cotas acotando $|(z_1-c)^{1/2}+(z_2-c)^{1/2}|$ inferiormente por $2m$, lo que no es del todo inmediato porque las dos raíces no tienen el mismo argumento. El argumento con la derivada lo evita.)
+
+    *$\mathcal J(f)$ es el atractor.* Sea $F\subset D$ el atractor del IFS $\{S_1,S_2\}$. El punto fijo $x\in D$ de la contracción $S_1$ es un punto fijo de $f$ con $|f'(x)|=1/|S_1'(x)|\geq2m > 1$, luego es repulsor y está en $\mathcal J$ (teorema [2](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-thm-repulsores), paso 1). Como $f^{-1}(D)\subset D$, todas las preimágenes de $x$ están en $D$, y por el corolario [1](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-cor-preimagenes), $\mathcal J=\overline{\bigcup_kf^{-k}(x)}\subset D$. Entonces $\mathcal J=f^{-1}(\mathcal J)=S_1(\mathcal J)\cup S_2(\mathcal J)$, y por la unicidad del atractor $\mathcal J=F$. Las piezas $S_1(F)\subset D_1$ y $S_2(F)\subset D_2$ son disjuntas, de modo que $F$ es totalmente disconexo (tema 1).
+
+    *La dimensión.* Aplicamos la proposición [[##prop-dimIFS]] con $r_i=\frac1{2m}$ y $b_i=\frac1{2M}$. Las soluciones de $2(2m)^{-s}=1$ y $2(2M)^{-t}=1$ son $s=\frac{\log2}{\log2m}=\frac{2\log2}{\log4m^2}$ y $t=\frac{2\log2}{\log4M^2}$, que son las cotas del enunciado. Cuando $|c|\to\infty$, $\log4(|c|\pm\sqrt{2|c|})=\log4|c|+O(|c|^{-1/2})$, y las dos cotas son asintóticamente iguales a $\frac{2\log2}{\log4|c|}$.
+
+![Figura [fig-cantor]: El conjunto de Julia de $f_3(z)=z^2+3$, que es un conjunto de Cantor (en negro). El disco $D=\overline D(0,\sqrt6)$ contiene a las dos regiones $D_1=S_1(D)$ y $D_2=S_2(D)$ (en azul), y cada una de ellas contiene a su vez a dos regiones de $f_3^{-2}(D)$ (en rojo). Es la misma estructura que en la construcción del conjunto de Cantor ternario, pero con aplicaciones no lineales. (Compárese con la figura 14.4 de Falconer.)](img/tikz-4.svg width=35%)
+
+!!!note: Comentario
+    Las cotas del teorema son malas para $|c|$ moderado. Por ejemplo, para $c=3$ dan $0{,}45\leq\dim_H\mathcal J\leq1{,}75$. Mejoran deprisa al crecer $|c|$: para $c=10$ dan $0{,}34\le\dim_H\mathcal J\le0{,}45$, y $\frac{2\log2}{\log40}\approx0{,}376$. Para cualquier $c\notin\mathcal M$ se sabe que $\dim_H\mathcal J(f_c) < 2$, y que hay parámetros $c\notin\mathcal M$ con dimensión tan próxima a $2$ como se quiera (Shishikura [@shishikura98]).
+
+## El caso $|c|$ pequeño: una curva cerrada simple
+
+Si $c$ es pequeño, $f_c$ tiene un punto fijo atractor
+
+$$ w=\frac{1-\sqrt{1-4c}}2\approx c $$
+
+(rama principal de la raíz), y $\mathcal J(f_c)$ separa la cuenca $A(w)$ de la cuenca $A(\infty)$. Falconer prueba que es una curva de Jordan con un argumento de “trayectorias” que solo esboza. Aquí lo completamos.
+
+!!!teorema:#thm-curva Falconer, teorema 14.16
+    Si $|c| < \frac14$, entonces $\mathcal J(f_c)$ es una curva de Jordan. Más precisamente, existe un homeomorfismo $\psi$ de la circunferencia $\mathbb R/2\pi\mathbb Z$ sobre $\mathcal J(f_c)$ tal que
+
+    $$ f_c(\psi(\theta))=\psi(2\theta)\qquad\text{para todo }\theta, $$
+
+    es decir, $\psi$ conjuga la duplicación del ángulo con $f_c$ restringida a $\mathcal J$.
+
+Así, la dinámica de $f_c$ sobre $\mathcal J(f_c)$ es exactamente la de $z^2$ sobre la circunferencia unidad: lo que cambia al pasar de $c=0$ a $c\neq0$ es la geometría de la curva, no la dinámica.
+
+!!!demo
+    Escribimos $f=f_c$. Sean $D_0=D(0,\frac12)$ y $\gamma_0=\partial D_0$. Organizamos la demostración en pasos (véase la figura [[##fig-trayectorias]]).
+
+    *Paso 1: el punto fijo atractor.* Si $|z|\leq\frac12$, entonces $|f(z)|\leq\frac14+|c| < \frac12$, luego $f(\overline{D_0})\subset D_0$. El punto fijo $w$ cumple $|w|\leq\frac{1-\sqrt{1-4|c|}}2 < \frac12$ (compruébalo con el desarrollo $\frac{1-\sqrt{1-4c}}2=\sum_{n\ge0}C_nc^{n+1}$, cuyos coeficientes, los números de Catalan $C_n$, son positivos), y $|f'(w)|=2|w| < 1$, luego es atractor. Además $\overline{D_0}\subset A(w)$: por el lema [5](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html#mdp-lem-contraccion), $f$ es una contracción de $(D_0,\rho_{D_0})$, y $f^k\to w$ en $\overline{D_0}$.
+
+    *Paso 2: los lazos $\gamma_k$.* Como $c\in D_0$, el lema [2](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html#mdp-lem-curvas)(1) dice que $\gamma_1=f^{-1}(\gamma_0)$ es una curva de Jordan con $\operatorname{Int}\gamma_1=f^{-1}(D_0)\supset\overline{D_0}$. Como $c\in\operatorname{Int}\gamma_1$, podemos repetir. Por inducción, los conjuntos $\gamma_k=f^{-k}(\gamma_0)$ son curvas de Jordan con interiores $\Omega_k=\operatorname{Int}\gamma_k=f^{-k}(D_0)$, que cumplen $\overline{\Omega_k}\subset\Omega_{k+1}$ y $\Omega_k\subset A(w)$. Sea $A_k=\overline{\Omega_k}\setminus\Omega_{k-1}$, la región anular cerrada entre $\gamma_{k-1}$ y $\gamma_k$. Entonces $f(A_{k+1})=A_k$.
+
+    *Paso 3: $f$ expande fuera de $\Omega_1$.* Si $z\notin\Omega_1$, entonces $|f(z)|\geq\frac12$, luego $|z|^2\geq\frac12-|c|$, y
+
+    $$ |f'(z)|=2|z|\geq\mu:=2\sqrt{\tfrac12-|c|} > 1. $$
+
+    Por tanto, si $\tau$ es un camino $C^1$ a trozos contenido en $\mathbb C\setminus\Omega_1$, la longitud de $f\circ\tau$ es $\int|f'(\tau(t))||\tau'(t)|\,dt\geq\mu\cdot\operatorname{long}(\tau)$.
+
+    *Paso 4: las trayectorias iniciales.* Sea $\psi_0(\theta)=\frac12e^{i\theta}$. Por el lema [2](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html#mdp-lem-curvas), $f\colon\gamma_1\to\gamma_0$ es dos a uno, y levantando la curva $\theta\mapsto\psi_0(2\theta)$ obtenemos una parametrización continua y biyectiva $\psi_1\colon\mathbb R/2\pi\mathbb Z\to\gamma_1$ con $f(\psi_1(\theta))=\psi_0(2\theta)$ y $\psi_1(\theta+\pi)=-\psi_1(\theta)$. Elegimos una familia de arcos simples $\tau_0(\theta)$, $\theta\in\mathbb R/2\pi\mathbb Z$, contenidos en $A_1$, que unen $\psi_0(\theta)$ con $\psi_1(\theta)$, de clase $C^1$, disjuntos dos a dos, que solo tocan $\gamma_0$ y $\gamma_1$ en sus extremos, que dependen continuamente de $\theta$ y tienen longitud acotada por una constante $L$. Que existe tal familia es el ejercicio [[##ej-trayectorias]]: se usa que $\gamma_1$ corta a cada semirrecta que sale de $0$ en un solo punto.
+
+    *Paso 5: levantamiento de las trayectorias.* Definimos por inducción $\tau_k(\theta)$ como el levantamiento por $f$ del arco $\tau_{k-1}(2\theta)$ que empieza en $\psi_k(\theta)$, y llamamos $\psi_{k+1}(\theta)$ a su punto final. El levantamiento existe porque los arcos no pasan por $c$ (están fuera de $D_0$), y como antes se tiene $\tau_k(\theta+\pi)=-\tau_k(\theta)$. Por inducción se comprueba que:
+
+    - $\tau_k(\theta)\subset A_{k+1}$ es un arco simple que une $\psi_k(\theta)\in\gamma_k$ con $\psi_{k+1}(\theta)\in\gamma_{k+1}$, y $f(\psi_{k+1}(\theta))=\psi_k(2\theta)$;
+    - los arcos $\tau_k(\theta)$, $\theta\in\mathbb R/2\pi\mathbb Z$, son disjuntos dos a dos. Si $\tau_k(\theta)$ y $\tau_k(\theta')$ se cortan, aplicando $f$ se cortan $\tau_{k-1}(2\theta)$ y $\tau_{k-1}(2\theta')$, luego $\theta'=\theta+\pi$. Pero dos levantamientos $s$ y $-s$ de un mismo arco simple que no pasa por $c$ no se cortan, como en el lema [2](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html#mdp-lem-curvas);
+    - para $k\geq1$, $\tau_k(\theta)\subset A_{k+1}\subset\mathbb C\setminus\Omega_1$, y por el paso 3, $\operatorname{long}\tau_k(\theta)\le\mu^{-1}\operatorname{long}\tau_{k-1}(2\theta)\leq\mu^{-k}L$.
+
+    *Paso 6: convergencia.* Como $|\psi_{k+1}(\theta)-\psi_k(\theta)|\leq\operatorname{long}\tau_k(\theta)\leq L\mu^{-k}$, la sucesión de funciones continuas $\psi_k$ converge uniformemente a una función continua $\psi$, que cumple $f(\psi(\theta))=\psi(2\theta)$ y $\psi(\theta+\pi)=-\psi(\theta)$.
+
+    *Paso 7: $\psi(\theta)\in\mathcal J$.* Cada $\psi_k(\theta)\in\gamma_k$ está en $A(w)$, luego $\psi(\theta)\in\overline{A(w)}$. Por otra parte, $f^k(\psi(\theta))=\psi(2^k\theta)$ está en el cerrado $\mathbb C\setminus\Omega_1$ (límite de puntos $\psi_j(\cdot)$ con $j\ge1$), luego $|f^k(\psi(\theta))|\geq\sqrt{\frac12-|c|} > \frac12 > |w|$ para todo $k$, y la órbita no converge a $w$. Así $\psi(\theta)\in\overline{A(w)}\setminus A(w)=\partial A(w)=\mathcal J$ (lema [3](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-lem-frontera)).
+
+    *Paso 8: $\psi$ es sobreyectiva.* El compacto $\Gamma=\psi(\mathbb R)\subset\mathcal J$ cumple $f^{-1}(\Gamma)=\Gamma$: las dos preimágenes de $\psi(2\theta)$ son $\pm\psi(\theta)=\psi(\theta),\psi(\theta+\pi)$. Si $z_0\in\Gamma$, por el corolario [1](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-cor-preimagenes), $\mathcal J=\overline{\bigcup_kf^{-k}(z_0)}\subset\Gamma$.
+
+    *Paso 9: $\psi$ es inyectiva.* Para cada $\theta$, la *trayectoria completa* $T(\theta)=\bigcup_{k\geq0}\tau_k(\theta)\cup\{\psi(\theta)\}$ es un arco simple que une $\psi_0(\theta)\in\gamma_0$ con $\psi(\theta)\in\mathcal J$: los $\tau_k(\theta)$ están en regiones $A_{k+1}$ que solo se cortan en las curvas $\gamma_k$, y $\psi(\theta)$ no está en ningún $\tau_k$ (estos están en $A(w)$). Supongamos que $\psi(\theta_1)=\psi(\theta_2)$ con $\theta_1\neq\theta_2$. Entonces $T(\theta_1)\cup T(\theta_2)$ es un arco simple $\beta$ que une dos puntos de $\gamma_0$ y está fuera de $D_0$ salvo en sus extremos. Las curvas $\gamma_0$ y $\beta$ forman una “curva theta”: tres arcos $\alpha_1,\alpha_2$ (los dos arcos de $\gamma_0$) y $\beta$ con los mismos extremos. Por el teorema de la curva theta (consecuencia del de Jordan), $\mathbb C\setminus(\gamma_0\cup\beta)$ tiene tres componentes, cuyas fronteras son $\alpha_1\cup\alpha_2=\gamma_0$ (esa componente es $D_0$), $\alpha_1\cup\beta$ y $\alpha_2\cup\beta$. Una de las dos últimas es acotada. Llamémosla $G$ y supongamos que su frontera es $\alpha_1\cup\beta$.
+
+    La frontera de $G$ está contenida en $K(f)$ ($\gamma_0\subset A(w)\subset K$ y $\beta\subset A(w)\cup\mathcal J\subset K$). Por el principio del módulo máximo (comentario tras la proposición [1](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-prop-compacto)), $G\subset K$, y como $G$ es abierto, $G\subset\operatorname{int}K$ y $G\cap\mathcal J=\emptyset$. Sea ahora $\theta$ un ángulo con $\psi_0(\theta)$ en el interior del arco $\alpha_1$. Cerca de su punto inicial, la trayectoria $T(\theta)$ está en la componente adyacente a $\alpha_1$ distinta de $D_0$, que es $G$. Como $T(\theta)$ no corta a $\gamma_0$ (salvo en su origen) ni a $T(\theta_1)\cup T(\theta_2)$ (salvo quizá en su extremo final), el arco $T(\theta)$ sin su extremo final es un conexo contenido en $G$. Por tanto $\psi(\theta)\in\overline G$. Pero $\psi(\theta)\in\mathcal J$ y $\mathcal J\cap G=\emptyset$, luego $\psi(\theta)\in\partial G\cap\mathcal J=\{\psi(\theta_1)\}$. Así $\psi$ es constante en todo un arco $I$ de ángulos. Entonces $\psi(2^k\theta)=f^k(\psi(\theta))$ es constante en $2^kI$, que para $k$ grande es toda la circunferencia, y $\mathcal J$ sería un punto, lo que contradice la proposición [1](../P4_Propiedades_del_Conjunto_de_Julia/index.html#mdp-prop-perfecto).
+
+    Como $\psi$ es continua e inyectiva en el compacto $\mathbb R/2\pi\mathbb Z$, es un homeomorfismo sobre su imagen $\mathcal J$.
+
+![Figura [fig-trayectorias]: La demostración del teorema [[##thm-curva]] para $c=-0{,}15+0{,}12i$. En azul, la circunferencia $\gamma_0=\{|z|=\frac12\}$ y sus preimágenes $\gamma_1,\dots,\gamma_4$, curvas de Jordan encajadas que se acercan a $\mathcal J(f_c)$ (en negro). En rojo, $24$ trayectorias $\tau_0(\theta)$ entre $\gamma_0$ y $\gamma_1$, y sus levantamientos $\tau_k(\theta)$, que unen $\psi_k(\theta)\in\gamma_k$ con $\psi_{k+1}(\theta)$. Su longitud decrece geométricamente, y en el límite definen el punto $\psi(\theta)\in\mathcal J$. El punto $w$ es el punto fijo atractor. (Compárese con la figura 14.5 de Falconer.)](img/tikz-5.svg width=60%)
+
+!!!note:#rem-ruelle
+    - El mismo argumento funciona si $c$ está en el interior del cardioide principal de $\mathcal M$, es decir, siempre que $f_c$ tenga un punto fijo atractor: basta sustituir $D_0$ por un entorno adecuado del punto fijo cuya imagen por $f_c$ esté compactamente contenida en él. Así, *si $c$ está en el cardioide principal, $\mathcal J(f_c)$ es una curva de Jordan*. Estas curvas se llaman *cuasicírculos* (véase la sección [Caracterización de los cuasicírculos por la dimensión](../P4_Caracterizacion_de_los_Cuasicirculos_por_la_Dimension/index.html)).
+    - Para $c\neq0$, la curva $\mathcal J(f_c)$ es un fractal: no tiene tangente en ningún punto (ejercicio [[##ej-trayectorias]]), y D. Ruelle [@ruelle82] probó que, para $c$ pequeño,
+
+      $$ \dim_B\mathcal J(f_c)=\dim_H\mathcal J(f_c)=1+\frac{|c|^2}{4\log2}+\text{términos en }|c|^3\text{ y potencias superiores}. $$
+
+      Además $0 < \mathcal H^s(\mathcal J(f_c)) < \infty$ con $s=\dim_H\mathcal J(f_c)$, y $s$ es una función analítica real de $c$.
+
+## Ciclos atractores de periodo mayor y otros casos
+
+Supongamos ahora que $f_c$ tiene un ciclo atractor de periodo $2$, es decir, $|c+1| < \frac14$ (proposición [4](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html#mdp-prop-periodo2)). Sean $w_1,w_2$ los puntos del ciclo. Falconer describe así la estructura de $\mathcal J(f_c)$. Aplicando el argumento del teorema [[##thm-curva]] a $f_c^2$, cada $w_i$ está rodeado por una curva de Jordan $C_i\subset\mathcal J(f_c^2)=\mathcal J(f_c)$ que es la frontera de la componente de su cuenca que contiene a $w_i$. La aplicación $f_c^2$ lleva cada $C_i$ en sí misma dos a uno, y cada $C_i$ contiene un punto fijo de $f_c^2$. Como $f_c$ intercambia $C_1$ y $C_2$, las dos curvas se tocan en un punto fijo (repulsor) de $f_c$. Las preimágenes de $C_1$ y $C_2$ por los iterados de $f_c$ son infinitas curvas de Jordan que rodean a las preimágenes de $w_1$ y $w_2$ y se tocan dos a dos en “puntos de pellizco”. Es la *basílica* (figura [[##fig-galeria]](c)). Del mismo modo, si $f_c$ tiene un ciclo atractor de periodo $p$, en cada punto de pellizco se tocan $p$ regiones de la cuenca. Así se ve en el *conejo de Douady* (periodo $3$, figura [[##fig-galeria]](d)) y en los ejemplos de periodo $4$ y $5$ de la figura.
+
+Falconer comenta otros casos, más difíciles de analizar:
+
+- Si $c$ está en la frontera del cardioide o de un brote, $f_c$ tiene un punto periódico indiferente. En los puntos donde un brote toca a su “padre” el ciclo es parabólico, y el conjunto de Julia tiene “zarcillos” que llegan al punto periódico. En otros puntos de la frontera del cardioide aparecen *discos de Siegel*: componentes del conjunto de Fatou en las que $f_c$ es conjugada a una rotación irracional.
+- Si el punto crítico es preperiódico ($f_c^k(0)=f_c^{k+q}(0)$ para ciertos $k,q\geq1$), como para $c=i$, el conjunto de Julia lleno no tiene interior y $\mathcal J(f_c)=K(f_c)$ es una *dendrita*, un conjunto con forma de árbol (figura [[##fig-galeria]](h)).
+- Si $c$ está en una de las copias en miniatura de $\mathcal M$ situadas en los pelos de $\mathcal M$, $\mathcal J(f_c)$ tiene forma de dendrita, con pequeñas copias del conjunto de Julia del parámetro correspondiente de $\mathcal M$ en sus “vértices”.
+
+![](img/galeria-a.svg width=48%) ![](img/galeria-b.svg width=48%) ![](img/galeria-c.svg width=48%) ![](img/galeria-d.svg width=48%) ![](img/galeria-e.svg width=48%) ![](img/galeria-f.svg width=48%) ![](img/galeria-g.svg width=48%) ![Figura [fig-galeria]: Conjuntos de Julia de $f_c(z)=z^2+c$ (los mismos parámetros que en la figura 14.7 de Falconer, salvo (h), donde tomamos $c=i$ en lugar de $c=-i$). (a) y (b): $f_c$ tiene un punto fijo atractor y $\mathcal J$ es un cuasicírculo. (c): ciclo atractor de periodo $2$ (cerca de la basílica, $c=-1$). (d): periodo $3$ (cerca del conejo de Douady). (e): periodo $4$. (f): periodo $5$. (g): $c\notin\mathcal M$, no hay ciclos atractores y $\mathcal J$ es totalmente disconexo. (h): $f_c^2(0)=-1+i$ es periódico y $\mathcal J$ es una dendrita. Las ocho figuras marcan los puntos de una malla a menos de un píxel de $\mathcal J$, según la estimación de la distancia $|z_n|\log|z_n|/|z_n'|$, con $z_n=f_c^n(z)$ y $z_n'=(f_c^n)'(z)$, para las órbitas que escapan.](img/galeria-h.svg width=48%)
+
+!!!ejercicio:#ej-trayectorias
+    1. Sea $|c| < \frac14$ y sea $\gamma_1=f_c^{-1}(\gamma_0)$, con $\gamma_0=\{|z|=\frac12\}$.
+
+       1. Prueba que cada semirrecta $\{te^{i\varphi}:t > 0\}$ corta a $\gamma_1$ en un único punto $r_1(\varphi)e^{i\varphi}$, y que $r_1$ es de clase $C^1$ con $r_1 > \frac12$. (Indicación: con $u=e^{2i\varphi}$ y $s=t^2$, la función $s\mapsto|su+c|^2=s^2+2s\operatorname{Re}(u\bar c)+|c|^2$ es creciente para $s > |c|$, y para $s\leq|c|$ vale $|su+c| < \frac12$.)
+       2. Sea $\varphi_1$ un argumento continuo de $\psi_1$, que es una función creciente con $\varphi_1(\theta+2\pi)=\varphi_1(\theta)+2\pi$. Prueba que
+
+          $$ \tau_0(\theta)(t)=\Big(\frac{1-t}2+t\,r_1(\varphi_t)\Big)e^{i\varphi_t},\qquad\varphi_t=(1-t)\theta+t\varphi_1(\theta),\quad t\in[0,1], $$
+
+          define una familia de arcos con las propiedades del paso 4 de la demostración del teorema [[##thm-curva]]. (Así se han dibujado las trayectorias de la figura [[##fig-trayectorias]].)
+    2. (Falconer 14.8) Sea $c\neq0$ con $|c| < \frac14$ no real, y sea $v=\frac12(1+\sqrt{1-4c})$ el punto fijo repulsor de $f_c$. Prueba que $f_c'(v)$ no es real. Deduce que la curva $\mathcal J(f_c)$ no tiene tangente en $v$. (Indicación: cerca de $v$, $f_c$ es como la semejanza $z\mapsto v+f_c'(v)(z-v)$, que gira las rectas por $v$ un ángulo $\arg f_c'(v)\notin\pi\mathbb Z$, y $\mathcal J$ es invariante.) Usando que las preimágenes de $v$ son densas en $\mathcal J$ y que $f_c^k$ es conforme lejos de los puntos críticos, deduce que $\mathcal J(f_c)$ no contiene ningún arco diferenciable. ¿Qué ocurre si $c$ es real?
+    3. (Falconer 14.14) Obtén una estimación de la dimensión de Hausdorff del conjunto de Julia de $f(z)=z^3+c$ cuando $|c|$ es grande, adaptando el teorema [[##thm-cgrande]]. Calcula las cotas exactas y prueba que $\dim_H\mathcal J\simeq\dfrac{3\log3}{\log(27|c|^2)}$ cuando $|c|\to\infty$.
+    4. Calcula numéricamente las cotas del teorema [[##thm-cgrande]] para $c=3$, $c=10$ y $c=100$. Escribe un programa que estime la dimensión por cajas de $\mathcal J(f_c)$ (con puntos obtenidos por iteración inversa) y compara.
+    5. Sea $c$ en el interior del cardioide principal. Prueba que existe un abierto simplemente conexo $U\ni w$ con $f_c(\overline U)\subset U$. (Indicación: usa las coordenadas de Koenigs, o bien prueba que un disco pequeño centrado en $w$ sirve para $f_c^N$ con $N$ grande y toma la componente adecuada de $f_c^{-N}$.) Explica cómo adaptar la demostración del teorema [[##thm-curva]].
+    6. Prueba que si $c\in(-2,-\frac34)$, el ciclo de periodo $2$ y el punto fijo $\frac{1-\sqrt{1-4c}}{2}$ son reales, y estudia gráficamente (con diagramas de telaraña en $\mathbb R$) la dinámica de $f_c$ en el intervalo invariante $[-\beta,\beta]$ de la proposición [2](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html#mdp-prop-Mpropiedades). Relaciónalo con la cascada de duplicación de periodo de la aplicación logística (Falconer, sección 13.2): $f_c$ es conjugada a $x\mapsto\lambda x(1-x)$ para cierto $\lambda$.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

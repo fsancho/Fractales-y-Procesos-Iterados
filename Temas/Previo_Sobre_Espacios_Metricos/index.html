@@ -1,0 +1,361 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Previo sobre espacios métricos
+
+
+
+ Voy a comenzar por un rápido repaso sobre espacios métricos y topología. Todos estos contenidos se suponen que son conocidos por los alumnos del Grado en Matemáticas  y no se demostrarán en la clase. Los dejo aquí escritos por completitud de la asignatura.
+
+
+ Si $X$ es un conjunto arbitrario no vacío diremos que
+
+
+$$ d:X\times X \to [0,+\infty) $$
+
+ es una distancia en $X$ si verifica las siguientes propiedades:
+
+
+
+- $d(x,y)=0$ si y sólo si $x=y$.
+- $d(x,y)=d(y,x)$ (simetría).
+- $d(x,y)\le d(x,z)+d(z,y)$ (desigualdad triangular).
+
+Si $d$ es una distancia en $X$, diremos que el par $(X,d)$ es un espacio métrico o que $X$ es un espacio métrico dotado de la distancia $d$.
+
+!!!def:#
+    Dado un $x\in X$ y un radio $\varepsilon > 0$ se denota por $B(x,\varepsilon)$ la bola abierta de centro $x$ y radio $\varepsilon > 0$:
+
+    $$ B(x,\varepsilon)=\{y\in X: d(x,y) < \varepsilon\}. $$
+
+Siempre consideramos sobre $X$ la topología que tiene a las bolas abiertas como base de entornos. De este modo, un conjunto $G\subset X$ es un abierto si para cada punto $x_0\in G$ existe un radio $r > 0$ de tal modo que $B(x_0,r)\subset G$. Un conjunto $F\subset X$ es un cerrado si y solo si su complementario $X\setminus F$ es un abierto. Resulta que toda bola abierta es un conjunto abierto.
+
+!!!def:#
+    Un punto $x_0\in X$ es interior al conjunto $A$ si existe $B(x_0,r)\subset A$ con $r > 0$. El conjunto de los puntos interiores de $A$ se notará por $A^\circ$ o por $\text{int}(A)$.
+
+Observa que el conjunto $A$ es abierto si y solo si $A=A^\circ$.
+
+
+
+!!!def:#
+    Para $x\in X$ y $\varepsilon > 0$, la bola cerrada $\overline {B(x,\varepsilon)}$ es
+
+    $$ \overline{B(x,\varepsilon)}=\{y\in X: d(x,y)\leq \varepsilon\}. $$
+
+Resulta que toda bola cerrada es un cerrado de la topología de $(X,d)$.
+
+
+!!!def:#
+    Sea $A$ un subconjunto de un espacio métrico $(X,d)$. Diremos que $A$ es acotado si está contenido en una bola (abierta o cerrada, da igual).
+
+!!!def:#
+    Un punto $x_0\in   X$ es de acumulación del conjunto $A\subset X$ si todo entorno abierto de $x_0$ contiene al menos un punto $a\in A$ distinto del punto $x_0$ (todo entorno perforado de $x_0$ corta al conjunto $A$).
+
+!!!def:#
+    La clausura de $A\subset X$ es el conjunto formado por todos los puntos de $A$ unión con sus puntos de acumulación y se denota por $\overline A$.
+
+Resulta que el conjunto $\overline A$ es el menor cerrado que contiene al conjunto $A$ y además $A$ es cerrado si y solo si $A=\overline A$.
+
+!!!def:#
+    Un punto $x_0\in X$ es un punto frontera de $A\subset X$ si todo entorno abierto de $x_0$ corta a $A$ y a $X\setminus A$. El conjunto de todos los puntos frontera de $A$ se notará por $\partial A$.
+
+Se puede probar que $\partial A$ es un conjunto cerrado y  $\partial A =\overline{A}\setminus A^\circ$.
+
+
+!!!def:#
+    Sea $(x_n)$ una sucesión en el espacio métrico $(X,d)$. Diremos que la sucesión  es convergente al punto $x\in X$ si para todo $\varepsilon > 0$ existe $n_0\in\mathbb{N}$ tal que para todo $n\ge n_0$ se cumple $d(x_n,x)\le \varepsilon$. Escribiremos $x_n\to x$ o $\displaystyle \lim_{n\to+\infty} x_n=x.$
+
+!!!def:#
+    Sea $(x_n)$ una sucesión en el espacio métrico $(X,d)$. Diremos que la sucesión  es de Cauchy si para todo $\varepsilon > 0$ existe $n_0\in\mathbb{N}$ tal que para todo $m,n\ge n_0$ se cumple $d(x_n,x_m)\le \varepsilon$. Equivalentemente, $(x_n)$ es de Cauchy si
+
+    $$ \lim_{k\to+\infty} \sup_{m,n\ge k}d(x_m,x_n)=0. $$
+
+!!!def:#
+    Diremos que el espacio métrico $(X,d)$ es completo si toda sucesión de Cauchy en $X$ es convergente.
+
+
+
+
+!!!note: Comentario
+    Cerrado no implica completo en general, por ejemplo, el conjunto de los números racionales $\mathbb Q$ con la distancia euclídea es un espacio métrico cerrado que no es completo. Si $F\subset X$ es cerrado y $X$ es un espacio métrico completo, entonces $F$ es completo también.
+
+Las sucesiones permiten caracterizar los puntos de acumulación y los conjuntos cerrados:
+
+- Un punto $a\in X$ es de acumulación del conjunto $A$ si y solo si existe una sucesión $(x_n)\subset A$ de elementos distintos de $A$ que converge al punto $a$.
+- Un conjunto $F$ es cerrado si y solo si toda sucesión $(x_n)\subset F$ convergente, converge a un punto de $F$.
+
+
+
+
+## Conexión en espacios métricos
+
+!!!def:#
+    Un espacio métrico $(X,d)$ es conexo si los únicos subconjuntos de $X$ que son a la vez abiertos y cerrados son el total $X$ o el vacío $\emptyset$. Un espacio métrico que no es conexo se dice disconexo. Un subconjunto $S\subset X$ es conexo si el correspondiente espacio $(S,d)$ lo es.
+
+!!!def:#
+    Un conjunto $S\subset X$ es totalmente disconexo si los únicos subconjuntos no vacíos de $X$ que son conexos son los puntos.
+
+!!!def:#
+    Sea $S\subset X$ un subconjunto del espacio métrico $(X,d)$. Diremos que $S$ es conexo por caminos si para cualesquiera puntos $x,y\in S$ existe una curva continua $\varphi:[0,1]\to S$ de tal modo que $\varphi(0)=x$ y $\varphi(1)=y$.
+
+
+
+
+## Compacidad en espacios métricos
+
+!!!def:#
+    Sea $K$ un subconjunto de un espacio métrico $(X,d)$. Diremos que $K$ es compacto si de todo recubrimiento por abiertos de $K$ podemos extraer un subrecubrimiento finito.
+
+!!!proposicion:#
+    Todo compacto es acotado y cerrado.
+
+!!!demo:Demostración
+    Que es acotado es inmediato recubriendo por bolas $B(x,1)$ con $x\in K$. Para ver que es cerrado, vamos por reducción al absurdo. Si no es cerrado existe $a\in X$ punto de acumulación de $K$ que no está en $K$. Para cada $x\in K$ pongo $r_x=d(x,a)/2$. La familia de bolas $B(x,r_x)$ es un recubrimiento por abiertos de $K$ y como $K$ es compacto, existe un subrecubrimiento finito
+
+    $$ K\subset \bigcup_{j=1}^N B(x_j,r_{x_j}) $$
+
+    Sea ahora $r$ el mínimo de los $r_{x_j}$. Entonces $B(a,r)$ es disjunta con todas las bolas del recubrimiento y por ello $B(a,r)\cap K=\emptyset$ una contradicción con el hecho de que $a$ sea de acumulación de $K$.
+
+!!!note: Comentario
+    Si $K\subset X$ es compacto y $F\subset K$ es cerrado, entonces $F$ es compacto. En efecto, es sencillo ver que cualquier recubrimiento por abiertos de $F$ posee un subrecubrimiento finito  ($X\setminus F$ es un abierto.)
+
+!!!note: Comentario
+    No todo cerrado y acotado es compacto. En $\mathbb R^d$ con la topología euclídea, sí.
+
+El siguiente teorema es importante en esta asignatura.
+
+!!!teorema:#
+    Sea $(X,d)$ un espacio métrico. Sea $(K_n)$ una sucesión decreciente de conjuntos compactos no vacíos: $K_{n+1}\subset K_n$ para todo $n\in\mathbb N$ y $K_n\neq \emptyset$ para todo $n\in\mathbb N$. Entonces $\displaystyle \bigcap_{n=1}^\infty K_n\neq \emptyset$.
+
+!!!demo:Demostración
+    Si la intersección fuese el vacío entonces
+
+    $$ X=X\setminus \bigcap_{n=1}^\infty K_n=\bigcup_{n=0}^\infty (X\setminus K_n). $$
+
+    Entonces $\bigcup_{n=1}^\infty (X\setminus K_n)\supset K_1$. Como  $K_1$ es compacto y tengo un recubrimiento por abiertos de él, puedo extraer un subrecubrimiento finito. Pero como los elementos del recubrimiento son crecientes, resulta que existe $N\in\mathbb N$ de tal modo que $K_1 \subset X\setminus K_N$. Esto implica que $X\setminus K_N\supset K_1\supset K_N$ lo cual es una contradicción pues $K_N$ no es el vacío por hipótesis.
+
+!!!teorema:#
+    Sea $(X,d)$ un espacio métrico. Las siguientes condiciones son equivalentes:
+
+    1. $K\subset X$ es un compacto.
+    2. Toda sucesión $(x_n)$ contenida en $K$ contiene una subsucesión  $(x_{n_k})$ convergente a un punto de $K$ ($K$ es secuencialmente compacto).
+
+!!!demo:Demostración
+    Supongamos que $K$ es compacto y sea $(x_n)_{n \in \mathbb{N}} \subseteq K$. Razonamos por reducción al absurdo: si $(x_n)$ no posee subsucesiones convergentes en $K$, entonces ningún punto de $K$ es punto de acumulación del conjunto $\{x_n : n \in \mathbb{N}\}$.
+
+    Por tanto, para cada $x \in K$ existe $r_x > 0$ tal que la bola $B(x, r_x)$ contiene a $x_n$ para solo un número finito de índices $n$. La familia de bolas $\{B(x, r_x)\}_{x \in K}$ es un recubrimiento abierto de $K$. Por compacidad, existen $x_1, \dots, x_m \in K$ tales que:
+
+    $$ K \subseteq \bigcup_{i=1}^m B(x_i, r_{x_i}). $$
+
+    Dado que $(x_n) \subseteq K$, se sigue que:
+
+    $$ \mathbb{N} = \bigcup_{i=1}^m \{n \in \mathbb{N} : x_n \in B(x_i, r_{x_i})\}, $$
+
+    lo cual contradice que $\mathbb{N}$ es infinito al ser una unión finita de conjuntos finitos. Así, $(x_n)$ admite una subsucesión convergente en $K$.
+
+Veamos ahora el recíproco. Necesitamos dos resultados auxiliares que enunciamos como lema dentro de la misma demostración:
+
+!!!lema:# Número de Lebesgue del recubrimiento
+        Si $K$ es secuencialmente compacto y $\{U_i\}_{i \in I}$ es un recubrimiento abierto de $K$, existe $\delta > 0$ tal que para todo $x \in K$ existe $i \in I$ con $B(x, \delta) \subseteq U_i$.
+
+!!!demo:Demostración
+        Si no existiese tal $\delta$, para cada $n \in \mathbb{N}$ habría un $x_n \in K$ tal que $B(x_n, 1/n)$ no está contenida en ningún $U_i$. Por compacidad secuencial, existe una subsucesión $x_{n_k} \to x^* \in K$. Como $\{U_i\}_{i \in I}$ recubre $K$, existe $i_0 \in I$ y $r > 0$ con $B(x^*, r) \subseteq U_{i_0}$.
+
+        Para $k$ suficientemente grande, $d(x_{n_k}, x^*) < r/2$ y $1/n_k < r/2$. Por desigualdad triangular, $B(x_{n_k}, 1/n_k) \subseteq B(x^*, r) \subseteq U_{i_0}$, contradicción.
+
+!!!lema:#
+        Si $K$ es secuencialmente compacto entonces para todo $\varepsilon > 0$, $K$ se puede cubrir con un número finito de bolas de radio $\varepsilon$.
+
+!!!demo:Demostración
+        Si no se pudiera, fijado $\varepsilon > 0$, elegimos inductivamente $y_1 \in K$ y $y_{k+1} \in K \setminus \bigcup_{j=1}^k B(y_j, \varepsilon)$. La sucesión $(y_n)$ cumple $d(y_j, y_k) \geq \varepsilon$ para todo $j \neq k$, impidiendo extraer subsucesiones de Cauchy (y por tanto convergentes), contradiciendo la compacidad secuencial.
+
+    Sea ahora   $\{U_i\}_{i \in I}$ un recubrimiento abierto de $K$. Por el Lema 1, existe un número de Lebesgue $\delta > 0$ para el recubrimiento. Por el Lema 2, existen $z_1, \dots, z_p \in K$ tales que $K \subseteq \bigcup_{j=1}^p B(z_j, \delta)$. Por definición de $\delta$, para cada $j$ existe $i_j \in I$ tal que $B(z_j, \delta) \subseteq U_{i_j}$. Por tanto,
+
+    $$ K \subseteq \bigcup_{j=1}^p U_{i_j}, $$
+
+    lo que proporciona el subrecubrimiento finito buscado.
+
+
+
+
+
+
+!!!note: Comentario
+    Sea $d\in\mathbb N$. En $\mathbb R^d$ con la distancia euclídea, un conjunto $K\subset \mathbb R^d$ es compacto si y solo si es cerrado y acotado. En el espacio de Hilbert infinito dimensional $\ell_2(\mathbb R)$ de sucesiones de números reales de cuadrado sumable, la bola unidad es un cerrado y acotado, pero no es compacto.
+
+
+
+
+!!!def:#
+    Un subconjunto finito $\{x_1,\dots,x_n\}\subset X$ es una $\varepsilon$-red de $A\subset X$ si $\displaystyle A\subset \bigcup_{j=1}^n \overline{ B(x_j,\varepsilon)}$.
+
+
+
+
+
+!!!def:#
+    Sea $A\subset X$. Diremos que $A$ es totalmente acotado si para cada $\varepsilon > 0$ existe una $\varepsilon$-red de $A$.
+
+
+
+
+
+
+
+!!!note: Comentario
+    Totalmente acotado implica acotado, pero no al revés.  La bola unidad de $\ell_2(\mathbb R)$ es un ejemplo de acotado no totalmente acotado.
+
+
+
+
+
+!!!teorema:#
+    Sea $(X,d)$ un espacio métrico. La siguientes condiciones son equivalentes:
+
+    1. $K\subset X$ es compacto.
+    2. $K$ es completo y totalmente acotado.
+
+!!!demo
+    Recordemos que en espacios métricos la compacidad es equivalente a la compacidad secuencial.
+
+    Supongamos que $K$ es compacto.  Sea $(x_n)_{n \in \mathbb{N}} \subseteq K$ una sucesión de Cauchy en $K$. Por compacidad secuencial, existe una subsucesión $(x_{n_k})_{k \in \mathbb{N}}$ que converge a un punto $x^* \in K$.
+
+        Dado que toda sucesión de Cauchy que posee una subsucesión convergente converge al mismo límite, la sucesión completa cumple $x_n \to x^* \in K$. Por tanto, todo espacio métrico compacto es completo. Veamos ahora que $K$ es totalmente acotado. Dado cualquier $\varepsilon > 0$, la familia de bolas abiertas $\{B(x, \varepsilon)\}_{x \in K}$ es un recubrimiento abierto de $K$:
+
+    $$ K \subseteq \bigcup_{x \in K} B(x, \varepsilon). $$
+
+        Por compacidad, existe un conjunto finito $\{x_1, x_2, \dots, x_m\} \subseteq K$ tal que:
+
+    $$ K \subseteq \bigcup_{i=1}^m B(x_i, \varepsilon). $$
+
+        Esto prueba que $K$ admite una $\varepsilon$-red finita para todo $\varepsilon > 0$, es decir, es totalmente acotado.
+
+    Probemos el recíproco.  Supongamos que $(K, d)$ es completo y totalmente acotado.
+    Para probar que $K$ es compacto, demostraremos que es secuencialmente compacto. Sea $(x_n)_{n \in \mathbb{N}}$ una sucesión arbitraria en $K$.
+
+    Construiremos inductivamente una sucesión decreciente de conjuntos infinitos de índices:
+
+    $$ \mathbb{N} \supseteq I_1 \supseteq I_2 \supseteq I_3 \supseteq \cdots $$
+
+    y una sucesión de bolas $B(y_k, 1/k)$ con $y_k \in K$, de modo que para cada $k \ge 1$:
+
+    $$ \{x_n : n \in I_k\} \subseteq B(y_k, 1/k). $$
+
+       Como $K$ es totalmente acotado, puede recubrirse con un número finito de bolas de radio $1$:
+
+    $$ K \subseteq \bigcup_{j=1}^{m_1} B(y_{1, j}, 1). $$
+
+        Por el principio del palomar  al menos una de estas bolas debe contener infinitos términos de la sucesión $(x_n)_{n \in \mathbb{N}}$. Fijamos dicha bola $B(y_1, 1)$ y definimos el conjunto infinito de índices:
+
+    $$ I_1 = \{n \in \mathbb{N} : x_n \in B(y_1, 1)\}. $$
+
+      Supongamos construidos $I_1 \supseteq I_2 \supseteq \cdots \supseteq I_{k-1}$ todos infinitos. Puesto que $K$ es totalmente acotado, puede recubrirse con finitas bolas de radio $\frac{1}{k}$:
+
+    $$ K \subseteq \bigcup_{j=1}^{m_k} B(y_{k, j}, 1/k). $$
+
+        Dado que el conjunto $\{x_n : n \in I_{k-1}\}$ es infinito, al menos una de estas bolas, denotada $B(y_k, 1/k)$, contiene infinitos elementos de $\{x_n : n \in I_{k-1}\}$. Definimos entonces:
+
+    $$ I_k = \{n \in I_{k-1} : x_n \in B(y_k, 1/k)\}, $$
+
+        el cual es un subconjunto infinito de $I_{k-1}$.
+
+    Construimos ahora una subsucesión eligiendo índices $n_k \in I_k$ de forma estrictamente creciente. Tomamos $n_1 \in I_1$ y
+     para cada $k \ge 2$, como $I_k$ es infinito, elegimos $n_k \in I_k$ tal que $n_k > n_{k-1}$.
+
+    Afirmamos que la subsucesión $(x_{n_k})_{k \in \mathbb{N}}$ es de Cauchy:
+    Fijemos $\varepsilon > 0$ y elijamos $N \in \mathbb{N}$ tal que $\frac{2}{N} < \varepsilon$.  Para cualesquiera $p \ge q \ge N$, se tiene por construcción que $I_p \subseteq I_q \subseteq I_N$. Por lo tanto, tanto $x_{n_p}$ como $x_{n_q}$ pertenecen a $B(y_N, 1/N)$:
+
+    $$ d(x_{n_p}, x_{n_q}) \le d(x_{n_p}, y_N) + d(y_N, x_{n_q}) < \frac{1}{N} + \frac{1}{N} = \frac{2}{N} < \varepsilon. $$
+
+    Esto demuestra que $(x_{n_k})_{k \in \mathbb{N}}$ es una sucesión de Cauchy en $K$.
+
+    Como $(K, d)$ es completo por hipótesis, la sucesión $(x_{n_k})$ converge a un límite $x^* \in K$. En consecuencia, $K$ es secuencialmente compacto y, por ende, compacto.
+
+
+
+
+## El teorema de la contracción de Banach
+
+Supongamos que $(X,d)$ es un espacio métrico completo.
+
+!!!def:#
+    Diremos que $f:X\to X$ es contractiva si existe $0\leq c < 1$ de tal modo que
+
+    $$ d(f(x),f(y))\leq c\, d(x,y) $$
+
+    para todo par $x,y\in X$. Diremos que $f$ es $c$-contractiva y que $c$ es la constante de contractividad de $f$. También se dice Lipschitz de constante $c$.
+
+!!!def:#
+    Una contracción $f$ con constante $0\leq c < 1$  tal que
+
+    $$ d(f(x),f(y))=cd(x,y) $$
+
+     para todo par $x,y\in X$ se dice similitud.
+
+
+
+
+!!!def:#
+    Sea $f:X\to X$. Se define la iteración de $f$ de orden $n\in\mathbb Z$, $n\geq 0$  de manera inductiva mediante las fórmulas: $f^{(0)}=\text{id}_X$,
+    $f^{(1)}=f$ y $f^{(n+1)}=f\circ f^{(n)}$.
+
+!!!def:#
+    Dada $f:X\to X$ y $x_0\in X$, se define la órbita de $x_0$ por la acción de las iteradas de $f$ como la sucesión
+    $(f^{(n)}(x_0))_{n=0}^\infty$.
+
+!!!def:#
+    Diremos que $x_0\in X$ es un punto fijo de $f:X\to X$ si $f(x_0)=x_0$.
+
+!!!teorema:# Teorema de la Aplicación Contractiva de Banach (S. Banach 1922)
+    Sea $(X,d)$ un espacio métrico completo y $f:X\to X$ una aplicación contractiva, es decir,  existe $c\in (0,1)$ tal que
+
+    $$ d(f(x),f(y))\le c d(x,y)\qquad \forall x,y\in X. $$
+
+    Entonces:
+
+    1. Existe un único punto fijo $x_*\in X$ para $f$, esto es, existe un único $x_*$ tal que $f(x_*)=x_*$.
+    2. Para todo $x\in X$, la sucesión de iteradas $(f^{(n)}( x))$ converge al punto fijo $x_*$.
+    3. Se tiene que:
+
+       $$ d(f^{(m)}(x),x_*)\le {c^m\over 1-c} d(x,f(x)) \qquad \forall m=0,1,2,\dots $$
+
+       para todo $x\in X$.
+
+!!!demo
+    Sea $x\in X$ un punto arbitrario de $X$.  Sean $m < n$ dos números enteros no negativos cualesquiera. Tenemos
+
+    $$ \begin{aligned}
+d(f^{(m)}(x),f^{(n)}(x))&=d(f^{(m)}(x),f^{(m)}\circ f^{(n-m)}(x))\\
+&\leq c^m d(x, f^{(n-m)}(x)).
+\end{aligned} $$
+
+    Por otro lado, para todo $k\in\mathbb N$ y para todo $x\in X$ tenemos
+
+    $$ d(x,f^{(k)}(x))\leq \sum_{j=1}^k d(f^{(j-1)}(x), f^{(j)}(x))\leq \left(\sum_{j=1}^k c^{j-1} \right)d(x,f(x)). $$
+
+    Teniendo en cuenta que
+
+    $$ \sum_{j=1}^k c_j\leq \sum_{n=0}^\infty c^n=\frac{1}{1-c}, $$
+
+    podemos escribir que
+
+    $$ d(f^{(m)}(x),f^{(n)}(x))\leq c^md(x,f^{(n-m)}(x))\leq \frac{c^m}{1-c}d(x,f(x)). $$
+
+    Esto demuestra que $(f^{(n)}(x))$ es una sucesión de Cauchy y por ello tiene límite. Digamos que $\displaystyle x_*=\lim_{n\to+\infty} f^{(n)}(x)$. Este punto $x_*$ resulta ser un punto fijo para $f$. En efecto, por la continuidad de $f$, se tiene que
+
+    $$ f(x_*)=f(\lim_{n\to+\infty} f^{(n)}(x))=\lim_{n\to+\infty} f(f^{(n)}(x))=\lim_{n\to+\infty}f^{(n+1)}(x)=x_*. $$
+
+    Demostremos que $x_*$ no depende de $x$, solo de $f$. Para ello, me basta probar que $f$ solo puede tener un punto fijo. Supongamos que existe $y_*\neq x_*$ otro punto fijo de $f$, entonces:
+
+    $$ 0 < d(x_*,y_*)=d(f(x_*),f(y^*))\leq c d(x^*,y^*) $$
+
+    que es posible pues $0\leq c < 1$.
+
+    Nos queda la última desigualdad. En la desigualdad
+
+    $$ d(f^{(m)}(x),f^{(n)}(x))\leq c^md(x,f^{(n-m)}(x))\leq \frac{c^m}{1-c}d(x,f(x)). $$
+
+    que es válida para todos $0\leq m < n$ y para todo $x\in X$, tomo límite cuando $n\to+\infty$ y entonces tenemos que
+
+    $$ d(f^{(m)}(x),x^*)\leq \frac{c^m}{1-c}d(x,f(x)) $$
+
+    que es lo que queríamos probar.
+

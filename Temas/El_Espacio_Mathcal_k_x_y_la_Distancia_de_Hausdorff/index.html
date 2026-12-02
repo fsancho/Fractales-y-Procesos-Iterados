@@ -1,0 +1,397 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# El espacio $\mathcal K(X)$ y la distancia de Hausdorff
+
+Sea $(X,d)$ un espacio métrico. Introducimos el espacio de los conjuntos compactos no vacíos de $X$.
+
+!!!def:#
+    $\mathcal K(X)=\{B\subset X:  B \text{ compacto no vacío}\}.$
+
+Queremos definir una distancia en $\mathcal K(X)$ que lo dote de estructura de espacio métrico.
+
+!!!def:#
+    Dados $a\in X$ y $B\in \mathcal K(X)$ definimos la distancia de $a$ al compacto $B$ mediante la fórmula
+
+    $$ d(a,B)=\min\{d(a,b): b\in B\}. $$
+
+!!!note: Comentario
+    Fijado $a\in X$, la función $x\in X\to d(a,x)\in\mathbb R$ es una aplicación continua, luego alcanza el mínimo absoluto en el compacto $B$ (toda función continua alcanza el máximo y el mínimo absoluto sobre un compacto).
+
+!!!note: Comentario
+    La función $x\to d(x,B)$ es continua. De hecho es que es Lipschitz con constante $1$ puesto que
+
+    $$ |d(x,B)-d(y,B)|\leq d(x,y) $$
+
+    para todos $x,y\in X$. En efecto, observemos que para cualquier $c\in K$ tenemos que
+
+    $$ d(x,c)\leq d(y,c)+d(x,y) $$
+
+    por la desigualdad triangular. Ahora, tomo mínimo en $c\in K$ en la desigualdad y queda
+
+    $$ d(x,K) \leq d(x,y)+d(y,K), $$
+
+    de donde $d(x,K)-d(y,K)\leq d(x,y)$. Basta hacer un razonamiento simétrico cambiando el papel de $x$ e $y$ y ya se tiene el resultado.
+
+!!!def:#
+    Dados $A, B\in \mathcal K(X)$ definimos la distancia del compacto $A$ al compacto $B$ mediante la fórmula
+
+    $$ d(A,B)=\max\{d(a,B): a\in A\}. $$
+
+
+
+
+!!!note: Comentario
+    En general no es cierto que $d(A,B)= d(B,A)$. Por ejemplo, si $A\subsetneq B$ entonces $d(A,B)=0$ aunque $d(B,A) > 0$. Por ello esa distancia no es realmente una distancia, en el sentido de que no cumple los tres puntos necesarios que le requerimos a una función sobre el producto $X\times X$ para que sea una distancia (ver la sección 1.3.).
+
+
+
+
+!!!note: Comentario
+    Sean $A,B\in \mathcal K(X)$.
+    	Observemos que $d(A,B)=0$ si y solo si  $A\subset B$.
+
+!!!ejemplo:#
+    En $\mathbb R$ con la distancia euclídea, la distancia del intervalo $[0,2]$ al intervalo $[0,5]$ es  $0$ y la distancia del intervalo $[0,5]$ al intervalo $[0,2]$ es $3$.
+
+
+
+
+!!!def:#
+    Sean $A,B\in\mathcal K(X)$. La **distancia de Hausdorff** entre $A$ y $B$ se define por la fórmula
+
+    $$ h(A,B)=\max\{d(A,B),d(B,A)\}. $$
+
+La figura [[##fig-hausdorff]] ilustra la definición con dos compactos del plano.
+
+![](img/tikz-4.svg width=40%) ![Figura [fig-hausdorff]: La distancia de Hausdorff entre el compacto $A$ (una elipse rellena) y el compacto $B$ (una curva). En (a), $a^*\in A$ es el punto más alejado de $B$ y $b^*\in B$ el más alejado de $A$. Los segmentos marcan $d(A,B)\approx1.44$ (discontinuo) y $d(B,A)\approx1.32$ (punteado). No son iguales, y $h(A,B)=\max\{d(A,B),d(B,A)\}\approx1.44$. En (b) se ven los conjuntos aumentados $A(\varepsilon)$ y $B(\varepsilon)$ con $\varepsilon=h(A,B)$: es el menor $\varepsilon$ para el que cada conjunto está contenido en el aumentado del otro (véase la proposición 3.1.  sobre conjuntos aumentados más adelante).](img/tikz-5.svg  width=40%)
+
+!!!note: Comentario
+    Siempre $0\leq h(A,B) < +\infty$ sea cuales sean $A,B\in\mathcal K(X)$ pues $d(A,B)$ y $d(B,A)$ son números reales  mayores o iguales que $0$. Tenemos pues que
+
+    $$ h:\mathcal K(X)\times \mathcal K(X)\to [0,+\infty). $$
+
+
+
+
+!!!ejemplo:#
+    En $\mathbb R$ con la distancia euclídea, $h([0,2],[1,4])=2.$
+
+
+
+En el siguiente teorema demostramos que $h$ es realmente una distancia en $\mathcal K(X)$.
+
+
+!!!teorema:# Propiedades de  $h$
+    Para cualesquiera $A,B,C\in \mathcal K(X)$ se tiene que:
+
+    1. $h(A,A)=0$ y $A\neq B$ si y solo si $h(A,B) > 0$.
+    2. $h(A,B)=h(B,A)$.
+    3. $h(A,C)\leq h(A,B)+h(B,C)$.
+
+!!!demo
+    Claramente  $h(A,B)=0$ es equivalente a que  $A\subset B$ y $B\subset A$ y la simetría $h(A,B)=h(B,A)$ es obvia en la definición de $h$.
+
+    	Para demostrar (3), lo que haré es demostrar que
+
+    $$ d(A,C)\leq d(A,B)+d(B,C)\leq h(A,B)+h(B,C). $$
+
+    	Entonces, cambiando los papeles de $A$ y $C$ tenemos también que
+
+    $$ d(C,A)\leq d(C,B)+d(B,A)\leq h(A,B)+h(B,C) $$
+
+    	y con las dos desigualdades    tenemos demostrada la desigualdad triangular para $h$.
+
+    	Sean $A,B,C\in\mathcal K(X)$.  Sea $a\in A$ un elemento cualquiera y sea $b\in B$ de tal modo que $d(a,b)=d(a,B)$. Tenemos:
+
+    $$ \begin{aligned}
+		d(a,C)&=\min\{d(a,c): c\in C\}\\
+		&\leq \min\{d(a,b)+d(b,c): c\in C\}\\
+		&\leq d(a,b)+\min\{d(b,c): c\in C\}\\
+		&= d(a,B)+d(b,C)\\
+		&\leq d(a,B)+d(B,C)\\
+		&\leq d(A,B)+d(B,C)
+	\end{aligned} $$
+
+    	Tomando máximo en $a\in A$ tenemos que
+
+    $$ d(A,C)\leq d(A,B)+d(B,C). $$
+
+     Con esto terminamos la demostración del último punto y con ello del teorema.
+
+
+
+!!!note: Comentario
+    Tenemos demostrado que si $(X,d)$ es un espacio métrico entonces  $(\mathcal K(X),h)$ es un espacio métrico. La distancia $h$ fue introducida por Felix Hausdorff en 1914 [@hausdorff1914].
+
+!!!def:#
+    Diremos que $h$ es la distancia de Hausdorff sobre $\mathcal K(X)$.
+
+Veamos otra forma equivalente de definir la distancia de Hausdorff a partir del conjunto aumentado de un conjunto dado.
+
+
+
+!!!def:#
+    Sea $(X,d)$ un espacio métrico completo.  Dado un subconjunto $A\subset X$  y $\epsilon\geq 0$ se define el conjunto aumentado $A(\varepsilon)$ por la fórmula:
+
+    $$ \begin{aligned}
+A(\epsilon)&:=\{x\in X, \exists a\in A: d(a,x)\leq \epsilon\}\\
+&=\bigcup_{a\in A} \overline B(a,\varepsilon).
+\end{aligned} $$
+
+!!!ejemplo:#
+    Si $A=B(0,1)$ en $\mathbb R^2$ con la distancia euclídea, entoces $A(\varepsilon)$ es $B(0,1+\varepsilon)$.
+
+!!!lema:#
+    Si $A$ es compacto entonces
+     $A(\varepsilon)$ es un conjunto cerrado para todo $\varepsilon > 0$.
+
+!!!demo
+    Sea $\varepsilon > 0$. Sea $(x_n)$ una sucesión de puntos en $A(\varepsilon)$ convergente a cierto punto $x^*\in X$. Tenemos que demostrar que $x^*\in A(\varepsilon)$.  Para cada $x_n$ existe $y_n\in A$ de tal modo que $d(x_n,y_n)\leq \varepsilon$. Como $A$ es compacto, existe $(y_{n_k})$ subsucesión convergente a un punto $y^*\in A$. Por la desigualdad triangular
+
+    $$ d(x^*,y^*)\leq d(x^*,x_{n_k})+d(x_{n_k},y_{n_k})+d(y_{n_k},y^*). $$
+
+    Tomando límites cuando $\displaystyle k\to+\infty$, tenemos que
+    $d(x^*,y^*)\leq \varepsilon$. Por lo tanto,
+     $d(x^*, y^*)\leq \varepsilon$ y $x^*\in A(\varepsilon)$.
+
+!!!note: Comentario
+    El aumentado de un compacto no es necesariamente compacto en un espacio métrico. Por ejemplo, $\{0\}$ es un compacto en $\ell_2$, pero su $\varepsilon$-aumentado ya es una bola de radio positivo y no es un compacto.
+
+Dados dos conjuntos $A\subset X$ y $B\subset X$ no vacíos y acotados (contenidos en una bola cerrada) de un espacio métrico $(X,d)$, siempre existe $\epsilon > 0$ tal que
+
+
+$$ B\subset A(\varepsilon) \text{ y } A\subset B(\varepsilon). $$
+
+En efecto, basta considerar $a\in A$ y $\epsilon=2\sup \{d(a,b): b\in B\}$ para comprobar que existe algún $\varepsilon > 0$ de modo que $B\subset A(\varepsilon)$ y del mismo modo se prueba que existe $\varepsilon' > 0$ de modo que $A\subset B(\varepsilon')$. Evidentemente cualquier $\varepsilon''\geq \max\{\varepsilon,\varepsilon'\}$ nos sirve para conseguir lo anterior.
+
+Por lo tanto, dados $A,B\in\mathcal K(X)$, podemos considerar el ínfimo de los $\epsilon$ con tal propiedad:
+
+$$ \inf\{\varepsilon > 0: B\subset A(\varepsilon) \text{ y } B\subset A(\varepsilon)\}. $$
+
+Veremos a continuación que ese ínfimo es justo la distancia de Hausdorff entre los conjuntos.
+
+!!!lema:#
+    Dados $A,B\in\mathcal K(X)$ tenemos que $h(A,B)\leq \varepsilon$ si y solo si $A\subset B(\varepsilon)$ y $B\subset A(\varepsilon)$.
+
+!!!demo
+    Sabemos que $h(A,B)\leq \varepsilon$ si y solo si $d(A,B)\leq \varepsilon$ y $d(B,A)\leq \varepsilon$.  Ahora bien, es muy sencillo comprobar que $d(A,B)\leq \varepsilon$ si y solo si $A\subset B(\varepsilon)$ y del mismo modo  $d(B,A)\leq \varepsilon$ si y solo si $B\subset A(\varepsilon)$.
+
+!!!proposicion:#
+    $h(A,B)=\inf\{\varepsilon > 0: A\subset  B(\varepsilon) \text{ y }  B\subset  A(\varepsilon)\}$.
+
+!!!demo
+    Llamemos $\alpha=\inf\{\varepsilon > 0: A\subset B(\varepsilon) \text{ y } B\subset A(\varepsilon)\}.$ Veamos que $\alpha\leq h(A,B)$. Esto esta claro pues si tomo $\varepsilon=h(A,B)$, es claro por el lema anterior que $A\subset B(h(A,B))$ y que $B\subset A(h(A,B))$, luego $\alpha\leq h(A,B)$. Ahora bien, el lema también me dice que $h(A,B)$ es una cota inferior para el conjunto $\{\varepsilon > 0: A\subset B(\varepsilon) \text{ y } B\subset A(\varepsilon)\}$ y por lo tanto $h(a,b)\leq \alpha$.
+
+!!!note: Comentario
+    La distancia de Hausdorff encierra de algún modo la noción intuitiva de que dos conjuntos compactos se parezcan, pero desde luego no compara para nada las propiedades topológicas de los conjuntos en cuestión.
+
+!!!ejemplo:#
+    Sea $A=[0,1]$ y $B_n=\{0,1/n,\dots,(n-1)/n,1\}$. Observa que $h(A,B_n)=1/(2n)$ con lo que  $B_n\to A$ en la métrica de Hausdorff a pesar de que $A$ es conexo y los $B_n$ no lo son.
+
+El siguiente resultado será de utilidad en la próxima sección.
+
+
+!!!proposicion:#
+    Sea $(A_n)\subset \mathcal K(X)$ sucesión decreciente de compactos
+
+    $$ A_1\supset A_2\supset A_3\supset \cdots. $$
+
+     Sea $\displaystyle A=\bigcap_{n=1}^\infty A_n\in\mathcal K(X)$. Entonces $A_n\to A$ en la distancia de Hausdorff.
+
+!!!demo
+    Sea $\varepsilon > 0$. Voy a probar que existe $n_0\in \mathbb N$ de modo que para todo $n\geq n_0$ se tiene que $h(A,A_n)\leq \varepsilon$. Como $A\subset A_n$ para todo $n\in\mathbb N$, es claro que $A\subset A_n(\varepsilon)$. Ahora, en la otra dirección, veamos que existe $n_0$ natural de modo que $A(n)\subset A(\varepsilon)$ para todo $n\geq n_0$. Considero $A(\varepsilon)^\circ$ el interior topológico que es un abierto que contiene a $A$  ^[Demuestra que $A\subset A(\varepsilon)^\circ$.]. La unión de los abiertos
+    	$A(\varepsilon)^\circ$ y $A_1\setminus A_n$ para todo $n\in\mathbb N$, recubren el conjunto $A_1$. En efecto, si $x\in A_1$ y no pertenece a alguno de los $A_n$, digamos $A_{n_0}$, entonces $x\in A_1\setminus A_{n_0}$ y listo. Si $x\in A_1$ y  pertenece a todos los $A_n$, entonces está en la intersección de todos, esto es, está en $\displaystyle A=\bigcap_{n=1}^\infty A_n\subset A(\varepsilon)^\circ$.
+    	Por la compacidad de $A_1$ existe un subrecubrimiento finito de $A_1$. Eso significa que existe un número natural $n_0$ tal que
+
+    $$ A_1\subset A(\varepsilon)^\circ\cup (A_1\setminus A_n) $$
+
+    	para todo $n\geq n_0$.
+    	De aquí se deduce que $A_n\subset A(\varepsilon)^o\subset A(\varepsilon)$ para todo $n\geq n_0$. Esto prueba que $h(A,A_n)\leq \varepsilon$. Como esto es cierto para todo $\varepsilon > 0$, hemos demostrado que $A_n\to A$ en la métrica de Hausdorff.
+
+
+
+
+!!!proposicion:#
+    Sea $(K_n)$ una sucesión creciente de compactos contenidos en $(X,d)$ tales que $K=\overline{\bigcup_{n=1}^\infty K_n}$ es un compacto. Demuestra que $K_n\to K$ en la distancia de Hausdorff.
+
+!!!demo
+    Recordemos que la distancia de Hausdorff entre dos compactos no vacíos $A, B \subseteq X$ viene dada por
+
+    $$ h(A, B) = \max \left\{ \sup_{a \in A} d(a, B), \, \sup_{b \in B} d(b, A) \right\}. $$
+
+    Puesto que $K_n \subseteq K$, se cumple que $d(x, K) = 0$ para todo $x \in K_n$, de modo que
+
+    $$ h(K_n, K) = d(K,K_n)=\sup_{y \in K} d(y, K_n). $$
+
+    Fijemos $\varepsilon > 0$ arbitrario. Para cada $n \in \mathbb{N}$, consideremos el $\varepsilon$-entorno abierto de $K_n$:
+
+    $$ U_n = \bigcup_{x \in K_n} B(x, \varepsilon) = \{y \in X : d(y, K_n) < \varepsilon\}. $$
+
+    Cada $U_n$ es un conjunto abierto por ser unión de bolas abiertas. Como $K_n \subseteq K_{n+1}$, la familia $\{U_n\}_{n \in \mathbb{N}}$ es monótona creciente:
+
+    $$ U_1 \subseteq U_2 \subseteq U_3 \subseteq \cdots $$
+
+    Además, dado que $K_n \subseteq U_n$ para todo $n \in \mathbb{N}$, tenemos:
+
+    $$ K = \overline{\bigcup_{n=1}^\infty K_n} \subseteq \bigcup_{n=1}^\infty U_n, $$
+
+    pues todo punto de la clausura dista menos de $\varepsilon$ de algún punto de algún $K_n$.
+    Por tanto, $\{U_n\}_{n \in \mathbb{N}}$ es un recubrimiento abierto del compacto $K$.
+
+    Por compacidad de $K$, existe un subrecubrimiento finito:
+
+    $$ K \subseteq U_{n_1} \cup U_{n_2} \cup \cdots \cup U_{n_m}. $$
+
+    Definiendo $N = \max\{n_1, \dots, n_m\}$, la monotonía de los conjuntos $U_n$ asegura que
+
+    $$ K \subseteq U_N. $$
+
+    En consecuencia, para todo $n \ge N$:
+
+    $$ K \subseteq U_N \subseteq U_n = \{y \in X : d(y, K_n) < \varepsilon\}, $$
+
+    lo cual implica directamente que
+
+    $$ h(K_n, K) = \sup_{y \in K} d(y, K_n) \le \varepsilon. $$
+
+    Al ser $\varepsilon > 0$ arbitrario, concluimos que $\displaystyle \lim_{n \to \infty} h(K_n, K) = 0$.
+
+
+
+
+Demostremos a continuación que $(\mathcal K(X),h)$ es un espacio métrico completo si $X$ lo es.   Recordemos que $A\subset X$ es totalmente acotado si para todo $\varepsilon > 0$ existe un conjunto $E\subset X$ finito de tal modo que $A\subset E(\varepsilon)$ y  que $A\subset X$ es compacto si y solo si  $A$ es completo y  totalmente acotado.
+
+El siguiente teorema viene demostrado en el libro de J. Kigami [@kigami] (Proposición 1.1.5) y usa la definición de $h$ usando el aumentado de un conjunto.
+
+!!!teorema:#
+    $(\mathcal K(X),h)$ es un espacio métrico completo si $(X,d)$ lo es.
+
+
+
+
+!!!demo
+    Sea $(A_n)$ una sucesión de Cauchy en $(\mathcal K(X),h)$. Recordemos que, por el lema anterior, $h(A,B)\leq\varepsilon$ equivale a $A\subset B(\varepsilon)$ y $B\subset A(\varepsilon)$. Así, la condición de Cauchy se puede escribir así: para todo $\varepsilon > 0$ existe $m$ tal que
+
+    $$ A_k\subset A_n(\varepsilon)\qquad\text{para todos } k,n\geq m. \tag{$*$} $$
+
+    	Definimos
+
+    $$ B_n=\overline{\bigcup_{k\geq n} A_k}, $$
+
+    	que es una sucesión decreciente de cerrados no vacíos: $B_1\supset B_2\supset\cdots$. El candidato a límite es $A=\bigcap_{n\geq1}B_n$. La demostración tiene tres pasos.
+
+    Probemos que  cada $B_n$ es compacto. Como $B_n$ es un cerrado contenido en $B_1$, basta probar que $B_1$ es compacto. $B_1$ es completo por ser un cerrado de un espacio métrico completo, así que basta ver que es totalmente acotado. Sea $\varepsilon > 0$ y sea $m$ como en $(*)$ para $\varepsilon/2$. En particular, $A_k\subset A_m(\varepsilon/2)$ para todo $k\geq m$. Como $A_m$ es compacto, existe un conjunto finito $P\subset A_m$ con $A_m\subset\bigcup_{x\in P}\overline B(x,\varepsilon/2)$. Por la desigualdad triangular,
+
+    $$ \bigcup_{k\geq m}A_k\subset A_m(\varepsilon/2)\subset\bigcup_{x\in P} \overline B(x,\varepsilon). $$
+
+    	El último conjunto es cerrado (unión finita de bolas cerradas), luego también contiene a la clausura: $B_m\subset\bigcup_{x\in P}\overline B(x,\varepsilon)$. Además, cada uno de los compactos $A_1,\dots,A_{m-1}$ está contenido en una unión finita de bolas cerradas de radio $\varepsilon$, con centros en conjuntos finitos $P_1,\dots,P_{m-1}$. Como $B_1=A_1\cup\dots\cup A_{m-1}\cup B_m$, el conjunto finito $P\cup P_1\cup\dots\cup P_{m-1}$ es una $\varepsilon$-red de $B_1$. Como $\varepsilon$ es arbitrario, $B_1$ es totalmente acotado y por tanto compacto.
+
+    Demostremos ahora que  $A$ es un compacto no vacío y $B_n\to A$. En efecto,  $(B_n)$ es una sucesión decreciente de compactos no vacíos. Por el teorema de los compactos encajados, $A=\bigcap_nB_n$ es un compacto no vacío, es decir, $A\in\mathcal K(X)$. Además, por la proposición sobre sucesiones decrecientes de compactos, $B_n\to A$ en la distancia $h$.
+
+    Probemos finalmente que $A_n\to A$. Sea $\varepsilon > 0$. Veamos las dos inclusiones del lema anterior para $n$ grande.
+
+    - $A_n\subset A(\varepsilon)$. Por lo anterior, existe $m_1$ tal que $h(B_n,A)\leq\varepsilon$ para $n\geq m_1$, y en particular $B_n\subset A(\varepsilon)$. Como $A_n\subset B_n$, se tiene $A_n\subset A(\varepsilon)$ para $n\geq m_1$.
+    - $A\subset A_n(\varepsilon)$. Sea $m_2$ como en $(*)$ para $\varepsilon$, y sea $n\geq m_2$. Entonces $A_k\subset A_n(\varepsilon)$ para todo $k\geq n$, luego $\bigcup_{k\geq n}A_k\subset A_n(\varepsilon)$. Como $A_n(\varepsilon)$ es cerrado (lema sobre el aumentado de un compacto), también $B_n\subset A_n(\varepsilon)$. Así $A\subset B_n\subset A_n(\varepsilon)$ para $n\geq m_2$.
+
+    	Por tanto $h(A_n,A)\leq\varepsilon$ para todo $n\geq\max\{m_1,m_2\}$. Esto demuestra que $A_n\to A$ en la métrica de Hausdorff, y que $(\mathcal K(X),h)$ es completo.
+
+!!!note: Comentario
+    El primer paso de la prueba es el único en el que se usa que $X$ es completo: sin esa hipótesis, $B_1$ podría no ser compacto. Por ejemplo, en $X=\mathbb Q$ los compactos $A_n=\{q_1,\dots,q_n\}$, formados por los $n$ primeros términos de una sucesión de racionales $q_k\to\sqrt2$, forman una sucesión de Cauchy en $\mathcal K(\mathbb Q)$ que no converge.
+
+El límite $A=\bigcap_n\overline{\bigcup_{k\geq n}A_k}$ es el conjunto de los límites de sucesiones $x_{n_j}\in A_{n_j}$, con $n_1 < n_2 < \cdots$. Gracias al lema de extensión que sigue, coincide con el conjunto $A$ de la versión de Barnsley del teorema que acabamos de ver.
+
+La demostración del lema se puede encontrar en el clásico Fractals Everywhere de M. Barnsley [@barnsleyfe], Lema 7.2 (lema de extensión) en la pág. 34.
+
+
+!!!lema:#
+    Sea $(A_n)$ una sucesión de Cauchy en $(\mathcal K(X),h)$. Sea $(x_{n_j})$, donde los subíndices forman una sucesión creciente $n_1 < n_2 < \dots$, una sucesión de Cauchy en $(X,d)$ de tal modo que $x_{n_j}\in A_{n_j}$. Entonces existe una sucesión de Cauchy $(\tilde x_n)$ verificando que
+
+    1. $\tilde x_n\in A_n$ para todo $n\in\mathbb N$.
+    2. $\tilde x_{n_j}=x_{n_j}$ para todo $j\in\mathbb N$.
+
+!!!demo
+    Ponemos $\tilde x_{n_j}=x_{n_j}$ para todo $j\in\mathbb N$ y construimos el resto de la sucesión. Pongamos $n_0=0$. Dado $j\geq1$, para cada $n$ con $n_{j-1} < n < n_j$ elegimos $\tilde x_n\in A_n$ tal que
+
+    $$ d(x_{n_j}, \tilde x_n)=d(x_{n_j},A_n), $$
+
+    es decir, un punto de $A_n$ lo más cercano posible a $x_{n_j}$. Existe porque $A_n$ es compacto y la función $y\mapsto d(x_{n_j},y)$ es continua. Como los $n_j$ son estrictamente crecientes, todo $n\in\mathbb N$ cumple $n_{j-1} < n\leq n_j$ para un único $j$, así que $\tilde x_n$ queda definido para todo $n$. Además, para todo $n$ se tiene
+
+    $$ d(\tilde x_n,x_{n_j})=d(x_{n_j},A_n)\qquad\text{si } n_{j-1} < n\leq n_j, \tag{1} $$
+
+    también cuando $n=n_j$, pues entonces ambos miembros valen $0$. Vamos a probar que la sucesión $(\tilde x_n)$ así construida es de Cauchy en $(X,d)$.
+
+    Sea $\varepsilon > 0$. Por ser $(x_{n_j})$ una sucesión de Cauchy, existe $N_1\in\mathbb N$ tal que
+
+    $$ d(x_{n_k},x_{n_j}) < \varepsilon/3\qquad\text{si } n_j,n_k\geq N_1. $$
+
+    Por ser $(A_n)$ una sucesión de Cauchy en $(\mathcal K(X),h)$, existe $N_2\in\mathbb N$ tal que
+
+    $$ h(A_n,A_m) < \varepsilon/3\qquad\text{si } n,m\geq N_2. $$
+
+    Tomamos $N=\max\{N_1,N_2\}$ y sean $m,n\geq N$. Sean $j,k$ los índices con $n_{j-1} < m\leq n_j$ y $n_{k-1} < n\leq n_k$. Entonces
+
+    $$ d(\tilde x_m,\tilde x_n)\leq d(\tilde x_m,x_{n_j})+d(x_{n_j},x_{n_k})+d(x_{n_k},\tilde x_n). $$
+
+    El término central es menor que $\varepsilon/3$, pues $n_j\geq m\geq N_1$ y $n_k\geq n\geq N_1$. Para el primero usamos (1), que $x_{n_j}\in A_{n_j}$ y que $n_j,m\geq N_2$:
+
+    $$ d(\tilde x_m,x_{n_j})=d(x_{n_j},A_m)\leq d(A_{n_j},A_m)\leq h(A_{n_j},A_m) < \varepsilon/3. $$
+
+    Del mismo modo, $d(x_{n_k},\tilde x_n) < \varepsilon/3$. Por lo tanto, $d(\tilde x_m,\tilde x_n) < \varepsilon$ para todo par $m,n\geq N$, y $(\tilde x_n)$ es una sucesión de Cauchy.
+
+ El siguiente teorema que podemos encontrar en Fractals Everywhere de M. Barnsley [@barnsleyfe], Teorema 7.1 (completitud del espacio de fractales)., pág. 35, es otra versión de nuestro teorema  3.2.
+
+!!!teorema:#
+    Sea $(X,d)$ un espacio métrico completo. Sea $(A_n)$ una sucesión de Cauchy en $(\mathcal K(X),h)$. Sea
+
+    $$ A=\{x\in X: \exists (x_n) \text{ con } x_n\in A_n\text{ y } x=\lim_{n\to+\infty} x_n\}. $$
+
+    Entonces $A\in \mathcal K(X)$ y $\displaystyle A=\lim_{n\to+\infty} A_n$ en la distancia $h$. Consecuentemente, $(\mathcal K(X),h)$ es un espacio métrico completo.
+
+!!!ejercicio:#
+    Prepara la demostración del teorema 3.3 siguiendo la prueba dada por M. Barnsley.
+
+ Terminamos la sección con el siguiente teorema atribuido a Blaschke [@blaschke], que lo probó en 1916 para cuerpos convexos.
+
+
+
+!!!teorema:#
+    Si $X$ es un espacio métrico compacto, entonces $(\mathcal K(X),h)$ es un espacio métrico compacto.
+
+!!!demo
+    Si $(X,d)$ es compacto, es completo, luego $(K(X),h)$ es completo.  Basta ver que $\mathcal K(X)$  es totalmente acotado.
+     Debemos demostrar para ello que para cualquier $\epsilon > 0$, existe una $\varepsilon$-red finita en $\mathcal K(X)$. Sea $\varepsilon > 0$. Dado que $X$ es compacto, es totalmente acotado. Por tanto, para tal $\epsilon > 0$ dado, existe una $\varepsilon$-red finita para $X$. Es decir, existe un conjunto de puntos $\{x_1, x_2, \dots, x_n\} \subseteq X$ tales que:
+
+    $$ X = \bigcup_{i=1}^n B(x_i, \varepsilon) $$
+
+        Sea $\mathcal{S}$ la colección de todos los subconjuntos no vacíos del conjunto $\{x_1, \dots, x_n\}$. La familia $\mathcal{S}$ es un subconjunto de $K(X)$ (ya que cada elemento de $\mathcal{S}$ es un conjunto finito y, por ende, compacto).
+        Notemos que $\mathcal{S}$ es un conjunto finito, pues su cardinalidad es $2^n - 1$.
+
+    Sea ahora $A \in \mathcal K(X)$ un compacto arbitrario. Mi objetivo es buscar alguien en $\mathcal S$ que esté cerca de $A$ en la distancia de Hausdorff $h$. Para ello,  definimos el siguiente elemento $S_A \in \mathcal{S}$:
+
+    $$ S_A = \{ x_i \in \{x_1, \dots, x_n\} : B(x_i, \epsilon) \cap A \neq \emptyset \} $$
+
+        Comprobamos que $h(A, S_A) < \epsilon$ evaluando las dos distancias dirigidas:
+
+    - Sea $a \in A$. Como $\{x_1, \dots, x_n\}$ es una $\varepsilon$-red de $X$, existe algún $x_j$ tal que $d(a, x_j) < \epsilon$. Por definición, este $x_j$ pertenece a $S_A$. Así, $d(a, S_A) < \epsilon$ para todo $a \in A$, lo que implica que $d(A,S_A)=\max\{ d(a, S_A): a \in A\}\leq \epsilon$.
+    - Sea $x_i \in S_A$. Por la definición de $S_A$, existe al menos un punto $a \in A$ tal que $d(x_i, a) < \epsilon$. Por lo tanto, $d(x_i, A) < \epsilon$ para todo $x_i \in S_A$, lo que implica $d(S_A,A)=\max\{d(x_i, A): x_i \in S_A\}  \leq \epsilon$.
+
+        Por la definición de la métrica de Hausdorff:
+
+    $$ h(A, S_A) = \max \{  d(A, S_A),  d(S_A, A) \} \leq \varepsilon. $$
+
+    Como para cada $A \in K(X)$ existe un elemento en el conjunto finito $\mathcal{S}$ a una distancia menor o igual a $\epsilon$, concluimos que $(K(X), h)$ es totalmente acotado. Esto termina de demostrar que $(\mathcal K(X),h)$ es compacto.
+
+
+
+
+
+
+!!!ejercicio:#
+    Sea $(X,d)$ un espacio métrico.
+
+    1. Prueba que los subconjuntos finitos no vacíos de $X$ son densos en $(\mathcal K(X),h)$. Deduce que si $X$ es separable, también lo es $\mathcal K(X)$.
+    2. Prueba que si $(X,d)=(\mathbb R^n,|\cdot |)$ entonces $(\mathcal K(\mathbb R^n),h)$ es conexo por caminos exhibiendo un camino explícito entre dos compactos cualesquiera $A$ y $B$ de $\mathbb R^n$. (Indicación: considera $\gamma(t)=(1-t)A+tB=\{(1-t)a+tb:a\in A,\ b\in B\}$.)
+    3. Prueba que el camino del apartado 2 une dos compactos convexos a través de compactos convexos. Deduce que el subespacio de los compactos convexos de $\mathbb R^n$ es conexo por caminos.
+    4. En el libro Fractals Everywhere, M. Barnsley [@barnsleyfe], pág. 40, afirma que si $(X,d)$ es un espacio métrico conexo, entonces $(\mathcal K(X),h)$ es conexo. Busca una demostración de este hecho. (Indicación: usa el apartado 1.)
+    5. Prueba el recíproco: si $(\mathcal K(X),h)$ es conexo, entonces $X$ es conexo. Así, $X$ es conexo si y solo si $\mathcal K(X)$ lo es.
+    6. Prueba que si $X$ es compacto y totalmente disconexo (por ejemplo, el conjunto de Cantor o el espacio de códigos $\Sigma$), entonces $\mathcal K(X)$ es totalmente disconexo. (Indicación: en un compacto métrico totalmente disconexo, todo punto tiene una base de entornos abiertos y cerrados.)
+

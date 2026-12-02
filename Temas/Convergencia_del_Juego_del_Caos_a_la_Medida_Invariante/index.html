@@ -1,0 +1,288 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Convergencia del juego del caos a la medida invariante
+
+En la sección 1 vimos que, con probabilidad $1$, el juego del caos dibuja el atractor $K$: el conjunto de puntos límite de la órbita $(x_n)$ es $K$. En la sección 3 hemos visto que la *ley* de cada $x_n$ converge a la medida invariante $\nu$ (observaciones [1](../Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html#mdp-rem-ley) y [2](../Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html#mdp-rem-letac)). Pero lo que hace un ordenador es otra cosa: genera *una* sucesión $x_1,x_2,\dots$ y cuenta cuántos puntos caen en cada región. Lo que se ve en la pantalla es la *medida empírica*
+
+$$ \mu_n=\mu_n^{\omega,x_0}=\frac{\delta_{x_1}+\dots+\delta_{x_n}}{n},\qquad \mu_n(B)=\frac{|\{k\in\{1,\dots,n\}:\ x_k\in B\}|}{n}, $$
+
+que es aleatoria (depende del código $\omega$ elegido) y es una media temporal a lo largo de una sola órbita. El resultado principal del tema dice que, con probabilidad $1$, estas medidas convergen a $\nu$, sea cual sea el punto inicial. Es un teorema de tipo ley de los grandes números, pero las variables $x_k$ no son independientes (cada una se obtiene de la anterior), y por eso hace falta algo de trabajo. Daremos dos demostraciones: una con una versión de la ley fuerte de los grandes números para variables $k$-independientes (subsección 4.1) y otra con el teorema ergódico de Birkhoff, que es la de Elton [@elton87] (subsección 4.2).
+
+En toda la sección $(X,d)$ es un espacio métrico compacto, $\{f_1,\dots,f_N;\,p_1,\dots,p_N\}$ es un IFS probabilístico con $c=\max_jc_j < 1$, $K$ es su atractor y $\nu$ su medida invariante. El espacio de probabilidad es $(\Sigma,\mathcal B(\Sigma),\mathbb P)$, con $\mathbb P$ la medida de Bernoulli de la sección 1, y para $\omega\in\Sigma$ y $x_0\in X$ la sucesión del juego del caos es
+
+$$ x_n=x_n^{\omega}=f_{\omega_n}(x_{n-1})=f_{\omega_n}\circ\cdots\circ f_{\omega_1}(x_0). $$
+
+Para abreviar escribiremos $f_{\omega_n,\dots,\omega_1}=f_{\omega_n}\circ\cdots\circ f_{\omega_1}$.
+
+!!!teorema:#thm-caos-medida
+    Sea $\nu$ la medida invariante  del IFS probabilístico $((f_j)_{j=1}^N,(p_j)_{j=1}^N)$.  Entonces se cumple:
+
+    1. El conjunto de las palabras infinitas  $\omega\in \Sigma$ para las que  se cumple que
+
+       $$ \int_X h\, d\nu=\lim_{n\to+\infty}  {h(x_1) +\cdots + h(x_n)\over n} $$
+
+       		para toda función continua $h\in C(X,\mathbb R)$ y
+       		para todos los puntos iniciales $x_0\in X$ tiene medida de probabilidad $1$. Es decir, con probabilidad $1$, $\mu_n^{\omega,x_0}\to\nu$ para todo $x_0\in X$.
+    2. El conjunto de las palabras $\omega\in \Sigma$ para las que
+
+       $$ \nu(B)=\lim_n{|\{k\in\{1,\dots,n\}: x_k\in B\}|\over n} $$
+
+       		para todo   $B$ conjunto de Borel en $X$ con $\nu(\partial B)=0$,  y
+       		para todo punto inicial $x_0\in X$, tiene medida de probabilidad $1$.
+
+El apartado 2 se sigue del 1 por el teorema [1](../El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre/index.html#mdp-thm-portmanteau) de la sección 2. Obsérvese que la condición $\nu(\partial B)=0$ no se puede quitar: por ejemplo, la órbita $(x_n)$ es numerable y, si las $f_j$ son inyectivas y $K$ no es un punto, $\nu$ no tiene átomos (sección 3), así que si $B=\{x_1,x_2,\dots\}$ las frecuencias valen $1$ y $\nu(B)=0$.
+
+## Una demostración con la ley fuerte de los grandes números
+
+Empezamos viendo que el punto inicial no importa: dos órbitas que usan el mismo código se acercan exponencialmente.
+
+!!!lema:#lem-x0
+    Sean $x_0,y_0\in X$, $\omega\in\Sigma$, y sean $x_n=f_{\omega_n,\dots,\omega_1}(x_0)$, $y_n=f_{\omega_n,\dots,\omega_1}(y_0)$, con medidas empíricas $\mu_n$ y $\eta_n$. Entonces
+
+    $$ d(x_n,y_n)\leq c^n\,d(x_0,y_0)\qquad\text{y}\qquad d_H(\mu_n,\eta_n)\leq\frac{d(x_0,y_0)}{n}\,\frac{c}{1-c}. $$
+
+    En particular, $\mu_n\to\nu$ si y solo si $\eta_n\to\nu$.
+
+!!!demo
+    La primera desigualdad es inmediata porque cada $f_j$ es $c$-lipschitziana. Sea $f:X\to \mathbb{R}$   tal que $|f(x)-f(y)|\le d(x,y)$ para todo $x,y\in X$. Entonces
+
+    $$ \begin{aligned}
+	\left|\int_X f\, d\mu_n-\int_X f \, d\eta_n\right|&= \displaystyle{\left|{f(x_1)+f(x_2)+\cdots +f(x_n)\over n}-{f(y_1)+f(y_2)+\cdots +f(y_n)\over n}\right|}\\
+	&  \le {1\over n}\sum_{j=1}^n |f(x_j)-f(y_j)|
+		\le {1\over n} \sum_{j=1}^n d(x_j,y_j)\\
+	& \le  \displaystyle {1\over n} \sum_{j=1}^{n} c^j d(x_0,y_0)\le {d(x_0,y_0)\over n} {c\over 1-c},
+\end{aligned} $$
+
+    que claramente tiende a cero cuando $n\to+\infty$. Tomando el supremo en $f$ se obtiene la segunda desigualdad. La última afirmación se sigue de la desigualdad triangular para $d_H$ y del teorema [4](../El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre/index.html#mdp-thm-dH-narrow).
+
+Por tanto, el comportamiento asintótico de las medidas empíricas no depende del punto inicial, y basta probar el teorema para *un* punto inicial: si para $\omega$ en un conjunto de probabilidad $1$ se tiene $\mu_n^{\omega,x_0}\to\nu$ para un $x_0$ fijo, entonces, para esos mismos $\omega$, $\mu_n^{\omega,y_0}\to\nu$ para todo $y_0\in X$. Supondremos a partir de ahora que $x_0\in K$; entonces toda la órbita $(x_n)$ está contenida en $K$, porque $f_j(K)\subset K$.
+
+La herramienta probabilística que vamos a usar es la siguiente variante de la ley fuerte de los grandes números (véase el libro de G. Edgar [@edgar98]).
+
+!!!def:#
+    Sea $(X_n)$ una sucesión de variables aleatorias y $k\in\mathbb N$. Diremos que son $k$-independientes si para cada $i\in\{1,\dots,k\}$,  la subsucesión $(X_{i+jk})_{j=0}^\infty$ es una sucesión de variables aleatorias independientes.
+
+Por ejemplo, si $(\omega_n)$ son independientes y $X_n=g(\omega_{n-k+1},\dots,\omega_n)$ depende de un bloque de $k$ símbolos consecutivos, las $X_n$ son $k$-independientes: $X_i,X_{i+k},X_{i+2k},\dots$ dependen de bloques disjuntos de símbolos. No son, en general, independientes: $X_n$ y $X_{n+1}$ comparten $k-1$ símbolos.
+
+!!!teorema:#thm-LGNk
+    Sean $(X_n)$ variables aleatorias idénticamente distribuidas, $k$-independientes y con $\mathbb E[|X_1|] < \infty$. Entonces, con probabilidad $1$ se tiene que $\displaystyle \frac{1}{n}\sum_{j=1}^n X_j$ converge a la constante $\mathbb E[X_1].$
+
+
+
+!!!demo
+    Ejercicio (véase el libro de G. Edgar [@edgar98]). Se reduce a la ley fuerte de los grandes números de Kolmogorov para variables independientes e idénticamente distribuidas (véase, por ejemplo, [@williams91, capítulo 12]).
+
+!!!demo: Demostración del teorema [[##thm-caos-medida]]
+    Por el lema [[##lem-x0]] podemos fijar $x_0\in K$. Consideremos la sucesión aleatoria $(x_n)$, que depende de un código $\omega=(\omega_n)\in \Sigma$, y
+
+    $$ \mu_n={\delta_{x_1}+\cdots +\delta_{x_n}\over n}. $$
+
+    Si $h\in C(X,\mathbb R)$   entonces
+
+    $$ \int h \, d\mu_n={h(x_1)+\cdots + h(x_n)\over n}. $$
+
+    *Paso 1: una función fija.* Sea  $h\in C(X,\mathbb R)$ fijada. Vamos a probar que, con probabilidad $1$,
+
+    $$ \lim_n {h(x_1)+\cdots + h(x_n)\over n}=\int h \, d\nu . $$
+
+    Sea $\varepsilon > 0$. Como $h$ es continua en $X$ y $X$ es compacto, por la continuidad uniforme de $h$ existe $\delta > 0$ tal que si $x,y\in X$ con $d(x,y) < \delta$ entonces $\displaystyle |h(x)-h(y)| < \frac{\varepsilon}{6}$.
+
+    Fijamos $k\in\mathbb{N}$ tal que $c^k {\rm diam}(K) < \delta$. La idea es que $x_n$ “recuerda” sólo los últimos $k$ símbolos, salvo un error menor que $\delta$: para todo   $n\ge k$, los puntos $x_n=f_{\omega_n,\dots,\omega_{n-k+1}}(x_{n-k})$ y $f_{\omega_n,\dots,\omega_{n-k+1}}(x_0)$ son imágenes por $f_{\omega_n,\dots,\omega_{n-k+1}}$ de dos puntos de $K$, luego están en un conjunto de diámetro menor o igual que $c^k\operatorname{diam}(K) < \delta$, y por tanto
+
+    $$ \left|  h(f_{\omega_n,\dots,\omega_1}(x_0)) -h(f_{\omega_n,\dots,\omega_{n-k+1}}(x_0))\right| < \frac{\varepsilon}{6}. \tag{5} $$
+
+    Del mismo modo, para cualquier  $\alpha=(\alpha_1,\dots,\alpha_k)\in W_k$ y para cualquier $y\in K$ se cumple
+
+    $$ | h(f_{\alpha}(y))-h(f_{\alpha}(x_0))| < \frac{\varepsilon}{6}. $$
+
+    Teniendo en cuenta que $\sum_{|\alpha|=k}p_\alpha =1$, deducimos que
+
+    $$ \left| \sum_{|\alpha|=k}p_\alpha\, h(f_\alpha(y))-\sum_{|\alpha|=k}p_\alpha\, h(f_\alpha(x_0))\right| < \frac{\varepsilon}{6}\qquad\text{para todo } y\in K. $$
+
+    Integramos  en $y\in K$ respecto de $\nu$ (recordemos que $\nu(K)=1$) y obtenemos que
+
+    $$ \left| \sum_{|\alpha|=k}p_\alpha\int_{K}  h \circ f_\alpha \, d\nu
+		-\sum_{|\alpha|=k}p_\alpha\, h(f_\alpha(x_0))\right| < \frac{\varepsilon}{6}. $$
+
+    Por ser $\nu$ la medida  invariante, el lema [2](../Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html#mdp-lem-Mn) nos dice que
+
+    $$ \int h \, d\nu=\sum_{|\alpha|=k}p_\alpha\int_{K}  h \circ f_\alpha \, d\nu. $$
+
+    Por lo tanto,
+
+    $$ \left|\int h\,d\nu-\sum_{|\alpha|=k}p_\alpha\,h(f_\alpha(x_0))\right| < \frac{\varepsilon}{6}. \tag{6} $$
+
+    Como $h$ es acotada en $X$ por ser continua en un compacto, sea $m_0$ lo suficientemente grande como para que
+
+    $$ \frac{k}{m_0}\|h\|_\infty < \frac{\varepsilon}{6}. $$
+
+    Usamos esta desigualdad para los $k-1$ primeros términos del sumatorio siguiente  y para el resto de los términos usamos (5); tenemos que para todo $m\geq m_0$:
+
+    $$ \left|\frac{1}{m} \sum_{n=1}^m h(f_{\omega_n,\dots,\omega_1}(x_0))-\frac{1}{m}\sum_{n=k}^m h(f_{\omega_n,\dots,\omega_{n-k+1}}(x_0))\right| < \frac{\varepsilon}{6}+\frac{\varepsilon}{6}=
+	\frac{\varepsilon}{3}. \tag{7} $$
+
+    Recordemos que nuestro espacio de probabilidad es el espacio de códigos $(\Sigma,\mathcal B(\Sigma),\mathbb P)$.
+    Para $n\ge k$ definimos la variable aleatoria $X_n: \Sigma\to \mathbb{R}$ dada por
+
+    $$ X_n(\omega)=h(f_{\omega_n,\dots,\omega_{n-k+1}}(x_0)). $$
+
+    Cada $X_n$ depende sólo del bloque $(\omega_{n-k+1},\dots,\omega_n)$. Por eso las variables $(X_n)_{n\geq k}$ son $k$-independientes: para todo $i\ge k$, la colección $\{X_i,X_{i+k}, X_{i+2k},\dots \}$ es una colección de variables aleatorias independientes pues dependen de bloques de coordenadas disjuntos (recordemos el ejemplo de la sección 1 sobre la independencia de los conjuntos elementales con soportes disjuntos). Además, son idénticamente distribuidas, porque el bloque $(\omega_n,\dots,\omega_{n-k+1})$ es igual a $\alpha=(\alpha_1,\dots,\alpha_k)$ con probabilidad $p_\alpha$ para todo $n$, y tienen esperanza
+
+    $$ \mathbb{E}[X_n]=\int_{\Sigma}X_n(\omega) \, d\mathbb P(\omega)=\sum_{|\alpha|=k} p_\alpha\, h(f_\alpha(x_0)). $$
+
+    Finalmente, están acotadas por $\|h\|_\infty$, luego son integrables. Aplicamos  la ley fuerte de los grandes números para una sucesión de variables aleatorias $k$-independientes e idénticamente distribuidas (teorema [[##thm-LGNk]]) a la sucesión $(X_n)_{n\geq k}$. Como $\frac{m-k+1}{m}\to1$, obtenemos que
+
+    $$ \mathbb P\left[ \omega\in \Sigma:\  \lim_{m\to+\infty} {1\over m}\sum_{n=k}^m X_n(\omega)= \mathbb{E}[X_k]  \right]=1, $$
+
+    esto es, que
+
+    $$ \lim_{m\to+\infty} \frac{1}{m} \sum_{n=k}^m h(f_{\omega_n,\dots,\omega_{n-k+1}}(x_0))=\sum_{|\alpha|=k}p_\alpha\,h(f_\alpha(x_0)) $$
+
+    con probabilidad $1$.
+
+    Por lo tanto, para $\omega$ en un conjunto $\Sigma_{h,\varepsilon}$ de probabilidad $1$, existe $m_1=m_1(\omega)\geq m_0$ de manera que para todo $m\geq m_1$ tenemos que
+
+    $$ \left|\frac{1}{m}\sum_{n=k}^m h(f_{\omega_n,\dots,\omega_{n-k+1}}(x_0))-\sum_{|\alpha|=k}p_\alpha\,h(f_\alpha(x_0))\right| < \frac{\varepsilon}{3}. \tag{8} $$
+
+    Teniendo en cuenta (6), (7) y (8), para todo $\omega\in\Sigma_{h,\varepsilon}$ y todo $m\geq m_1(\omega)$:
+
+    $$ \left|\frac{1}{m}\sum_{n=1}^m h(f_{\omega_n,\dots,\omega_1}(x_0))-\int h\,d\nu\right| < \frac{\varepsilon}{3}+\frac{\varepsilon}{3}+\frac{\varepsilon}{6} < \varepsilon. $$
+
+    Tomando $\varepsilon=1/j$, $j\in\mathbb N$, el conjunto $\Sigma_h=\bigcap_j\Sigma_{h,1/j}$ tiene probabilidad $1$ y en él $\int h\,d\mu_m\to\int h\,d\nu$.
+
+    *Paso 2: todas las funciones a la vez.* Como $C(X,\mathbb R)$ es separable (sección 2), existe una sucesión $(h_i)$ densa en $C(X,\mathbb R)$. Como la intersección numerable de conjuntos de probabilidad $1$ tiene probabilidad $1$, el conjunto $\Sigma^*=\bigcap_i\Sigma_{h_i}$ tiene probabilidad $1$. Sea $\omega\in\Sigma^*$, $h\in C(X,\mathbb R)$ y $\varepsilon > 0$; elegimos $h_i$ con $\|h-h_i\|_\infty < \varepsilon$. Como $|\int h\,d\rho-\int h_i\,d\rho| < \varepsilon$ para toda $\rho\in\mathcal M(X)$,
+
+    $$ \limsup_m\left|\int h\,d\mu_m-\int h\,d\nu\right|\leq 2\varepsilon+\lim_m\left|\int h_i\,d\mu_m-\int h_i\,d\nu\right|=2\varepsilon. $$
+
+    Por lo tanto, para todo $\omega\in\Sigma^*$, $\mu_n\to\nu$, es decir (teorema [4](../El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre/index.html#mdp-thm-dH-narrow)),
+
+    $$ \lim_{n\to+\infty} d_H(\mu_n,\nu)=0, $$
+
+    y por el lema [[##lem-x0]] lo mismo ocurre para todo punto inicial. Esto prueba el apartado 1.
+
+    *Paso 3: conjuntos de continuidad.* Para todo $\omega\in\Sigma^*$ y para todo conjunto $B$  de Borel de continuidad, $\nu(\partial B)=0$, el teorema [1](../El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre/index.html#mdp-thm-portmanteau) da
+
+    $$ \nu(B)=\lim_{n\to+\infty} \mu_n(B)=\lim_{n\to+\infty}\frac{|\{k\in\{1,\dots,n\}: x_k\in B\}|}{n}. $$
+
+!!!note: Comentario
+    La demostración usa de forma esencial que las $f_j$ son contracciones: gracias a ello $x_n$ sólo depende, salvo un error pequeño, de los últimos $k$ símbolos, y la sucesión $(h(x_n))$ es “casi” $k$-independiente. Otra forma de hacerlo, que evita la ley fuerte de Kolmogorov, es estimar directamente la varianza: si $h$ es lipschitziana, la covarianza entre $h(x_j)$ y $h(x_{j+m})$ es $O(c^m)$, de donde $\mathbb E\big[\big(\int h\,d\mu_n-\int h\,d\nu\big)^2\big]=O(1/n)$; por la desigualdad de Chebyshev y el lema de Borel–Cantelli se obtiene la convergencia casi segura a lo largo de la subsucesión $n^2$, y los huecos se rellenan con el ejercicio sobre $d_H(\mu_n,\mu_{n+1})$ de la sección 2.
+
+## Una demostración con teoría ergódica: el teorema de Elton
+
+Se puede demostrar el mismo resultado de convergencia usando el teorema ergódico de Birkhoff. Es la demostración de J. H. Elton [@elton87], que además funciona en situaciones mucho más generales (IFS contractivos en media y probabilidades que dependen del punto). Empezamos recordando las nociones básicas de teoría ergódica; véase, por ejemplo, el libro de P. Walters [@walters82].
+
+Sea $(Y,\Upsilon,\rho)$ un espacio de probabilidad y $T:Y\to Y$ una aplicación medible. Podemos considerar el sistema dinámico discreto generado por $T$. La medida $\rho$ es *$T$-invariante* (o $T$ *preserva* $\rho$) si $\rho=T_*\rho$, es decir, $\rho(T^{-1}(E))=\rho(E)$ para todo $E\in\Upsilon$. Un conjunto $E\in\Upsilon$ es *$T$-invariante* si $T^{-1}(E)=E$. Una medida $T$-invariante $\rho$ se dice *ergódica* para $T$ (o $T$-ergódica) si todo conjunto $T$-invariante tiene medida $0$ o $1$. Intuitivamente, el sistema no se puede descomponer en dos partes invariantes de medida positiva.
+
+!!!teorema:# Teorema ergódico de Birkhoff
+    Sea $T$ una aplicación medible que preserva la medida de probabilidad $\rho$ y es ergódica. Entonces, para toda $g\in L^1(\rho)$,
+
+    $$ \lim_{n\to+\infty} \frac{1}{n}\sum_{k=0}^{n-1} g(T^k(y))=\int_Y g\, d\rho\qquad\text{para $\rho$-casi todo } y\in Y. $$
+
+Es decir: para un sistema ergódico, las medias temporales a lo largo de una órbita coinciden con la media espacial. La ley fuerte de los grandes números es el caso particular de los sistemas de Bernoulli.
+
+!!!def:# El shift bilateral de Bernoulli
+    Sea $\Omega=\{1,\dots,N\}^{\mathbb Z}$ el espacio de sucesiones *bilaterales* $\omega=(\dots,\omega_{-2},\omega_{-1},\omega_0,\omega_1,\omega_2,\dots)$. Exactamente como en la sección 1 (cambiando $\mathbb N$ por $\mathbb Z$), sobre los cilindros
+
+    $$ [\alpha_m,\dots,\alpha_{m+l}]_m=\{\omega\in\Omega:\ \omega_m=\alpha_m,\dots,\omega_{m+l}=\alpha_{m+l}\},\qquad m\in\mathbb Z, $$
+
+    definimos $\overline{\mathbb P}([\alpha_m,\dots,\alpha_{m+l}]_m)=p_{\alpha_m}\cdots p_{\alpha_{m+l}}$, que se extiende de forma única a una medida de probabilidad $\overline{\mathbb P}$ sobre la $\sigma$-álgebra generada por los cilindros. Bajo $\overline{\mathbb P}$ las coordenadas $\omega_n$, $n\in\mathbb Z$, son independientes con $\overline{\mathbb P}(\omega_n=j)=p_j$. El *shift* es la aplicación biyectiva
+
+    $$ T:\Omega\to\Omega,\qquad (T\omega)_n=\omega_{n+1}. $$
+
+$T$ preserva $\overline{\mathbb P}$: la imagen inversa de un cilindro es un cilindro con los mismos símbolos, desplazado una posición, $T^{-1}([\alpha_m,\dots,\alpha_{m+l}]_m)=[\alpha_m,\dots,\alpha_{m+l}]_{m+1}$, y tiene la misma medida; como los cilindros forman un $\pi$-sistema que genera la $\sigma$-álgebra, $T_*\overline{\mathbb P}=\overline{\mathbb P}$.
+
+!!!lema:#lem-ergodico
+    El shift bilateral de Bernoulli es ergódico. De hecho, es *mezclante*: $\overline{\mathbb P}(A\cap T^{-n}(B))\to\overline{\mathbb P}(A)\,\overline{\mathbb P}(B)$ para todo par de conjuntos medibles $A,B$.
+
+!!!demo
+    Si $A$ y $B$ son uniones finitas de cilindros, sólo dependen de un número finito de coordenadas, digamos las de índices en $[-L,L]$. Entonces $T^{-n}(B)$ depende de las coordenadas de índices en $[-L+n,L+n]$, que para $n > 2L$ son disjuntas de las de $A$; por la independencia de las coordenadas, $\overline{\mathbb P}(A\cap T^{-n}(B))=\overline{\mathbb P}(A)\overline{\mathbb P}(B)$ para $n > 2L$.
+
+    Sean ahora $A,B$ medibles cualesquiera y $\varepsilon > 0$. Las uniones finitas de cilindros forman un álgebra que genera la $\sigma$-álgebra, así que existen $A',B'$ uniones finitas de cilindros con $\overline{\mathbb P}(A\triangle A') < \varepsilon$ y $\overline{\mathbb P}(B\triangle B') < \varepsilon$ (es un resultado estándar de teoría de la medida, consecuencia de la construcción de Carathéodory). Como $T$ preserva la medida, $\overline{\mathbb P}(T^{-n}B\triangle T^{-n}B') < \varepsilon$, y entonces
+
+    $$ \big|\overline{\mathbb P}(A\cap T^{-n}B)-\overline{\mathbb P}(A)\overline{\mathbb P}(B)\big|\leq 2\varepsilon+\big|\overline{\mathbb P}(A'\cap T^{-n}B')-\overline{\mathbb P}(A')\overline{\mathbb P}(B')\big|+2\varepsilon, $$
+
+    que es menor que $4\varepsilon$ para $n$ grande. Esto prueba que $T$ es mezclante.
+
+    Si $E$ es $T$-invariante, tomando $A=B=E$ tenemos $\overline{\mathbb P}(E)=\overline{\mathbb P}(E\cap T^{-n}E)\to\overline{\mathbb P}(E)^2$, luego $\overline{\mathbb P}(E)=\overline{\mathbb P}(E)^2$ y $\overline{\mathbb P}(E)\in\{0,1\}$.
+
+La idea de Elton es comparar la órbita del juego del caos, que es una composición *hacia delante*, con una composición *hacia atrás*, que sí converge (observación [2](../Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html#mdp-rem-letac)). Para cada $\omega\in\Omega$ definimos
+
+$$ Z(\omega)=\pi(\omega_0\,\omega_{-1}\,\omega_{-2}\cdots)=\lim_{m\to\infty}f_{\omega_0}\circ f_{\omega_{-1}}\circ\cdots\circ f_{\omega_{-m}}(x_0)\in K, $$
+
+es decir, el punto de $K$ cuyo código es el *pasado* de $\omega$ leído hacia atrás. La aplicación $Z:\Omega\to K$ es medible (de hecho, continua con la topología producto).
+
+!!!lema:#lem-Z
+    1. La ley de $Z$ es la medida invariante: $Z_*\overline{\mathbb P}=\nu$.
+    2. Para todo $\omega\in\Omega$ y $k\geq1$, $Z(T^k\omega)=f_{\omega_k}\circ\cdots\circ f_{\omega_1}(Z(\omega))$.
+    3. En consecuencia, si $x_k=f_{\omega_k}\circ\cdots\circ f_{\omega_1}(x_0)$ es la sucesión del juego del caos construida con los símbolos $\omega_1,\omega_2,\dots$ (el *futuro* de $\omega$), entonces
+
+       $$ d\big(x_k,Z(T^k\omega)\big)\leq c^k\,d\big(x_0,Z(\omega)\big)\leq c^k\operatorname{diam}(X). $$
+
+!!!demo
+    1. La aplicación $R:\Omega\to\Sigma$, $R(\omega)=\omega_0\omega_{-1}\omega_{-2}\cdots$, cumple $R_*\overline{\mathbb P}=\mathbb P$, porque las coordenadas son independientes con la misma ley (basta comprobarlo en los cilindros de $\Sigma$). Como $Z=\pi\circ R$, $Z_*\overline{\mathbb P}=\pi_*R_*\overline{\mathbb P}=\pi_*\mathbb P=\nu$ por el teorema [2](../Medida_Invariante_Asociada_a_un_ifs_Probabilistico/index.html#mdp-thm-piP).
+
+    2. $(T^k\omega)_n=\omega_{n+k}$, luego $Z(T^k\omega)=\pi(\omega_k\omega_{k-1}\cdots\omega_1\,\omega_0\omega_{-1}\cdots)$. Aplicando $k$ veces la relación $\pi\circ\sigma_i=f_i\circ\pi$,
+
+    $$ \pi(\omega_k\cdots\omega_1\tau)=f_{\omega_k}\circ\cdots\circ f_{\omega_1}(\pi(\tau)),\qquad \tau=\omega_0\omega_{-1}\cdots, $$
+
+    y $\pi(\tau)=Z(\omega)$.
+
+    3. Por 2, $x_k$ y $Z(T^k\omega)$ son las imágenes de $x_0$ y $Z(\omega)$ por la misma composición de $k$ contracciones.
+
+!!!teorema:#thm-elton Elton, 1987
+    Con probabilidad $1$, para todo punto inicial $x_0\in X$ y para toda $h\in C(X,\mathbb R)$,
+
+    $$ \lim_{n\to+\infty}\frac1n\sum_{k=1}^nh(x_k)=\int_Xh\,d\nu. $$
+
+    Es decir, el teorema [[##thm-caos-medida]] es cierto.
+
+!!!demo
+    Sea $h\in C(X,\mathbb R)$. La función $g=h\circ Z:\Omega\to\mathbb R$ es medible y acotada, y por el lema [[##lem-Z]](1),
+
+    $$ \int_\Omega g\,d\overline{\mathbb P}=\int_\Omega h(Z(\omega))\,d\overline{\mathbb P}(\omega)=\int_Xh\,d\nu. $$
+
+    Por el lema [[##lem-ergodico]] y el teorema de Birkhoff, existe $\Omega_h\subset\Omega$ con $\overline{\mathbb P}(\Omega_h)=1$ tal que para todo $\omega\in\Omega_h$
+
+    $$ \lim_{n\to\infty}\frac1n\sum_{k=1}^nh\big(Z(T^k\omega)\big)=\int_Xh\,d\nu. $$
+
+    (Hemos sumado de $1$ a $n$ en vez de $0$ a $n-1$, lo que no cambia el límite porque $h$ es acotada.) Sea ahora $x_0\in X$ arbitrario y $x_k$ la sucesión del juego del caos con los símbolos $\omega_1,\omega_2,\dots$. Dado $\varepsilon > 0$, por la continuidad uniforme de $h$ y el lema [[##lem-Z]](3), $|h(x_k)-h(Z(T^k\omega))| < \varepsilon$ para $k\geq k_0$, con $k_0$ independiente de $\omega$ y de $x_0$. Por tanto
+
+    $$ \limsup_n\left|\frac1n\sum_{k=1}^nh(x_k)-\frac1n\sum_{k=1}^nh(Z(T^k\omega))\right|\leq\varepsilon, $$
+
+    y como $\varepsilon$ es arbitrario, $\frac1n\sum_{k=1}^nh(x_k)\to\int h\,d\nu$ para todo $\omega\in\Omega_h$ y *todo* $x_0\in X$.
+
+    Tomamos, como en la demostración anterior, una sucesión $(h_i)$ densa en $C(X,\mathbb R)$ y $\Omega^*=\bigcap_i\Omega_{h_i}$, que tiene probabilidad $1$. Para $\omega\in\Omega^*$ la convergencia vale para todas las $h_i$ y, por densidad, para toda $h\in C(X,\mathbb R)$.
+
+    Falta volver al espacio de códigos unilateral $\Sigma$. La propiedad “$\mu_n^{\omega,x_0}\to\nu$ para todo $x_0$” sólo depende de las coordenadas $\omega_1,\omega_2,\dots$; sea $A\subset\Sigma$ el conjunto de las sucesiones $(\omega_1,\omega_2,\dots)$ que la cumplen y $Q:\Omega\to\Sigma$, $Q(\omega)=\omega_1\omega_2\cdots$. Hemos probado que $\Omega^*\subset Q^{-1}(A)$, así que $\overline{\mathbb P}(Q^{-1}(A))=1$. Como $Q_*\overline{\mathbb P}=\mathbb P$ (de nuevo por la independencia de las coordenadas), $\mathbb P(A)=1$. (El conjunto $A$ es medible: por el lema [[##lem-x0]] basta exigir la convergencia para un $x_0$ fijo y para las $h_i$, y eso es una intersección numerable de conjuntos medibles.)
+
+!!!note: Comentario
+    Comparemos las dos demostraciones. La primera es más elemental (sólo usa la ley fuerte de los grandes números para variables independientes), pero aprovecha mucho la estructura: que los bloques de símbolos disjuntos son independientes y que $x_n$ olvida rápidamente el pasado. La segunda separa claramente los dos ingredientes: *la teoría ergódica* (el shift de Bernoulli es ergódico) y *la contractividad* (la órbita hacia delante sigue de cerca a la sucesión estacionaria $Z(T^k\omega)$, cuya ley es $\nu$ para todo $k$). Por eso se generaliza: Elton [@elton87] la usa para IFS que sólo son contractivos en media y con probabilidades $p_j(x)$ que dependen del punto, situación en la que la medida invariante sigue existiendo y siendo única [@bdeg88] (trabajos [5](../Propuestas_de_Trabajo/index.html#mdp-tr-media) y [6](../Propuestas_de_Trabajo/index.html#mdp-tr-place)). El mismo teorema aparece en el libro de M. Zähle [@zahle24, teorema 7.36]. Otras generalizaciones en las que se puede adaptar la demostración: los IFS recurrentes, en los que el símbolo depende del anterior (trabajo [4](../Propuestas_de_Trabajo/index.html#mdp-tr-recurrentes)), y los IFS de funciones holomorfas del disco, que son contractivos para la métrica hiperbólica (trabajo [7](../Propuestas_de_Trabajo/index.html#mdp-tr-holomorfas)).
+
+## Consecuencias y ejercicios
+
+!!!note: Comentario: Cómo elegir las probabilidades
+    El teorema explica la figura [2](../El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/index.html#figura_figcaosprob): con probabilidades $(0.7,0.2,0.1)$, la proporción de puntos que el juego del caos pone en el triángulo $K_A$ tiende a $\nu(K_A)=0.7$ (ejercicio siguiente). Si queremos que el dibujo de un atractor autoafín $K$ “se rellene” de manera uniforme, debemos elegir las probabilidades de modo que $\nu$ se parezca a la medida de área normalizada sobre $K$: es razonable tomar $p_j$ proporcional al área de $f_j(K)$, es decir, $p_j\approx|\det A_j|/\sum_i|\det A_i|$ si $f_j(x)=A_jx+b_j$. Es la regla que se usa en el helecho de Barnsley del tema 1, salvo para el tallo, cuyo determinante es nulo y al que se da una probabilidad pequeña pero positiva (si $p_j=0$, la pieza correspondiente no se dibuja).
+
+![Figura [fig-empiricas]: Juego del caos para $\{\frac x2,\ \frac x2+\frac12;\ p,1-p\}$ con $p=0.3$ y $x_0=0$. Funciones de distribución de las medidas empíricas $\mu_n=\frac1n\sum_{k=1}^n\delta_{x_k}$ para $n=30$ (naranja) y $n=300$ (rojo), y de la medida invariante $\nu_p$, que es la función de Salem $F_p$ (azul). Por el ejercicio de la sección 2, $d_H(\mu_n,\nu_p)$ es el área entre las gráficas: en esta simulación vale $0.157$ para $n=30$, $0.032$ para $n=300$ y $0.024$ para $n=2000$.](img/tikz-11.svg width=50%)
+
+!!!ejercicio:#
+    (Frecuencias de visita.) Sea $x_0\in K$ y $\alpha$ una palabra de longitud $k$.
+
+    1. Prueba que si $n\geq k$ y $(\omega_n,\omega_{n-1},\dots,\omega_{n-k+1})=(\alpha_1,\dots,\alpha_k)$, entonces $x_n\in K_\alpha$.
+    2. Usando el teorema [[##thm-LGNk]], prueba que con probabilidad $1$
+
+       $$ \liminf_{n\to\infty}\frac{|\{m\leq n:\ x_m\in K_\alpha\}|}{n}\geq p_\alpha. $$
+    3. Prueba que si los conjuntos $K_\beta$, $|\beta|=k$, son disjuntos dos a dos, la frecuencia de visitas a $K_\alpha$ tiende a $p_\alpha$. Obsérvese que aquí no se puede aplicar el apartado 2 del teorema [[##thm-caos-medida]] si $K$ tiene interior vacío, pues entonces $\partial K_\alpha\supset K_\alpha$ y $\nu(\partial K_\alpha)\geq p_\alpha > 0$.
+    4. ¿Qué ocurre en el triángulo de Sierpinski, donde los $K_\beta$ se tocan en un punto?
+
+!!!ejercicio:#
+    (La continuidad es necesaria.) Sea el IFS $\{\frac x2,\ \frac x2+\frac12;\ \frac12,\frac12\}$ en $[0,1]$, con medida invariante la medida de Lebesgue, y $x_0=0$.
+
+    1. Prueba que todos los $x_n$ son racionales diádicos, de modo que si $h=\chi_{\mathbb Q\cap[0,1]}$ entonces $\frac1n\sum_{k=1}^nh(x_k)=1$ para todo $n$, mientras que $\int h\,d\mathcal L=0$. ¿Contradice esto el teorema de Birkhoff?
+    2. Prueba que, sin embargo, si $x_0$ se elige al azar con la ley $\mathcal L$ (independiente de los símbolos), entonces para cada $g\in L^1(\mathcal L)$ fija, $\frac1n\sum_{k=1}^ng(x_k)\to\int g\,d\mathcal L$ con probabilidad $1$. (Indicación: en ese caso $(x_k)$ es una sucesión estacionaria; constrúyela como $Z(T^k\omega)$.)
+
+!!!ejercicio:#
+    (Un experimento.) Programa el juego del caos para $\{\frac x2,\ \frac x2+\frac12;\ p,1-p\}$ y dibuja la función de distribución de $\mu_n$ junto a la función de Salem $F_p$, como en la figura [[##fig-empiricas]]. Calcula $d_H(\mu_n,\nu_p)=\int_0^1|F_{\mu_n}-F_p|$ para $n=10^2,10^3,10^4,10^5$ y estima la velocidad de convergencia. (Se puede probar que, para $h$ lipschitziana, $\int h\,d\mu_n-\int h\,d\nu$ es del orden de $1/\sqrt n$, como en el teorema central del límite.)
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

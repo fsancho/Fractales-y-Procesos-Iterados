@@ -1,0 +1,331 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Ejemplos de IFS. Conjuntos autosimilares y autoafines
+
+## Conjuntos autosimilares
+
+Ya hemos presentado el conjunto de Cantor como atractor del IFS formado por las contracciones $x/3$ y $x/3+2/3$ definidas ambas en el intervalo $[0,1]$. Estas contracciones son además similitudes. El conjunto de Cantor $C$ es el atractor de este sistema y verifica la ecuación
+
+$$ C=f_1(C)\cup f_2(C)=\frac{1}{3} C\cup\left(\frac{1}{3}C+\frac{2}{3}\right). $$
+
+Observemos que
+
+$$ C=3^n [0,1/3^n]\cap C $$
+
+lo que nos dice que $C$ contiene copias exactas de él mismo a escalas tan pequeñas como queramos.
+
+
+!!!def:#
+    Una similitud $f:X\to X$ es una contracción sobre $X$ de constante $0\leq c < 1$ que cumple además  que
+
+    $$ d(f(x),f(y))=cd(x,y) $$
+
+    para todo par de puntos $x,y\in X$. Los atractores asociados a sistemas de funciones iteradas formados por similitudes se llaman conjunto autosimilares. En general un compacto $K\subset X$ se dice autosimilar si existe un IFS formado por similitudes de tal modo que $K$ es su atractor.
+
+!!!note: Comentario
+    Un conjunto autosimilar puede ser generado por diferentes sistemas de funciones iteradas. Por ejemplo, el IFS formado por las similitudes
+
+    $$ g_1(x)=\frac{x}{9}, g_2(x)=\frac{x}{9}+\frac{2}{9}, g_3(x)=\frac{x}{9}+\frac{6}{9}, g_4(x)=\frac{x}{9}+\frac{8}{9}, $$
+
+    tiene como atractor el conjunto de Cantor $C$.
+
+!!!ejemplo:#
+    El intervalo $[0,1]$ es el atractor del IFS formado por las similitudes
+
+    $$ f_j(x)=\frac{x}{10}+\frac{j}{10} $$
+
+    donde $j=0,\dots,9$.
+
+    También es el atractor del IFS formado por las similitudes
+
+    $$ g_1(x)=\frac{x}{6}, g_2(x)=\frac{x}{3}+\frac{1}{6}, g_3(x)=\frac{x}{2}+\frac{1}{2}. $$
+
+!!!ejemplo:#
+    El cuadrado unidad $Q=[0,1]\times [0,1]$ es autosimilar. Se puede conseguir como el atractor del IFS formado por
+
+    $$ f_j(x,y)=\frac{1}{2}(x,y)+(s_j,t_j) $$
+
+    para $j=1,2,3,4$, donde
+
+    $$ (s_1,t_1)=(0,0), (s_2,t_2)=(1/2,0), (s_3,t_3)=(0,1/2), (s_4,t_4)=(1/2,1/2). $$
+
+!!!ejemplo:# La curva de Koch
+    Identificamos $\mathbb R^2$ con $\mathbb C$ y sea $\omega=e^{i\pi/3}$. La curva de Koch es el atractor del IFS formado por las cuatro semejanzas de razón $\frac13$
+
+    $$ f_1(z)=\frac z3,\qquad f_2(z)=\frac{\omega}{3}z+\frac13,\qquad f_3(z)=\frac{\overline\omega}{3}z+\frac12+\frac{\sqrt3}{6}i,\qquad f_4(z)=\frac z3+\frac23. $$
+
+    En forma matricial, $f_j(x,y)=L_j(x,y)+b_j$ con
+
+    $$ L_1=L_4=\begin{pmatrix}1/3&0\\0&1/3\end{pmatrix},\quad L_2=\begin{pmatrix}1/6&-\sqrt3/6\\ \sqrt3/6&1/6\end{pmatrix},\quad L_3=\begin{pmatrix}1/6&\sqrt3/6\\ -\sqrt3/6&1/6\end{pmatrix}, $$
+
+    $$ b_1=\begin{pmatrix}0\\0\end{pmatrix},\quad b_2=\begin{pmatrix}1/3\\0\end{pmatrix},\quad b_3=\begin{pmatrix}1/2\\ \sqrt3/6\end{pmatrix},\quad b_4=\begin{pmatrix}2/3\\0\end{pmatrix}. $$
+
+    $f_1$ y $f_4$ son homotecias, y $f_2$ y $f_3$ son homotecias compuestas con giros de $\pm60^\circ$. Las cuatro llevan el segmento $[0,1]$ a los cuatro lados de la poligonal $0,\frac13,\frac12+\frac{\sqrt3}6i,\frac23,1$, y partiendo de $E_0=[0,1]$ las iteraciones $E_n=F^{(n)}(E_0)$ son las poligonales de la construcción clásica (figura [[##fig-koch-pasos]]). Volveremos a la curva de Koch en la sección [Motivación: la curva de Koch](../Estructuras_Autosimilares/index.html#motivaci%C3%B3n_la_curva_de_koch), donde la obtendremos como atractor de un IFS de solo *dos* semejanzas.
+
+![](img/tikz-6.svg width=30%) ![](img/tikz-7.svg width=30%) ![Figura [fig-koch-pasos]: Los tres primeros pasos de la construcción de la curva de Koch. Cada color corresponde a la imagen por $f_1$ (azul), $f_2$ (rojo), $f_3$ (verde) y $f_4$ (naranja) del paso anterior.](img/tikz-8.svg width=30%)
+
+!!!ejemplo:# El triángulo de Sierpinski
+    Sean $p_1=\big(\frac12,\frac{\sqrt3}2\big)$, $p_2=(0,0)$ y $p_3=(1,0)$ los vértices de un triángulo equilátero $T$. El triángulo de Sierpinski es el atractor del IFS formado por las tres homotecias de razón $\frac12$ y centros $p_1,p_2,p_3$:
+
+    $$ f_j(z)=\frac{z-p_j}{2}+p_j=\frac{z+p_j}{2},\qquad j=1,2,3. $$
+
+    En forma matricial tenemos tres aplicaciones con
+
+    $$ L_1=L_2=L_3=
+\begin{pmatrix}
+1/2& 0 \\
+0 & 1/2
+\end{pmatrix} $$
+
+    y términos independientes
+
+    $$ b_1=
+\begin{pmatrix}
+1/4 \\
+\sqrt 3/4
+\end{pmatrix}, \qquad b_2=
+\begin{pmatrix}
+0 \\
+0
+\end{pmatrix},\qquad b_3=
+\begin{pmatrix}
+1/2\\
+0
+\end{pmatrix}. $$
+
+    Como $F(T)\subset T$, el atractor es $\bigcap_nF^{(n)}(T)$: en cada paso se quita de cada triángulo el triángulo central (figura [[##fig-sierpinski-pasos]]). Volveremos con detalle al triángulo de Sierpinski en el ejemplo [2](../El_Espacio_de_Codigos_y_el_Atractor/index.html#mdp-ej-sierpinski), al estudiar el espacio de códigos.
+
+![](img/tikz-9.svg width=30%) ![](img/tikz-10.svg width=30%) ![Figura [fig-sierpinski-pasos]: Los tres primeros pasos de la construcción del triángulo de Sierpinski partiendo del triángulo relleno $T$.](img/tikz-11.svg width=30%)
+
+!!!note: Comentario
+    Todos estos conjuntos autosimilares  contienen copias de ellos mismos a todas las escalas posibles.
+
+
+
+
+!!!note: Comentario
+    En todos los casos contemplados, las imágenes del atractor por las diferentes similitudes se intersecan en conjuntos muy pequeños. Diremos que estos  IFS  cumplen la condición del conjunto abierto (OSC). Para ellos será especialmente sencillo determinar la dimensión de Hausdorff del atractor.
+
+## Conjuntos autoafines
+
+En esta sección nos encargamos de los conjunto autoafines.
+
+!!!def:#
+    Una aplicación afín $f:\mathbb R^2\to \mathbb R^2$ es una aplicación de la forma
+
+    $$ f(x,y)=L(x,y)+(b_1,b_2) $$
+
+    donde $L$ es una aplicación lineal definida por una matriz
+
+    $$ L(x,y)=
+\begin{pmatrix}
+l_{11}& l_{12}\\
+l_{21} & l_{22}
+\end{pmatrix}
+\begin{pmatrix}
+x \\
+y
+\end{pmatrix} $$
+
+
+
+!!!def:#
+    Un IFS afín es un IFS formado por aplicaciones afines contractivas. Un compacto $K\subset \mathbb R^n$ es autoafín si es el atractor de un IFS afín.
+
+!!!proposicion:#
+    La constante de contracción de una aplicación afín $f(x,y)=L(x,y)+(b_1,b_2)$ es igual a la raíz cuadrada del mayor autovalor de la matriz simétrica $L^t L$.
+
+!!!demo
+    Para $u,v\in\mathbb R^2$ se tiene $f(u)-f(v)=L(u-v)$, luego la constante de Lipschitz de $f$ es
+
+    $$ \operatorname{Lip}(f)=\sup_{w\neq0}\frac{|Lw|}{|w|}=\|L\|, $$
+
+    la norma de operador de $L$. Calculemos $\|L\|$. Para todo $w$,
+
+    $$ |Lw|^2=\langle Lw,Lw\rangle=\langle L^tLw,w\rangle. $$
+
+    La matriz $L^tL$ es simétrica y semidefinida positiva, pues $\langle L^tLw,w\rangle=|Lw|^2\geq0$. Por el teorema espectral existe una base ortonormal $\{e_1,e_2\}$ de autovectores de $L^tL$ con autovalores $0\leq\lambda_2\leq\lambda_1$. Si $w=w_1e_1+w_2e_2$, entonces
+
+    $$ |Lw|^2=\lambda_1w_1^2+\lambda_2w_2^2\leq\lambda_1(w_1^2+w_2^2)=\lambda_1|w|^2, $$
+
+    con igualdad para $w=e_1$. Por tanto $\|L\|=\sqrt{\lambda_1}$, y $f$ es contractiva si y solo si $\lambda_1 < 1$, en cuyo caso su constante de contracción óptima es $\sqrt{\lambda_1}$. La misma demostración vale en $\mathbb R^n$. ($\sqrt{\lambda_1}$ es el mayor *valor singular* de $L$.)
+
+!!!note: Comentario
+    Si $L$ es una semejanza de razón $r$, $L=rU$ con $U$ ortogonal, y $L^tL=r^2I$: los dos autovalores coinciden. En el ejemplo de Takagi, $L^tL$ tiene autovalores $\frac{3\pm\sqrt5}{8}$, distintos, y $w_1$ contrae más en unas direcciones que en otras. Observemos también que la constante de contracción no es el mayor módulo de los autovalores de $L$: la matriz $\begin{pmatrix}1/2&0\\1&1/2\end{pmatrix}$ tiene un único autovalor $\frac12$, pero su norma es $\approx1.21 > 1$ y la aplicación lineal asociada no es contractiva para la distancia euclídea.
+
+!!!proposicion:#
+    Si $f$ es una aplicación afín $f(x,y)=L(x,y)+(b_1,b_2)$ contractiva entonces $f$ tiene un único punto fijo dado por la fórmula
+
+    $$ (x_f,y_f)=(I-L)^{-1}(b_1,b_2). $$
+
+    Además, $f$ puede reescribirse como
+
+    $$ f(x,y)=L(x,y)+(I-L)(x_f,y_f). $$
+
+!!!demo
+    Sea $c < 1$ la constante de contracción de $f$, de modo que $|Lw|\leq c|w|$ para todo $w$. Veamos primero que $I-L$ es invertible. Si $(I-L)w=0$, entonces $Lw=w$ y $|w|=|Lw|\leq c|w|$, luego $w=0$. Así $I-L$ es inyectiva, y por tanto invertible por ser una matriz cuadrada.
+
+    Un punto $u=(x,y)$ es fijo si y solo si $u=Lu+b$, es decir, $(I-L)u=b$, con $b=(b_1,b_2)$. Como $I-L$ es invertible, hay un único punto fijo, $u_f=(x_f,y_f)=(I-L)^{-1}b$. (La existencia y la unicidad también se siguen del teorema de Banach; lo nuevo es la fórmula.)
+
+    Por último, $b=(I-L)u_f$, luego
+
+    $$ f(u)=Lu+(I-L)u_f,\qquad\text{o equivalentemente}\qquad f(u)-u_f=L(u-u_f). $$
+
+    Es decir, en coordenadas centradas en su punto fijo, $f$ es la aplicación lineal $L$. Por ejemplo, el punto fijo de $w_1$ en el ejemplo de Takagi es $(0,0)$ y el de $w_2$ es $(I-L)^{-1}(1/2,1/2)=(1,0)$: los extremos de la curva.
+
+!!!ejemplo:# La curva de Takagi: un IFS afín sencillo
+    Consideramos las dos aplicaciones afines de $\mathbb R^2$
+
+    $$ w_1(x,y)=\begin{pmatrix}1/2&0\\1/2&1/2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix},\qquad w_2(x,y)=\begin{pmatrix}1/2&0\\-1/2&1/2\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}+\begin{pmatrix}1/2\\1/2\end{pmatrix}. $$
+
+    No son semejanzas: además de contraer, inclinan las rectas verticales (son *cizallas*). Por la proposición anterior, su constante de contracción es la raíz cuadrada del mayor autovalor de $L^tL=\begin{pmatrix}1/2&\pm1/4\\ \pm1/4&1/4\end{pmatrix}$, que es $\frac{3+\sqrt5}{8}$. Así ambas son contracciones de constante $\frac{1+\sqrt5}{4}\approx0.809$.
+
+    Ambas llevan el segmento $E_0=[0,1]\times\{0\}$ a los dos lados de un “tejado”: $w_1(E_0)$ es el segmento de $(0,0)$ a $(\frac12,\frac12)$ y $w_2(E_0)$ el de $(\frac12,\frac12)$ a $(1,0)$. Más en general, si $E$ es la gráfica de una función continua $g:[0,1]\to\mathbb R$ con $g(0)=g(1)=0$, entonces $w_1(E)\cup w_2(E)$ es la gráfica de la función
+
+    $$ \tilde g(x)=\operatorname{dist}(x,\mathbb Z)+\frac12\,g(2x\bmod1), $$
+
+    y por inducción $E_n=F^{(n)}(E_0)$ es la gráfica de la suma parcial $\sum_{k=0}^{n-1}2^{-k}\operatorname{dist}(2^kx,\mathbb Z)$ (figura [[##fig-takagi]]). El atractor es la gráfica de la *función de Takagi*
+
+    $$ T(x)=\sum_{k=0}^{\infty}\frac{\operatorname{dist}(2^kx,\mathbb Z)}{2^k}, $$
+
+    que es continua y no es derivable en ningún punto (T. Takagi, 1903 [@takagi]). Es un conjunto autoafín que no es autosimilar. Este tipo de construcción es la base de las *funciones fractales de interpolación* de M. F. Barnsley (*Fractal functions and interpolation* [@barnsley86], Constr. Approx. 2 (1986), 303–329). La figura [[##fig-takagi2]] muestra cómo actúan $w_1$ y $w_2$, las piezas de segundo nivel y la familia de curvas que se obtiene al cambiar el factor vertical $\frac12$.
+
+![](img/tikz-12.svg) ![](img/tikz-13.svg) ![](img/tikz-14.svg) ![Figura [fig-takagi]: La curva de Takagi como atractor del IFS afín $\{w_1,w_2\}$. Los pasos $E_n$ son las gráficas de las sumas parciales de la serie de Takagi. En (d), en azul la pieza $w_1(K)$ y en rojo $w_2(K)$, que se tocan en el punto $(\frac12,\frac12)$.](img/tikz-15.svg)
+
+![](img/tikz-16.svg width=30%) ![](img/tikz-17.svg width=30%) ![Figura [fig-takagi2]: La curva de Takagi y sus parientes. Todas las curvas se han dibujado como $E_n=F^{(n)}(E_0)$ con $n=11$ o $12$.](img/takagi_familia.svg width=30%)
+
+La función de Takagi es el punto fijo de un operador contractivo en $C([0,1])$, y la gráfica de ese punto fijo es el atractor de un IFS afín. Esta idea permite construir muchas funciones continuas sin derivada en ningún punto (trabajo [3](../Propuestas_de_Trabajos/index.html#mdp-tr-katsuura)) y parametrizar curvas autosimilares como la de Koch (trabajo [1](../Propuestas_de_Trabajos/index.html#mdp-tr-hutchinson)).
+
+!!!ejercicio:# Una parábola autoafín
+    Para $0 < d < 1$ consideramos $w_1^d(x,y)=\big(\frac x2,\frac x2+d\,y\big)$ y $w_2^d(x,y)=\big(\frac x2+\frac12,-\frac x2+d\,y+\frac12\big)$, de modo que $d=\frac12$ es el ejemplo de Takagi.
+
+    1. Prueba que $\{w_1^d,w_2^d\}$ es un IFS de contracciones para la métrica $\rho((x,y),(x',y'))=\theta|x-x'|+|y-y'|$ si $\theta > 0$ es suficientemente grande, y que su atractor es la gráfica de una función continua $T_d:[0,1]\to\mathbb R$ que cumple $T_d(\frac x2)=\frac x2+d\,T_d(x)$ y $T_d(1-x)=T_d(x)$.
+    2. Prueba que para $d=\frac14$ el atractor es el arco de parábola $y=2x(1-x)$, $0\leq x\leq1$. Así, un conjunto tan “liso” como un arco de parábola es autoafín (la cuadratura de la parábola de Arquímedes descansa en esta misma propiedad).
+
+!!!ejemplo:#fig-helecho
+    El helecho de Barnsley es ejemplo más famoso de IFS afín en $\mathbb{R}^2$ es el helecho de Barnsley, que aparece en el libro de M. F. Barnsley *Fractals Everywhere* [@barnsleyfe] (2.ª ed., Academic Press, 1993, p. 86). Barnsley lo diseñó para imitar un helecho real, el *Asplenium adiantum-nigrum*. Las cuatro aplicaciones afines son
+
+    $$ f_1(x,y) =
+\begin{pmatrix}
+0 & 0\\
+0 & 0.16
+\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}, $$
+
+    $$ f_2(x,y) =
+\begin{pmatrix}
+0.85 & 0.04\\
+-0.04 & 0.85
+\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}
++
+\begin{pmatrix}
+0\\
+1.6
+\end{pmatrix}, $$
+
+    $$ f_3(x,y) =
+\begin{pmatrix}
+0.20 & -0.26\\
+0.23 & 0.22
+\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}
++
+\begin{pmatrix}
+0\\
+1.6
+\end{pmatrix}, $$
+
+    $$ f_4(x,y) =
+\begin{pmatrix}
+-0.15 & 0.28\\
+0.26 & 0.24
+\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}
++
+\begin{pmatrix}
+0\\
+0.44
+\end{pmatrix}. $$
+
+    Se trata de un IFS afín que no está compuesto por semejanzas. Cada aplicación produce una parte del helecho:
+
+    - $f_1$ comprime todo el helecho sobre el eje vertical y genera el tallo. No es inyectiva: su matriz tiene rango $1$. Esto no es ningún problema, porque el teorema de Hutchinson solo necesita contracciones.
+    - $f_2$ es una semejanza de razón $\sqrt{0.85^2+0.04^2}\approx0.851$ (un giro de unos $2.7^\circ$ en sentido horario compuesto con una homotecia). Lleva el helecho completo a la parte que queda por encima del primer par de hojas: genera la mayor parte de la figura.
+    - $f_3$ y $f_4$ llevan el helecho completo a las dos hojas inferiores, la izquierda y la derecha. $f_4$ invierte la orientación ($\det < 0$), como corresponde a una hoja reflejada.
+
+    Por la proposición 1.5, las constantes de contracción son, aproximadamente, $0.16$, $0.851$, $0.341$ y $0.379$ (los mayores valores singulares de las cuatro matrices), luego el IFS tiene factor de contracción $c\approx0.851$. Por la proposición 1.6, el punto fijo de $f_2$ es
+
+    $$ (I-L_2)^{-1}\begin{pmatrix}0\\1.6\end{pmatrix}=\frac{1}{0.0241}\begin{pmatrix}0.064\\0.24\end{pmatrix}\approx(2.656,\,9.959), $$
+
+    que es la punta del helecho. El punto fijo de $f_1$ es el origen, la base del tallo.
+
+    Para dibujarlo hay dos métodos. El *determinista* parte de un compacto $H$ con $F(H)\subset H$ y dibuja $F^{(n)}(H)$, que decrece hacia $K$. Por ejemplo, sirve la envolvente convexa $H$ del helecho, porque cada $f_j$ es afín y lleva $H$ a la envolvente convexa de $f_j(K)\subset K$. El problema es que $F^{(n)}(H)$ tiene $4^n$ piezas. El método *aleatorio*, o *juego del caos*, parte de un punto $x_0$ y en cada paso elige una de las aplicaciones al azar: $x_{k+1}=f_{j_k}(x_k)$. Barnsley usaba las probabilidades $p_1=0.01$, $p_2=0.85$ y $p_3=p_4=0.07$. Con probabilidad $1$ la órbita se acerca a $K$ y es densa en él, sean cuales sean las probabilidades (positivas). Las probabilidades no cambian el atractor, solo la rapidez con que se rellenan sus distintas partes. Véase la figura [[##fig-helecho]] y el ejercicio [3](../Complementos/index.html#mdp-ej-helecho) de la sección del teorema del collage.
+
+    ![](img/tikz-19.svg width=15%) ![](img/tikz-20.svg width=15%) ![](img/tikz-21.svg width=15%) ![](img/tikz-22.svg width=15%) ![Figura [fig-helecho]: El helecho de Barnsley. En (a)–(d), los primeros pasos del algoritmo determinista partiendo de la envolvente convexa $H$ del helecho. Los colores indican la pieza: $f_1$ (azul, el tallo), $f_2$ (rojo), $f_3$ (verde) y $f_4$ (naranja). En (e), cada punto $x_{k+1}=f_j(x_k)$ del juego del caos se ha coloreado según la aplicación $f_j$ usada, de modo que se ven las cuatro piezas $f_j(K)$.](img/helecho_caos.svg width=30%)
+
+!!!ejemplo:#fig-bm
+    Las alfombras de Bedford–McMullen son otro ejemplo especialmente interesante de conjuntos autoafines. Fijamos dos enteros $n > m\geq2$ y dividimos el cuadrado unidad en $n$ columnas y $m$ filas, es decir, en $nm$ rectángulos de anchura $\frac1n$ y altura $\frac1m$. Elegimos un conjunto $D\subset\{0,\dots,n-1\}\times\{0,\dots,m-1\}$ de rectángulos y, para cada $(i,j)\in D$, la aplicación afín
+
+    $$ f_{(i,j)}(x,y)=\begin{pmatrix}1/n&0\\0&1/m\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}+\begin{pmatrix}i/n\\j/m\end{pmatrix}, $$
+
+    que lleva el cuadrado unidad al rectángulo $(i,j)$. El atractor del IFS $(f_d)_{d\in D}$ es la *alfombra de Bedford–McMullen* asociada a $D$. Las aplicaciones contraen más en horizontal que en vertical, así que no son semejanzas.
+
+    El caso más sencillo es $n=3$, $m=2$ y $D=\{(0,0),(1,1),(2,0)\}$:
+
+    $$ \begin{aligned}
+f_1(x,y) &=
+\begin{pmatrix}
+1/3 & 0\\
+0 & 1/2
+\end{pmatrix}\\
+\begin{pmatrix}x\\y\end{pmatrix},\quad
+f_2(x,y)&=
+\begin{pmatrix}
+1/3 & 0\\
+0 & 1/2
+\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}
++
+\begin{pmatrix}
+1/3\\
+1/2
+\end{pmatrix}\\
+f_3(x,y) &=
+\begin{pmatrix}
+1/3 & 0\\
+0 & 1/2
+\end{pmatrix}
+\begin{pmatrix}x\\y\end{pmatrix}
++
+\begin{pmatrix}
+2/3\\
+0
+\end{pmatrix}.
+\end{aligned} $$
+
+    En el paso $k$ de la construcción $F^{(k)}([0,1]^2)$ tenemos $3^k$ rectángulos de tamaño $3^{-k}\times2^{-k}$, cada vez más alargados en vertical (figura [[##fig-bm]]).
+
+    Estas alfombras fueron estudiadas de forma independiente por T. Bedford (tesis doctoral, Warwick, 1984) [@bedford] y C. T. McMullen (*The Hausdorff dimension of general Sierpinski carpets* [@mcmullen], Nagoya Math. J. 96 (1984), 1–9). Son de los primeros conjuntos autoafines para los que se tiene una fórmula cerrada de sus dimensiones. Sea $t_j$ el número de rectángulos de $D$ en la fila $j$, sea $s$ el número de filas con algún rectángulo y sea $N=\#D$. Entonces
+
+    $$ \dim_HK=\log_m\Big(\sum_{j=0}^{m-1}t_j^{\log_nm}\Big),\qquad \dim_BK=\log_ms+\log_n\frac Ns. $$
+
+    En el ejemplo, $t_0=2$, $t_1=1$, $s=2$ y $N=3$, luego
+
+    $$ \dim_HK=\log_2\big(2^{\log_32}+1\big)\approx1.350,\qquad\dim_BK=1+\log_3\tfrac32\approx1.369. $$
+
+    Las dos dimensiones son distintas, algo que no ocurre en los conjuntos autosimilares que cumplen la condición del conjunto abierto. La razón es que en las alfombras los rectángulos de la construcción tienen excentricidad cada vez mayor, y para recubrirlos de forma óptima hay que agruparlos de una forma que tiene en cuenta cómo están alineados. Estudiaremos la dimensión de Hausdorff y la dimensión box más adelante.
+
+    ![](img/tikz-24.svg width=22%) ![](img/tikz-25.svg width=22%) ![](img/tikz-26.svg width=22%) ![Figura [fig-bm]: La alfombra de Bedford–McMullen con $n=3$, $m=2$ y $D=\{(0,0),(1,1),(2,0)\}$. Los colores indican la pieza: $f_1(K)$ (azul), $f_2(K)$ (rojo) y $f_3(K)$ (verde).](img/tikz-27.svg width=22%)
+
+!!!ejercicio:# Las dos dimensiones de una alfombra
+    Con la notación anterior:
+
+    1. Prueba que si se permite $n=m$ (en cuyo caso el IFS está formado por semejanzas) las dos fórmulas dan $\log N/\log n$.
+    2. Prueba que $\dim_HK\leq\dim_BK$, con igualdad si y solo si todas las filas no vacías contienen el mismo número de rectángulos. (Indicación: la función $t\mapsto t^\theta$ con $\theta=\log_nm < 1$ es cóncava.)
+    3. Calcula las dos dimensiones para $n=4$, $m=2$ y $D=\{(0,0),(3,0),(1,1),(2,1)\}$, y para $n=3$, $m=2$ y $D=\{(0,0),(2,0),(0,1),(1,1),(2,1)\}$.
+
+!!!note: Comentario: Bibliografía para ampliar
+    Las alfombras de Bedford–McMullen son un banco de pruebas para todas las nociones de dimensión. Y. Peres calculó su dimensión de empaquetamiento, y J. M. Mackay (*Assouad dimension of self-affine carpets* [@mackay], arXiv:1003.0930) probó que su dimensión de Assouad es $\log_ms+\log_n\max_jt_j$. El estudio de las *dimensiones intermedias*, que interpolan entre $\dim_H$ y $\dim_B$, es un tema de investigación actual; véase *Intermediate dimensions – a survey* [@falconersurvey] (arXiv:2011.04363). Para conjuntos autoafines generales, el resultado clásico es el de K. Falconer (1988) [@falconer88], que calcula la dimensión de casi todos los atractores de un IFS afín con traslaciones genéricas.
+
+Los *cuadrados fractales*, atractores de $\{\frac{x+d}{n}: d\in D\}$ con $D\subset\{0,\dots,n-1\}^2$, son el caso $n=m$ de estas alfombras; su topología se estudia en el trabajo [6](../Propuestas_de_Trabajos/index.html#mdp-tr-cuadrados), y un ejemplo sorprendente de componentes conexas no localmente conexas en el trabajo [7](../Propuestas_de_Trabajos/index.html#mdp-tr-xiao).
+

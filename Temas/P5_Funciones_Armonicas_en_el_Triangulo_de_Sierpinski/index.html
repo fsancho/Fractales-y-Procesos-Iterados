@@ -1,0 +1,221 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Funciones armónicas en el triángulo de Sierpinski
+
+## Notación y los grafos $\Gamma_m$
+
+Como en el ejemplo del triángulo de Sierpinski del tema 1, sean
+
+$$ p_1=\Big(\frac12,\frac{\sqrt3}2\Big),\qquad p_2=(0,0),\qquad p_3=(1,0),\qquad f_i(z)=\frac{z+p_i}2\quad(i=1,2,3), $$
+
+y sea $K$ el atractor del IFS $\{f_1,f_2,f_3\}$, el *triángulo de Sierpinski*. Denotamos por $q_i$ el punto medio del lado opuesto a $p_i$, de modo que $f_i(p_j)=f_j(p_i)=q_k$ si $\{i,j,k\}=\{1,2,3\}$, y $K_i\cap K_j=\{q_k\}$. Usamos la notación de los temas 1 y 2: $W_m=\{1,2,3\}^m$, $f_w=f_{w_1}\circ\cdots\circ f_{w_m}$, $K_w=f_w(K)$ es la *celda de nivel $m$* asociada a $w\in W_m$, y $\pi:\Sigma\to K$ es la proyección del espacio de códigos. Recordemos (tema 1, sección 7) que la estructura autosimilar de $K$ es p.c.f., con
+
+$$ V_0=\{p_1,p_2,p_3\},\qquad V_m=\bigcup_{w\in W_m}f_w(V_0)=f_1(V_{m-1})\cup f_2(V_{m-1})\cup f_3(V_{m-1}), $$
+
+que $V_0\subset V_1\subset\cdots$, que $V_*=\bigcup_{m\geq0}V_m$ es denso en $K$ y que $\#V_m=\frac{3^{m+1}+3}2$. Llamamos a $V_0$ la *frontera* de $K$.
+
+!!!def:#
+    Dos puntos $x\neq y$ de $V_m$ son *vecinos de nivel $m$*, y escribimos $x\sim_my$, si existe $w\in W_m$ tal que $x,y\in f_w(V_0)$, es decir, si son dos vértices de una misma celda de nivel $m$. El grafo $\Gamma_m$ tiene como vértices los puntos de $V_m$ y como aristas los pares $\{x,y\}$ con $x\sim_my$ (figura [[##fig-grafos]]).
+
+![](img/tikz-2.svg width=20%) ![](img/tikz-3.svg width=20%) ![](img/tikz-4.svg width=20%) ![Figura [fig-grafos]: Los grafos $\Gamma_0$, $\Gamma_1$, $\Gamma_2$ y $\Gamma_3$. Los puntos de $V_m\setminus V_{m-1}$ están marcados en blanco.](img/tikz-5.svg width=20%)
+
+!!!lema:#lem-grafo
+    1. Dos celdas distintas del mismo nivel $m$ se cortan a lo sumo en un punto, que está en $V_m$. En consecuencia, cada arista de $\Gamma_m$ está en una única celda de nivel $m$, y $\Gamma_m$ tiene $3^{m+1}$ aristas.
+    2. Cada $x\in V_m\setminus V_0$ pertenece exactamente a dos celdas de nivel $m$ y tiene exactamente cuatro vecinos de nivel $m$. Cada $p_i\in V_0$ pertenece a una sola celda de nivel $m$, $K_{i\cdots i}$, y tiene dos vecinos.
+    3. Si $m\geq1$, cada $y\in V_m\setminus V_{m-1}$ pertenece a una única celda de nivel $m-1$, y es el punto medio de uno de sus lados.
+
+!!!demo
+    (1) Sean $w\neq v$ palabras de longitud $m$, y escribamos $w=uiw'$, $v=ujv'$ con $i\neq j$. Entonces $K_w\cap K_v\subset f_u(K_i\cap K_j)=\{f_u(q_k)\}$ tiene a lo sumo un punto. Además, por la proposición sobre $\pi^{-1}(V_0)$ de la sección 7 del tema 1, $K_w\cap K_v=f_w(V_0)\cap f_v(V_0)\subset V_m$. Si una arista $\{x,y\}$ estuviera en dos celdas, estas compartirían dos puntos. Como cada una de las $3^m$ celdas tiene tres aristas, hay $3\cdot3^m$ aristas.
+
+    (2) Por inducción en $m$. Para $m=0$ no hay nada que probar en $V_0\setminus V_0$, y $p_i$ está en la única celda $K$. Sea $m\geq1$. El punto $p_i$ no está en $K_j$ si $j\neq i$, y $p_i=f_i(p_i)$; las celdas de nivel $m$ que contienen a $p_i$ son las $f_i(K_v)$ con $K_v\ni p_i$ de nivel $m-1$, y por inducción solo hay una. Sea ahora $x\in V_m\setminus V_0$. Si $x=q_k$, entonces $x$ está en $K_i$ y $K_j$ y en ninguna otra celda de nivel $1$, y $x=f_i(p_j)=f_j(p_i)$. Las celdas de nivel $m$ contenidas en $K_i$ que contienen a $x$ son las imágenes por $f_i$ de las celdas de nivel $m-1$ que contienen a $p_j$, y solo hay una. Lo mismo ocurre en $K_j$, luego $x$ está en exactamente dos celdas. Si $x\notin\{q_1,q_2,q_3\}$, entonces $x$ está en un solo $K_i$ y $x=f_i(x')$ con $x'\in V_{m-1}\setminus V_0$ (si $x'\in V_0$, $x$ sería $p_i$ o algún $q_k$). Por inducción $x'$ está en exactamente dos celdas de nivel $m-1$, y $x$ en sus imágenes por $f_i$. Finalmente, cada celda que contiene a $x$ le aporta dos vecinos, y por (1) las dos celdas solo comparten el punto $x$, así que los cuatro vecinos son distintos.
+
+    (3) Sea $y\in V_m\setminus V_{m-1}$, $y=f_v(p_i)$ con $v\in W_m$. Escribiendo $v=wj$ con $w\in W_{m-1}$, $y=f_w(f_j(p_i))\in f_w(V_1)$ y, como $y\notin V_{m-1}$, $f_j(p_i)\in V_1\setminus V_0$ es uno de los puntos medios $q_k$. Si $y$ estuviera en otra celda $K_{w'}$ de nivel $m-1$, por (1) estaría en $V_{m-1}$.
+
+## La energía discreta y la regla $\frac15$–$\frac25$
+
+Como en el intervalo, imaginamos que cada arista de $\Gamma_m$ es un muelle y que una función $u:V_m\to\mathbb R$ da la altura de los nodos.
+
+!!!def:#
+    Para $u:V_m\to\mathbb R$ definimos la *energía discreta de nivel $m$*
+
+    $$ \mathcal E_m(u)=\Big(\frac53\Big)^m\sum_{x\sim_my}\big(u(x)-u(y)\big)^2, $$
+
+    donde la suma recorre las aristas de $\Gamma_m$ (pares no ordenados). Escribimos también $\mathcal E_m(u,v)=(\frac53)^m\sum_{x\sim_my}(u(x)-u(y))(v(x)-v(y))$ para la forma bilineal asociada, de modo que $\mathcal E_m(u)=\mathcal E_m(u,u)$. Si $u$ está definida en un conjunto que contiene a $V_m$, $\mathcal E_m(u)$ significa $\mathcal E_m(u|_{V_m})$.
+
+$\mathcal E_m$ es una forma cuadrática semidefinida positiva, y $\mathcal E_m(u)=0$ si y solo si $u$ es constante en $V_m$, porque $\Gamma_m$ es conexo. En particular, $\mathcal E_0(u)=(a-b)^2+(b-c)^2+(c-a)^2$ si $u(p_1)=a$, $u(p_2)=b$ y $u(p_3)=c$. El factor $(\frac53)^m$ sale del siguiente problema de minimización, que es el análogo del muelle con un nodo en el punto medio.
+
+!!!lema:#lem-unpaso Problema de un paso
+    Dados $a,b,c\in\mathbb R$, la función de $(x,y,z)\in\mathbb R^3$
+
+    $$ Q(x,y,z)=\sum_{x'\sim_1y'}\big(u(x')-u(y')\big)^2, $$
+
+     donde $u(p_1)=a$, $u(p_2)=b$, $u(p_3)=c$, $u(q_1)=x$, $u(q_2)=y$, $u(q_3)=z$
+    (la suma de los cuadrados de las diferencias en las nueve aristas de $\Gamma_1$) alcanza su mínimo en un único punto, dado por la **regla $\frac15$–$\frac25$**:
+
+    $$ x=\frac{a+2b+2c}5,\qquad y=\frac{2a+b+2c}5,\qquad z=\frac{2a+2b+c}5, \tag{2} $$
+
+    y el valor mínimo es $\frac35\big((a-b)^2+(b-c)^2+(c-a)^2\big)$.
+
+En palabras: el valor en el punto medio de un lado es la media ponderada de los valores en los vértices, con peso $\frac25$ para los dos extremos del lado y $\frac15$ para el vértice opuesto (figura [[##fig-regla]]).
+
+!!!demo
+    $Q$ es una suma de cuadrados de funciones afines, luego es convexa, y es estrictamente convexa en $(x,y,z)$: si $Q$ se anulara sobre un vector $(x,y,z)\neq0$ con $a=b=c=0$, la función correspondiente sería constante en el grafo conexo $\Gamma_1$ y nula en $V_0$. Así que $Q$ tiene un único mínimo, que es su único punto crítico. El punto $q_1$ es vecino de $p_2,p_3,q_2,q_3$, de modo que $\frac12\partial_xQ=4x-b-c-y-z$, y análogamente para $y,z$. Las ecuaciones del punto crítico son
+
+    $$ 4x=b+c+y+z,\qquad 4y=a+c+x+z,\qquad 4z=a+b+x+y. $$
+
+    Sumándolas, $4(x+y+z)=2(a+b+c)+2(x+y+z)$, es decir, $x+y+z=a+b+c$. Entonces $4x=b+c+(a+b+c-x)$, y $x=\frac{a+2b+2c}5$. Lo mismo para $y,z$.
+
+    Para calcular el mínimo observamos que $m(a,b,c)=\min Q$ es una forma cuadrática en $(a,b,c)$ (sustituimos en $Q$ las funciones lineales (2)), invariante por permutaciones de $a,b,c$ (por la simetría del grafo $\Gamma_1$) y que se anula si $a=b=c$. Las formas cuadráticas invariantes por permutaciones son combinaciones de $a^2+b^2+c^2$ y $ab+bc+ca$, y la condición $m(1,1,1)=0$ obliga a que $m$ sea proporcional a $(a-b)^2+(b-c)^2+(c-a)^2$. Para calcular la constante basta tomar $(a,b,c)=(1,0,0)$: entonces $x=\frac15$, $y=z=\frac25$ y las nueve diferencias al cuadrado son
+
+    $$ \underbrace{\tfrac9{25}+\tfrac9{25}+0}_{\text{celda }1}+\underbrace{\tfrac4{25}+\tfrac1{25}+\tfrac1{25}}_{\text{celda }2}+\underbrace{\tfrac1{25}+\tfrac1{25}+\tfrac4{25}}_{\text{celda }3}=\frac{30}{25}=\frac65=\frac35\cdot2. $$
+
+![Figura [fig-regla]: La regla $\frac15$–$\frac25$: si $u$ vale $a,b,c$ en los vértices de una celda, la extensión de mínima energía vale en el punto medio de cada lado $\frac25$ de la suma de los valores en sus extremos más $\frac15$ del valor en el vértice opuesto.](img/tikz-6.svg width=40%)
+
+!!!proposicion:#prop-estructura
+    1. (*Autosemejanza*.) Si $u:V_m\to\mathbb R$, entonces
+
+       $$ \mathcal E_m(u)=\Big(\frac53\Big)^m\sum_{w\in W_m}\mathcal E_0(u\circ f_w)\qquad\text{y}\qquad \mathcal E_m(u)=\frac53\sum_{i=1}^3\mathcal E_{m-1}(u\circ f_i)\quad(m\geq1). $$
+    2. (*Compatibilidad*.) Si $m\geq1$ y $v:V_{m-1}\to\mathbb R$,
+
+       $$ \min\{\mathcal E_m(u):\ u:V_m\to\mathbb R,\ u|_{V_{m-1}}=v\}=\mathcal E_{m-1}(v), $$
+
+       y el mínimo se alcanza en una única función: la que se obtiene aplicando la regla $\frac15$–$\frac25$ en cada celda de nivel $m-1$.
+    3. Si $u:V_*\to\mathbb R$, la sucesión $\mathcal E_m(u)$ es creciente.
+
+!!!demo
+    (1) Por el lema [[##lem-grafo]](1), las aristas de $\Gamma_m$ se reparten entre las celdas de nivel $m$, tres en cada una, y las de $K_w$ son las imágenes por $f_w$ de las de $\Gamma_0$. La segunda fórmula se obtiene agrupando las palabras según su primera letra: $\sum_{w\in W_m}\mathcal E_0(u\circ f_w)=\sum_i\sum_{v\in W_{m-1}}\mathcal E_0\big((u\circ f_i)\circ f_v\big)$.
+
+    (2) Aplicando (1) a nivel $m-1$ y luego el lema [[##lem-unpaso]],
+
+    $$ \mathcal E_m(u)=\Big(\frac53\Big)^m\sum_{w\in W_{m-1}}\ \sum_{i=1}^3\mathcal E_0(u\circ f_{wi})=\Big(\frac53\Big)^m\sum_{w\in W_{m-1}}Q_w, $$
+
+    donde $Q_w$ es la función $Q$ del lema [[##lem-unpaso]] para la función $u\circ f_w$ en $V_1$. Los valores de $u$ en $V_{m-1}$ están fijados. Por el lema [[##lem-grafo]](3), cada punto libre (de $V_m\setminus V_{m-1}$) aparece en un solo $Q_w$, así que podemos minimizar cada $Q_w$ por separado. El mínimo de $Q_w$ es $\frac35\mathcal E_0(v\circ f_w)$, y se alcanza solo con la regla $\frac15$–$\frac25$. El mínimo total es $(\frac53)^{m-1}\sum_{w\in W_{m-1}}\mathcal E_0(v\circ f_w)=\mathcal E_{m-1}(v)$.
+
+    (3) $u|_{V_m}$ es una de las extensiones de $u|_{V_{m-1}}$.
+
+!!!note: Comentario
+    El número $\frac35$ es el que hace funcionar la compatibilidad. Si hubiéramos definido $\mathcal E_m$ con un factor $r^{-m}$ en lugar de $(\frac53)^m$, el mínimo de $\mathcal E_m$ con valores dados en $V_{m-1}$ sería $\frac{5r}3\mathcal E_{m-1}$: las energías crecerían o decrecerían geométricamente con $m$. El número $r=\frac35$ es el *factor de renormalización* (o de resistencia) del triángulo de Sierpinski. En el intervalo es $r=\frac12$. Que exista un $r$ así es un pequeño milagro que, en un conjunto p.c.f. general, es un problema difícil (sección [El laplaciano en los conjuntos postcríticamente finitos](../P5_El_Laplaciano_en_los_Conjuntos_Postcriticamente_Finit/index.html)).
+
+## Funciones armónicas
+
+!!!def:#
+    Una función $h:V_*\to\mathbb R$ es *armónica* si $\mathcal E_m(h)=\mathcal E_0(h)$ para todo $m\geq0$.
+
+Para cada $m$, $\mathcal E_m(u)\geq\mathcal E_0(u)$ para cualquier $u$ por la proposición [[##prop-estructura]](3), así que las armónicas son las funciones que minimizan $\mathcal E_m$, en todos los niveles a la vez, entre las que tienen los mismos valores en la frontera $V_0$.
+
+!!!proposicion:#prop-armonicas
+    1. Para cada $\rho:V_0\to\mathbb R$ existe una única función armónica $h$ con $h|_{V_0}=\rho$. Se obtiene aplicando sucesivamente la regla $\frac15$–$\frac25$ en cada celda: si $x_1,x_2,x_3$ son los vértices de una celda de nivel $m-1$ e $y_i$ es el punto medio del lado opuesto a $x_i$, entonces
+
+       $$ h(y_i)=\frac{h(x_i)+2h(x_j)+2h(x_k)}5. $$
+    2. (*Caracterización local*.) Una función $u:V_m\to\mathbb R$ minimiza $\mathcal E_m$ entre las funciones con sus mismos valores en $V_0$ si y solo si
+
+       $$ \Delta_mu(x)=0\quad\text{para todo }x\in V_m\setminus V_0, $$
+
+        donde $\Delta_mu(x)=\sum_{y\sim_mx}\big(u(y)-u(x)\big)$ es el *laplaciano discreto* de nivel $m$.
+       En consecuencia, $h:V_*\to\mathbb R$ es armónica si y solo si $\Delta_mh(x)=0$ para todo $m$ y todo $x\in V_m\setminus V_0$, es decir, si y solo si
+
+       $$ h(x)=\frac14\sum_{y\sim_mx}h(y)\qquad\text{para todo }x\in V_m\setminus V_0\text{ y todo }m $$
+
+       (*propiedad de la media discreta*).
+    3. (*Principio del máximo*.) Si $h$ es armónica, $\min_{V_0}h\leq h(x)\leq\max_{V_0}h$ para todo $x\in V_*$, y si se da la igualdad en algún $x\in V_*\setminus V_0$, $h$ es constante.
+
+!!!demo
+    (1) Aplicando $m$ veces la proposición [[##prop-estructura]](2), $\min\{\mathcal E_m(u):u|_{V_0}=\rho\}=\mathcal E_0(\rho)$, y el único minimizador $u_m$ se obtiene aplicando la regla en cada nivel. Además $u_{m}|_{V_{m-1}}=u_{m-1}$, así que las $u_m$ definen una función $h$ en $V_*$ con $\mathcal E_m(h)=\mathcal E_0(h)$. Recíprocamente, si $h$ es armónica, $h|_{V_m}$ es el minimizador $u_m$, que es único.
+
+    (2) $\mathcal E_m(u)$ es una función cuadrática convexa de los valores libres $u(x)$, $x\in V_m\setminus V_0$, y es estrictamente convexa (si $u$ se anula en $V_0$ y $\mathcal E_m(u)=0$, entonces $u=0$). Así que el mínimo es el único punto crítico. Como $x$ aparece en las aristas que lo unen con sus vecinos,
+
+    $$ \frac{\partial\mathcal E_m(u)}{\partial u(x)}=2\Big(\frac53\Big)^m\sum_{y\sim_mx}\big(u(x)-u(y)\big)=-2\Big(\frac53\Big)^m\Delta_mu(x). $$
+
+    Por el lema [[##lem-grafo]](2), $x\in V_m\setminus V_0$ tiene cuatro vecinos, y $\Delta_mu(x)=0$ es la propiedad de la media.
+
+    (3) Por inducción en $m$, $h(V_m)\subset[\min_{V_0}h,\max_{V_0}h]$, porque los valores nuevos son combinaciones convexas de valores anteriores. Si $h$ alcanza el máximo $M$ en $x\in V_m\setminus V_0$, por la propiedad de la media sus cuatro vecinos de nivel $m$ también valen $M$. El grafo que se obtiene quitando a $\Gamma_m$ los tres puntos de $V_0$ sigue siendo conexo, así que, repitiendo el argumento, $h=M$ en todo $V_m\setminus V_0$, y como cada $p_i$ es vecino de algún punto de $V_m\setminus V_0$, también $h(p_i)=M$. Entonces la regla da $h=M$ en todo $V_*$.
+
+!!!ejemplo:#ej-psi1
+    Sea $\psi_1$ la función armónica con $\psi_1(p_1)=1$ y $\psi_1(p_2)=\psi_1(p_3)=0$. En la figura [[##fig-psi1valores]] se ven sus valores en $V_2$. En el lado $p_2p_1$ los valores en los puntos $0,\frac14,\frac12,\frac34,1$ son $0,\frac15,\frac25,\frac{16}{25},1$: $\psi_1$ no es afín sobre los lados. En el lado $p_2p_3$, opuesto a $p_1$, $\psi_1$ no es nula, aunque se anula en los extremos: vale $\frac15$ en el punto medio. La figura [[##fig-psi1]] muestra $\psi_1$ en todo $K$ y su restricción a esos dos lados.
+
+![Figura [fig-psi1valores]: Los valores en $V_2$ de la función armónica $\psi_1$ con valores $1,0,0$ en $p_1,p_2,p_3$.](img/tikz-7.svg width=80%)
+
+La propiedad de la media dice que una función armónica es, en cada nivel, una función armónica del grafo $\Gamma_m$. Pero lo importante es que estos grafos son *compatibles*: la extensión armónica de nivel $m$ es la restricción de la de nivel $m+1$. Esto no ocurre en el cuadrado: las funciones armónicas en las cuadrículas de paso $2^{-m}$ no son restricciones unas de otras (aunque converjan a una armónica clásica).
+
+!!!proposicion:#prop-oscilacion
+    Sea $h$ armónica y sea $\delta_m(h)=\max\{|h(x)-h(y)|:x\sim_my\}$. Entonces $\delta_m(h)\leq\frac35\delta_{m-1}(h)$ y, por tanto, $\delta_m(h)\leq(\frac35)^m\delta_0(h)$.
+
+!!!demo
+    Toda arista de $\Gamma_m$ está en una celda de nivel $m-1$ con vértices $x_1,x_2,x_3$ y puntos medios $y_1,y_2,y_3$ ($y_i$ opuesto a $x_i$), y es de la forma $\{y_i,y_j\}$ o $\{x_i,y_j\}$ con $i\neq j$. Escribiendo $h_i=h(x_i)$, la regla da
+
+    $$ h(y_i)-h(y_j)=\frac{h_i+2h_j+2h_k}5-\frac{h_j+2h_i+2h_k}5=-\frac{h_i-h_j}5, $$
+
+    $$ h(x_i)-h(y_j)=h_i-\frac{h_j+2h_i+2h_k}5=\frac{(h_i-h_j)+2(h_i-h_k)}5. $$
+
+    Así, $|h(y_i)-h(y_j)|\leq\frac15\delta_{m-1}(h)$ y $|h(x_i)-h(y_j)|\leq\frac35\delta_{m-1}(h)$.
+
+Para pasar de $V_*$ a $K$ usaremos varias veces el siguiente lema, que solo usa la estructura de $K$.
+
+!!!lema:#lem-cadena Continuidad a partir de la oscilación en las aristas
+    Sea $u:V_*\to\mathbb R$ y sea $\delta_n(u)=\max\{|u(x)-u(y)|:x\sim_ny\}$. Supongamos que $\sum_n\delta_n(u) < \infty$. Entonces:
+
+    1. para cada $w\in W_m$ y cada $x,y\in V_*\cap K_w$,
+
+       $$ |u(x)-u(y)|\leq\delta_m(u)+2\sum_{n > m}\delta_n(u); $$
+    2. $u$ es uniformemente continua en $V_*$ y, por tanto, se extiende de forma única a una función continua en $K$, que seguimos llamando $u$, y que cumple la desigualdad de (1) para todo $x,y\in K_w$.
+
+!!!demo
+    (1) Sea $x\in V_*\cap K_w$. Veamos primero que existe $\omega\in\Sigma$ de la forma $\omega=wv\dot i$ ($v\in W_*$, $i\in\{1,2,3\}$) con $\pi(\omega)=x$. Como $x\in V_k$ para algún $k\geq m$, $x=f_u(p_i)=\pi(u\dot i)$ con $u\in W_k$. Si $u$ empieza por $w$, ya está. Si no, $x\in K_{u_1\cdots u_m}\cap K_w$ con $u_1\cdots u_m\neq w$, y por el lema [[##lem-grafo]](1), $x\in f_w(V_0)$, es decir, $x=f_w(p_j)=\pi(w\dot j)$.
+
+    Para $n\geq m$ sea $x_n=f_{\omega_1\cdots\omega_n}(p_{\omega_{n+1}})\in V_n$. Como $f_{\omega_{n+1}}(p_{\omega_{n+1}})=p_{\omega_{n+1}}$, se tiene $x_n=f_{\omega_1\cdots\omega_{n+1}}(p_{\omega_{n+1}})$, y $x_{n+1}=f_{\omega_1\cdots\omega_{n+1}}(p_{\omega_{n+2}})$: los dos son vértices de la celda $K_{\omega_1\cdots\omega_{n+1}}$, así que son iguales o vecinos de nivel $n+1$. Si $n\geq|wv|$, entonces $\omega_{n+1}=i$ y $x_n=f_{wv}(p_i)=x$. Por tanto
+
+    $$ |u(x)-u(x_m)|\leq\sum_{n\geq m}|u(x_{n+1})-u(x_n)|\leq\sum_{n > m}\delta_n(u), $$
+
+    y $x_m$ es un vértice de $K_w$. Haciendo lo mismo con $y$ obtenemos un vértice $y_m$ de $K_w$ con $|u(y)-u(y_m)|\leq\sum_{n > m}\delta_n(u)$, y $|u(x_m)-u(y_m)|\leq\delta_m(u)$.
+
+    (2) Sea $\eta_m=\delta_m(u)+2\sum_{n > m}\delta_n(u)$, que tiende a $0$. Supongamos que $u$ no es uniformemente continua en $V_*$: existen $\varepsilon > 0$ y $x_k,y_k\in V_*$ con $|x_k-y_k|\to0$ y $|u(x_k)-u(y_k)|\geq\varepsilon$. Pasando a una subsucesión, $x_k\to z$ e $y_k\to z$ para algún $z\in K$. Elegimos $m$ con $2\eta_m < \varepsilon$. Por la proposición de la sección 7 del tema 1, $K_{m,z}=\bigcup\{K_w:w\in W_m,\ z\in K_w\}$ es un entorno de $z$, así que para $k$ grande $x_k\in K_w$ e $y_k\in K_v$, con $z\in K_w\cap K_v$. Si $w=v$, $|u(x_k)-u(y_k)|\leq\eta_m < \varepsilon$. Si $w\neq v$, $z\in K_w\cap K_v\subset V_m$, y entonces $|u(x_k)-u(y_k)|\leq|u(x_k)-u(z)|+|u(z)-u(y_k)|\leq2\eta_m < \varepsilon$. En los dos casos llegamos a una contradicción. Una función uniformemente continua en un denso se extiende de forma única a la clausura, y la desigualdad pasa al límite porque $V_*\cap K_w=f_w(V_*)$ es denso en $K_w$.
+
+!!!teorema:#thm-armcont
+    Toda función armónica $h:V_*\to\mathbb R$ se extiende de forma única a una función continua en $K$, que también llamamos armónica. Además, para cada $w\in W_m$,
+
+    $$ \max_{K_w}h-\min_{K_w}h\leq4\Big(\frac35\Big)^m\delta_0(h). $$
+
+    Las funciones armónicas forman un espacio vectorial de dimensión $3$, con base las funciones $\psi_1,\psi_2,\psi_3$ con $\psi_i(p_j)=\delta_{ij}$, y
+
+    $$ h=h(p_1)\psi_1+h(p_2)\psi_2+h(p_3)\psi_3,\qquad \psi_1+\psi_2+\psi_3=1. $$
+
+!!!demo
+    Por la proposición [[##prop-oscilacion]], $\sum_n\delta_n(h)\leq\frac52\delta_0(h) < \infty$, y el lema [[##lem-cadena]] da la extensión y la estimación, porque $\delta_m+2\sum_{n > m}\delta_n\leq(\frac35)^m\delta_0\big(1+2\cdot\frac32\big)$. La regla $\frac15$–$\frac25$ es lineal, así que la función armónica con valores $\rho$ en $V_0$ es $\sum_i\rho(p_i)\psi_i$, y la constante $1$ es armónica.
+
+![](img/tikz-8.svg width=40%) ![Figura [fig-psi1]: Izquierda: la función armónica $\psi_1$ (de $0$, claro, a $1$, oscuro), representada por su valor medio en cada celda de nivel $6$. Derecha: su restricción al lado $p_2p_1$ (azul), que no es afín (la recta discontinua), y al lado $p_2p_3$ (rojo), donde no se anula. Calculadas con la regla $\frac15$–$\frac25$ hasta el nivel $8$.](img/tikz-9.svg width=40%)
+
+!!!note:#rem-matrices Simetrías y matrices de extensión armónica
+    Sea $\sigma$ una de las seis isometrías del triángulo equilátero de vértices $p_1,p_2,p_3$ (rotaciones de ángulo $\frac{2\pi}3$ y simetrías respecto de las alturas). Entonces $\sigma$ permuta los $p_i$, digamos $\sigma(p_i)=p_{\sigma(i)}$, y $\sigma\circ f_i=f_{\sigma(i)}\circ\sigma$. Por tanto $\sigma(K)=K$, $\sigma$ es un automorfismo de cada grafo $\Gamma_m$, y $\mathcal E_m(u\circ\sigma)=\mathcal E_m(u)$. En particular, si $h$ es armónica también lo es $h\circ\sigma$, y $\psi_{\sigma(i)}=\psi_i\circ\sigma^{-1}$: las tres funciones $\psi_i$ son “la misma” girada.
+
+    Si $h$ es armónica, también lo es $h\circ f_i$ (la regla se aplica celda a celda), y sus valores en la frontera son $(h\circ f_i)|_{V_0}=A_i\,h|_{V_0}$, donde, ordenando los valores como $(h(p_1),h(p_2),h(p_3))$,
+
+    $$ A_1=\frac15\begin{pmatrix}5&0&0\\2&2&1\\2&1&2\end{pmatrix},\qquad A_2=\frac15\begin{pmatrix}2&2&1\\0&5&0\\1&2&2\end{pmatrix},\qquad A_3=\frac15\begin{pmatrix}2&1&2\\1&2&2\\0&0&5\end{pmatrix}. $$
+
+    Por ejemplo, $h\circ f_1(p_2)=h(q_3)=\frac{2h(p_1)+2h(p_2)+h(p_3)}5$. Así, $(h\circ f_w)|_{V_0}=A_{w_m}\cdots A_{w_1}h|_{V_0}$: los valores de una función armónica en todo $V_*$ se obtienen multiplicando matrices. Los autovalores de cada $A_i$ son $1$ (con autovector $(1,1,1)$), $\frac35$ y $\frac15$, y el $\frac35$ explica el decrecimiento de la proposición [[##prop-oscilacion]].
+
+## Ejercicios
+
+!!!ejercicio:#
+    (Sáenz [@saenz], ejercicio 11.3.) Comprueba directamente, sin el argumento de simetría, que el mínimo de la función $Q$ del lema [[##lem-unpaso]] es $\frac35\big((a-b)^2+(b-c)^2+(c-a)^2\big)$.
+
+!!!ejercicio:# Hölder
+    (Sáenz [@saenz], ejercicio 11.7.)
+
+    1. Prueba que existe $c > 0$ tal que si $x,y\in K$ y $|x-y| < c\,2^{-m}$, entonces $x$ e $y$ están en una misma celda de nivel $m$ o en dos celdas de nivel $m$ que comparten un vértice.
+    2. Deduce del teorema [[##thm-armcont]] que toda función armónica es hölderiana de exponente $\beta=\frac{\log(5/3)}{\log2}\approx0{,}737$ respecto de la distancia euclídea: $|h(x)-h(y)|\leq C|x-y|^\beta$.
+    3. Comprueba con $\psi_1$ en el lado $p_2p_1$, cerca de $p_2$, que el exponente no se puede mejorar. (Indicación: calcula $\psi_1(f_2^m(p_1))$ usando la matriz $A_2$ de la observación [[##rem-matrices]].)
+
+!!!ejercicio:#
+    Comprueba que los autovalores de las matrices $A_i$ son $1,\frac35,\frac15$, y calcula sus autovectores. Interpreta el autovector de $A_2$ asociado a $\frac15$: ¿qué funciones armónicas $h$ cumplen $h\circ f_2=\frac15h+c$? ¿Y el asociado a $\frac35$?
+
+!!!ejercicio:#
+    Sea $h$ armónica. Prueba que, si $x\in V_m\setminus V_0$ y $n\geq m$, la cantidad $(\frac53)^n\Delta_nh(x)$ no depende de $n$, y que $\sum_{x\in V_0}(\frac53)^n\Delta_nh(x)=0$. (Indicación: usa la fórmula de Gauss-Green discreta del lema [2](../P5_El_Laplaciano_en_el_Triangulo_de_Sierpinski/index.html#mdp-lem-ggdiscreta) con $v=1$.) Las cantidades $\partial_nh(p_i)=-\lim_n(\frac53)^n\Delta_nh(p_i)$ son las *derivadas normales* de $h$ en la frontera (trabajo [1](../P5_Propuestas_de_Trabajo/index.html#mdp-tr-gaussgreen)).
+
+!!!ejercicio:#
+    Calcula los valores de $\psi_1$ en los puntos de $V_3$ del lado $p_2p_1$ y comprueba que la restricción de $\psi_1$ a ese lado es estrictamente creciente. ¿Es convexa?
+
+!!!ejercicio:#
+    Sea $h$ armónica. Prueba que $\mathcal E_m(h)=\mathcal E_0(h)$ implica la identidad $\sum_{w\in W_m}\mathcal E_0(h\circ f_w)=(\frac35)^m\mathcal E_0(h)$, y compruébalo con las matrices $A_i$ para $m=1$.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

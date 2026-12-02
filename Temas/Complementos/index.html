@@ -1,0 +1,544 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Complementos
+
+Dejo para esta sección cuestiones relacionadas con el tema 1 con las que se pueden montar trabajos para los alumnos.
+
+
+## Teorema del collage de Barnsley
+
+El artículo Solution of an inverse problem for fractals and other sets [@behl], Proc. Natl. Acad. Sci. USA, vol. 83, pp . 1975-1977, 1986, con autores M. F. Barnsley, V. Ervin, D. Hardin y J. Lancaster presenta una aplicación de los IFS al estudio de algunas estructuras biológicas.
+
+Se plantea   el siguiente problema. Sea $E\in \mathcal K(X)$ fijado. Quiero construir un sistema de funciones iteradas $(f_j)_{j=1}^J$ de tal modo que $E$ sea su atractor, o al menos que su atractor $K$ esté muy cerca de $E$ en la distancia de Hausdorff. Esto permitiría codificar $E$ con el sistema $(f_j)_{j=1}^N$.
+
+Recordemos aquí que si $X$ es un espacio métrico completo,  $f:X\to X$ es una contracción con constante $c$ y $x_*$ es el punto fijo de $f$, entonces
+
+$$ d(x,x_*)\leq \frac{1}{1-c} d(x,f(x)) $$
+
+para todo $x\in X.$ Es parte del teorema de la aplicación contractiva de Banach.
+
+En Fractal Geometry de K. Falconer [@falconerfg], pág. 134, teorema 9.13 dice lo siguiente.
+
+!!!teorema:#
+    Sean $(f_j)_{j=1}^N$ contracciones en $\mathbb R^d$ con constantes $c_j$ y sea $c=\max c_j$. Sea $E\subset \mathbb R^d$ compacto no vacío. Sea $K$ el atractor del IFS. Entonces
+
+    $$ h(E,K)\leq \frac{1}{1-c}h(E,F(E)). $$
+
+!!!demo
+    EJERCICIO. Se puede hacer en un espacio métrico completo cualquiera.
+
+Otras versión parecida del mismo resultado que creo que se demuestra de forma muy similar.
+
+!!!teorema:#
+    Sea $X$ un espacio métrico completo. Sea $E\in \mathcal K(X)$ dado y sea $\varepsilon > 0$. Supongamos que $(f_j)_{j=1}^J$ es un sistema iterado de funciones sobre $X$ con factor de contracción $c$ tal que
+
+    $$ h(E,\bigcup_{j=1}^J f_j(E)) \leq  \varepsilon. $$
+
+    		Entonces $h(E,K)\leq \varepsilon/(1-c)$ siendo $K$ el atractor del sistema iterado.
+
+!!!demo
+    EJERCICIO.
+
+Ahora podemos deducir el siguiente corolario. Se puede encontrar en Fractal Geometry de K. Falconer [@falconerfg], Corolario 9.14, pág. 134. El punto del teorema es que da una idea constructiva de como elegir  contracciones afines.
+
+!!!teorema:# Teorema de Barnsley del collage en $\mathbb R^d$
+    Sea $E\subset \mathbb R^d$ un compacto no vacío. Dado $\varepsilon > 0$ existe un sistema de funciones afines  $(T_j)_{j=1}^N$  sobre $\mathbb R^d$ tal que $h(E,K)\leq \varepsilon$, siendo $K$ el atractor del sistema iterado.
+
+!!!demo
+    EJERCICIO.
+
+El trabajo podría concluir con una aplicación concreta: buscar una imagen,  como la del helecho de M. Barnsley, y tratar de codificarla para ilustrar el método. Hay que buscar una referencia concreta del helecho de Barnsley. (Véase el ejercicio del helecho más abajo, con los coeficientes de Barnsley.)
+
+!!!ejercicio:# Anti-collage y optimalidad de las constantes
+    Sea $(f_j)_{j=1}^N$ un IFS sobre un espacio métrico completo $(X,d)$ con factor de contracción $c$, operador de Hutchinson $F$ y atractor $K$.
+
+    1. Prueba que $h(E,F(E))\leq(1+c)\,h(E,K)$ para todo $E\in\mathcal K(X)$, y deduce que
+
+       $$ \frac{1}{1+c}\,h(E,F(E))\leq h(E,K)\leq\frac{1}{1-c}\,h(E,F(E)). $$
+
+       Así, el error de collage $h(E,F(E))$, que se calcula sin conocer $K$, y el error real $h(E,K)$ son comparables.
+    2. Prueba que las dos constantes son óptimas. Para la desigualdad del collage, usa $f(x)=cx+1$ en $\mathbb R$ con $E=\{0\}$. Para la de anti-collage, usa $f(x)=-cx$ con $E=\{a\}$.
+    3. Si $(f_{t,j})$ es una familia de IFS que depende de un parámetro $t$, el *método del collage* elige el parámetro $t_c$ que minimiza $h(E,F_t(E))$ en lugar del que minimiza $h(E,K_t)$. Deduce del apartado 1 que, si todos los factores de contracción son $\leq c$,
+
+       $$ h(E,K_{t_c})\leq\frac{1+c}{1-c}\,\inf_t h(E,K_t). $$
+
+!!!ejercicio:# Una bola invariante para un IFS afín
+    Sean $T_j(x)=A_jx+b_j$, $j=1,\dots,N$, aplicaciones afines de $\mathbb R^d$ con $c_j=\|A_j\| < 1$ (norma de operador).
+
+    1. Prueba que $T_j$ es una $c_j$-contracción y que $\|A_j\|$ es el mayor valor singular de $A_j$, es decir, la raíz cuadrada del mayor autovalor de $A_j^tA_j$.
+    2. Prueba que si $R\geq\max_j\frac{|b_j|}{1-c_j}$, la bola cerrada $\overline B(0,R)$ cumple $F(\overline B(0,R))\subset\overline B(0,R)$. Deduce que el atractor está contenido en $\overline B(0,R)$.
+
+!!!ejercicio:#ej-helecho El helecho de Barnsley
+    El helecho de Barnsley es el atractor del IFS formado por cuatro aplicaciones afines $T_j(x)=A_jx+b_j$ de $\mathbb R^2$, cuyos coeficientes aparecen en M. F. Barnsley, *Fractals Everywhere* [@barnsleyfe], 2.ª ed., Academic Press, 1993, p. 86:
+
+    $$ \begin{array}{c|cc|c|c}
+ & A_j & & b_j & p_j\\ \hline
+T_1 & \begin{pmatrix}0&0\\0&0.16\end{pmatrix} & & (0,0) & 0.01\\[2mm]
+T_2 & \begin{pmatrix}0.85&0.04\\-0.04&0.85\end{pmatrix} & & (0,1.6) & 0.85\\[2mm]
+T_3 & \begin{pmatrix}0.20&-0.26\\0.23&0.22\end{pmatrix} & & (0,1.6) & 0.07\\[2mm]
+T_4 & \begin{pmatrix}-0.15&0.28\\0.26&0.24\end{pmatrix} & & (0,0.44) & 0.07
+\end{array} $$
+
+    1. Prueba que $T_1(\mathbb R^2)$ es el eje vertical. Interpreta $T_1(K)$ como el tallo del helecho. ¿Es $T_1$ una contracción? ¿Es inyectiva?
+    2. Prueba que $T_2$ es una semejanza (giro compuesto con homotecia) de razón $\sqrt{0.85^2+0.04^2}\approx0.851$. Calcula su punto fijo, que es la punta del helecho.
+    3. Comprueba (numéricamente) que $\|A_3\|\approx0.341$ y $\|A_4\|\approx0.379$. Deduce que el factor de contracción del IFS es $c\approx0.851$ y que la constante del collage es $\frac{1}{1-c}\approx6.7$. Interpreta: un error de collage de un $1\%$ del tamaño de la figura solo garantiza un error de un $7\%$ en el atractor.
+    4. Usando el ejercicio anterior, encuentra una bola cerrada centrada en el origen que contenga al helecho.
+    5. Las probabilidades $p_j$ no intervienen en la definición del atractor. ¿Qué papel juegan en el juego del caos? Explica por qué $p_2$ es mucho mayor que las demás.
+
+!!!ejercicio:# Collage de una circunferencia
+    Sea $E=\{z\in\mathbb C:|z|=1\}$, sea $N\geq4$ y sean $p_k=e^{2\pi ik/N}$, $k=0,\dots,N-1$.
+
+    1. Prueba que $E$ no es el atractor de ningún IFS formado por semejanzas contractivas de $\mathbb C$.
+    2. Consideramos las semejanzas $T_k(z)=p_k+r z$ con $0 < r < 1$. Prueba que $h(E,F(E))\leq\max\{r,\,2\sin(\pi/(2N))\}$.
+    3. Tomando $r=\pi/N$, deduce que el atractor $K_N$ cumple $h(E,K_N)\leq\frac{\pi}{N-\pi}$, y por tanto $K_N\to E$ en la distancia de Hausdorff.
+
+!!!ejercicio:# El collage para ecuaciones diferenciales
+    El teorema del collage vale para cualquier contracción en un espacio métrico completo: si $T$ es una $c$-contracción con punto fijo $x^*$, entonces $d(x,x^*)\leq\frac{1}{1-c}d(x,T(x))$. H. E. Kunze y E. R. Vrscay lo usan para problemas inversos de ecuaciones diferenciales. Sea $\delta\in(0,1)$ y $X=C([0,\delta])$ con la norma del supremo. Para $\lambda\in(0,1]$ consideramos el operador de Picard del problema $x'=\lambda x$, $x(0)=1$:
+
+    $$ T_\lambda u(t)=1+\lambda\int_0^tu(s)\,ds. $$
+
+    1. Prueba que $T_\lambda$ es una $\lambda\delta$-contracción de $X$ y que su punto fijo es $x_\lambda(t)=e^{\lambda t}$.
+    2. Supongamos que los “datos” son la función $\varphi(t)=1+t$. Calcula el error de collage $\|\varphi-T_1\varphi\|_\infty$ y deduce que $\|e^t-(1+t)\|_\infty\leq\frac{\delta^2}{2(1-\delta)}$ en $[0,\delta]$.
+    3. Para $\delta=1/2$, prueba que el valor de $\lambda$ que minimiza el error de collage $\|\varphi-T_\lambda\varphi\|_\infty$ es $\lambda_c=2\sqrt2-2\approx0.828$, con error de collage $\frac{5\sqrt2-7}{4}\approx0.0178$.
+    4. Comprueba numéricamente que $\|\varphi-x_{\lambda_c}\|_\infty\approx0.0201$, mientras que el mínimo de $\|\varphi-x_\lambda\|_\infty$ se alcanza en $\lambda\approx0.835$ y vale $\approx0.0183$. El método del collage da un parámetro casi óptimo, pero no el óptimo.
+
+!!!note: Comentario: Bibliografía para ampliar
+    - La compresión fractal de imágenes aplica el teorema del collage a operadores que actúan sobre funciones (imágenes en escala de grises) en lugar de sobre compactos: A. E. Jacquin, *Image coding based on a fractal theory of iterated contractive image transformations* [@jacquin], IEEE Trans. Image Process. 1 (1992), y el libro de Y. Fisher (ed.), *Fractal Image Compression: Theory and Application* [@fisher], Springer, 1995.
+    - H. Hartenstein, M. Ruhl, D. Saupe y E. R. Vrscay, *On the inverse problem of fractal compression* [@hrsv], en Ergodic Theory, Analysis, and Efficient Simulation of Dynamical Systems, Springer, 2001. Prueban que el método del collage es subóptimo y que buscar el código fractal óptimo, como problema de optimización discreta, es NP-duro.
+    - H. E. Kunze y E. R. Vrscay, *Solving inverse problems for ordinary differential equations using the Picard contraction mapping* [@kunzevrscay], Inverse Problems 15 (1999), 745–770, y H. E. Kunze, J. E. Hicken y E. R. Vrscay, *Inverse problems for ODEs using contraction maps and suboptimality of the collage method* [@khv], Inverse Problems 20 (2004). El último ejercicio está inspirado en ellos.
+    - Panorámica: H. Kunze, D. La Torre, F. Mendivil y E. R. Vrscay, *Inverse problems for DEs and PDEs using the collage theorem: a survey* [@klmv], Int. J. Applied Nonlinear Science 1 (2013), 30–51.
+
+## Sistemas de funciones iteradas con condensación
+
+
+
+
+!!!def:#
+    Sea $(X,d)$ espacio métrico completo y $C\in\mathcal K(X)$. La transformación $f_0:\mathcal K(X)\to \mathcal K(X)$ dada por $f_0(B)=C$ para todo $B\in\mathcal K(X)$ se llama condensación y $C$ es el conjunto de condensación asociado.
+
+
+
+
+
+
+!!!note: Comentario
+    Una condensación $f_0$ es una contracción con factor de contracción $0$ y cuyo único punto fijo es el conjunto de condensación asociado.
+
+
+
+
+
+!!!def:#
+    Sea $(f_j)_{j=1}^N$ un sistema de funciones iteradas sobre $(X,d)$ con factor de contracción $c$. Sea $f_0:\mathcal K(X)\to\mathcal K(X)$ una condensación constante igual a $C\in\mathcal K(X)$. Entonces $(f_j)_{j=0}^N$  es un sistema de funciones iteradas con condensación y factor de contracción $c$.
+
+
+
+Se tiene el siguiente teorema.
+
+!!!teorema:#
+    Sea $(f_j)_{j=0}^N$ un sistema de funciones iteradas con condensación y factor de contracción $0\leq c < 1$, donde $f_0$ es la constante igual a $C\in \mathcal K(X)$. Entonces la transformación de Hutchinson asociada $F_0$ definida por
+
+    $$ F_0(B)=\bigcup_{j=0}^N f_j(B)=C\cup F(B) $$
+
+    	es una contracción en $\mathcal K(X)$ y su único punto fijo $K_0$ cumple que
+
+    $$ K_0=F(K_0)=\bigcup_{j=0}^N f_j(K_0)=C\cup f_1(K_0)\cup\cdots\cup f_N(K_0). $$
+
+    	Además $\displaystyle K_0=\lim_{n\to+\infty} F_0^{(n)}(B)$ para todo $B\in\mathcal K(X).$
+
+
+
+
+!!!demo
+    EJERCICIO (muy sencillo).
+
+
+
+
+
+!!!teorema:#
+    Supongamos que $(X,d)$ es un espacio métrico compacto. Supongamos que $(f_j)_{j=0}^N$ es un IFS con condensación, digamos $f_0(A)=C\in\mathcal K(X)$ para todo $A\in\mathcal K(X)$. Sean $F_0$ y $F$ los operadores de Hutchinson asociados a $(f_j)_{j=0}^N$ y a $(f_j)_{j=1}^N$. Sea $(C_n)$ la sucesión definida por
+
+    $$ C_n=F_0^{(n)}(C). $$
+
+    Entonces:
+
+    $$ C_n=C\cup F(C)\cup F^{(2)}(C)\cup\dots \cup F^{(n)}(C) $$
+
+    	para todo $n\in\mathbb N$, forma
+    	 una sucesión creciente y convergente en la distancia de Hausdorff al atractor $K_0$ de $F_0$. Más aún,
+
+    $$ K_0=\overline{\bigcup_{n=0}^\infty F^{(n)}(C)}. $$
+
+
+
+!!!demo
+    EJERCICIO.
+
+
+Para completar el trabajo estaría bien poner aquí un ejemplo concreto de IFS con condensación. Propongo el árbol fractal que aparece en la página 93 de Fractals Everywhere de M. Barnsley [@barnsleyfe].
+
+
+	En el siguiente resultado se demuestra usando el teorema de condensación que si tenemos un sistema de funciones iteradas sobre un espacio métrico completo $(X,d)$,  siempre podemos considerar $X$ como un espacio métrico compacto.
+
+
+
+!!!proposicion:#
+    Sea $(f_j)_{j=1}^N$ un sistema iterado de funciones sobre $(X,d)$ espacio métrico completo. Sea $K\in \mathcal K(X)$. Existe $\tilde K\in\mathcal K(X)$ tal que $K\subset \tilde K$ con $f_j:\tilde K\to\tilde K$ para todo $j$. De este modo, $(f_j)_{j=1}^N$ es un sistema iterado de funciones sobre el espacio métrico compacto $(\tilde K,d).$
+
+
+
+!!!demo
+    Sea $\displaystyle F(B)=\bigcup_{j=1}^J f_j(B)$ el operador de Hutchinson asociado al IFS $(f_j)_{j=1}^J$ definido para todo $B\in\mathcal K(X)$. Consideramos el sistema iterado de funciones con condensación $(f_j)_{j=0}^N$ donde el conjunto de condensación asociado es el compacto dado $K$ (que no tiene por qué ser el atractor de $F$), y ponemos
+
+    $$ F_0(B)=\bigcup_{j=0}^N f_j(B)=f_0(B)\cup F(B)=K\cup F(B) $$
+
+     para el operador de Hutchinson del  IFS con condensación.  El atractor de este nuevo IFS, digamos $\tilde K$, pertenece a $\mathcal K(X)$.  Observemos que
+    	$\tilde K=F_0(\tilde K)=K\cup F(\tilde K)$,
+    	luego $F(\tilde K)\subset \tilde K$ y $K\subset \tilde K$.
+    	Ya tenemos que $(f_j)_{j=1}^n$ es un IFS sobre el espacio métrico compacto $(\tilde K, d)$.
+
+
+
+
+
+
+
+
+!!!ejercicio:# Rellenar los huecos del conjunto de Cantor
+    Sea $\{f_1,f_2\}$ el IFS del conjunto de Cantor en $[0,1]$ y escribamos $K_C$ para el atractor del IFS con condensación $C$.
+
+    1. Prueba que si $C\subset K$, entonces $K_C=K$.
+    2. Prueba que $K_{[1/3,2/3]}=[0,1]$. Interpreta el resultado en términos de los intervalos que se eliminan en la construcción de $\mathbf C$.
+    3. Describe $K_{\{1/2\}}$ y $K_{[4/9,5/9]}$. ¿Cuál es la medida de Lebesgue de $K_{[4/9,5/9]}$?
+
+!!!ejercicio:# Dependencia del conjunto de condensación
+    Sea $(f_j)_{j=1}^N$ un IFS con factor de contracción $c$ y atractor $K$.
+
+    1. Prueba que si $A_n,B_n\in\mathcal K(X)$ y $\overline{\bigcup_nA_n}$, $\overline{\bigcup_nB_n}$ son compactos, entonces
+
+       $$ h\Big(\overline{\textstyle\bigcup_nA_n},\overline{\textstyle\bigcup_nB_n}\Big)\leq\sup_nh(A_n,B_n). $$
+    2. Deduce que $h(K_C,K_D)\leq h(C,D)$ para todo $C,D\in\mathcal K(X)$. En particular, $h(K_C,K)\leq h(C,K)$.
+    3. Obtén también la cota $h(K_C,K_D)\leq\frac{1}{1-c}h(C,D)$ a partir del teorema sobre la dependencia del atractor respecto de parámetros, y observa que es peor.
+    4. Prueba que la cota del apartado 2 es óptima: si $D=K$ y $C=K\cup\{x\}$, entonces $h(K_C,K_D)=h(C,D)=d(x,K)$.
+
+!!!ejercicio:# Un árbol fractal con condensación
+    En $\mathbb C$ sea $C=[0,i]$ el segmento vertical (el tronco) y, para $0 < r < 1$ y $0 < \theta < \pi/2$, sean
+
+    $$ f_1(z)=i+re^{i\theta}z,\qquad f_2(z)=i+re^{-i\theta}z. $$
+
+    1. Interpreta $f_1(C)$ y $f_2(C)$ como las dos primeras ramas y dibuja $C_2=C\cup F(C)\cup F^{(2)}(C)$ para $r=1/2$, $\theta=\pi/4$.
+    2. Prueba, en general, que si $C$ es conexo y $f_j(C)\cap C\neq\emptyset$ para todo $j$, entonces el atractor con condensación $K_C$ es conexo. Aplícalo al árbol.
+    3. Prueba que $K_C\subset\overline B(0,1/(1-r))$.
+    4. Prueba que la “longitud total” del árbol, $\sum_{n\geq0}\sum_{|w|=n}\operatorname{long}(f_w(C))$, es finita si y solo si $r < 1/2$.
+    5. Prueba que $K\subset K_C$ es el conjunto de las “hojas” del árbol (los límites de las ramas) y que, si $f_1(K)\cap f_2(K)=\emptyset$, es totalmente disconexo aunque $K_C$ sea conexo. Compara con el árbol de Hata, que es conexo y es atractor de un IFS sin condensación.
+
+!!!ejercicio:# Otra prueba de la proposición en $\mathbb R^d$
+    1. Sea $(f_j)_{j=1}^N$ un IFS sobre un espacio métrico completo $(X,d)$ con factor de contracción $c$ y sea $x_0\in X$. Prueba que si $R\geq\frac{\max_jd(f_j(x_0),x_0)}{1-c}$, entonces $f_j(\overline B(x_0,R))\subset\overline B(x_0,R)$ para todo $j$.
+    2. Deduce la proposición anterior en $X=\mathbb R^d$ sin usar la condensación.
+    3. En $X=\ell^2$ las bolas cerradas no son compactas. Explica por qué en este caso el argumento anterior no basta y es necesaria la prueba con condensación.
+
+!!!note: Comentario: Conjuntos autosemejantes no homogéneos
+    En la literatura reciente, los atractores con condensación se llaman *atractores no homogéneos* (inhomogeneous attractors), y el conjunto $\mathcal O=C\cup\bigcup_wf_w(C)$ se llama *conjunto orbital*. Así, $K_C=K\cup\mathcal O=\overline{\mathcal O}$. La construcción procede de M. F. Barnsley y S. Demko, *Iterated function systems and the global construction of fractals* [@barnsleydemko], Proc. R. Soc. Lond. Ser. A 399 (1985), 243–275, y de M. Hata, *On some properties of set-dynamical systems* [@hata85b], Proc. Japan Acad. Ser. A 61 (1985), 99–102. Cuando veamos dimensiones podremos plantear la pregunta natural: ¿es $\dim K_C=\max\{\dim K,\dim C\}$?
+
+    - Para la dimensión de Hausdorff y $f_j$ semejanzas es inmediato, porque $\dim_H$ es numerablemente estable y las semejanzas la conservan.
+    - Para la dimensión de Minkowski (box) la respuesta es sutil, porque no es numerablemente estable. L. Olsen y N. Snigireva, *$L^q$ spectra and Rényi dimensions of in-homogeneous self-similar measures* [@olsensnigireva], Nonlinearity 20 (2007), 151–175, y J. M. Fraser, *Inhomogeneous self-similar sets and box dimensions* [@fraser12], Studia Math. 213 (2012), 133–156, prueban la fórmula para la dimensión superior bajo condiciones de separación. Fraser muestra además que la dimensión inferior puede comportarse de forma muy distinta.
+    - S. Baker, J. M. Fraser y A. Máthé, *Inhomogeneous self-similar sets with overlaps* [@bakerfrasermathe], Ergodic Theory Dynam. Systems (2017), prueban que con solapamientos la fórmula puede fallar incluso para la dimensión superior. Usan convoluciones de Bernoulli, que aparecen en la sección de dependencia de parámetros.
+    - Una panorámica accesible es J. M. Fraser, *Inhomogeneous attractors and box dimension* [@fraser24] (arXiv:2407.08404), que incluye ejemplos y problemas abiertos.
+
+## Sistemas de funciones iteradas con la función identidad
+
+
+
+Sea $(f_j)_{j=1}^N$ un IFS sobre $(X,d)$ espacio métrico completo con constantes de contractividad $0\leq c_j < 1$. Consideremos el nuevo sistema de funciones $\{I,f_1,f_2,\dots,f_N\}$ donde $I:X\to X$ es la identidad. Ahora, definimos las correspondientes funciones de Hutchinson $G,F:\mathcal K(X)\to\mathcal K(X)$ dadas por
+
+$$ F(A)=\bigcup_{j=1}^n f_j(A); \, G(A)=A\cup F(A). $$
+
+A pesar de que $I$ no es una contracción, quiero demostrar que este tipo de IFS con identidad también tiene siempre un punto fijo para el correspondiente operador de Hutchinson.
+
+
+!!!teorema:#
+    En las condiciones anteriores:
+
+    1. Demuestra que si $K$ es el punto fijo del operador $F$ asociado al IFS $(f_j)_{j=1}^N$ entonces $K$ también es un punto fijo para $G$.
+    2. Sea $B_0\in\mathcal K(X)$ un compacto inicial cualquiera y sea $B_n=G(B_{n-1}).$ la $G$-órbita de $B_0$. Demuestra que $(B_n)$ es una sucesión creciente de compactos tal que  $\overline{\bigcup_{n=0}^\infty B_n}$ es un compacto invariante por $G$.
+    3. Demuestra que $C\in\mathcal K(X)$ es un punto fijo de $G$ si y solo si $C$ es invariante por $F$, esto es, $F(C)\subset C$. Deduce que todo punto fijo $C$ de $G$ debe contener a $K$ el único punto fijo de $F$.
+    4. Considera sobre $([0,1],|\cdot|)$ el IFS clásico del conjunto de Cantor formado por las similitudes contractivas $f_1(x)=x/3$ y $f_2(x)=x/3+2/3$. Añadimos la identidad $f_0(x)=x$. Encuentra una colección infinita de distintos puntos fijos del IFS con la identidad.
+
+
+
+
+!!!demo
+    EJERCICIO.
+
+
+
+
+
+
+
+!!!ejercicio:# La $G$-órbita y los IFS con condensación
+    Sea $B_0\in\mathcal K(X)$ y $B_n=G^{(n)}(B_0)$.
+
+    1. Prueba que $G^{(n)}(A)=A\cup F(A)\cup F^{(2)}(A)\cup\cdots\cup F^{(n)}(A)$ para todo $A\in\mathcal K(X)$. Deduce que $(B_n)$ es exactamente la sucesión $(C_n)$ del teorema de condensación con conjunto de condensación $C=B_0$.
+    2. Sea $K_{B_0}$ el atractor del IFS con condensación $\{f_0\equiv B_0,f_1,\dots,f_N\}$. Prueba que
+
+       $$ K_{B_0}=K\cup\bigcup_{n\geq0}F^{(n)}(B_0)=\overline{\bigcup_{n\geq 0}B_n}=\lim_{n\to+\infty}B_n. $$
+    3. En el IFS del conjunto de Cantor $\mathbf C$ toma $B_0=\{1/2\}$. Prueba que $F^{(n)}(\{1/2\})\cap\mathbf C=\emptyset$ para todo $n$ y deduce que $\bigcup_n B_n$ es numerable y no es cerrado. Prueba en general que $\bigcup_n B_n$ es compacto si y solo si contiene a $K$.
+    4. Prueba que $K_{B_0}$ es el menor punto fijo de $G$ que contiene a $B_0$. Deduce que los puntos fijos de $G$ son exactamente los compactos $K_B$ con $B\in\mathcal K(X)$, y que $K_C=C$ si $C$ es punto fijo de $G$.
+
+!!!ejercicio:# Estructura del conjunto de puntos fijos de $G$
+    Sea $\operatorname{Fix}(G)=\{C\in\mathcal K(X): G(C)=C\}$.
+
+    1. Prueba que $h(G(A),G(B))\leq h(A,B)$ para todo $A,B\in\mathcal K(X)$, es decir, $G$ es $1$-lipschitziana, y deduce que $\operatorname{Fix}(G)$ es cerrado en $(\mathcal K(X),h)$.
+    2. Prueba que $\operatorname{Fix}(G)$ es cerrado para uniones finitas y para intersecciones arbitrarias, y que $K$ es su mínimo respecto de la inclusión.
+    3. Prueba que si $X$ es compacto entonces $X$ es el máximo de $\operatorname{Fix}(G)$, y que si $X=\mathbb R^d$ no hay máximo.
+    4. Prueba que $\operatorname{Fix}(G)=\{K\}$ si y solo si $X=K$. Deduce que, salvo en ese caso trivial, $G$ no es una contracción respecto de *ninguna* métrica sobre $\mathcal K(X)$, aunque todas sus órbitas sean convergentes.
+    5. Prueba que $\lim_n G^{(n)}(B_0)=K$ si y solo si $B_0\subset K$. Deduce que, si $X$ es conexo y $X\neq K$, en todo entorno de $K$ en $(\mathcal K(X),h)$ hay compactos cuya $G$-órbita no converge a $K$. Compara con el operador $F$, cuya cuenca de atracción es todo $\mathcal K(X)$.
+
+!!!ejercicio:# El Cantor con la identidad
+    Volvemos al IFS $\{I,f_1,f_2\}$ con $f_1(x)=x/3$, $f_2(x)=x/3+2/3$ en $[0,1]$. Para $x\in[0,1]$ escribimos $K_x=K_{\{x\}}$.
+
+    1. Prueba que las etapas $E_n=F^{(n)}([0,1])$ de la construcción del conjunto de Cantor son puntos fijos de $G$, distintos dos a dos.
+    2. Prueba que $K_x\cap(1/3,2/3)=\{x\}$ si $x\in(1/3,2/3)$. Deduce que $G$ tiene una cantidad no numerable de puntos fijos.
+    3. Prueba que $K_{1/2}$ es la unión de $\mathbf C$ con los centros de todos los intervalos que se eliminan en la construcción de $\mathbf C$, y calcula $h(K_{1/2},\mathbf C)$.
+
+!!!ejercicio:# El espacio de códigos con la identidad
+    Codificamos la identidad con el símbolo $0$: $f_0=I$, y consideramos $\Sigma_0=\{0,1,\dots,N\}^{\mathbb N}$. Sea $x(\cdot):\Sigma\to K$ la aplicación del espacio de códigos sobre el atractor de $(f_j)_{j=1}^N$.
+
+    1. Sea $\omega\in\Sigma_0$ con infinitos símbolos no nulos y sea $\hat\omega\in\Sigma$ la sucesión que se obtiene al suprimir los ceros de $\omega$. Prueba que para todo $x\in X$
+
+       $$ \lim_{n\to+\infty}f_{\omega_1\dots\omega_n}(x)=x(\hat\omega), $$
+
+       y que el límite no depende de $x$.
+    2. Si $\omega=w000\cdots$ con $w$ palabra finita, prueba que $\lim_nf_{\omega_1\dots\omega_n}(x)=f_w(x)$, que depende de $x$.
+    3. Deduce que $K_{B_0}=K\cup\bigcup_{w}f_w(B_0)$, donde $w$ recorre todas las palabras finitas sobre $\{1,\dots,N\}$ (incluida la vacía, con $f_\emptyset=I$). Interpreta: las direcciones que acaban en $0^\infty$ son las que “recuerdan” la semilla.
+
+!!!note: Comentario: El juego del caos con la identidad
+    Si en el juego del caos elegimos en cada paso $f_j$ con probabilidad $p_j > 0$, $j=0,1,\dots,N$, con $f_0=I$, entonces con probabilidad $1$ la sucesión de símbolos tiene infinitos símbolos no nulos, y por el ejercicio anterior la órbita aleatoria se acerca a $K$. Elegir la identidad solo “retrasa” el juego. Así el juego del caos ve únicamente el *mínimo* punto fijo $K$, mientras que el algoritmo determinista $B_n=G^{(n)}(B_0)$ converge a $K_{B_0}$, que depende de la semilla. Esta es la idea del *conjunto objetivo* (target set) de L. J. Díaz y E. Matias. En arXiv:1605.02752 [@diazmatias1] prueban que, en ciertas condiciones, la clausura del conjunto objetivo es el mínimo punto fijo del operador de Hutchinson. En *Non-hyperbolic iterated function systems: semifractals and the chaos game* [@diazmatias2] (arXiv:1808.10283) lo relacionan con el *semifractal* de A. Lasota y J. Myjak.
+
+!!!ejercicio:# Más allá de la identidad: aplicaciones no contractivas
+    Sea $(f_j)_{j=1}^N$ un IFS con atractor $K$ y sea $g:X\to X$ continua (no necesariamente contractiva). Sea $H(A)=F(A)\cup g(A)$.
+
+    1. Supongamos que $\bigcup_{n\geq0}H^{(n)}(K)$ es relativamente compacto. Prueba que $(H^{(n)}(K))$ es creciente y que
+
+       $$ L=\overline{\bigcup_{n\geq0}H^{(n)}(K)} $$
+
+       es el mínimo punto fijo de $H$. (Para $g=I$ se obtiene $L=K$.)
+    2. Prueba que si $g(K)\subset K$ (por ejemplo, $g(x)=1-x$ y el conjunto de Cantor), entonces $L=K$.
+    3. En $[0,1]$ toma el IFS de una sola contracción $f_1(x)=x/2$, cuyo atractor es $\{0\}$, y añade la isometría $g(x)=1-x$. Prueba que $[0,1]$ es el único punto fijo de $H$, aunque el atractor del IFS sea un punto.
+    4. En $\mathbb R$ toma las contracciones del conjunto de Cantor y añade la traslación $g(x)=x+1$. Prueba que $H$ no tiene ningún punto fijo en $\mathcal K(\mathbb R)$.
+    5. (L. J. Díaz y E. Matias) En $[0,1]$ considera el sistema $\{I,\,1-x\}$, sin ninguna contracción. Prueba que los puntos fijos de su operador de Hutchinson son los compactos simétricos respecto de $1/2$, que cada $\{x,1-x\}$ es un punto fijo minimal (no contiene propiamente a ningún otro) y que no hay mínimo.
+    6. (M. F. Barnsley, K. Leśniak y M. Rypka) En la circunferencia $\mathbb S^1=\mathbb R/\mathbb Z$ considera el sistema $\{I,R_\alpha\}$, con $R_\alpha(x)=x+\alpha$ y $\alpha$ irracional. Prueba que $\mathbb S^1$ es el único punto fijo de $H(A)=A\cup R_\alpha(A)$ y que $H^{(n)}(A)\to\mathbb S^1$ para todo $A\in\mathcal K(\mathbb S^1)$, aunque ninguna de las dos aplicaciones es una contracción. Compara con el apartado 4 del ejercicio sobre la estructura de $\operatorname{Fix}(G)$.
+
+!!!note: Comentario: Bibliografía para ampliar
+    - L. J. Díaz y E. Matias, *Non-hyperbolic iterated function systems: attractors and stationary measures* [@diazmatias1] (arXiv:1605.02752). Estudian IFS de aplicaciones continuas sobre un compacto. La intersección $X^*=\bigcap_nF^{(n)}(X)$ es el máximo punto fijo del operador de Hutchinson, y todo compacto con $F(A)\subset A$ contiene un punto fijo, $\bigcap_nF^{(n)}(A)$. Es la versión “decreciente” de lo que hemos hecho aquí con uniones crecientes. De ahí sale el ejemplo $\{I,1-x\}$.
+    - M. F. Barnsley, K. Leśniak y M. Rypka, *Chaos game for IFSs on topological spaces* [@blr] (arXiv:1410.3962). Su ejemplo $\{I,h\}$, con $h$ un homeomorfismo minimal (como la rotación irracional), tiene como atractor estricto todo el espacio. Este sistema no puede hacerse contractivo cambiando la métrica.
+    - G. Guzik y G. Kleszcz, *From set-valued dynamical processes to fractals* [@guzikkleszcz], Opuscula Math. 45 (2025), n.º 5, 601–621. Si un subsistema tiene atractor compacto $A^*$ (el *núcleo*), entonces $\bigcup_n F^{(n)}(A^*)$ es un punto fijo del operador de Hutchinson del sistema completo (el semifractal de Lasota–Myjak). Es la fórmula del apartado 1 del último ejercicio. Se trata de un buen punto de partida para un trabajo de fin de máster.
+
+ Una generalización natural de los IFS con la identidad son los IFS enriquecidos con aplicaciones no expansivas, como simetrías o rotaciones (trabajo [10](../Propuestas_de_Trabajos/index.html#mdp-tr-strobin)). Sobre IFS no contractivos que tienen atractor, véase el trabajo [9](../Propuestas_de_Trabajos/index.html#mdp-tr-nocontractivos).
+
+## Dependencia del atractor respecto de parámetros
+
+
+
+
+
+
+!!!proposicion:#
+    Sea $(T,d_T)$ espacio métrico y $(X,d)$ espacio métrico completo. Sea $w:T\times X\to X$ familia de contracciones sobre $X$ con factor de contractividad $0\leq s < 1$, esto es, para cada $t\in T$, $w(t,\cdot)$ es un $s$-contracción en $X$. Supongamos que fijado $x\in X$ la aplicación $t\to w(t,x)\in X$ es continua. Demuestra que   el punto fijo de $w(t,\cdot)$ en $X$, digamos $x_t^*$, depende continuamente del parámetro $t$.
+
+!!!demo
+    Ejercicio (Ver el Lema 11.2 del libro de Michael Barnsley, Fractals everywhere [@barnsleyfe]).
+
+!!!teorema:#
+    Sea $(T,d_T)$ espacio métrico de parámetros. Para cada $t\in T$ sea $(f_{t,j})_{j=1}^J$ un sistema iterado de funciones sobre $(X,d)$, dependiente del parámetro $t$. Supongamos que las constantes de contracción $c_{t,j}$ están uniformemente acotadas $c_{t,j}\leq c < 1$ para todo $t$ y todo $j$. Sea $A_t$ el atractor para el sistema $(f_{t,j})_{j=1}^J$. Supongamos que existe una constante $C > 0$ de tal modo que
+
+    $$ d(f_{t,j}(x),f_{s,j}(x))\leq C d_T(t,s) $$
+
+    	 	para todo $x\in X,t\in T, s\in T$ y $j=1,\dots,J$. Entonces
+
+    $$ h(A_t,A_s)\leq \frac{C}{1-c}d_T(t,s). $$
+
+!!!demo
+    (Libro de K. Falconer, Fractal Geometry [@falconerfg].)
+
+
+
+
+!!!ejercicio:# El teorema a partir de la proposición
+    Deduce el teorema anterior de la proposición sobre la dependencia continua del punto fijo, aplicada al espacio métrico completo $(\mathcal K(X),h)$ y a la familia de operadores de Hutchinson $F_t(A)=\bigcup_{j=1}^J f_{t,j}(A)$.
+
+    1. Prueba que, en las hipótesis del teorema, $h(f_{t,j}(A),f_{s,j}(A))\leq C\,d_T(t,s)$ para todo $A\in\mathcal K(X)$, y deduce que $h(F_t(A),F_s(A))\leq C\,d_T(t,s)$.
+    2. Usando la desigualdad $h(B,K)\leq \frac{1}{1-c}h(B,F(B))$ del teorema de Banach con $B=A_s$ y $F=F_t$, concluye que $h(A_t,A_s)\leq \frac{C}{1-c}d_T(t,s)$.
+    3. Si solo suponemos que $t\mapsto f_{t,j}(x)$ es continua para cada $x$ (sin la constante $C$), ¿sigue siendo continua $t\mapsto A_t$? (Indicación: la convergencia puntual de las $f_{t,j}$ es uniforme sobre compactos porque las $f_{t,j}$ son equi-Lipschitz.)
+
+!!!ejercicio:# Una familia de conjuntos de Cantor
+    Para $t\in[0,1)$ consideramos sobre $[0,1]$ el IFS $f_{t,1}(x)=tx$, $f_{t,2}(x)=tx+1-t$ y llamamos $C_t$ a su atractor (el conjunto de Cantor clásico es $C_{1/3}$).
+
+    1. Prueba que $C_t=[0,1]$ para $t\in[1/2,1)$ y que $C_t$ es totalmente disconexo para $t\in[0,1/2)$.
+    2. Prueba que $h(C_t,[0,1])=\frac{1-2t}{2}$ si $t < 1/2$. (Indicación: el punto de $[0,1]$ más alejado de $C_t$ es el centro del mayor hueco.)
+    3. Comprueba que la familia satisface las hipótesis del teorema en $T=[0,t_0]$ con $t_0 < 1$, con $C=1$ y $c=t_0$. Compara la cota del teorema para $h(C_t,C_{1/2})$ con el valor exacto del apartado anterior. ¿Es óptima la cota?
+    4. La aplicación $t\mapsto C_t$ es continua en la distancia de Hausdorff, pero la topología del atractor cambia bruscamente en $t=1/2$. Relaciona esto con el ejemplo $B_n=\{0,1/n,\dots,1\}\to[0,1]$ visto en la sección 1.3.
+    5. Muestra que la hipótesis $c_{t,j}\leq c < 1$ uniforme no se puede suprimir: para el IFS $\{tx+1,\,tx-1\}$ en $\mathbb R$ calcula el atractor $A_t$ para $t\in[1/2,1)$ y comprueba que $\operatorname{diam}(A_t)\to+\infty$ cuando $t\to1^-$.
+
+!!!note: Comentario
+    Veremos más adelante que $\dim_H C_t=\frac{\log 2}{-\log t}$ para $t < 1/2$, que es una función continua de $t$ que vale $1$ en $t=1/2$. En este ejemplo la dimensión es continua, pero el siguiente ejercicio muestra que no tiene por qué serlo aunque el atractor dependa continuamente del parámetro.
+
+!!!ejercicio:# El conjunto de Kenyon
+    Para $u\in\mathbb R$ sea $S_u$ el atractor del IFS en $\mathbb R$
+
+    $$ g_0(x)=\frac{x}{3},\quad g_1(x)=\frac{x+1}{3},\quad g_u(x)=\frac{x+u}{3}, $$
+
+    es decir, $S_u=\{\sum_{n\geq1}a_n3^{-n}: a_n\in\{0,1,u\}\}$.
+
+    1. Sea $S$ el atractor en $\mathbb R^2$ del IFS $\{(x/3,y/3),((x+1)/3,y/3),(x/3,(y+1)/3)\}$ (el “triángulo de Sierpinski unidimensional”). Si $P_u(x,y)=x+uy$, prueba que $S_u=P_u(S)$. (Indicación: en general, si $P\circ f_j=g_j\circ P$ para todo $j$ con $P$ continua, entonces $P$ lleva el atractor de $(f_j)$ en el atractor de $(g_j)$.)
+    2. Calcula $S_2$ y $S_{-1}$.
+    3. Prueba que $S_0=S_1=\{\sum_{n\geq1}a_n3^{-n}: a_n\in\{0,1\}\}$ y que es un conjunto de Cantor homotético al conjunto de Cantor clásico.
+    4. Prueba que $u\mapsto S_u$ es continua (de hecho Lipschitz sobre intervalos compactos) en la distancia de Hausdorff.
+
+!!!note: Comentario
+    R. Kenyon (*Projecting the one-dimensional Sierpinski gasket* [@kenyon], Israel J. Math. 97 (1997)) demostró que si $u=p/q$ es racional en forma irreducible entonces $S_u$ tiene medida de Lebesgue positiva si y solo si $p+q\equiv0 \pmod 3$; si $p+q\not\equiv 0\pmod 3$ hay solapamientos exactos y $\dim_H S_u < 1$; y que $S_u$ tiene medida nula para todo $u$ irracional. M. Hochman (*On self-similar sets with overlaps and inverse theorems for entropy* [@hochman], Ann. of Math. 180 (2014)) probó que $\dim_H S_u=1$ para todo $u$ irracional. En consecuencia, $u\mapsto\dim_H S_u$ es discontinua en $u=1$: allí vale $\log2/\log3$ y hay irracionales arbitrariamente cerca donde vale $1$. La continuidad del atractor en la distancia de Hausdorff no da ninguna información sobre su dimensión.
+
+!!!ejercicio:# Conexión y el “Mandelbrot” de Barnsley–Harrington
+    1. Prueba que el conjunto $\{A\in\mathcal K(X): A \text{ conexo}\}$ es cerrado en $(\mathcal K(X),h)$. ¿Es cerrado el conjunto de compactos totalmente disconexos?
+    2. Sea $(T,d_T)$ un espacio de parámetros en las condiciones del teorema. Deduce que $\{t\in T: A_t \text{ es conexo}\}$ es cerrado en $T$.
+    3. (Criterio de Hata para dos aplicaciones.) Sea $\{f_1,f_2\}$ un IFS de contracciones con atractor $K$. Prueba que $K$ es conexo si y solo si $f_1(K)\cap f_2(K)\neq\emptyset$. (Indicación para la implicación difícil: prueba por inducción en $n$ que $\bigcup_{|\omega|=n}K_\omega$ es una “cadena” de compactos consecutivos que se cortan, y usa que $\operatorname{diam}K_\omega\to0$.)
+    4. Para $\lambda\in\mathbb D^*=\{\lambda\in\mathbb C: 0 < |\lambda| < 1\}$ consideramos el IFS $f_\lambda(z)=\lambda z+1$, $g_\lambda(z)=\lambda z-1$ con atractor $A_\lambda$. Prueba que $A_\lambda=\{\sum_{n\geq0}\varepsilon_n\lambda^n:\varepsilon_n\in\{-1,1\}\}$ y que $A_\lambda$ es conexo si y solo si existe una serie de potencias $1+\sum_{n\geq1}\delta_n\lambda^n=0$ con $\delta_n\in\{-1,0,1\}$.
+    5. Sea $\mathcal M=\{\lambda\in\mathbb D^*: A_\lambda \text{ conexo}\}$. Prueba que $\mathcal M$ es cerrado en $\mathbb D^*$, que $\{0 < |\lambda| < 1/2\}\cap\mathcal M=\emptyset$ y que $[1/2,1)\subset\mathcal M$.
+    6. (Opcional, numérico.) Dibuja una aproximación de $\mathcal M$ representando las raíces en $\mathbb D^*$ de los polinomios de grado $\leq 12$ con coeficientes en $\{-1,0,1\}$ y término independiente $1$.
+
+~~~~ none
+%import itertools, numpy as np, matplotlib.pyplot as plt
+%d = 12
+%coefs = np.array(list(itertools.product([-1,0,1], repeat=d)), float)
+%raices = []
+%for bloque in np.array_split(coefs, 40):
+%    M = np.zeros((len(bloque), d, d))
+%    M[:, 0, :] = -bloque                         # matriz compañera
+%    M[:, np.arange(1, d), np.arange(d-1)] = 1
+%    w = np.linalg.eigvals(M).ravel()
+%    raices.append(1 / w[np.abs(w) > 1])
+%l = np.concatenate(raices)
+%plt.plot(l.real, l.imag, ",k"); plt.gca().set_aspect("equal")
+%plt.savefig("mandelbrot_BH.png", dpi=200)
+%
+~~~~
+
+!!!note: Comentario
+    Este conjunto fue introducido por M. Barnsley y A. N. Harrington (*A Mandelbrot set for pairs of linear maps* [@barnsleyharrington], Physica D 15 (1985)), que observaron que contiene la corona $1/\sqrt2\leq|\lambda| < 1$. T. Bousch probó que $\mathcal M$ es conexo y localmente conexo. C. Bandt (*On the Mandelbrot set for pairs of linear maps* [@bandt], Nonlinearity 15 (2002)) probó la existencia de “agujeros” en $\mathcal M$ y conjeturó que los puntos interiores son densos fuera del eje real. La conjetura la demostraron D. Calegari, S. Koch y A. Walker (*Roots, Schottky semigroups, and a proof of Bandt's conjecture* [@ckw], Ergodic Theory Dynam. Systems 37 (2017)). Es un buen tema para un trabajo o exposición.
+
+Para el criterio de conexión de Hata con cualquier número de aplicaciones, véase el trabajo [5](../Propuestas_de_Trabajos/index.html#mdp-tr-hata); para la condición de Williams $\sum_jL(f_j) < 1$, que asegura que el atractor es totalmente disconexo, el trabajo [4](../Propuestas_de_Trabajos/index.html#mdp-tr-williams); y para un ejemplo en el que la condición de solapamiento decide si el atractor es un intervalo, los radicales continuos del trabajo [2](../Propuestas_de_Trabajos/index.html#mdp-tr-radicales). La relación entre IFS conjugados y la estabilidad del atractor frente a perturbaciones se estudia en el trabajo [12](../Propuestas_de_Trabajos/index.html#mdp-tr-hartman).
+
+!!!ejercicio:# Funciones de Takagi como atractores
+    Sea $\varphi(x)=\operatorname{dist}(x,\mathbb Z)$ y, para $w\in[0,1)$, $T_w(x)=\sum_{n\geq0}w^n\varphi(2^nx)$ en $[0,1]$. Consideramos en $\mathbb R^2$ las aplicaciones afines
+
+    $$ f_{w,1}(x,y)=\left(\frac{x}{2},\ \frac{x}{2}+wy\right),\qquad f_{w,2}(x,y)=\left(\frac{x+1}{2},\ \frac{1-x}{2}+wy\right). $$
+
+    1. Prueba que $T_w(x/2)=x/2+wT_w(x)$ y $T_w((x+1)/2)=(1-x)/2+wT_w(x)$ para $x\in[0,1]$, y deduce que la gráfica $G_w$ de $T_w$ es el atractor del IFS $\{f_{w,1},f_{w,2}\}$.
+    2. Las $f_{w,j}$ pueden no ser contracciones para la distancia euclídea. Prueba que para $\theta > 0$ pequeño son contracciones para $d_\theta((x,y),(x',y'))=|x-x'|+\theta|y-y'|$, con constante $\max\{(1+\theta)/2,w\}$.
+    3. Fijado $w_0 < 1$, encuentra $M > 0$ tal que $X=[0,1]\times[-M,M]$ sea invariante por todas las $f_{w,j}$ con $w\in[0,w_0]$, y aplica el teorema para probar que $w\mapsto G_w$ es Lipschitz en $(\mathcal K(X),h)$.
+    4. Prueba que $T_{1/4}(x)=2x(1-x)$. Es decir, al mover el parámetro pasamos de una parábola ($w=1/4$) a la función de Takagi ($w=1/2$), continua y sin derivada en ningún punto, mediante una familia continua de atractores.
+
+!!!note: Comentario
+    Para $w\in(1/2,1)$ la dimensión por cajas de $G_w$ es $2+\log_2 w$ (véase K. Falconer, *Fractal Geometry* [@falconerfg], cap. 11, sobre gráficas de funciones autoafines). El cálculo de la dimensión de Hausdorff es mucho más difícil y está relacionado con las convoluciones de Bernoulli (F. Ledrappier, *On the dimension of some graphs* [@ledrappier], Contemp. Math. 135 (1992)). Es el mismo tipo de problema que el de la función de Weierstrass de la introducción, resuelto por W. Shen (*Hausdorff dimension of the graphs of the classical Weierstrass functions* [@shen], Math. Z. 289 (2018)). Estas gráficas son un caso particular de las *funciones fractales de interpolación* de M. Barnsley (*Fractal functions and interpolation* [@barnsley86], Constr. Approx. 2 (1986)), donde los factores de escala vertical hacen de parámetros. Cualquiera de estos artículos puede servir como trabajo.
+
+!!!ejercicio:# Existencia de un IFS óptimo en una familia compacta
+    Sea $T$ un espacio métrico compacto de parámetros en las condiciones del teorema y sea $E\in\mathcal K(X)$. Prueba que existe $t^*\in T$ tal que $h(E,A_{t^*})=\min_{t\in T}h(E,A_t)$. Aplícalo a la familia de IFS formados por $N$ aplicaciones afines de $\mathbb R^2$ cuyas matrices tienen norma $\leq c < 1$ y cuyas traslaciones están en una bola cerrada fija, y relaciónalo con el teorema del collage. ¿Es única la elección óptima?
+
+!!!note: Comentario
+    Este problema inverso es la base de la compresión fractal de imágenes (A. Jacquin, *Image coding based on a fractal theory of iterated contractive image transformations* [@jacquin], IEEE Trans. Image Process. 1 (1992)).
+
+!!!note: Comentario: Convoluciones de Bernoulli
+    La familia $\{\lambda x-1,\lambda x+1\}$, $\lambda\in(0,1)$, del ejercicio de los conjuntos de Cantor tiene una versión probabilística (pesos $1/2,1/2$) que estudiaremos más adelante. La medida invariante $\nu_\lambda$ está soportada en el intervalo $A_\lambda$ para $\lambda\geq1/2$, pero puede ser singular respecto de la medida de Lebesgue: P. Erdős (1939) [@erdos] probó que lo es si $1/\lambda$ es un número de Pisot. B. Solomyak (*On the random series $\sum\pm\lambda^n$ (an Erdős problem)* [@solomyak], Ann. of Math. 142 (1995)) probó que $\nu_\lambda$ es absolutamente continua para casi todo $\lambda\in(1/2,1)$, y P. Varjú (*Absolute continuity of Bernoulli convolutions for algebraic parameters* [@varju], J. Amer. Math. Soc. 32 (2019)) obtuvo resultados para parámetros algebraicos concretos. Como panorámica, Y. Peres, W. Schlag y B. Solomyak, *Sixty years of Bernoulli convolutions* [@pss] (Fractal Geometry and Stochastics II, Birkhäuser, 2000). Aquí el atractor depende de $\lambda$ de forma trivial, mientras que la medida que soporta cambia de forma muy complicada.
+
+## IFS de aplicaciones débilmente contractivas
+
+En el teorema de Hutchinson las aplicaciones son contracciones: existe $c < 1$ con $d(f(x),f(y))\leq c\,d(x,y)$. En muchos ejemplos naturales, sobre todo con transformaciones de Möbius, solo se tiene la desigualdad estricta sin una constante uniforme.
+
+!!!def:#
+    Una aplicación $f:X\to X$ es *débilmente contractiva* si
+
+    $$ d(f(x),f(y)) < d(x,y)\qquad\text{para todos } x,y\in X \text{ con } x\neq y. $$
+
+!!!ejemplo:#
+    La aplicación $f(x)=\frac{x}{1+x}$ en $[0,1]$ es débilmente contractiva, pues $|f(x)-f(y)|=\frac{|x-y|}{(1+x)(1+y)}$ y $(1+x)(1+y) > 1$ salvo si $x=y=0$. Pero no es una contracción: $\frac{|f(x)-f(0)|}{|x-0|}=\frac{1}{1+x}\to1$ cuando $x\to0$. El punto fijo $0$ es *neutro* o *parabólico*: $f'(0)=1$.
+
+!!!note: Comentario
+    Sin compacidad, una aplicación débilmente contractiva puede no tener puntos fijos. Por ejemplo, $f(x)=x+\frac1x$ en el espacio completo $[1,+\infty)$ cumple $|f(x)-f(y)|=|x-y|\big(1-\frac1{xy}\big) < |x-y|$ si $x\neq y$, y no tiene puntos fijos.
+
+En un espacio compacto, en cambio, el resultado de Banach sigue siendo cierto. Es un teorema de M. Edelstein.
+
+!!!lema:# Edelstein
+    Sea $(Y,\rho)$ un espacio métrico compacto y $T:Y\to Y$ débilmente contractiva. Entonces $T$ tiene un único punto fijo $y^*$, y $T^n(y)\to y^*$ para todo $y\in Y$.
+
+!!!demo
+    *Existencia.* La función $g(y)=\rho(y,T(y))$ es continua, porque $T$ es $1$-lipschitziana, y alcanza su mínimo en el compacto $Y$ en algún punto $y^*$. Si $T(y^*)\neq y^*$, entonces $g(T(y^*))=\rho(T(y^*),T(T(y^*))) < \rho(y^*,T(y^*))=g(y^*)$, lo que contradice la minimalidad. Luego $T(y^*)=y^*$.
+
+    *Unicidad.* Si $y^*\neq z^*$ son puntos fijos, $\rho(y^*,z^*)=\rho(T(y^*),T(z^*)) < \rho(y^*,z^*)$, absurdo.
+
+    *Convergencia.* Sea $y\in Y$ y $a_n=\rho(T^n(y),y^*)$. Como $a_{n+1}=\rho(T^{n+1}(y),T(y^*))\leq a_n$, la sucesión decrece hacia un límite $r\geq0$. Por compacidad, una subsucesión $T^{n_k}(y)$ converge a un punto $z$, con $\rho(z,y^*)=r$. Por continuidad, $T^{n_k+1}(y)\to T(z)$, luego también $\rho(T(z),y^*)=r$. Si fuese $r > 0$, entonces $z\neq y^*$ y $\rho(T(z),y^*)=\rho(T(z),T(y^*)) < \rho(z,y^*)=r$, absurdo. Así $r=0$.
+
+!!!lema:#
+    Si $f:X\to X$ es débilmente contractiva, entonces $h(f(A),f(B)) < h(A,B)$ para todos $A,B\in\mathcal K(X)$ con $A\neq B$. Si $f_1,\dots,f_N$ son débilmente contractivas, el operador de Hutchinson $F$ es débilmente contractivo en $(\mathcal K(X),h)$.
+
+!!!demo
+    Veamos primero que $d(f(A),f(B)) < d(A,B)$ si $d(A,B) > 0$, y que $d(f(A),f(B))=0$ si $d(A,B)=0$. El segundo caso es claro: si $d(A,B)=0$, entonces $A\subset B$ y $f(A)\subset f(B)$. Supongamos $d(A,B) > 0$ y sea $a\in A$. Si $a\in B$, entonces $d(f(a),f(B))=0 < d(A,B)$. Si $a\notin B$, tomamos $b\in B$ con $d(a,b)=d(a,B) > 0$; como $a\neq b$,
+
+    $$ d(f(a),f(B))\leq d(f(a),f(b)) < d(a,b)=d(a,B)\leq d(A,B). $$
+
+    Así $d(f(a),f(B)) < d(A,B)$ para todo $a\in A$, y como el máximo de la función continua $a\mapsto d(f(a),f(B))$ se alcanza en el compacto $A$, se tiene $d(f(A),f(B)) < d(A,B)$.
+
+    Si $A\neq B$, entonces $h(A,B) > 0$. Cada una de las cantidades $d(f(A),f(B))$ y $d(f(B),f(A))$ es $0$ o estrictamente menor que $d(A,B)$ o que $d(B,A)$, respectivamente, y por tanto menor que $h(A,B)$. Así $h(f(A),f(B)) < h(A,B)$. Para $F$, por el lema sobre la distancia de Hausdorff entre uniones,
+
+    $$ h(F(A),F(B))\leq\max_{1\leq j\leq N}h(f_j(A),f_j(B)) < h(A,B). $$
+
+!!!teorema:#
+    Sea $(X,d)$ un espacio métrico compacto y sean $f_1,\dots,f_N:X\to X$ aplicaciones débilmente contractivas. Entonces existe un único $K\in\mathcal K(X)$ con
+
+    $$ K=F(K)=\bigcup_{j=1}^Nf_j(K), $$
+
+    y $F^{(n)}(A)\to K$ en la distancia de Hausdorff para todo $A\in\mathcal K(X)$.
+
+!!!demo
+    Como $X$ es compacto, $(\mathcal K(X),h)$ es compacto por el teorema de Blaschke. Por el lema anterior, $F$ es débilmente contractiva en $(\mathcal K(X),h)$. Basta aplicar el lema de Edelstein con $Y=\mathcal K(X)$ y $T=F$.
+
+!!!note: Comentario
+    El teorema no da ninguna velocidad de convergencia. Con contracciones, $h(F^{(n)}(A),K)\leq c^nh(A,K)$; aquí la convergencia puede ser mucho más lenta, como se ve en el ejercicio siguiente, donde es del orden de $1/n$. Esa lentitud se debe a los puntos fijos parabólicos. Los IFS de aplicaciones conformes con puntos parabólicos los estudian R. D. Mauldin y M. Urbański, *Parabolic iterated function systems* [@mu00], Ergodic Theory Dynam. Systems 20 (2000), 1423–1447. El lema es de M. Edelstein, *On fixed and periodic points under contractive mappings* [@edelstein], J. London Math. Soc. 37 (1962).
+
+En el ejercicio siguiente usaremos los *círculos de Ford*. Para cada fracción irreducible $p/q\in[0,1]$, el círculo de Ford $C(p/q)$ es la circunferencia de centro $\frac pq+\frac{i}{2q^2}$ y radio $\frac1{2q^2}$, tangente al eje real en $p/q$. Los círculos $C(0/1)$ y $C(1/1)$ tienen radio $\frac12$ y son tangentes en $v=\frac12+\frac i2$. Llamamos $T$ al *triángulo curvilíneo* cerrado limitado por $C(0/1)$, $C(1/1)$ y el segmento $[0,1]$, de vértices $0$, $1$ y $v$ (figura [[##fig-apolonio1]]).
+
+![Figura [fig-apolonio1]: El triángulo curvilíneo $T$ limitado por $C(0/1)$, $C(1/1)$ y $[0,1]$, y sus imágenes por las tres aplicaciones del ejercicio: $F_1(T)$ (azul), $F_2(T)$ (rojo) y $G(T)$ (verde). Las tres son triángulos curvilíneos del mismo tipo, y lo que queda fuera de ellas en $T$ es el disco abierto limitado por el círculo de Ford $C(\frac12)$. Aquí $p=\frac25+\frac15i$ y $q=\frac35+\frac15i$ son los puntos de tangencia de $C(\frac12)$ con $C(\frac01)$ y $C(\frac11)$.](img/tikz-40.svg width=75%)
+
+!!!ejercicio:# Fracciones continuas y círculos de Apolonio
+    Consideramos las aplicaciones
+
+    $$ F_1(z)=\frac{z}{1+z},\qquad F_2(z)=\frac{1}{1+\overline z},\qquad G(z)=\frac{iz+1}{2iz+2-i}. $$
+
+    $F_1$ y $G$ son transformaciones de Möbius y $F_2$ es una transformación de Möbius compuesta con la conjugación. Sobre $\mathbb R$, $F_1(x)=\frac x{1+x}$ y $F_2(x)=\frac1{1+x}$.
+
+    1. Sea $M(z)=\frac{az+b}{cz+d}$ con $ad-bc=\pm1$. Prueba que
+
+       $$ |M(z)-M(w)|=|z-w|\sqrt{|M'(z)|\,|M'(w)|},\qquad |M'(z)|=\frac1{|cz+d|^2}, $$
+
+       y que lo mismo vale para $z\mapsto M(\overline z)$. Deduce que si $|M'|\leq1$ en un conjunto $X$ y la igualdad solo se da en un punto, entonces $M$ es débilmente contractiva en $X$.
+    2. *El sistema de Farey.* Prueba que $F_1$ y $F_2$ son débilmente contractivas en $[0,1]$ pero no son contracciones, y que el atractor de $\{F_1,F_2\}$ es $[0,1]$. Prueba que para cada palabra $w$ el intervalo $F_w([0,1])$ tiene por extremos dos fracciones $\frac pq,\frac{p'}{q'}$ con $|pq'-p'q|=1$, y que $F_{w1}([0,1])$ y $F_{w2}([0,1])$ se tocan en la *mediante* $\frac{p+p'}{q+q'}$.
+    3. Prueba que $F_1^k(x)=\frac{x}{1+kx}$ y que $F_1^{a-1}\circ F_2(x)=\frac1{a+x}$. Deduce que la aplicación del espacio de códigos cumple
+
+       $$ \pi(1^{a_1-1}\,2\,1^{a_2-1}\,2\,1^{a_3-1}\,2\cdots)=\cfrac{1}{a_1+\cfrac{1}{a_2+\cfrac{1}{a_3+\cdots}}}=[0;a_1,a_2,a_3,\dots]. $$
+    4. *Convergencia lenta.* Prueba que $\operatorname{diam}F_1^n([0,1])=\frac1{n+1}$ y que $h\big(F^{(n)}(\{0\}),[0,1]\big)\geq\frac1{2(n+1)}$. Compara con la cota $c^n$ del caso contractivo.
+    5. *Círculos de Ford.* Para una matriz real $\begin{pmatrix}a&b\\c&d\end{pmatrix}$ se tiene $\operatorname{Im}\frac{az+b}{cz+d}=(ad-bc)\frac{\operatorname{Im}z}{|cz+d|^2}$. Usando que $C(p/q)$ es la imagen de la recta $\operatorname{Im}z=1$ por $\begin{pmatrix}p&r\\q&s\end{pmatrix}$ con $ps-qr=1$, prueba que $F_1(C(\frac pq))=C(\frac p{p+q})$ y $F_2(C(\frac pq))=C(\frac q{p+q})$.
+    6. Prueba que $F_1(T)$, $F_2(T)$ y $G(T)$ son los triángulos curvilíneos de la figura [[##fig-apolonio1]], y que $T\setminus\big(F_1(T)\cup F_2(T)\cup G(T)\big)$ es el disco abierto limitado por $C(\frac12)$. (Indicación: calcula las imágenes de $0$, $1$, $v$, $i$, $1+i$ e $\infty$.)
+    7. Prueba que $F_1$, $F_2$ y $G$ son débilmente contractivas en $T$ pero no son contracciones. ¿Dónde están sus puntos parabólicos?
+    8. Deduce del teorema que $\{F_1,F_2,G\}$ tiene un único atractor $\mathcal A\subset T$, y que $\mathcal A$ es el conjunto residual del *empaquetamiento de Apolonio* de $T$: lo que queda de $T$ al quitar el interior de $C(\frac12)$, después los interiores de los círculos inscritos en los tres triángulos curvilíneos que quedan, y así sucesivamente (figura [[##fig-apolonio2]]). ¿Cuál es el atractor de $\{F_1,F_2\}$ como IFS sobre $T$?
+    9. *Curvaturas enteras.* El teorema de Descartes dice que si cuatro circunferencias (o rectas) son tangentes dos a dos, sus curvaturas cumplen $(k_1+k_2+k_3+k_4)^2=2(k_1^2+k_2^2+k_3^2+k_4^2)$, donde una recta tiene curvatura $0$. Prueba que todas las circunferencias del empaquetamiento de $T$ tienen curvatura entera. Calcula las curvaturas de las primeras.
+
+![](img/tikz-41.svg width=45%) ![](img/tikz-42.svg width=45%) ![Figura [fig-apolonio2]: El IFS débilmente contractivo $\{F_1,F_2,G\}$ sobre el triángulo curvilíneo $T$. En (a) y (b), los colores indican la primera aplicación: $F_1$ (azul), $F_2$ (rojo) y $G$ (verde). En (c), en azul los círculos de Ford, que son las imágenes de $C(\frac12)$ por palabras en $F_1$ y $F_2$ (los que tocan el segmento $[0,1]$), y en gris el resto. El atractor es lo que queda al quitar los interiores de todos los círculos. Obsérvese cómo las piezas se estrechan muy despacio cerca de los puntos parabólicos $0$ y $v$.](img/tikz-43.svg width=75%)
+
+!!!note: Comentario
+    Algunos comentarios al respecto de esta subsección:
+
+    - El conjunto residual del empaquetamiento de Apolonio (la *junta de Apolonio*) como atractor de un IFS parabólico se estudia en R. D. Mauldin y M. Urbański, *Dimension and measures for a curvilinear Sierpinski gasket or Apollonian packing* [@mu98], Adv. Math. 136 (1998), 26–38.
+    - Todas las juntas de Apolonio son imágenes unas de otras por transformaciones de Möbius y tienen la misma dimensión de Hausdorff, $\approx1.305688$, según el cálculo de C. T. McMullen, *Hausdorff dimension and conformal dynamics III: Computation of dimension* [@mcmullen98], Amer. J. Math. 120 (1998), 691–721. P. Vytnova y C. Wormell [@vytnovawormell] (arXiv:2406.04922) la han calculado con 128 cifras.
+    - El sistema de Farey $\{F_1,F_2\}$ está detrás de la aplicación de Farey y de la función $?$ de Minkowski, que es la función de distribución de la medida invariante del IFS probabilístico $\{F_1,F_2;\frac12,\frac12\}$. Lo veremos en el tema 2.
+    - Las contracciones débiles de Hata, más generales que las de esta subsección, se estudian en el trabajo [5](../Propuestas_de_Trabajos/index.html#mdp-tr-hata). Los IFS de transformaciones de Móbius del disco, en el trabajo [8](../Propuestas_de_Trabajos/index.html#mdp-tr-mobiusdisco); y los IFS no contractivos con atractor, en el trabajo [9](../Propuestas_de_Trabajos/index.html#mdp-tr-nocontractivos). En el tema 2 hay propuestas sobre iteración aleatoria de funciones holomorfas y de transformaciones de Móbius.
+

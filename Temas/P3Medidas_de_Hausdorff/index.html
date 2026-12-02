@@ -1,0 +1,193 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Medidas de Hausdorff
+
+La dimensión de Hausdorff se define a partir de una familia de medidas $\mathcal H^s$, una para cada $s\geq0$, que generalizan la longitud ($s=1$), el área ($s=2$) y el volumen ($s=3$). Para construirlas necesitamos recordar algunas nociones de teoría de la medida. Las demostraciones que omitimos pueden verse en los libros de Edgar [@edgar], Rogers [@rogers] o Mattila [@mattila].
+
+## Medidas exteriores y el teorema de Carathéodory
+
+!!!def:#
+    Sea $X$ un conjunto. Una *medida exterior* en $X$ es una función $\mu\colon\mathcal P(X)\to[0,+\infty]$ tal que
+
+    1. $\mu(\emptyset)=0$;
+    2. (monotonía) $\mu(A)\leq\mu(B)$ si $A\subset B$;
+    3. ($\sigma$-subaditividad) $\mu\big(\bigcup_{n=1}^\infty A_n\big)\leq\sum_{n=1}^\infty\mu(A_n)$ para toda sucesión $(A_n)$ de subconjuntos de $X$.
+
+    Un conjunto $A\subset X$ es *$\mu$-medible* (en el sentido de Carathéodory) si $\mu(E)=\mu(E\cap A)+\mu(E\setminus A)$ para todo $E\subset X$.
+
+!!!teorema:# Carathéodory
+    Si $\mu$ es una medida exterior en $X$, los conjuntos $\mu$-medibles forman una $\sigma$-álgebra $\mathcal M_\mu$, y la restricción de $\mu$ a $\mathcal M_\mu$ es una medida ($\sigma$-aditiva).
+
+Siguiendo la costumbre de la teoría geométrica de la medida, llamaremos simplemente *medida* a una medida exterior, sabiendo que es $\sigma$-aditiva sobre los conjuntos medibles. El problema es saber si hay “muchos” conjuntos medibles. En un espacio métrico, la condición siguiente lo garantiza.
+
+!!!def:#
+    Sea $(X,d)$ un espacio métrico. Una medida exterior $\mu$ en $X$ es *métrica* si $\mu(A\cup B)=\mu(A)+\mu(B)$ siempre que $\operatorname{dist}(A,B)=\inf\{d(a,b):a\in A,b\in B\} > 0$. Es *de Borel* si todos los conjuntos de Borel son $\mu$-medibles.
+
+!!!teorema:#thm-criterio Criterio de Carathéodory
+    Toda medida exterior métrica en un espacio métrico es de Borel.
+
+!!!demo
+    Como los $\mu$-medibles forman una $\sigma$-álgebra, basta ver que todo cerrado $F$ es medible, es decir, que $\mu(A)\geq\mu(A\cap F)+\mu(A\setminus F)$ para todo $A$ con $\mu(A) < \infty$ (la otra desigualdad es la subaditividad). Sea
+
+    $$ A_k=\{x\in A\setminus F:\operatorname{dist}(x,F)\geq1/k\}. $$
+
+    Como $\operatorname{dist}(A\cap F,A_k)\geq1/k$, la hipótesis da $\mu(A\cap F)+\mu(A_k)=\mu((A\cap F)\cup A_k)\leq\mu(A)$. Basta probar que $\mu(A_k)\to\mu(A\setminus F)$. Como $F$ es cerrado, $A\setminus F=\bigcup_kA_k$, unión creciente. Sea $B_j=A_{j+1}\setminus A_j$, el conjunto de puntos de $A\setminus F$ con $\frac1{j+1}\leq\operatorname{dist}(x,F) < \frac1j$. Si $i\geq j+2$, $x\in B_j$ e $y\in B_i$, entonces $d(x,y)\geq\operatorname{dist}(x,F)-\operatorname{dist}(y,F)\geq\frac1{j+1}-\frac1{j+2} > 0$. Así los conjuntos $B_2,B_4,B_6,\dots$ están separados dos a dos, y por la hipótesis
+
+    $$ \sum_{j=1}^n\mu(B_{2j})=\mu\Big(\bigcup_{j=1}^nB_{2j}\Big)\leq\mu(A) < \infty, $$
+
+    y lo mismo para los índices impares. Por tanto $\sum_j\mu(B_j) < \infty$. Como $A\setminus F=A_k\cup\bigcup_{j\geq k}B_j$,
+
+    $$ \mu(A_k)\leq\mu(A\setminus F)\leq\mu(A_k)+\sum_{j\ge k}\mu(B_j), $$
+
+    y la cola de la serie tiende a $0$.
+
+El siguiente procedimiento de construcción, debido también a Carathéodory, produce medidas exteriores métricas. Sea $\mathcal C$ una familia de subconjuntos de $X$ y $\tau\colon\mathcal C\to[0,+\infty]$ una función (el “peso” de cada conjunto). Para $\delta > 0$ y $A\subset X$ ponemos
+
+$$ \mu_\delta(A)=\inf\Big\{\sum_{j=1}^\infty\tau(U_j):\ A\subset\bigcup_jU_j,\ U_j\in\mathcal C,\ |U_j|\leq\delta\Big\}, $$
+
+con $\inf\emptyset=+\infty$. Cada $\mu_\delta$ es una medida exterior (la $\sigma$-subaditividad se prueba uniendo recubrimientos casi óptimos de cada $A_n$, con un error $\eta2^{-n}$). Al disminuir $\delta$ hay menos recubrimientos admisibles, de modo que $\mu_\delta(A)$ crece. Definimos
+
+$$ \mu(A)=\lim_{\delta\to0^+}\mu_\delta(A)=\sup_{\delta > 0}\mu_\delta(A). $$
+
+!!!proposicion:#prop-metodoII
+    $\mu$ es una medida exterior métrica, y por tanto de Borel.
+
+!!!demo
+    La monotonía es clara. Si $A\subset\bigcup_nA_n$, entonces $\mu_\delta(A)\le\sum_n\mu_\delta(A_n)\leq\sum_n\mu(A_n)$, y haciendo $\delta\to0$ se obtiene la $\sigma$-subaditividad. Sean $A,B$ con $\operatorname{dist}(A,B) > 0$ y sea $\delta < \operatorname{dist}(A,B)$. Un conjunto de diámetro $\leq\delta$ no puede cortar a la vez a $A$ y a $B$. Así, cada $\delta$-recubrimiento de $A\cup B$ se separa en un $\delta$-recubrimiento de $A$ y otro de $B$ con conjuntos distintos, y $\sum_j\tau(U_j)\geq\mu_\delta(A)+\mu_\delta(B)$. Tomando ínfimos, $\mu_\delta(A\cup B)\ge\mu_\delta(A)+\mu_\delta(B)$, y haciendo $\delta\to0$, $\mu(A\cup B)\geq\mu(A)+\mu(B)$. La otra desigualdad es la subaditividad.
+
+!!!note: Comentario
+    Con $\mathcal C$ la familia de los rectángulos de $\mathbb R^d$ y $\tau$ el volumen se obtiene la medida exterior de Lebesgue $\mathcal L^d$ (en este caso $\mu_\delta=\mu$ para todo $\delta$, porque todo rectángulo se puede partir en rectángulos pequeños sin cambiar el volumen total). Con $\mathcal C=\mathcal P(X)$ y $\tau(U)=|U|^s$ se obtienen las medidas de Hausdorff.
+
+## Definición y propiedades de las medidas de Hausdorff
+
+!!!def:#
+    Sea $F\subset\mathbb R^d$ (o, en general, un subconjunto de un espacio métrico), $s\geq0$ y $\delta > 0$. Un *$\delta$-recubrimiento* de $F$ es una familia numerable de conjuntos $\{U_j\}$ con $F\subset\bigcup_jU_j$ y $0 < |U_j|\leq\delta$. Definimos
+
+    $$ \mathcal H^s_\delta(F)=\inf\Big\{\sum_{j=1}^\infty|U_j|^s:\ \{U_j\}\ \text{es un }\delta\text{-recubrimiento de }F\Big\}, $$
+
+    $$ \mathcal H^s(F)=\lim_{\delta\to0^+}\mathcal H^s_\delta(F)=\sup_{\delta > 0}\mathcal H^s_\delta(F). $$
+
+    $\mathcal H^s$ es la *medida de Hausdorff $s$-dimensional*.
+
+Por la proposición [[##prop-metodoII]], $\mathcal H^s$ es una medida exterior métrica, y los conjuntos de Borel son $\mathcal H^s$-medibles. El valor $\mathcal H^s(F)\in[0,+\infty]$ mide el “tamaño $s$-dimensional” de $F$. La idea de hacer $\delta\to0$ es obligar a los recubrimientos a seguir la geometría fina del conjunto: con $\delta$ grande, una curva muy enrevesada podría recubrirse con un solo disco, y su “longitud” sería su diámetro.
+
+!!!proposicion:#prop-propiedadesHs
+    1. En la definición de $\mathcal H^s_\delta$ se puede exigir que los $U_j$ sean cerrados, o que sean abiertos, y el valor de $\mathcal H^s$ no cambia.
+    2. $\mathcal H^0$ es la medida de contar: $\mathcal H^0(F)$ es el cardinal de $F$.
+    3. (Invariancia por isometrías.) Si $\phi$ es una isometría de $\mathbb R^d$ (por ejemplo, una traslación, un giro o una simetría), entonces $\mathcal H^s(\phi(F))=\mathcal H^s(F)$.
+    4. (Escala.) $\mathcal H^s(\lambda F)=\lambda^s\mathcal H^s(F)$ para todo $\lambda > 0$. Más en general, si $S$ es una semejanza de razón $r$, entonces $\mathcal H^s(S(F))=r^s\mathcal H^s(F)$.
+    5. (Imágenes hölderianas.) Si $f\colon F\to\mathbb R^m$ cumple $|f(x)-f(y)|\leq c|x-y|^\alpha$ con $\alpha > 0$, entonces $\mathcal H^{s/\alpha}(f(F))\leq c^{s/\alpha}\mathcal H^s(F)$. En particular, si $f$ es lipschitziana de constante $c$, entonces $\mathcal H^s(f(F))\leq c^s\mathcal H^s(F)$.
+
+!!!demo
+    (1) Como $|\overline U|=|U|$, podemos sustituir cada $U_j$ por su clausura. Para abiertos, dado $\eta > 0$ y un $\delta$-recubrimiento $\{U_j\}$, sea $V_j$ un entorno abierto de $U_j$ con $|V_j|^s\leq|U_j|^s+\eta2^{-j}$ y $|V_j|\le|U_j|+\eta$ (por ejemplo, $V_j=(U_j)_{\rho_j}$ con $\rho_j$ pequeño). Entonces $\{V_j\}$ es un $(\delta+\eta)$-recubrimiento y $\sum|V_j|^s\leq\sum|U_j|^s+\eta$. Así $\mathcal H^s_{\delta+\eta,\rm abiertos}(F)\leq\mathcal H^s_\delta(F)+\eta$, y haciendo $\eta\to0$ y luego $\delta\to0$ se obtiene que los dos valores de $\mathcal H^s$ coinciden.
+
+    (2) Con el convenio $|U|^0=1$ si $U\neq\emptyset$, $\mathcal H^0_\delta(F)$ es el menor número de conjuntos de diámetro $\leq\delta$ que recubren $F$, que tiende a $\operatorname{Card} F$ cuando $\delta\to0$.
+
+    (3) y (4) Los diámetros se conservan por isometrías y se multiplican por $r$ por una semejanza de razón $r$. Así, $\{U_j\}$ es un $\delta$-recubrimiento de $F$ si y solo si $\{S(U_j)\}$ es un $r\delta$-recubrimiento de $S(F)$, y $\sum|S(U_j)|^s=r^s\sum|U_j|^s$. Por tanto $\mathcal H^s_{r\delta}(S(F))=r^s\mathcal H^s_\delta(F)$.
+
+    (5) Si $\{U_j\}$ es un $\delta$-recubrimiento de $F$, entonces $\{f(U_j\cap F)\}$ recubre $f(F)$ y $|f(U_j\cap F)|\le c|U_j|^\alpha\leq c\delta^\alpha$. Así
+
+    $$ \mathcal H^{s/\alpha}_{c\delta^\alpha}(f(F))\leq\sum_j|f(U_j\cap F)|^{s/\alpha}\leq c^{s/\alpha}\sum_j|U_j|^s. $$
+
+    Tomando ínfimo, $\mathcal H^{s/\alpha}_{c\delta^\alpha}(f(F))\le c^{s/\alpha}\mathcal H^s_\delta(F)$, y se hace $\delta\to0$.
+
+La propiedad de escala (4) es la que da a la ecuación de Moran su forma: si $F=\bigcup_{i=1}^NS_i(F)$ con $S_i$ semejanzas de razón $r_i$ y la unión es “casi disjunta”, entonces $\mathcal H^s(F)=\sum_i\mathcal H^s(S_i(F))=\big(\sum_ir_i^s\big)\mathcal H^s(F)$, y si $0 < \mathcal H^s(F) < \infty$, debe ser $\sum_ir_i^s=1$.
+
+**Relación con la medida de Lebesgue.**  En dimensión entera, la medida de Hausdorff coincide con la medida “clásica” salvo una constante.
+
+!!!proposicion:#prop-HdLd
+    1. En $\mathbb R$, $\mathcal H^1=\mathcal L^1$.
+    2. En $\mathbb R^d$ existen constantes $a_d,b_d > 0$ tales que $a_d\mathcal H^d(F)\leq\mathcal L^d(F)\leq b_d\mathcal H^d(F)$ para todo $F\subset\mathbb R^d$. En particular, $\mathcal H^d(F)=0$ si y solo si $\mathcal L^d(F)=0$, y $0 < \mathcal H^d(U) < \infty$ si $U$ es un abierto acotado no vacío.
+    3. Si $s > d$, entonces $\mathcal H^s(F)=0$ para todo $F\subset\mathbb R^d$.
+
+!!!demo
+    (1) Todo $U\subset\mathbb R$ está contenido en un intervalo cerrado del mismo diámetro, así que en la definición de $\mathcal H^1_\delta$ podemos usar intervalos. Y todo intervalo se puede partir en un número finito de intervalos de longitud $\leq\delta$ con la misma longitud total. Por tanto, $\mathcal H^1_\delta(F)$ es el ínfimo de $\sum|I_j|$ sobre todos los recubrimientos de $F$ por intervalos, que es la medida exterior de Lebesgue.
+
+    (2) Todo $U$ con $|U|=r$ está contenido en una bola de radio $r$, luego $\mathcal L^d(U)\leq\omega_dr^d=\omega_d|U|^d$. Si $\{U_j\}$ es un $\delta$-recubrimiento de $F$, entonces $\mathcal L^d(F)\leq\sum\mathcal L^d(U_j)\leq\omega_d\sum|U_j|^d$, y $\mathcal L^d(F)\leq\omega_d\mathcal H^d(F)$. Recíprocamente, dado $\eta > 0$, recubrimos $F$ por cubos $Q_j$ con $\sum\mathcal L^d(Q_j)\leq\mathcal L^d(F)+\eta$. Partiendo cada cubo en cubos más pequeños (lo que no cambia el volumen total), podemos suponer que tienen diámetro $\leq\delta$. Un cubo de lado $\ell$ tiene diámetro $\ell\sqrt d$ y volumen $\ell^d$, luego $|Q_j|^d=d^{d/2}\mathcal L^d(Q_j)$ y $\mathcal H^d_\delta(F)\le d^{d/2}(\mathcal L^d(F)+\eta)$.
+
+    (3) Partimos el cubo $[0,1]^d$ en $k^d$ cubos de lado $1/k$ y diámetro $\sqrt d/k$: $\mathcal H^s_{\sqrt d/k}([0,1]^d)\leq k^d(\sqrt d/k)^s=d^{s/2}k^{d-s}\to0$ si $s > d$. Así $\mathcal H^s([0,1]^d)=0$, y por la propiedad de escala, la invariancia por traslaciones y la $\sigma$-subaditividad, $\mathcal H^s(\mathbb R^d)=0$.
+
+!!!note: Comentario: La constante exacta
+    De hecho $\mathcal L^d=\frac{\omega_d}{2^d}\mathcal H^d$, es decir, $\mathcal H^d(F)=\frac{2^d}{\omega_d}\mathcal L^d(F)$. Por ejemplo, en $\mathbb R^2$, $\mathcal H^2(F)=\frac4\pi\mathcal L^2(F)$: un disco de diámetro $1$ tiene $\mathcal H^2$ igual a $1$ y área $\frac\pi4$. La demostración usa la *desigualdad isodiamétrica*, $\mathcal L^d(U)\le\omega_d(|U|/2)^d$ (entre todos los conjuntos de diámetro dado, la bola tiene el mayor volumen), y el teorema de recubrimiento de Vitali (véase el trabajo [1](../P3Propuestas_de_Trabajo/index.html#mdp-tr-isodiametrica)). Algunos autores normalizan $\mathcal H^s$ multiplicándola por $\omega_s/2^s$, con $\omega_s=\pi^{s/2}/\Gamma(1+s/2)$, para que $\mathcal H^d=\mathcal L^d$. Para calcular dimensiones la normalización es irrelevante.
+
+!!!note: Comentario: Longitud de curvas
+    Si $\gamma\colon[a,b]\to\mathbb R^d$ es una curva continua e inyectiva, entonces $\mathcal H^1(\gamma([a,b]))$ es la longitud de $\gamma$ (finita o no). Esto justifica pensar en $\mathcal H^1$ como la “longitud” de cualquier conjunto. Véase el ejercicio [[##ej-longitud]].
+
+## La dimensión de Hausdorff
+
+!!!lema:#lem-salto
+    Sea $F\subset\mathbb R^d$ y $0\leq s < t$. Si $\mathcal H^s(F) < \infty$, entonces $\mathcal H^t(F)=0$. Equivalentemente, si $\mathcal H^t(F) > 0$, entonces $\mathcal H^s(F)=+\infty$.
+
+!!!demo
+    Si $\{U_j\}$ es un $\delta$-recubrimiento de $F$, entonces $\sum|U_j|^t\leq\delta^{t-s}\sum|U_j|^s$. Tomando ínfimos, $\mathcal H^t_\delta(F)\le\delta^{t-s}\mathcal H^s_\delta(F)\le\delta^{t-s}\mathcal H^s(F)$, que tiende a $0$ cuando $\delta\to0$.
+
+Así, la gráfica de $s\mapsto\mathcal H^s(F)$ vale $+\infty$ hasta cierto valor crítico y $0$ a partir de él (figura [[##fig-salto]]). En el valor crítico puede tomar cualquier valor en $[0,+\infty]$.
+
+!!!def:#
+    La *dimensión de Hausdorff* de $F\subset\mathbb R^d$ es
+
+    $$ \dim_H F=\inf\{s\geq0:\mathcal H^s(F)=0\}=\sup\{s\ge0:\mathcal H^s(F)=+\infty\}. $$
+
+    (Con el convenio $\sup\emptyset=0$.) Así, $\mathcal H^s(F)=+\infty$ si $s < \dim_H F$ y $\mathcal H^s(F)=0$ si $s > \dim_H F$. Si $s=\dim_H F$ y $0 < \mathcal H^s(F) < \infty$, se dice que $F$ es un *$s$-conjunto*.
+
+![Figura [fig-salto]: La función $s\mapsto\mathcal H^s(F)$ salta de $+\infty$ a $0$ en $s=\dim_H F$.](img/tikz-4.svg width=80%)
+
+!!!proposicion:#prop-propiedadesdimH
+    1. (Monotonía.) Si $E\subset F$, entonces $\dim_H E\leq\dim_H F$.
+    2. (Estabilidad numerable.) $\dim_H\bigcup_{n=1}^\infty F_n=\sup_n\dim_H F_n$.
+    3. Todo conjunto numerable tiene dimensión de Hausdorff $0$.
+    4. $\dim_H F\leq d$ para todo $F\subset\mathbb R^d$, y $\dim_H F=d$ si $\mathcal L^d(F) > 0$ (en particular si $F$ tiene interior no vacío).
+    5. (Imágenes hölderianas.) Si $f\colon F\to\mathbb R^m$ es $\alpha$-hölderiana, entonces $\dim_H f(F)\leq\frac1\alpha\dim_H F$. Si $f$ es lipschitziana, $\dim_H f(F)\le\dim_H F$, y si es bi-lipschitziana, $\dim_H f(F)=\dim_H F$.
+    6. Si $F$ es una curva de clase $C^1$ (imagen de un intervalo compacto por una aplicación $C^1$ inyectiva con derivada no nula), $\dim_H F=1$. Más en general, una subvariedad de clase $C^1$ de dimensión $m$ tiene dimensión de Hausdorff $m$.
+
+!!!demo
+    (1) Por la monotonía de $\mathcal H^s$.
+
+    (2) Por monotonía, $\dim_H\bigcup F_n\ge\dim_H F_m$ para todo $m$. Si $s > \sup_n\dim_H F_n$, entonces $\mathcal H^s(F_n)=0$ para todo $n$, y por la $\sigma$-subaditividad $\mathcal H^s(\bigcup F_n)=0$, luego $\dim_H\bigcup F_n\leq s$.
+
+    (3) Un punto tiene $\mathcal H^s=0$ para $s > 0$, luego dimensión $0$, y se aplica (2).
+
+    (4) Es la proposición [[##prop-HdLd]]: si $\mathcal L^d(F) > 0$, entonces $\mathcal H^d(F) > 0$ y $\dim_H F\geq d$.
+
+    (5) Si $s > \dim_H F$, entonces $\mathcal H^s(F)=0$, luego $\mathcal H^{s/\alpha}(f(F))=0$ y $\dim_H f(F)\leq s/\alpha$.
+
+    (6) Una curva $C^1$ es la imagen de un intervalo por una aplicación lipschitziana, luego tiene dimensión $\leq1$, y su proyección sobre una recta adecuada contiene un intervalo, luego por (5) tiene dimensión $\ge1$. Para subvariedades se razona localmente con cartas, que son bi-lipschitzianas.
+
+Comparemos con la dimensión por cajas.
+
+!!!proposicion:#prop-HleqB
+    Para todo $F\subset\mathbb R^d$ acotado,
+
+    $$ \dim_H F\leq\underline{\dim}_B F\leq\overline{\dim}_B F. $$
+
+!!!demo
+    Sea $s > \underline{\dim}_B F$. Por definición de límite inferior, existe una sucesión $\varepsilon_k\to0$ con $\frac{\log N_{\varepsilon_k}(F)}{\log(1/\varepsilon_k)} < s$, es decir, $N_{\varepsilon_k}(F) < \varepsilon_k^{-s}$. Las $N_{\varepsilon_k}(F)$ bolas de radio $\varepsilon_k$ que recubren $F$ forman un $2\varepsilon_k$-recubrimiento, luego
+
+    $$ \mathcal H^s_{2\varepsilon_k}(F)\le N_{\varepsilon_k}(F)(2\varepsilon_k)^s < 2^s. $$
+
+    Haciendo $k\to\infty$, $\mathcal H^s(F)\le2^s < \infty$ y $\dim_H F\leq s$.
+
+!!!note: Comentario
+    La diferencia esencial entre las dos dimensiones es que en la de Hausdorff los conjuntos del recubrimiento pueden tener tamaños muy distintos, con “pesos” $|U_j|^s$, mientras que en la dimensión por cajas todos tienen el mismo tamaño. De hecho, $\underline{\dim}_B F$ se obtiene de la definición de $\dim_H$ restringiéndose a recubrimientos por conjuntos de igual diámetro. Para conjuntos “homogéneos” (como los autosemejantes) no hay ventaja en usar tamaños distintos y las dos dimensiones coinciden. Para conjuntos como $\{1/k\}$, que son densos en unas zonas y dispersos en otras, la diferencia es grande.
+
+!!!ejemplo:#
+    1. $\dim_H\{1/k:k\in\mathbb N\}=0 < \frac12=\dim_B\{1/k\}$, y $\dim_H(\mathbb Q\cap[0,1])=0 < 1=\dim_B(\mathbb Q\cap[0,1])$. En ambos casos por la proposición [[##prop-propiedadesdimH]](3).
+    2. $\dim_H[0,1]=1$. Directamente: si $\{U_j\}$ es un $\delta$-recubrimiento de $[0,1]$ y $0\leq s < 1$, entonces $\sum|U_j|\geq1$ (proposición [[##prop-HdLd]](1)) y $\sum|U_j|^s=\sum|U_j|\,|U_j|^{s-1}\geq\delta^{s-1}\sum|U_j|\geq\delta^{s-1}$. Así $\mathcal H^s_\delta([0,1])\ge\delta^{s-1}\to\infty$ y $\mathcal H^s([0,1])=\infty$ para $s < 1$.
+    3. (El conjunto de Cantor, cota superior.) Sea $s=\frac{\log2}{\log3}$. Los $2^n$ intervalos de nivel $n$ forman un $3^{-n}$-recubrimiento de $C$ con $\sum|U_j|^s=2^n3^{-ns}=1$. Así $\mathcal H^s(C)\leq1$ y $\dim_H C\leq s$. La cota inferior $\mathcal H^s(C)\geq\frac12$ es más delicada y la probaremos en el ejemplo [1](../P3Tecnicas_Para_Calcular_la_Dimension_de_Hausdorff/index.html#mdp-ej-cantorH) con el principio de distribución de masa. De hecho $\mathcal H^s(C)=1$, aunque la demostración es bastante más fina (Falconer, ejemplo 2.7).
+
+!!!ejemplo:# Un conjunto de medida nula y dimensión $1$
+    Por la proposición [[##prop-propiedadesdimH]](4), un conjunto $F\subset\mathbb R$ con $\dim_H F < 1$ tiene medida de Lebesgue nula. El recíproco es falso. Los conjuntos de Cantor $C_{1/k}$ (se quita la proporción central $1/k$) tienen medida nula y, como veremos con el teorema de Moran, dimensión $\frac{\log2}{\log\frac{2k}{k-1}}\to1$. Su unión $\bigcup_kC_{1/k}$ tiene medida nula y, por la estabilidad numerable, dimensión de Hausdorff $1$. La dimensión de Hausdorff distingue así entre conjuntos de medida nula: es una “lupa” para ver su tamaño.
+
+!!!note: Comentario: ¿Qué es un fractal?
+    B. Mandelbrot propuso llamar *fractal* a un conjunto cuya dimensión de Hausdorff es estrictamente mayor que su dimensión topológica. La dimensión topológica de un conjunto totalmente disconexo es $0$ y la de una curva es $1$. Así, el conjunto de Cantor ($\dim_H=0{,}63 > 0$) y la curva de Koch ($\dim_H=1{,}26 > 1$) son fractales en este sentido, pero el intervalo no lo es. Estudiaremos la dimensión topológica y esta definición, con sus ventajas e inconvenientes, en la sección [Dimensión topológica y la definición de fractal](../P3Dimension_Topologica_y_la_Definicion_de_Fractal/index.html).
+
+!!!ejercicio:#ej-longitud
+    1. Prueba directamente que $\mathcal H^s_\delta$ es una medida exterior para cada $\delta > 0$.
+    2. Prueba que $\mathcal H^s$ es *regular*: para cada $F\subset\mathbb R^d$ existe un conjunto de Borel $G\supset F$ (de hecho una intersección numerable de abiertos) con $\mathcal H^s(G)=\mathcal H^s(F)$. (Indicación: usa la proposición [[##prop-propiedadesHs]](1).)
+    3. Prueba que $\dim_H F=\dim_H(F\times\{0\})$, donde $F\times\{0\}\subset\mathbb R^{d+1}$. ¿Es cierto que $\dim_B F=\dim_B(F\times\{0\})$?
+    4. (Dimensión del espacio de códigos.) Sea $\Sigma=\{1,\dots,N\}^\mathbb N$ el espacio de códigos del tema 1, con la métrica $\delta_r(\omega,\tau)=r^{s(\omega,\tau)}$, $0 < r < 1$. Las definiciones de $\mathcal H^s$ y $\dim_H$ valen en cualquier espacio métrico. Prueba que $\dim_H(\Sigma,\delta_r)=\frac{\log N}{\log(1/r)}$ y que $\mathcal H^s(\Sigma)=1$ para ese valor de $s$. (Indicación: los cilindros de longitud $n$ tienen diámetro $r^n$, y todo conjunto de diámetro $r^n$ está contenido en un cilindro de longitud $n$.)
+    5. (Longitud de curvas.) Sea $\gamma\colon[a,b]\to\mathbb R^d$ continua e inyectiva, con imagen $\Gamma$. Prueba que $\mathcal H^1(\Gamma)\geq|\gamma(b)-\gamma(a)|$ (proyecta sobre la recta que une los extremos) y deduce que $\mathcal H^1(\Gamma)$ es mayor o igual que la longitud de $\gamma$. Prueba la otra desigualdad si $\gamma$ es rectificable. (E. Stein y R. Shakarchi, *Real Analysis*, págs. 332–333.)
+    6. Prueba que si $F\subset\mathbb R^d$ y $\dim_H F < 1$, entonces $F$ es totalmente disconexo. (Indicación: si $x\neq y$ están en $F$, la función $z\mapsto|z-x|$ es lipschitziana, y su imagen $f(F)\subset\mathbb R$ tiene medida nula, luego existe $r\in(0,|y-x|)$ que no está en $f(F)$.)
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

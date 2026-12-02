@@ -1,0 +1,13 @@
+\begin{tikzpicture}[scale=5.4]
+\coordinate (P1) at (0.5,0.866); \coordinate (P2) at (0,0); \coordinate (P3) at (1,0);
+\coordinate (Q1) at (0.5,0); \coordinate (Q2) at (0.75,0.433); \coordinate (Q3) at (0.25,0.433);
+\draw[thick] (P1)--(P2)--(P3)--cycle;
+\draw[thick] (Q1)--(Q2)--(Q3)--cycle;
+\foreach \p in {P1,P2,P3,Q1,Q2,Q3} \fill (\p) circle (0.25pt);
+\node[above] at (P1) {$a$};
+\node[below left] at (P2) {$b$};
+\node[below right] at (P3) {$c$};
+\node[below] at (Q1) {$\frac{a+2b+2c}5$};
+\node[right] at (Q2) {$\ \frac{2a+b+2c}5$};
+\node[left] at (Q3) {$\frac{2a+2b+c}5\ $};
+\end{tikzpicture}

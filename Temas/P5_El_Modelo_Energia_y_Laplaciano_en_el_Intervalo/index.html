@@ -1,0 +1,167 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# El modelo: energía y laplaciano en el intervalo
+
+Antes de ir al triángulo de Sierpinski reescribimos el cálculo elemental en el intervalo $[0,1]$ usando solo los valores de las funciones en los números diádicos. El intervalo es el atractor del IFS $f_1(x)=\frac x2$, $f_2(x)=\frac{x+1}2$, y es un conjunto p.c.f. con frontera $V_0=\{0,1\}$ (ejercicio del intervalo diádico en la sección 7 del tema 1). Los conjuntos de vértices son
+
+$$ V_m=f_1(V_{m-1})\cup f_2(V_{m-1})=\Big\{0,\frac1{2^m},\frac2{2^m},\dots,\frac{2^m-1}{2^m},1\Big\}, $$
+
+y $V_*=\bigcup_mV_m$ es el conjunto de los diádicos de $[0,1]$. Dos puntos $x,y\in V_m$ son *vecinos de nivel $m$*, y escribimos $x\sim_my$, si $|x-y|=2^{-m}$, es decir, si son los extremos de un intervalo $f_w([0,1])$ con $w\in W_m$.
+
+## Muelles y energía discreta
+
+Seguimos el modelo físico de Yamaguti, Hata y Kigami [@yhk]. Colocamos un muelle entre dos nodos situados en los puntos $(0,a)$ y $(1,b)$ del plano. Si el muelle está en equilibrio cuando $a=b$, su energía es proporcional a
+
+$$ \mathcal E_0=(a-b)^2. $$
+
+Colocamos ahora un nodo intermedio en $(\frac12,x)$, de modo que tenemos dos muelles de la mitad de longitud (figura [[##fig-muelles]]). Su energía total es
+
+$$ \mathcal E_1=\alpha\big((a-x)^2+(x-b)^2\big) $$
+
+para una cierta constante $\alpha > 0$. Si dejamos que el nodo intermedio se mueva libremente, se colocará en la posición de mínima energía. Derivando en $x$, el mínimo se alcanza en $x^*=\frac{a+b}2$ y vale $\mathcal E_1=\frac\alpha2(a-b)^2$. Pero con el nodo en $x^*$ los dos muelles forman el segmento que une $(0,a)$ con $(1,b)$, y la energía debe ser la misma que la del muelle original. Por tanto $\alpha=2$. (Físicamente: un muelle de la mitad de longitud tiene el doble de rigidez.)
+
+![Figura [fig-muelles]: Un muelle con energía $\mathcal E_0=(a-b)^2$ (izquierda) y dos muelles de la mitad de longitud con energía $\mathcal E_1=2\big((a-x)^2+(x-b)^2\big)$ (derecha). La energía $\mathcal E_1$ es mínima cuando el nodo intermedio está en el segmento discontinuo, y entonces $\mathcal E_1=\mathcal E_0$.](img/muelles.svg)
+
+!!!def:#
+    Para una función $u:V_m\to\mathbb R$ definimos su *energía discreta de nivel $m$* como
+
+    $$ \mathcal E_m(u)=2^m\sum_{k=1}^{2^m}\Big(u\Big(\frac k{2^m}\Big)-u\Big(\frac{k-1}{2^m}\Big)\Big)^2=2^m\sum_{x\sim_my}\big(u(x)-u(y)\big)^2, $$
+
+    donde la segunda suma recorre los pares no ordenados de vecinos de nivel $m$.
+
+!!!proposicion:#prop-intervalo
+    1. (*Autosemejanza*.) Si $u:V_m\to\mathbb R$ y $m\geq1$, entonces
+
+       $$ \mathcal E_m(u)=2\big(\mathcal E_{m-1}(u\circ f_1)+\mathcal E_{m-1}(u\circ f_2)\big). $$
+    2. (*Compatibilidad*.) Si $v:V_{m-1}\to\mathbb R$, entonces
+
+       $$ \min\{\mathcal E_m(u):\ u:V_m\to\mathbb R,\ u|_{V_{m-1}}=v\}=\mathcal E_{m-1}(v), $$
+
+       y el mínimo se alcanza en una única función $u$, la que en cada punto nuevo $x\in V_m\setminus V_{m-1}$ vale la media de los valores de $v$ en sus dos vecinos de nivel $m$:
+
+       $$ u\Big(\frac{2k-1}{2^m}\Big)=\frac12\Big(v\Big(\frac{k-1}{2^{m-1}}\Big)+v\Big(\frac k{2^{m-1}}\Big)\Big),\qquad 1\leq k\leq 2^{m-1}. $$
+    3. Dados $a,b\in\mathbb R$,
+
+       $$ \min\{\mathcal E_m(u):\ u:V_m\to\mathbb R,\ u(0)=a,\ u(1)=b\}=(a-b)^2, $$
+
+       y el mínimo se alcanza únicamente en la restricción a $V_m$ de la función afín $h(x)=a+(b-a)x$.
+
+!!!demo
+    (1) Los sumandos de $\mathcal E_m(u)$ con $k\leq2^{m-1}$ corresponden a los intervalos de $[0,\frac12]=f_1([0,1])$, y $u\big(\frac k{2^m}\big)=u\circ f_1\big(\frac k{2^{m-1}}\big)$. Su suma es $2^m\,2^{-(m-1)}\mathcal E_{m-1}(u\circ f_1)=2\mathcal E_{m-1}(u\circ f_1)$. Lo mismo ocurre con los de $[\frac12,1]$ y $f_2$.
+
+    (2) Cada punto nuevo $\frac{2k-1}{2^m}$ aparece exactamente en dos sumandos de $\mathcal E_m(u)$, y los puntos nuevos no son vecinos entre sí. Así, si llamamos $v_k=v(k/2^{m-1})$ y $x_k=u((2k-1)/2^m)$,
+
+    $$ \mathcal E_m(u)=2^m\sum_{k=1}^{2^{m-1}}\Big((v_{k-1}-x_k)^2+(x_k-v_k)^2\Big), $$
+
+    y podemos minimizar cada sumando por separado. Como hemos visto con los muelles, el mínimo de $(v_{k-1}-x)^2+(x-v_k)^2$ se alcanza solo en $x=\frac{v_{k-1}+v_k}2$ y vale $\frac12(v_{k-1}-v_k)^2$. El mínimo de $\mathcal E_m(u)$ es entonces $2^{m-1}\sum_k(v_{k-1}-v_k)^2=\mathcal E_{m-1}(v)$.
+
+    (3) Por inducción en $m$, usando (2): el mínimo de $\mathcal E_m$ con valores $a,b$ en $V_0$ es el mínimo de $\mathcal E_{m-1}$ con esos valores, y así hasta $\mathcal E_0(u)=(a-b)^2$. La regla del punto medio, aplicada sucesivamente, produce los valores de la función afín.
+
+En particular, si $u:V_*\to\mathbb R$ es cualquier función, la sucesión $\mathcal E_m(u)=\mathcal E_m(u|_{V_m})$ es creciente, porque $u|_{V_m}$ es una de las extensiones de $u|_{V_{m-1}}$. Podemos definir la *energía* de $u$ como
+
+$$ \mathcal E(u)=\lim_{m\to\infty}\mathcal E_m(u)=\sup_m\mathcal E_m(u)\in[0,+\infty]. $$
+
+Las funciones *armónicas*, es decir, aquellas para las que $\mathcal E_m(u)$ es constante (igual a $\mathcal E_0(u)$), son exactamente las restricciones de las funciones afines: las soluciones de $u''=0$.
+
+!!!proposicion:#prop-energiaintervalo
+    1. Si $u\in C^1([0,1])$, entonces $\displaystyle\mathcal E(u)=\lim_m\mathcal E_m(u)=\int_0^1u'(t)^2\,dt$.
+    2. Si $u:V_*\to\mathbb R$ tiene energía finita y $x,y\in V_*$, entonces
+
+       $$ |u(x)-u(y)|^2\leq|x-y|\,\mathcal E(u). $$
+
+       En particular $u$ es uniformemente continua en $V_*$ y se extiende a una función hölderiana de exponente $\frac12$ en $[0,1]$.
+
+!!!demo
+    (1) Por el teorema del valor medio, para cada $k$ existe $t_k\in\big[\frac{k-1}{2^m},\frac k{2^m}\big]$ con $u\big(\frac k{2^m}\big)-u\big(\frac{k-1}{2^m}\big)=\frac1{2^m}u'(t_k)$. Entonces
+
+    $$ \mathcal E_m(u)=2^m\sum_{k=1}^{2^m}\frac{u'(t_k)^2}{4^m}=\sum_{k=1}^{2^m}u'(t_k)^2\,\frac1{2^m}, $$
+
+    que es una suma de Riemann de la función continua $u'^2$.
+
+    (2) Si $x < y$ están en $V_m$, $y-x=j2^{-m}$, por la desigualdad de Cauchy-Schwarz,
+
+    $$ \begin{aligned}|u(y)-u(x)|^2&=\Big(\sum_{x\leq z < y,\ z\in V_m}\big(u(z+2^{-m})-u(z)\big)\Big)^2\leq j\sum_{x\leq z < y}\big(u(z+2^{-m})-u(z)\big)^2\\
+&\leq j\,2^{-m}\mathcal E_m(u)\leq|y-x|\,\mathcal E(u).\end{aligned} $$
+
+!!!note: Comentario
+    Se puede probar que las funciones $u:V_*\to\mathbb R$ de energía finita son exactamente las restricciones de las funciones absolutamente continuas con $u'\in L^2(0,1)$ (el espacio de Sobolev $H^1(0,1)$), y que para ellas $\mathcal E(u)=\int_0^1u'^2$. No lo necesitaremos. Lo importante es que la energía, y con ella las funciones armónicas, se puede definir *sin derivadas*, solo con los valores en los diádicos, y que las funciones de energía finita son automáticamente continuas. Las dos cosas se trasladarán al triángulo de Sierpinski.
+
+## El laplaciano como límite de laplacianos discretos
+
+Polarizando la forma cuadrática $\mathcal E_m$ obtenemos la forma bilineal
+
+$$ \mathcal E_m(u,v)=2^m\sum_{x\sim_my}\big(u(x)-u(y)\big)\big(v(x)-v(y)\big), $$
+
+que, si $u,v\in C^1([0,1])$, converge a $\mathcal E(u,v)=\int_0^1u'v'$ (por el apartado (1) de la proposición anterior aplicado a $u+v$ y $u-v$). Si $u\in C^2([0,1])$ y $v(0)=v(1)=0$, integrando por partes,
+
+$$ \mathcal E(u,v)=-\int_0^1u''(t)v(t)\,dt. \tag{1} $$
+
+Esta es la fórmula que usaremos como *definición* del laplaciano en el triángulo de Sierpinski: $\Delta u$ es la función $f$ tal que $\mathcal E(u,v)=-\int fv$ para toda $v$ nula en la frontera.
+
+La fórmula (1) tiene una versión discreta. Definimos el *laplaciano discreto* (o laplaciano del grafo) de nivel $m$ por
+
+$$ \Delta_mu(x)=\sum_{y\sim_mx}\big(u(y)-u(x)\big),\qquad x\in V_m. $$
+
+Si $x\in V_m\setminus V_0$ tiene dos vecinos y $\Delta_mu(x)=u(x+2^{-m})+u(x-2^{-m})-2u(x)$ es la segunda diferencia. Si $x\in V_0$ tiene un solo vecino.
+
+!!!lema:#lem-gginter Fórmula de Gauss-Green discreta
+    Para $u,v:V_m\to\mathbb R$,
+
+    $$ \mathcal E_m(u,v)=-2^m\sum_{x\in V_m}\Delta_mu(x)\,v(x). $$
+
+!!!demo
+    En $\sum_{x\sim_my}(u(x)-u(y))(v(x)-v(y))$ cada par no ordenado $\{x,y\}$ aparece una vez. Desarrollando, el coeficiente de $v(x)$ es $\sum_{y\sim_mx}(u(x)-u(y))=-\Delta_mu(x)$.
+
+Para recuperar $u''(x)$ a partir de $\Delta_mu$ usamos como función test en (1) la función “sombrero” $\psi_{x,m}$: la función continua, afín en cada intervalo de extremos consecutivos de $V_m$, que vale $1$ en $x$ y $0$ en los demás puntos de $V_m$. Son las funciones *$m$-armónicas* (afines en cada intervalo de nivel $m$) más sencillas. Si $x\in V_m\setminus V_0$, $\psi_{x,m}$ se anula en la frontera y $\int_0^1\psi_{x,m}=2^{-m}$.
+
+!!!proposicion:#prop-lapinter
+    Sea $u\in C^2([0,1])$ y sea $x\in V_m\setminus V_0$. Entonces
+
+    $$ \int_0^1u''(t)\,\psi_{x,m}(t)\,dt=2^m\Delta_mu(x). $$
+
+    En consecuencia, si $\omega$ es el módulo de continuidad de $u''$,
+
+    $$ \big|4^m\Delta_mu(x)-u''(x)\big|\leq\omega(2^{-m})\qquad\text{para todo }x\in V_m\setminus V_0, $$
+
+    y $u''(x)=\lim_m4^m\Delta_mu(x)$ uniformemente en los diádicos.
+
+!!!demo
+    Sea $h=2^{-m}$. Por (1), como $\psi_{x,m}'=\frac1h$ en $(x-h,x)$ y $-\frac1h$ en $(x,x+h)$,
+
+    $$ \int_0^1u''\psi_{x,m}=-\int_0^1u'\psi_{x,m}'=-\frac1h\big(u(x)-u(x-h)\big)+\frac1h\big(u(x+h)-u(x)\big)=\frac1h\Delta_mu(x). $$
+
+    (De otra forma: $\psi_{x,m}$ es $m$-armónica y $\mathcal E(u,\psi_{x,m})=\mathcal E_m(u,\psi_{x,m})=-2^m\Delta_mu(x)$ por el lema [[##lem-gginter]].) Ahora, como $\int\psi_{x,m}=h$ y $\psi_{x,m}\geq0$ se anula fuera de $(x-h,x+h)$,
+
+    $$ \big|2^m\Delta_mu(x)-u''(x)h\big|=\Big|\int_0^1\big(u''(t)-u''(x)\big)\psi_{x,m}(t)\,dt\Big|\leq\omega(h)\,h. $$
+
+    Dividiendo por $h=2^{-m}$ se obtiene la desigualdad.
+
+Así, $u''=\lim_m4^m\Delta_mu$. Conviene ver de dónde sale el factor $4^m$: es el producto del factor $2^m$ de la energía $\mathcal E_m$ por el factor $2^m=1/\int\psi_{x,m}$, que viene de la medida. En el triángulo de Sierpinski veremos que la energía se renormaliza con el factor $(\frac53)^m$ y la medida de cada celda de nivel $m$ es $3^{-m}$, y el laplaciano será el límite de $\frac32 5^m\Delta_m$.
+
+## Ejercicios
+
+!!!ejercicio:#
+    (Sáenz [@saenz], ejercicios 11.1 y 11.2.) Sean $x_0\in(0,1)$ y $h > 0$ con $(x_0-h,x_0+h)\subset(0,1)$, y sea $v$ la función continua, afín a trozos, que vale $0$ fuera de $(x_0-h,x_0+h)$ y $1$ en $x_0$. Prueba que, si $u\in C^2([0,1])$,
+
+    $$ \int_0^1u''(t)v(t)\,dt=\frac{u(x_0-h)+u(x_0+h)-2u(x_0)}h, $$
+
+     y que $\displaystyle\lim_{h\to0}\frac1h\int_0^1u''v=u''(x_0)$.
+
+!!!ejercicio:# El recíproco de la proposición [[##prop-lapinter]]
+    Sea $u\in C([0,1])$ y supongamos que existe $f\in C([0,1])$ tal que
+
+    $$ \lim_{m\to\infty}\max\big\{|4^m\Delta_mu(x)-f(x)|:x\in V_m\setminus V_0\big\}=0. $$
+
+    Vamos a probar que $u\in C^2([0,1])$ y $u''=f$.
+
+    1. Sea $g\in C^2([0,1])$ con $g''=f$, $g(0)=u(0)$ y $g(1)=u(1)$, y sea $w=u-g$. Prueba que $\varepsilon_m=\max_{V_m\setminus V_0}|4^m\Delta_mw|\to0$.
+    2. (*Principio del máximo discreto*.) Prueba que si $z:V_m\to\mathbb R$ cumple $z=0$ en $V_0$ y $\Delta_mz\geq0$ en $V_m\setminus V_0$, entonces $z\leq0$. Aplícalo a $z=\pm w-\frac{\varepsilon_m}2x(1-x)$ para obtener $\max_{V_m}|w|\leq\frac{\varepsilon_m}8$.
+    3. Deduce que $w=0$ en los diádicos, y por tanto $u=g$.
+
+    Éste es el modelo de la demostración del teorema [1](../P5_El_Laplaciano_en_el_Triangulo_de_Sierpinski/index.html#mdp-thm-puntual).
+
+!!!ejercicio:#
+    Sea $u:V_*\to\mathbb R$ con $\mathcal E(u) < \infty$. Usando la proposición [[##prop-energiaintervalo]], prueba que la extensión continua de $u$ (que seguimos llamando $u$) es absolutamente continua, que $u'\in L^2(0,1)$ y que $\int_0^1u'^2\leq\mathcal E(u)$. (Indicación: las funciones $m$-armónicas $u_m$ que coinciden con $u$ en $V_m$ cumplen $\int_0^1u_m'^2=\mathcal E_m(u)$.)
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

@@ -1,0 +1,120 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Sistemas de funciones iteradas: el teorema de  Hutchinson
+
+!!!def:#
+    Sean $f_j:X\to X$ para $j=1,\dots,N$ contracciones  con respectivas constantes $0\leq c_j < 1$. El conjunto $(f_j)_{j=1}^N$ se llama sistema  de funciones iteradas (IFS) sobre $(X,d)$.
+
+!!!note: Comentario
+    En algunos libros se refieren a ellos como sistema de funciones de iteradas hiperbólico.
+
+
+
+
+
+!!!def:#
+    Sea $(f_j)_{j=1}^N$ un sistema  de funciones iteradas. Se define el operador de Hutchinson asociado al IFS  como la función de conjuntos $F:\mathcal K(X)\to\mathcal K(X)$ definida mediante la fórmula
+
+    $$ F(A)=\bigcup_{j=1}^N f_j(A) $$
+
+    para todo $A\in \mathcal K(X)$.
+
+
+
+	Quiero demostrar que $F$ es una aplicación contractiva sobre $\mathcal K(X)$ respecto de la distancia de Hausdorff $h$. Para ello necesito algunos lemas previos.
+
+
+
+!!!lema:#
+    Sean $A,B,C\in \mathcal K(X)$. Se verifica que
+
+    $$ d(A\cup B,C)=\max\{d(A,C),d(B,C)\}. $$
+
+!!!demo
+    Por definición
+
+    $$ d(A\cup B,C)=\max\{d(x,C): x\in A\cup B)\} $$
+
+    	y de ahí es evidente el resultado.
+
+!!!lema:#
+    Para cualesquiera compactos $A,B,C,D\in\mathcal K(X)$ tenemos que
+
+    $$ h(A\cup B,C\cup D)\leq \max\{h(A,C),h(B,D)\}. $$
+
+!!!demo
+    Observemos que
+
+    $$ d(A\cup B, C\cup D)=\max\{d(A,C\cup D),d(B,C\cup D)\}. $$
+
+    	Ahora, observemos que
+
+    $$ d(A,C\cup D)\leq d(A,C)\leq h(A,C) $$
+
+    	y de la misma forma
+
+    $$ d(B, C\cup D)\leq d(B,D)\leq h(B,D). $$
+
+    	De aquí es fácil  terminar la demostración.
+
+!!!lema:#
+    Sea $f:X\to X$ una contracción de constante $0\leq c < 1$. Entonces $f:\mathcal K(X)\to\mathcal K(X)$ vista como la función $A\in\mathcal K(X)\to f(A)\in\mathcal K(X)$, es una contracción para $h$ con igual constante $c$.
+
+!!!demo
+    Sean $A,B\in\mathcal K(X)$. Tenemos
+
+    $$ d(f(A),f(B))=\max_{a\in A}\min_{b\in B}d(f(a),f(b))\leq \max_{a\in A} \min_{b\in B} c \, d(a,b)=c\, d(A,B)\leq c\,h(A,B). $$
+
+    	De aquí se deduce el resultado.
+
+
+
+
+!!!teorema:#
+    El operador de Hutchinson $F$ es una contracción en  $(\mathcal K(X),h)$ de constante
+    $c=\max\{c_j: j=1,\dots,N\}$.
+
+!!!demo
+    Vamos a probar el resultado para $N=2$. Luego se completa la prueba aplicando inducción.
+
+    Para cualesquiera $A,B\in\mathcal K(X)$ tenemos
+
+    $$ \begin{aligned}
+h(F(A),F(B))&=h(f_1(A)\cup f_2(A),f_1(B)\cup f_2(B))\\
+&\leq \max\{ h(f_1(A),f_1(B)),h(f_2(A),f_2(B))\}\\
+&\leq \max\{c_1h(A,B),c_2h(A,B)\}\\
+&=c\, h(A,B).
+\end{aligned} $$
+
+Ahora ya podemos enunciar el resultado fundamental de este primer tema.
+
+!!!teorema:# Teorema de Hutchinson
+    Sea $(f_j)_{j=1}^N$ un sistema iterado de funciones en $X$ y sea $F:\mathcal K(X)\to\mathcal K(X)$ el operador de Hutchinson asociado. Existe un único punto fijo $K\in\mathcal K(X)$ para $F$ que llamaremos el atractor de $F$, y cumple que
+
+    $$ K=\lim_{n\to+\infty} F^{(n)}(B) $$
+
+    para cualquier $B\in\mathcal K(X).$
+
+    Además
+
+    $$ h(F^{(m)}(B),K)\leq \frac{c^m}{1-c}h(B,F(B)) $$
+
+    para cualquier $B\in\mathcal K(X)$ y para todo $m=0,1,2,\dots$.
+
+!!!demo
+    Ya está todo demostrado.
+
+!!!note: Comentario
+    Si queremos aproximar rápidamente el atractor $K$ debemos partir de $B\in\mathcal K(X)$ tal que $h(B,f(B))$ sea pequeño, aunque cualquiera vale en la práctica.
+
+!!!note: Comentario
+    En el artículo original de Hutchinson [@hutchinson] hay otra demostración de la existencia y unicidad del atractor que no usa la completitud de $\mathcal K(X)$: el atractor se construye directamente con los códigos. Véase el trabajo [1](../Propuestas_de_Trabajos/index.html#mdp-tr-hutchinson). Diez años antes, R. F. Williams ya había estudiado el conjunto $\overline{\{\text{puntos fijos de las composiciones}\}}$, que es el atractor (trabajo [4](../Propuestas_de_Trabajos/index.html#mdp-tr-williams)).
+
+!!!proposicion:#
+    Sea $(f_j)_{j=1}^N$ un sistema de funciones iteradas sobre $X$ con atractor $K$. Sea $B\in\mathcal K(X)$ tal que $F(B)\subset B$. Entonces $(F^{(n)}(B))$ es una sucesión decreciente de compactos con
+
+    $$ K=\bigcap_{n=0}^\infty F^{(n)}(B)=\lim_{n\to+\infty} F^{(n)}(B). $$
+
+!!!demo
+    Podemos demostrar por inducción en $n$ que $F^{(n+1)}(B)\subset F^{(n)}(B)$. La intersección $\displaystyle \bigcap_{n=0}^\infty F^{(n)}(B)$ es el límite en la distancia de Hausdorff de la sucesión $(F^{(n)}(B))$ como ya hemos visto en la sección anterior, que converge por lo que ya sabemos al único atractor $K$ de $F$.
+
+Hasta aquí la clase 1.

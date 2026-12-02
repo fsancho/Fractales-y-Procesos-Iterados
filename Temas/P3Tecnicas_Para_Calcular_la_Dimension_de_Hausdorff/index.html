@@ -1,0 +1,184 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Técnicas para calcular la dimensión de Hausdorff
+
+Para calcular $\dim_H F$ hay que probar dos desigualdades de naturaleza muy distinta.
+
+- La *cota superior* $\dim_H F\le s$ es la fácil. Basta exhibir, para cada $\delta$, un $\delta$-recubrimiento con $\sum|U_j|^s$ acotada. Casi siempre sirven los recubrimientos “naturales” del conjunto, y la proposición [5](../P3Medidas_de_Hausdorff/index.html#mdp-prop-HleqB) nos da que $\dim_H F\le\underline{\dim}_B F$.
+- La *cota inferior* $\dim_H F\geq s$ es la difícil. Hay que probar que *todo* recubrimiento cumple $\sum|U_j|^s\geq c > 0$, y los recubrimientos arbitrarios son difíciles de controlar.
+
+La herramienta fundamental para la cota inferior es repartir una “masa” sobre $F$ y comprobar que ningún conjunto pequeño se lleva demasiada.
+
+## El principio de distribución de masa
+
+!!!def:#
+    Una *distribución de masa* sobre $F\subset\mathbb R^d$ es una medida de Borel finita $\mu$ con soporte contenido en $F$ y $0 < \mu(F) < \infty$. (El *soporte* de $\mu$, $\operatorname{sop}\mu$, es el menor cerrado de medida total: el complementario de la unión de los abiertos de medida nula.)
+
+En los temas anteriores hemos construido muchas distribuciones de masa: la medida invariante de un IFS con probabilidades (tema 2), soportada en el atractor, o la imagen de una medida de Bernoulli en el espacio de códigos por la aplicación $\pi$ del tema 1. El ejemplo más simple es repartir la masa “por niveles”.
+
+!!!proposicion:#prop-construccionmasa Construcción de distribuciones de masa
+    Sea $\mathcal E_0=\{E\}$, con $E\subset\mathbb R^d$ compacto, y sean $\mathcal E_k$ ($k\ge1$) familias finitas de compactos tales que cada $U\in\mathcal E_{k+1}$ está contenido en un único $V\in\mathcal E_k$, cada $V\in\mathcal E_k$ contiene un número finito de elementos de $\mathcal E_{k+1}$, y $\max\{|U|:U\in\mathcal E_k\}\to0$. Supongamos que los elementos de cada $\mathcal E_k$ son disjuntos dos a dos y que asignamos masas $\mu(U)\ge0$ a cada $U\in\bigcup_k\mathcal E_k$ con $\mu(E)=1$ y
+
+    $$ \mu(V)=\sum\{\mu(U):U\in\mathcal E_{k+1},\ U\subset V\}\qquad(V\in\mathcal E_k). $$
+
+    Sea $F=\bigcap_k\bigcup_{U\in\mathcal E_k}U$. Entonces existe una única medida de Borel $\mu$ con soporte en $F$ que extiende la asignación anterior.
+
+!!!demo: Idea de la demostración
+    Para $A\subset\mathbb R^d$ se define $\mu(A)=\lim_{\delta\to0}\inf\{\sum\mu(U_j)\}$, el ínfimo sobre recubrimientos de $A\cap F$ por elementos de $\bigcup_k\mathcal E_k$ de diámetro $\le\delta$. Es una construcción del tipo de la proposición [1](../P3Medidas_de_Hausdorff/index.html#mdp-prop-metodoII), luego da una medida métrica, y por tanto de Borel. La condición de consistencia y la disjunción garantizan que $\mu(U)$ coincide con el valor asignado. Alternativamente, se puede definir $\int\varphi\,d\mu$ para $\varphi$ continua como el límite de las sumas de Riemann $\sum_{U\in\mathcal E_k}\mu(U)\varphi(x_U)$ (con $x_U\in U$), que existe por la continuidad uniforme de $\varphi$, y aplicar el teorema de representación de Riesz. Véase Falconer, proposición 1.7.
+
+!!!teorema:#thm-mdp Principio de distribución de masa
+    Sea $\mu$ una distribución de masa sobre $F$ y supongamos que existen $s\geq0$, $c > 0$ y $\varepsilon_0 > 0$ tales que
+
+    $$ \mu(U)\leq c|U|^s\qquad\text{para todo conjunto }U\text{ con }|U|\le\varepsilon_0. $$
+
+    Entonces $\mathcal H^s(F)\geq\mu(F)/c > 0$, y por tanto $\dim_H F\ge s$.
+
+!!!demo
+    Si $\{U_j\}$ es un $\delta$-recubrimiento de $F$ con $\delta\leq\varepsilon_0$, entonces
+
+    $$ 0 < \mu(F)\le\mu\Big(\bigcup_jU_j\Big)\leq\sum_j\mu(U_j)\leq c\sum_j|U_j|^s. $$
+
+    Tomando ínfimos, $\mathcal H^s_\delta(F)\geq\mu(F)/c$ para $\delta\le\varepsilon_0$, y se hace $\delta\to0$.
+
+La demostración es casi trivial: toda la dificultad está en verificar la hipótesis, en la que $U$ es *cualquier* conjunto pequeño. La técnica habitual es comparar $U$ con los conjuntos de la construcción de tamaño parecido.
+
+!!!ejemplo:#ej-cantorH El conjunto de Cantor
+    Sea $C$ el conjunto de Cantor y $s=\frac{\log2}{\log3}$. Entonces $\frac12\le\mathcal H^s(C)\leq1$, luego $\dim_H C=\dim_B C=s$.
+
+    La cota superior ya la vimos. Sea $\mu$ la distribución de masa que asigna $2^{-k}$ a cada uno de los $2^k$ intervalos de nivel $k$ (es la medida de Cantor, imagen de la medida de Bernoulli $(\frac12,\frac12)$; su función de distribución es la escalera del diablo). Sea $U\subset[0,1]$ con $0 < |U| < 1$ y sea $k\ge0$ el entero con $3^{-(k+1)}\leq|U| < 3^{-k}$. Los intervalos de nivel $k$ están separados por huecos de longitud al menos $3^{-k}$, luego $U$ corta como mucho a uno de ellos, y
+
+    $$ \mu(U)\le2^{-k}=(3^{-k})^s=3^s(3^{-(k+1)})^s\le3^s|U|^s=2|U|^s. $$
+
+    Por el principio de distribución de masa, $\mathcal H^s(C)\geq\frac12$.
+
+!!!note: Comentario
+    Este razonamiento solo usa dos ingredientes: la masa de cada pieza de nivel $k$ es $(\text{tamaño})^s$, y un conjunto de tamaño comparable a las piezas de nivel $k$ solo corta a un número acotado de ellas. El primero lo da la ecuación $\sum r_i^s=1$ eligiendo los pesos $p_i=r_i^s$, y el segundo es justo lo que garantiza la condición de abierto. Esta es la estrategia de la demostración del teorema de Moran (sección [Dimensión de atractores: el teorema de Moran](../P3Dimension_de_Atractores_el_Teorema_de_Moran/index.html)).
+
+!!!ejemplo:#ej-cantorm Un conjunto de Cantor “uniforme”
+    Sea $m\geq2$ y $0 < r < 1/m$. Partimos $[0,1]$ en $m$ intervalos de longitud $r$ igualmente espaciados, con $m-1$ huecos de longitud $\frac{1-mr}{m-1}$, y repetimos en cada intervalo. El conjunto límite $F$ tiene $\dim_H F=\dim_B F=\frac{\log m}{\log(1/r)}$. Para la cota inferior, con $\mu$ la masa repartida uniformemente ($m^{-k}$ en cada intervalo de nivel $k$), si $\gamma r^k\le|U| < \gamma r^{k-1}$, con $\gamma$ el hueco relativo, $U$ corta como mucho a un intervalo de nivel $k-1$, y $\mu(U)\le m^{-(k-1)}=mr^{-s}\gamma^{-s}(\gamma r^k)^s\le c|U|^s$. Rellena los detalles.
+
+**Versión local.**  A menudo es más fácil trabajar con bolas y con el comportamiento de $\mu$ en cada punto. La *dimensión local inferior* de $\mu$ en $x$ es
+
+$$ \underline{\dim}_{\rm loc}\mu(x)=\liminf_{r\to0}\frac{\log\mu(B(x,r))}{\log r}. $$
+
+!!!proposicion:#prop-densidad
+    Sea $\mu$ una distribución de masa, $F\subset\mathbb R^d$ un conjunto de Borel y $0 < c < \infty$.
+
+    1. Si $\limsup_{r\to0}\mu(B(x,r))/r^s < c$ para todo $x\in F$, entonces $\mathcal H^s(F)\geq\mu(F)/c$.
+    2. Si $\limsup_{r\to0}\mu(B(x,r))/r^s > c$ para todo $x\in F$, entonces $\mathcal H^s(F)\leq2^s\mu(\mathbb R^d)/c$.
+
+    En consecuencia, si $\underline{\dim}_{\rm loc}\mu(x)\ge s$ para $\mu$-casi todo $x\in F$ y $\mu(F) > 0$, entonces $\dim_H F\ge s$. Y si $\underline{\dim}_{\rm loc}\mu(x)\le s$ para todo $x\in F$, entonces $\dim_H F\le s$.
+
+!!!demo
+    Probamos (1); (2) requiere un lema de recubrimiento de tipo Vitali (Falconer, proposición 4.9). Para $\delta > 0$ sea
+
+    $$ F_\delta=\{x\in F:\mu(B(x,r)) < cr^s\ \text{para todo }0 < r\le\delta\}. $$
+
+    Los $F_\delta$ crecen cuando $\delta\downarrow0$ y su unión es $F$, así que $\mu(F_\delta)\to\mu(F)$. Sea $\{U_j\}$ un $\delta$-recubrimiento de $F$ (luego de $F_\delta$). Si $U_j$ corta a $F_\delta$ en un punto $x$, entonces $U_j\subset B(x,|U_j|)$ y $\mu(U_j)\leq\mu(B(x,|U_j|)) < c|U_j|^s$. Así
+
+    $$ \mu(F_\delta)\leq\sum\{\mu(U_j):U_j\cap F_\delta\neq\emptyset\}\le c\sum_j|U_j|^s, $$
+
+    de donde $\mathcal H^s_\delta(F)\geq\mu(F_\delta)/c$. Haciendo $\delta\to0$, $\mathcal H^s(F)\geq\mu(F)/c$.
+
+    Para la consecuencia, si $t < s$, para $\mu$-casi todo $x\in F$ se tiene $\mu(B(x,r))\le r^t$ para $r$ pequeño (pues $\log\mu(B(x,r))/\log r > t$ y $\log r < 0$), luego $\limsup\mu(B(x,r))/r^{t'}=0$ para $t' < t$. Aplicando (1) a ese conjunto de medida positiva, $\mathcal H^{t'}(F) > 0$. La otra afirmación se obtiene de (2) de forma análoga.
+
+!!!note: Comentario
+    La proposición anterior dice que la dimensión de un conjunto está controlada por las dimensiones locales de las medidas que viven sobre él. Esto lleva a la noción de *dimensión de una medida*, $\dim_H\mu=\inf\{\dim_H E:\mu(E) > 0\}$, y al *análisis multifractal*, que estudia los conjuntos de puntos con dimensión local dada (véase el trabajo [7](../P3Propuestas_de_Trabajo/index.html#mdp-tr-multifractal)). Por ejemplo, para la medida autosemejante con pesos $p_i$ de un IFS de semejanzas de razones $r_i$ con la condición de abierto, $\dim_{\rm loc}\mu(x)=\frac{\sum p_i\log p_i}{\sum p_i\log r_i}$ para $\mu$-casi todo $x$ (es una consecuencia de la ley de los grandes números aplicada a los códigos de $x$).
+
+## El lema de Frostman
+
+El principio de distribución de masa tiene un recíproco: si $\mathcal H^s(F) > 0$, siempre existe una distribución de masa que lo prueba. Esto convierte las cotas inferiores de la dimensión en un problema de existencia de medidas.
+
+!!!teorema:#thm-frostman Lema de Frostman
+    Sea $F\subset\mathbb R^d$ compacto con $\mathcal H^s(F) > 0$. Entonces existe una distribución de masa $\mu$ sobre $F$ y una constante $c > 0$ tales que $\mu(U)\leq c|U|^s$ para todo $U\subset\mathbb R^d$.
+
+!!!demo
+    Usaremos los cubos diádicos de $\mathbb R^d$, $\mathcal D_k=\{2^{-k}(z+[0,1)^d):z\in\mathbb Z^d\}$. Dos cubos diádicos o son disjuntos o uno contiene al otro. Recubrir con cubos diádicos no cambia mucho los valores de $\mathcal H^s$: todo $U$ con $2^{-k-1} < |U|\le2^{-k}$ corta como mucho a $2^d$ cubos de $\mathcal D_k$, de diámetro $\sqrt d\,2^{-k}\le2\sqrt d|U|$. Así, si definimos
+
+    $$ \mathcal M(A)=\inf\Big\{\sum_j|Q_j|^s:\ A\subset\bigcup_jQ_j,\ Q_j\ \text{cubos diádicos}\Big\}, $$
+
+    para todo $A$ (sin restricción de tamaño), se tiene $\mathcal H^s_\infty(A)\le\mathcal M(A)\le2^d(2\sqrt d)^s\mathcal H^s_\infty(A)$, con $\mathcal H^s_\infty$ definida como $\mathcal H^s_\delta$ con $\delta=\infty$. Además $\mathcal H^s(F) > 0$ implica $\mathcal H^s_\infty(F) > 0$ (si $\mathcal H^s_\infty(F)=0$, hay recubrimientos con $\sum|U_j|^s$ arbitrariamente pequeña, y entonces todos los $|U_j|$ son pequeños, luego $\mathcal H^s_\delta(F)=0$ para todo $\delta$). Así $\mathcal M(F) > 0$. Normalizamos: podemos suponer $F\subset[0,1)^d$.
+
+    *Construcción de $\mu_n$.* Fijamos $n$. Para cada $Q\in\mathcal D_n$ que corta a $F$ definimos $\mu_n^{(n)}$ como la medida con densidad constante en $Q$ y $\mu_n^{(n)}(Q)=|Q|^s$ (es decir, $2^{-ns}d^{s/2}$). Recorremos ahora los niveles $k=n-1,n-2,\dots,0$. En el paso $k$, para cada $Q\in\mathcal D_k$, si $\mu_n^{(k+1)}(Q)\le|Q|^s$ no tocamos nada en $Q$, y si $\mu_n^{(k+1)}(Q) > |Q|^s$ multiplicamos $\mu_n^{(k+1)}$ restringida a $Q$ por el factor $|Q|^s/\mu_n^{(k+1)}(Q) < 1$. Llamamos $\mu_n=\mu_n^{(0)}$. Por construcción:
+
+    1. $\mu_n(Q)\le|Q|^s$ para todo cubo diádico $Q$ de nivel $\le n$ (las reducciones posteriores solo disminuyen las masas).
+    2. Para cada $x\in F$ existe un cubo diádico $Q\ni x$ de nivel $\le n$ con $\mu_n(Q)=|Q|^s$. En efecto, el cubo de nivel $n$ que contiene a $x$ tenía masa $|Q|^s$; si en algún paso se redujo, el mayor cubo que lo contiene donde se hizo la última reducción tiene masa exactamente $|Q|^s$, y por encima no se volvió a tocar.
+
+    Para cada $x\in F$ elegimos el mayor cubo de (b). Estos cubos maximales son disjuntos dos a dos y recubren $F$, luego
+
+    $$ \mu_n([0,1)^d)\geq\sum_{Q\text{ maximal}}\mu_n(Q)=\sum_{Q\text{ maximal}}|Q|^s\geq\mathcal M(F) > 0. $$
+
+    Por (a), $\mu_n([0,1)^d)\le|[0,1)^d|^s=d^{s/2}$.
+
+    *Paso al límite.* Las medidas $\nu_n=\mu_n/\mu_n([0,1)^d)$ son probabilidades en el compacto $[0,1]^d$, y por (a), $\nu_n(Q)\le|Q|^s/\mathcal M(F)$ para todo cubo diádico de nivel $\le n$. Por el teorema de Prokhorov (o de Banach–Alaoglu) hay una subsucesión que converge débilmente a una probabilidad $\mu$. Como el soporte de $\mu_n$ está en el $\sqrt d2^{-n}$-entorno de $F$, el de $\mu$ está en $F$. Para un cubo diádico $Q$, aplicando la convergencia débil al interior y al cierre de $Q$ (o a un cubo ligeramente mayor), se obtiene $\mu(\operatorname{int}Q)\leq|Q|^s/\mathcal M(F)$. Como cada $U$ con $2^{-k-1} < |U|\le2^{-k}$ está contenido en la unión de los interiores de como mucho $3^d$ cubos diádicos de nivel $k$ ampliados (los vecinos del que lo contiene), resulta $\mu(U)\le c|U|^s$ con $c$ dependiendo solo de $d$, $s$ y $\mathcal M(F)$.
+
+!!!note: Comentario
+    El lema de Frostman vale para todo conjunto de Borel (incluso para todo conjunto analítico) con $\mathcal H^s(F) > 0$: existe un compacto $K\subset F$ con $0 < \mathcal H^s(K) < \infty$ (Davies, Besicovitch), y se aplica el teorema a $K$. Así:
+
+    $$ \dim_H F=\sup\{s:\ \text{existe una distribución de masa }\mu\text{ sobre }F\text{ con }\mu(B(x,r))\le cr^s\}. $$
+
+## Energías y capacidades
+
+Una forma muy útil de verificar la condición de Frostman “en media” es la energía. Es la herramienta habitual para conjuntos aleatorios y proyecciones.
+
+!!!def:#
+    Sea $\mu$ una distribución de masa en $\mathbb R^d$ y $t\ge0$. El *$t$-potencial* de $\mu$ en $x$ y la *$t$-energía* de $\mu$ son
+
+    $$ \phi_t(x)=\int\frac{d\mu(y)}{|x-y|^t},\qquad I_t(\mu)=\int\phi_t(x)\,d\mu(x)=\iint\frac{d\mu(x)\,d\mu(y)}{|x-y|^t}. $$
+
+    Para $t=d-2$ en $\mathbb R^d$, $d\geq3$, $\phi_t$ es el potencial newtoniano de la distribución de carga $\mu$, e $I_t(\mu)$ es su energía electrostática.
+
+!!!teorema:#thm-energia Método de la energía
+    Sea $F\subset\mathbb R^d$.
+
+    1. Si existe una distribución de masa $\mu$ sobre $F$ con $I_t(\mu) < \infty$, entonces $\mathcal H^t(F)=\infty$ y $\dim_H F\ge t$.
+    2. Si $F$ es compacto (o de Borel) y $\mathcal H^s(F) > 0$, entonces para todo $t < s$ existe una distribución de masa $\mu$ sobre $F$ con $I_t(\mu) < \infty$.
+
+    En consecuencia, para $F$ de Borel, $\dim_H F=\sup\{t:\ \text{existe }\mu\text{ sobre }F\text{ con }I_t(\mu) < \infty\}$.
+
+!!!demo
+    (1) Como $\int\phi_t\,d\mu < \infty$, el conjunto $F_1=\{x\in F:\phi_t(x)\le M\}$ tiene medida positiva si $M$ es grande. Restringiendo $\mu$ a $F_1$ (y llamándola $\mu$ de nuevo), $I_t(\mu) < \infty$ y $\phi_t\leq M$ en $\operatorname{sop}\mu$. Vemos primero que para $\mu$-casi todo $x$, $\mu(B(x,r))/r^t\to0$. En efecto, $\int_{B(x,r)}|x-y|^{-t}d\mu(y)\to0$ cuando $r\to0$ si $\phi_t(x) < \infty$ (por convergencia dominada, ya que $\phi_t(x) < \infty$ implica $\mu(\{x\})=0$ si $t > 0$), y
+
+    $$ \frac{\mu(B(x,r))}{r^t}\leq\int_{B(x,r)}\frac{d\mu(y)}{|x-y|^t}\longrightarrow0. $$
+
+    Por la proposición [[##prop-densidad]](1) aplicada con cualquier $c > 0$, $\mathcal H^t(F)\ge\mu(F)/c$ para todo $c > 0$, es decir, $\mathcal H^t(F)=\infty$.
+
+    (2) Por el lema de Frostman, existe $\mu$ sobre $F$ con $\mu(B(x,r))\leq cr^s$ para todo $x$ y $r$. Fijado $x$, descomponemos en coronas $A_k=\{y:2^{-k-1} < |x-y|\le2^{-k}\}$ ($k\geq k_0$, con $2^{-k_0}\ge|F|$):
+
+    $$ \phi_t(x)=\sum_{k\ge k_0}\int_{A_k}\frac{d\mu(y)}{|x-y|^t}\le\sum_{k\ge k_0}2^{(k+1)t}\mu(B(x,2^{-k}))\le c2^t\sum_{k\geq k_0}2^{k(t-s)} < \infty, $$
+
+    uniformemente en $x$. Así $I_t(\mu)\le\mu(F)\sup\phi_t < \infty$.
+
+!!!ejemplo:#
+    Si $\mu$ es la medida de Lebesgue en $[0,1]$, $I_t(\mu)=\int_0^1\!\int_0^1|x-y|^{-t}\,dx\,dy < \infty$ si y solo si $t < 1$. Así se recupera $\dim_H[0,1]\geq1$.
+
+!!!note: Comentario: Aplicaciones del método de la energía
+    La ventaja de la energía es que es una integral, y por tanto se puede promediar. Dos ejemplos importantes:
+
+    1. (*Teorema de proyección de Marstrand.*) Si $F\subset\mathbb R^2$ es de Borel, para casi toda dirección $\theta$ la proyección ortogonal $\operatorname{proj}_\theta F$ sobre la recta de dirección $\theta$ tiene dimensión $\min\{1,\dim_H F\}$. Las proyecciones son lipschitzianas, así que “$\leq$” es trivial. Para “$\ge$” se toma $\mu$ con $I_t(\mu) < \infty$, $t < \min\{1,\dim_H F\}$, y se prueba que $\int_0^\pi I_t(\operatorname{proj}_\theta\mu)\,d\theta\le cI_t(\mu) < \infty$ usando que $\int_0^\pi|\operatorname{proj}_\theta(x-y)|^{-t}d\theta=c_t|x-y|^{-t}$ si $t < 1$ (Falconer, capítulo 6; trabajo [6](../P3Propuestas_de_Trabajo/index.html#mdp-tr-marstrand)).
+    2. (*Conjuntos aleatorios.*) Si el conjunto se construye al azar, se calcula la *esperanza* de la energía de una medida natural sobre él. Si es finita, casi seguro la energía es finita (Falconer, capítulo 15).
+
+## Productos
+
+!!!proposicion:#prop-productoH
+    Sean $E\subset\mathbb R^n$ y $F\subset\mathbb R^m$ conjuntos de Borel. Entonces
+
+    $$ \dim_H E+\dim_H F\le\dim_H(E\times F)\leq\dim_H E+\overline{\dim}_B F. $$
+
+!!!demo
+    (Cota superior.) Sea $s > \dim_H E$ y $t > \overline{\dim}_B F$. Para $\delta$ pequeño, $F$ se recubre por $N_\delta(F)\le\delta^{-t}$ conjuntos de diámetro $\delta$, y $E$ por un $\delta$-recubrimiento $\{U_j\}$ con $\sum|U_j|^s < 1$. Para cada $j$ recubrimos $F$ por $N_{|U_j|}(F)\le|U_j|^{-t}$ conjuntos $V_{jk}$ de diámetro $|U_j|$. Los productos $U_j\times V_{jk}$ tienen diámetro $\le\sqrt2|U_j|$ y recubren $E\times F$, y
+
+    $$ \sum_{j,k}|U_j\times V_{jk}|^{s+t}\leq2^{(s+t)/2}\sum_j|U_j|^{-t}|U_j|^{s+t}=2^{(s+t)/2}\sum_j|U_j|^s < 2^{(s+t)/2}. $$
+
+    Así $\mathcal H^{s+t}(E\times F) < \infty$ y $\dim_H(E\times F)\le s+t$.
+
+    (Cota inferior.) Sean $s < \dim_H E$, $t < \dim_H F$. Por el lema de Frostman (para Borel) hay distribuciones de masa $\mu$ sobre $E$ y $\nu$ sobre $F$ con $\mu(B(x,r))\le c_1r^s$, $\nu(B(y,r))\le c_2r^t$. Todo $U\subset\mathbb R^{n+m}$ está contenido en $B(x,|U|)\times B(y,|U|)$ con $(x,y)\in U$, luego la medida producto cumple $(\mu\times\nu)(U)\le c_1c_2|U|^{s+t}$, y por el principio de distribución de masa $\dim_H(E\times F)\geq s+t$.
+
+!!!note: Comentario
+    Las desigualdades pueden ser estrictas. Hay conjuntos $E,F\subset\mathbb R$ con $\dim_H E=\dim_H F=0$ y $\dim_H(E\times F)=1$ (Falconer, ejemplo 7.8): se construyen de forma que $E$ es “grande” a las escalas en que $F$ es “pequeño” y viceversa. Si $F$ es “regular” (por ejemplo, autosemejante con la condición de abierto), $\dim_H F=\overline{\dim}_B F$ y se tiene la igualdad. Por ejemplo, $\dim_H(C\times C)=2\frac{\log2}{\log3}$ y $\dim_H(C\times[0,1])=1+\frac{\log2}{\log3}$.
+
+!!!ejercicio:#
+    1. Usa el principio de distribución de masa para probar que el conjunto de Cantor de los números de $[0,1]$ cuyo desarrollo decimal solo usa las cifras pares tiene dimensión $\frac{\log5}{\log10}$.
+    2. Sea $F$ el conjunto de los $x\in[0,1]$ cuyo desarrollo binario $x=0.x_1x_2\dots$ cumple $x_{2k}=0$ para todo $k$. Calcula $\dim_H F$ y $\dim_B F$.
+    3. Prueba que si $\mu$ es una distribución de masa con $\mu(B(x,r))\le cr^s$ para todo $x,r$, entonces $I_t(\mu) < \infty$ para todo $t < s$, y que el recíproco es falso.
+    4. Prueba que si $\dim_H F > 1$ con $F\subset\mathbb R^2$ de Borel, entonces para casi toda dirección la proyección de $F$ tiene medida de Lebesgue positiva. (Usa la transformada de Fourier: $I_t(\mu)=c\int|\hat\mu(\xi)|^2|\xi|^{t-d}d\xi$.) *Trabajo largo.*
+    5. Prueba que $\dim_H(C\times C)=\dim_B(C\times C)=\frac{\log4}{\log3}$ directamente, con el principio de distribución de masa.

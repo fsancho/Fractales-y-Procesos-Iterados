@@ -1,0 +1,134 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# La energía y la medida en el triángulo de Sierpinski
+
+## La forma de energía
+
+Si $u\in C(K)$, la sucesión $\mathcal E_m(u)$ es creciente (proposición [1](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-prop-estructura)), y tiene límite en $[0,+\infty]$.
+
+!!!def:#
+    Sea
+
+    $$ \mathcal F=\{u\in C(K):\ \sup_m\mathcal E_m(u) < \infty\}, $$
+
+    y para $u\in\mathcal F$ sea $\displaystyle\mathcal E(u)=\lim_{m\to\infty}\mathcal E_m(u)=\sup_m\mathcal E_m(u)$ la *energía* de $u$. Para $u,v\in\mathcal F$ definimos
+
+    $$ \mathcal E(u,v)=\lim_{m\to\infty}\mathcal E_m(u,v). $$
+
+    Denotamos por $\mathcal F_0=\{v\in\mathcal F:\ v|_{V_0}=0\}$ las funciones de energía finita que se anulan en la frontera.
+
+El límite que define $\mathcal E(u,v)$ existe: $\mathcal F$ es un espacio vectorial, porque $\mathcal E_m(u+v)\leq2\mathcal E_m(u)+2\mathcal E_m(v)$, y por la identidad de polarización $\mathcal E_m(u,v)=\frac14\big(\mathcal E_m(u+v)-\mathcal E_m(u-v)\big)$ es diferencia de dos sucesiones convergentes. Así, $\mathcal E$ es una forma bilineal simétrica y semidefinida positiva en $\mathcal F$.
+
+!!!proposicion:#prop-energia
+    1. $\mathcal F$ contiene a las constantes, y $\mathcal E(u)=0$ si y solo si $u$ es constante.
+    2. (*Autosemejanza*.) Una función $u\in C(K)$ está en $\mathcal F$ si y solo si $u\circ f_i\in\mathcal F$ para $i=1,2,3$, y entonces
+
+       $$ \mathcal E(u,v)=\frac53\sum_{i=1}^3\mathcal E(u\circ f_i,v\circ f_i),\qquad u,v\in\mathcal F. $$
+    3. Si $h$ es armónica, $h\in\mathcal F$ y $\mathcal E(h)=\mathcal E_0(h)$. Además, $h$ es la única función de $\mathcal F$ que minimiza $\mathcal E$ entre las funciones de $\mathcal F$ con sus mismos valores en $V_0$, y $\mathcal E(h,v)=0$ para toda $v\in\mathcal F_0$.
+
+!!!demo
+    (1) Si $\mathcal E(u)=0$, entonces $\mathcal E_m(u)=0$ para todo $m$, y $u$ es constante en cada $V_m$, luego en $V_*$, que es denso.
+
+    (2) Es la proposición [1](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-prop-estructura)(1), $\mathcal E_m(u)=\frac53\sum_i\mathcal E_{m-1}(u\circ f_i)$, pasando al límite, y polarizando.
+
+    (3) $\mathcal E_m(h)=\mathcal E_0(h)$ para todo $m$. Si $u\in\mathcal F$ tiene los mismos valores que $h$ en $V_0$, $\mathcal E(u)\geq\mathcal E_0(u)=\mathcal E_0(h)=\mathcal E(h)$. Si $\mathcal E(u)=\mathcal E(h)$, entonces $\mathcal E_m(u)=\mathcal E_0(u)$ para todo $m$ y $u|_{V_*}$ es armónica, luego $u=h$. Finalmente, si $v\in\mathcal F_0$ y $t\in\mathbb R$, $h+tv$ tiene los mismos valores que $h$ en $V_0$, y la función $t\mapsto\mathcal E(h+tv)=\mathcal E(h)+2t\mathcal E(h,v)+t^2\mathcal E(v)$ tiene un mínimo en $t=0$, luego $\mathcal E(h,v)=0$.
+
+!!!def:#
+    Una función $u\in C(K)$ es *$m$-armónica* si $u\circ f_w$ es armónica para todo $w\in W_m$. Equivalentemente, $u|_{V_*}$ se obtiene a partir de $u|_{V_m}$ aplicando la regla $\frac15$–$\frac25$ en las celdas de nivel $\geq m$. Para $x\in V_m$, la *función spline* (o *armónica a trozos*) $\psi_{x,m}$ es la función $m$-armónica que vale $1$ en $x$ y $0$ en los demás puntos de $V_m$.
+
+Si $u$ es $m$-armónica, $\mathcal E_n(u)=\mathcal E_m(u)$ para $n\geq m$ (proposición [1](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-prop-estructura)(2) aplicada en cada celda), así que $u\in\mathcal F$ y $\mathcal E(u)=\mathcal E_m(u)$. Toda función $m$-armónica es
+
+$$ u=\sum_{x\in V_m}u(x)\,\psi_{x,m}, $$
+
+y en particular $\sum_{x\in V_m}\psi_{x,m}=1$. Por el principio del máximo, $0\leq\psi_{x,m}\leq1$, y $\psi_{x,m}$ se anula fuera de las celdas de nivel $m$ que contienen a $x$: si $x=p_i$, fuera de la única celda $K_{i\cdots i}$, y si $x\in V_m\setminus V_0$, fuera de las dos celdas de nivel $m$ que contienen a $x$ (lema [1](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-lem-grafo)). Más precisamente (Sáenz, ejercicio 11.8), si $x=f_w(p_i)$,
+
+$$ \psi_{x,m}=\psi_i\circ f_w^{-1}\ \text{ en }K_w, $$
+
+y si además $x=f_{w'}(p_j)$ con $w'\neq w$, $\psi_{x,m}=\psi_j\circ f_{w'}^{-1}$ en $K_{w'}$ y $\psi_{x,m}=0$ en el resto de $K$.
+
+Las funciones de energía finita son automáticamente hölderianas. El exponente es la mitad del de las armónicas.
+
+!!!proposicion:#prop-sobolev Estimación de tipo Sobolev
+    Existe una constante $c$ tal que, para toda $u\in\mathcal F$, toda $w\in W_m$ y todo $x,y\in K_w$,
+
+    $$ |u(x)-u(y)|\leq c\Big(\frac35\Big)^{m/2}\mathcal E(u)^{1/2}. $$
+
+!!!demo
+    Si $x\sim_ny$, el término $(u(x)-u(y))^2$ es uno de los sumandos de $(\frac35)^n\mathcal E_n(u)$, así que
+
+    $$ |u(x)-u(y)|^2\leq\Big(\frac35\Big)^n\mathcal E_n(u)\leq\Big(\frac35\Big)^n\mathcal E(u),\qquad\text{es decir,}\qquad\delta_n(u)\leq\Big(\frac35\Big)^{n/2}\mathcal E(u)^{1/2}. $$
+
+    Basta aplicar el lema [3](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-lem-cadena), con $c=1+2\sum_{k\geq1}(\frac35)^{k/2}$.
+
+!!!note: Comentario
+    En la definición de $\mathcal F$ hemos exigido que $u$ sea continua. La demostración anterior prueba que no hace falta: toda $u:V_*\to\mathbb R$ con $\sup_m\mathcal E_m(u) < \infty$ se extiende a una función continua en $K$, y su extensión es hölderiana de exponente $\frac{\log(5/3)}{2\log2}$. La cantidad
+
+    $$ R(x,y)=\sup\Big\{\frac{|u(x)-u(y)|^2}{\mathcal E(u)}:\ u\in\mathcal F\text{ no constante}\Big\} $$
+
+    es finita, y Kigami probó que es una distancia en $K$, la *distancia de resistencia efectiva*, que es la distancia natural para hacer análisis en $K$ (trabajo [3](../P5_Propuestas_de_Trabajo/index.html#mdp-tr-resistencia)). Con ella, las celdas de nivel $m$ tienen diámetro comparable a $(\frac35)^m$, y la dimensión de Hausdorff de $K$ es $\frac{\log3}{\log(5/3)}\approx2{,}15$.
+
+## La medida autosimilar
+
+Para integrar por partes necesitamos una medida en $K$. La medida de Lebesgue de $K$ es nula, y la medida natural es la que reparte la masa por igual entre las tres celdas $K_1,K_2,K_3$, y así sucesivamente: es la medida invariante del tema 2.
+
+!!!def:#
+    Sea $\mu$ la medida invariante del IFS probabilístico $\{f_1,f_2,f_3;\ \frac13,\frac13,\frac13\}$, es decir, la única medida de probabilidad de Borel en $\mathbb R^2$ tal que
+
+    $$ \mu(B)=\frac13\Big(\mu\big(f_1^{-1}(B)\big)+\mu\big(f_2^{-1}(B)\big)+\mu\big(f_3^{-1}(B)\big)\Big)\qquad\text{para todo Boreliano }B. $$
+
+!!!proposicion:#prop-medida
+    1. El soporte de $\mu$ es $K$, $\mu$ no tiene átomos y $\mu(K_w)=3^{-m}$ para toda $w\in W_m$.
+    2. Para toda $g$ medible y acotada en $K$ y toda $w\in W_m$,
+
+       $$ \int_{K_w}g\,d\mu=\frac1{3^m}\int_Kg\circ f_w\,d\mu,\qquad\text{y}\qquad\int_Kg\,d\mu=\frac1{3^m}\sum_{w\in W_m}\int_Kg\circ f_w\,d\mu. $$
+    3. $\mu$ es invariante por las seis isometrías del triángulo: $\int_Kg\circ\sigma\,d\mu=\int_Kg\,d\mu$.
+
+!!!demo
+    (1) Lo probamos en el tema 2: el soporte de la medida invariante es el atractor, no tiene átomos porque las $f_i$ son inyectivas y $K$ no es un punto, y, como $K_i\cap K_j$ es un punto y por tanto tiene medida nula, $\mu(K_w)=p_w=3^{-m}$ (proposición sobre las masas de las celdas).
+
+    (2) La segunda fórmula es el lema sobre las iteradas del operador de Markov del tema 2: $\mu=\sum_{|v|=m}3^{-m}(f_v)_*\mu$. Aplicándola a $g\chi_{K_w}$,
+
+    $$ \int_{K_w}g\,d\mu=\frac1{3^m}\sum_{v\in W_m}\int_K(g\chi_{K_w})\circ f_v\,d\mu. $$
+
+    Si $v\neq w$, la función $(g\chi_{K_w})\circ f_v$ se anula fuera de $f_v^{-1}(K_v\cap K_w)$, que es a lo sumo un punto y tiene medida nula. Si $v=w$, $(g\chi_{K_w})\circ f_w=g\circ f_w$ en $K$.
+
+    (3) Si $\sigma$ es una isometría del triángulo, $\sigma\circ f_i=f_{\sigma(i)}\circ\sigma$ (observación [1](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-rem-matrices)). La medida $\sigma_*\mu$ cumple
+
+    $$ \sigma_*\mu=\frac13\sum_i\sigma_*(f_i)_*\mu=\frac13\sum_i(f_{\sigma(i)})_*\sigma_*\mu=\frac13\sum_j(f_j)_*(\sigma_*\mu), $$
+
+    así que es también una medida invariante del IFS probabilístico. Por la unicidad, $\sigma_*\mu=\mu$.
+
+!!!note:#rem-hausdorff
+    Sea $s=\frac{\log3}{\log2}$. Por el teorema de Moran (tema 3), $0 < \mathcal H^s(K) < \infty$. Como $\mathcal H^s(f_i(B))=2^{-s}\mathcal H^s(B)=\frac13\mathcal H^s(B)$ y $\mathcal H^s(K_i\cap K_j)=0$, la medida $\nu(B)=\mathcal H^s(B\cap K)/\mathcal H^s(K)$ cumple la ecuación de invariancia, y por la unicidad $\nu=\mu$. Así, $\mu$ es la medida de Hausdorff $s$-dimensional normalizada de $K$. Sáenz construye $\mu$ directamente como una medida exterior a partir de los valores $\mu(K_w)=3^{-m}$, de la misma forma que la medida de Hausdorff (ejercicio [[##ej-medidaexterior]]).
+
+!!!ejemplo:#ej-integrales
+    1. *Integral de una función armónica.* Por la simetría, las integrales $\int\psi_i\,d\mu$ son iguales, y como $\psi_1+\psi_2+\psi_3=1$ y $\mu(K)=1$, valen $\frac13$. Por tanto, si $h$ es armónica,
+
+       $$ \int_Kh\,d\mu=\frac{h(p_1)+h(p_2)+h(p_3)}3. $$
+    2. *Integral de las splines.* Si $x=f_w(p_i)$ con $w\in W_m$, por la proposición [[##prop-medida]](2), $\int_{K_w}\psi_{x,m}\,d\mu=3^{-m}\int\psi_i\,d\mu=3^{-(m+1)}$. Como $x\in V_m\setminus V_0$ está en dos celdas de nivel $m$ y $p_i$ en una,
+
+       $$ \int_K\psi_{x,m}\,d\mu=\frac2{3^{m+1}}\quad\text{si }x\in V_m\setminus V_0,\qquad \int_K\psi_{p_i,m}\,d\mu=\frac1{3^{m+1}}. $$
+
+## Ejercicios
+
+!!!ejercicio:#
+    Prueba que si $u\in\mathcal F$ entonces $u\circ f_w\in\mathcal F$ y $\mathcal E(u)=(\frac53)^m\sum_{w\in W_m}\mathcal E(u\circ f_w)$. Deduce que $\mathcal E(u\circ f_w)\leq(\frac35)^m\mathcal E(u)$.
+
+!!!ejercicio:#
+    (Sáenz [@saenz], ejercicio 11.8.) Demuestra la descripción de las funciones spline $\psi_{x,m}$ que hemos dado en términos de $\psi_i\circ f_w^{-1}$.
+
+!!!ejercicio:#
+    Calcula $\mathcal E(\psi_{x,m})$ para $x\in V_m\setminus V_0$ y para $x\in V_0$.
+
+!!!ejercicio:#ej-medidaexterior
+    (Sáenz [@saenz], proposiciones 11.17 y 11.18 y ejercicio 11.9.) Para $A\subset K$ definimos
+
+    $$ \mu^*(A)=\inf\Big\{\sum_j3^{-|w_j|}:\ A\subset\bigcup_jK_{w_j}\Big\}. $$
+
+    Prueba que $\mu^*$ es una medida exterior métrica (si $\operatorname{dist}(A,B) > 0$, $\mu^*(A\cup B)=\mu^*(A)+\mu^*(B)$), que $\mu^*(K_w)=3^{-|w|}$, y que la medida que define en los Borelianos (teorema de Carathéodory, tema 3) es $\mu$.
+
+!!!ejercicio:#
+    Calcula $\int_K\psi_1^2\,d\mu$. (Indicación: escribe $\int\psi_1^2=\frac13\sum_i\int(\psi_1\circ f_i)^2$ y usa las matrices $A_i$ para expresar cada $\psi_1\circ f_i$ en la base $\psi_1,\psi_2,\psi_3$. Obtendrás un sistema lineal para las integrales $\int\psi_i\psi_j\,d\mu$.)
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

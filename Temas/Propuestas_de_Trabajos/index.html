@@ -1,0 +1,174 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Propuestas de trabajo
+
+En esta sección se proponen trabajos para profundizar en el tema. Cada uno parte de uno o varios artículos, pero *no* se pide estudiar el artículo entero: la ficha de cada trabajo indica qué parte leer y qué preguntas concretas hay que resolver. Las fichas tienen siempre la misma estructura:
+
+- **Referencias**: dónde está el material (todos los artículos citados están en la carpeta de artículos del curso).
+- **Nivel**: de $\star$ (se puede hacer con lo visto en clase y algo de trabajo) a $\star\star\star$ (exige aprender teoría nueva).
+- **Requisitos**: secciones de estos apuntes en las que se apoya.
+- **Objetivo** y **guion**: lo que hay que demostrar, calcular o programar, de lo más sencillo a lo más difícil. Los últimos apartados del guion son opcionales.
+
+El **entregable** es, salvo que se diga otra cosa, un texto en LaTeX de unas 10 páginas, con las demostraciones completas, escrito con la notación de estos apuntes, y una exposición de unos 20 minutos. Se valora más entender bien un resultado y saber explicarlo con un ejemplo que cubrir mucho material.
+
+!!!ejercicio:#tr-hutchinson Trabajo: El artículo de Hutchinson: una prueba sin el teorema de Banach y las curvas parametrizadas
+    **Referencias:** J. E. Hutchinson [@hutchinson], secciones 3.1, 3.4 y 3.5.
+
+    **Nivel:** $\star$ (apartados 1–3), $\star\star$ (apartado 4). **Requisitos:** secciones 3, 4 y 6 de estos apuntes.
+
+    **Objetivo:** estudiar en el artículo fundacional de la teoría dos resultados que no hemos visto en clase: una demostración de la existencia y unicidad del atractor que no usa la completitud de $\mathcal K(X)$, y la construcción de una parametrización continua de ciertos atractores.
+
+    **Guion:**
+
+    1. Explica la demostración de la sección 3.1 de [@hutchinson]: el atractor se construye directamente como $\{k_\omega:\ \omega\in\Sigma\}$, con $\{k_\omega\}=\bigcap_pK_{\omega_1\cdots\omega_p}$, y la unicidad se prueba sin el teorema de Banach. Compárala con la de la sección 4 de estos apuntes. Demuestra también el apartado (v): $K$ es la clausura del conjunto de los puntos fijos de las composiciones $f_{\omega_1}\circ\cdots\circ f_{\omega_p}$.
+    2. (Sección 3.5.) Supongamos que el punto fijo $a$ de $f_1$ y el punto fijo $b$ de $f_N$ cumplen $f_i(b)=f_{i+1}(a)$ para $1\leq i\leq N-1$. Prueba que el operador $S$ de la sección 3.5 es una contracción del espacio de las curvas continuas $g:[0,1]\to X$ con $g(0)=a$, $g(1)=b$, con la distancia del supremo, y que su punto fijo es una curva cuya imagen es $K$.
+    3. Aplica el apartado anterior a la curva de Koch y a la curva de Takagi (figura [3](../Ejemplos_de_ifs_Conjuntos_Autosimilares_y_Autoafines/index.html#figura_figtakagi)): ¿cuál es la parametrización que se obtiene? Dibuja las primeras iteraciones $S^n(g_0)$ empezando por el segmento $g_0$ que une $a$ con $b$.
+    4. (Sección 3.4.) Explica la caracterización de los segmentos: un compacto conexo $A\subset\mathbb R^n$ es un segmento si y solo si es el atractor de un IFS de semejanzas $\{f_1,\dots,f_N\}$, $N\geq2$, con $\sum_jr_j=1$. (Hace falta la medida de Hausdorff $\mathcal H^1$; basta con usar sus propiedades elementales.)
+
+!!!ejercicio:#tr-radicales Trabajo: Radicales continuos
+    **Referencias:** J. Johnson y T. Richmond [@jr08].
+
+    **Nivel:** $\star$. **Requisitos:** secciones 3, 4 y 6 de estos apuntes.
+
+    **Objetivo:** estudiar el IFS $\{f_a(x)=\sqrt{a+x}:\ a\in M\}$, con $M\subset[0,+\infty)$ finito, cuyo atractor es el conjunto $S(M)$ de los números que se escriben como radicales continuos $\sqrt{a_1+\sqrt{a_2+\sqrt{a_3+\cdots}}}$ con $a_k\in M$.
+    **Guion:**
+
+    1. Prueba que si todos los términos son $\geq1$ (en el artículo, $M\subset\mathbb N$ y $0\notin M$), las $f_a$ son contracciones de $[0,+\infty)$ de constante $\leq\frac12$. Deduce que $S(M)$ es un compacto no vacío y que todo radical continuo con términos en $M$ converge. Comprueba que $\sqrt{2+\sqrt{2+\cdots}}=2$ y calcula $\sqrt{1+\sqrt{1+\cdots}}$. Si $0\in M$, $f_0(x)=\sqrt x$ tiene dos puntos fijos y no es lipschitziana cerca de $0$: explica cómo se trata este caso en la sección 3 de [@jr08].
+    2. Identifica la aplicación del espacio de códigos sobre $S(M)$ y prueba que es inyectiva si las imágenes $f_a(S(M))$ son disjuntas.
+    3. Demuestra el teorema 2.2 de [@jr08]: si $M=\{m_1 < \dots < m_p\}$ y $\sqrt{m_i+\varphi_{m_p}}\geq\sqrt{m_{i+1}+\varphi_{m_1}}$, con $\varphi_m$ el punto fijo de $f_m$, entonces $S(M)=[\varphi_{m_1},\varphi_{m_p}]$. Interprétalo como una condición de solapamiento de las piezas $f_a(S(M))$, como en el criterio de Hata. Prueba que con dos términos positivos $S(M)$ nunca es un intervalo y que, si las piezas son disjuntas, es homeomorfo al conjunto de Cantor.
+    4. Dibuja $S(M)$ para varios conjuntos $M$, con el algoritmo determinista o con el juego del caos.
+
+!!!ejercicio:#tr-katsuura Trabajo: Funciones continuas sin derivada en ningún punto como puntos fijos
+    **Referencias:** H. Katsuura [@katsuura91]; la curva de Takagi de la sección 5 y su ejercicio en la sección 8.
+
+    **Nivel:** $\star$. **Requisitos:** secciones 3, 4 y 5 de estos apuntes.
+
+    **Objetivo:** construir funciones continuas sin derivada en ningún punto como puntos fijos de un operador contractivo en el espacio de funciones continuas, y ver que sus gráficas son atractores de IFS afines.
+
+    **Guion:**
+
+    1. Explica la construcción de Katsuura: un operador contractivo en un espacio completo de funciones continuas cuyo punto fijo no es derivable en ningún punto. Prueba que la gráfica del punto fijo es el atractor de un IFS de aplicaciones afines en el plano.
+    2. Haz lo mismo con la función de Takagi: escribe $T$ como punto fijo de un operador $\Phi(g)(x)=\ldots$ en $C([0,1])$ y prueba que $T$ no es derivable en ningún punto.
+    3. Generaliza: dados puntos $(x_0,y_0),\dots,(x_N,y_N)$ con $x_0 < \cdots < x_N$ y números $|d_j| < 1$, construye la *función fractal de interpolación* de Barnsley, cuya gráfica es el atractor de $N$ aplicaciones afines del tipo $(x,y)\mapsto(a_jx+e_j,\ c_jx+d_jy+f_j)$ que pasa por los puntos dados [@barnsley86].
+    4. Dibuja varias de estas funciones.
+
+!!!ejercicio:#tr-williams Trabajo: El artículo de Williams: atractores totalmente disconexos y atractores que son intervalos
+    **Referencias:** R. F. Williams [@williams71], que es anterior al artículo de Hutchinson.
+
+    **Nivel:** $\star\star$. **Requisitos:** secciones 2, 4 y 6 de estos apuntes.
+
+    **Objetivo:** demostrar con claridad los teoremas A y B de [@williams71], que en el artículo están escritos de forma algo desordenada. En el artículo el atractor $K$ aparece como la clausura del conjunto de puntos fijos de todas las composiciones (compáralo con el trabajo [[##tr-hutchinson]]).
+
+    **Guion:**
+
+    1. Prueba que si $C$ es un conexo contenido en una unión finita de cerrados $A_1\cup\cdots\cup A_m$ y $x,y\in C$, entonces $d(x,y)\leq\sum_i\operatorname{diam}(A_i)$. (Indicación: cadenas de conjuntos que se cortan.)
+    2. (Teorema A.) Prueba que si $L(f_1)+\cdots+L(f_N) < 1$, entonces $K$ es totalmente disconexo. (Indicación: $K=\bigcup_{|\alpha|=n}K_\alpha$ y $\sum_{|\alpha|=n}\operatorname{diam}(K_\alpha)\leq\big(\sum_jL(f_j)\big)^n\operatorname{diam}(K)$.) ¿Es cierto el recíproco? Busca un IFS con $\sum_jL(f_j) > 1$ y atractor totalmente disconexo. (Hata observa que este resultado ya era de Williams; véase el teorema 4.1 de [@hata85a].)
+    3. (Teorema B.) Sean $f,g:\mathbb R\to\mathbb R$ contracciones inyectivas con puntos fijos distintos. Prueba que si $L(f^{-1})^{-1}+L(g^{-1})^{-1}\geq1$, entonces el atractor de $\{f,g\}$ es un intervalo cerrado. (Para semejanzas, $L(f^{-1})^{-1}$ es la razón de $f$ y la condición dice que las dos copias del intervalo $[a,b]$ que une los puntos fijos se solapan.)
+    4. Relaciónalo con el criterio de Hata para la conexión del atractor (ejercicio de la sección 8) y con el ejemplo de las contracciones $x\mapsto tx$, $x\mapsto tx+1-t$.
+    5. (Opcional.) Williams deja un problema abierto: estudiar la estructura del atractor de dos contracciones afines $f,g$ de $\mathbb R^2$ con $L(f^{-1})^{-1}+L(g^{-1})^{-1}\geq1$. Experimenta con el ordenador y formula alguna conjetura.
+
+!!!ejercicio:#tr-hata Trabajo: El artículo de Hata: contracciones débiles y conexión del atractor
+    **Referencias:** M. Hata [@hata85a], secciones 2, 3 y 4; M. Hata [@hata85b].
+
+    **Nivel:** $\star\star$. **Requisitos:** secciones 3, 4 y 6 de estos apuntes; subsección 8.5 (IFS de aplicaciones débilmente contractivas).
+
+    **Objetivo:** entender la teoría de Hata, que generaliza la de Hutchinson a contracciones débiles y estudia la topología del atractor. No necesita la dimensión de Hausdorff.
+
+    **Guion:**
+
+    1. Define las contracciones débiles en el sentido de Hata (definición 2.1 de [@hata85a]: si $\omega_f(s)=\sup\{d(f(x),f(y)):\ d(x,y)\leq s\}$ es el módulo de continuidad de $f$, se pide $\lim_{s\to t^+}\omega_f(s) < t$ para todo $t > 0$) y compáralas con las aplicaciones débilmente contractivas de la subsección 8.5. Explica el resultado de existencia y unicidad de la sección 3 de [@hata85a], usando el artículo [@hata85b] sobre sistemas dinámicos en $\mathcal K(X)$.
+    2. Demuestra el teorema 4.6 de [@hata85a]: $K$ es un continuo localmente conexo si y solo si para cualesquiera $i,j$ existe una cadena $i=i_0,i_1,\dots,i_m=j$ con $K_{i_{l-1}}\cap K_{i_l}\neq\emptyset$. En particular, $K$ es conexo si y solo si se cumple esa condición, y en ese caso es arco-conexo (todo continuo localmente conexo lo es). Explica también los ejemplos (4.2) y (4.3) del artículo: el segundo es un contraejemplo al teorema D de Williams (trabajo [[##tr-williams]]).
+    3. Aplica el criterio a los ejemplos de la sección 5 (Sierpinski, Koch, árbol de Hata, alfombras de Bedford–McMullen).
+    4. (Opcional.) Explica algún resultado de la sección 5 de [@hata85a] sobre puntos de corte y puntos finales del árbol de Hata.
+
+!!!ejercicio:#tr-cuadrados Trabajo: Cuadrados fractales
+    **Referencias:** K.-S. Lau, J. J. Luo y H. Rao [@llr13].
+
+    **Nivel:** $\star\star$. **Requisitos:** secciones 4, 5 y 6 de estos apuntes; el trabajo [[##tr-hata]] ayuda.
+
+    **Objetivo:** clasificar topológicamente los *cuadrados fractales*, atractores de los IFS $\{\frac{x+d}{n}:\ d\in D\}$ con $D\subset\{0,\dots,n-1\}^2$.
+
+    **Guion:**
+
+    1. Prueba que un cuadrado fractal $F$ cumple $F=\frac{F+D}{n}$ y que las piezas cumplen la condición del conjunto abierto con el cuadrado unidad abierto. Dibuja varios ejemplos con $n=3$ y $n=4$.
+    2. Usando el criterio de Hata, decide cuáles de tus ejemplos son conexos.
+    3. Explica la clasificación de [@llr13] en tres tipos (totalmente disconexo; con una componente no trivial que es un segmento; con componentes no triviales que no son segmentos) mediante la extensión periódica $H=F+\mathbb Z^2$, y aplica sus criterios a tus ejemplos.
+
+!!!ejercicio:#tr-xiao Trabajo: Un conjunto autosimilar con componentes que no son localmente conexas
+    **Referencias:** J.-C. Xiao [@xiao24] (siete páginas).
+
+    **Nivel:** $\star\star$. **Requisitos:** secciones 4, 5 y 6 de estos apuntes; los trabajos [[##tr-hata]] y [[##tr-cuadrados]] ayudan.
+
+    **Objetivo:** entender el contraejemplo de Xiao a la conjetura de Luo, Rao y Xiong: si un IFS de semejanzas del plano sin rotaciones ni simetrías cumple la condición del conjunto abierto, ¿son localmente conexas todas las componentes conexas del atractor? La respuesta es no.
+
+    **Guion:**
+
+    1. Define la conexión local y da ejemplos de compactos conexos que no son localmente conexos (el peine, la curva $\sin(1/x)$ cerrada).
+    2. Explica el ejemplo de [@xiao24]: el IFS (de tipo Lalley–Gatzouras, homogéneo), por qué cumple la condición del conjunto abierto y por qué una de las componentes no es localmente conexa.
+    3. Dibuja el atractor con el algoritmo determinista y señala en el dibujo la componente patológica.
+
+!!!ejercicio:#tr-mobiusdisco Trabajo: IFS de transformaciones de Möbius del disco
+    **Referencias:** G. Çakmak, A. Deniz y Ş. Koçak [@cdk20].
+
+    **Nivel:** $\star\star$. **Requisitos:** secciones 3 y 4 de estos apuntes; la subsección 8.5 (ejercicio de Farey, Ford y Apolonio); variable compleja.
+
+    **Objetivo:** estudiar qué transformaciones de Möbius llevan el disco unidad en sí mismo de forma contractiva (para la distancia euclídea) y construir IFS de Möbius.
+
+    **Guion:**
+
+    1. Calcula el centro y el radio de la imagen de una circunferencia por una transformación de Möbius.
+    2. Demuestra la caracterización de [@cdk20] de las transformaciones de Möbius que son contracciones de $\overline{\mathbb D}$ en sí mismo.
+    3. Construye varios IFS de Möbius en el disco y dibuja sus atractores. ¿Pueden aparecer circunferencias tangentes como en el empaquetamiento de Apolonio?
+    4. (Opcional.) Compara con la métrica hiperbólica: toda transformación de Möbius con $\overline{f(\mathbb D)}\subset\mathbb D$ es una contracción de la distancia hiperbólica (lema de Schwarz–Pick). ¿Qué se gana y qué se pierde con cada métrica?
+
+!!!ejercicio:#tr-nocontractivos Trabajo: IFS no contractivos con atractor
+    **Referencias:** K. Leśniak, N. Snigireva, F. Strobin y A. Vince [@lssv24], secciones 1 y 2; M. F. Barnsley y A. Vince [@bv13], secciones 1 a 3.
+
+    **Nivel:** $\star\star\star$. **Requisitos:** secciones 3 y 4 de estos apuntes; subsección 8.5.
+
+    **Objetivo:** estudiar la noción topológica de atractor de un IFS de funciones continuas (no necesariamente contractivas) y el problema inverso: si un IFS tiene atractor, ¿existe una métrica equivalente en la que las funciones son contracciones?
+
+    **Guion:**
+
+    1. Define el atractor de un IFS de funciones continuas como en [@bv13] (un compacto $A$ con $F(A)=A$ que atrae a los compactos de un entorno) y comprueba que, para un IFS de contracciones, coincide con el de la sección 4.
+    2. Enuncia el teorema de Bessaga (1959), recíproco del teorema de Banach para *una* aplicación, y explica por qué no se extiende a IFS.
+    3. Explica la noción de IFS *altamente no contractivo* de [@lssv24] y la idea del ejemplo en $\mathbb R^n$ que tiene atractor.
+    4. (Opcional.) Explica la descomposición atractor–repulsor de [@bv13] en un ejemplo sencillo: un IFS de homeomorfismos de $[0,1]$ o de la circunferencia.
+
+!!!ejercicio:#tr-strobin Trabajo: IFS enriquecidos con aplicaciones no expansivas
+    **Referencias:** F. Strobin [@strobin21], secciones 1 a 3.
+
+    **Nivel:** $\star\star\star$. **Requisitos:** secciones 3, 4 y 8 de estos apuntes (en particular, los IFS con la identidad y con condensación).
+
+    **Objetivo:** estudiar qué ocurre al añadir a un IFS de contracciones $\mathcal F$ otro IFS $\mathcal G$ de aplicaciones no expansivas (por ejemplo, isometrías: simetrías o rotaciones). Es una generalización natural de los IFS con la identidad de la sección 8.
+
+    **Guion:**
+
+    1. Define el *semiatractor* de un IFS y comprueba que, si $\mathcal G=\{\mathrm{Id}\}$, se recupera lo estudiado en la sección 8 sobre IFS con la identidad.
+    2. Prueba que, si $\mathcal G$ es un grupo finito de isometrías, el semiatractor de $\mathcal F\cup\mathcal G$ es el atractor del IFS de contracciones $\{g\circ f:\ g\in\mathcal G, f\in\mathcal F\}$, y dibuja un ejemplo (por ejemplo, el triángulo de Sierpinski enriquecido con las simetrías del triángulo, o un IFS enriquecido con una rotación de $\frac{2\pi}{3}$).
+    3. Explica el ejemplo de [@strobin21] en el que el semiatractor no es compacto.
+
+!!!ejercicio:#tr-crovisier Trabajo: Conjuntos de Cantor que no son atractores de ningún IFS
+    **Referencias:** S. Crovisier y M. Rams [@cr06], secciones 1 y 2.
+
+    **Nivel:** $\star\star\star$. **Requisitos:** secciones 3, 4 y 6 de estos apuntes; el teorema de Brouwer que caracteriza el conjunto de Cantor.
+
+    **Objetivo:** todo conjunto de Cantor de $\mathbb R^n$ es homeomorfo al conjunto de Cantor ternario, que es el atractor de un IFS. Sin embargo, [@cr06] construye un espacio métrico homeomorfo al conjunto de Cantor que no es el atractor de ningún IFS (con la métrica dada). El trabajo consiste en entender por qué.
+
+    **Guion:**
+
+    1. Enuncia el teorema de Brouwer: todo espacio métrico compacto, totalmente disconexo y sin puntos aislados es homeomorfo al conjunto de Cantor. Relaciónalo con la aplicación del espacio de códigos cuando $K_i\cap K_j=\emptyset$.
+    2. Prueba que el atractor de un IFS tiene propiedades de “autosemejanza métrica”: cada pieza $K_\alpha$ contiene una copia de $K$ reducida por un factor como mucho $c^{|\alpha|}$.
+    3. Explica la construcción de [@cr06] y por qué viola esas propiedades.
+
+!!!ejercicio:#tr-hartman Trabajo: El teorema de Hartman–Grobman para IFS
+    **Referencias:** M. Fatehi Nia y F. Rezaei [@nr19], secciones 1 a 3. El artículo tiene una revisión muy completa de la literatura sobre IFS.
+
+    **Nivel:** $\star\star\star$. **Requisitos:** secciones 3 y 4 de estos apuntes; nociones básicas de sistemas dinámicos (conjugación, puntos fijos hiperbólicos).
+
+    **Objetivo:** trasladar a los IFS dos conceptos clásicos de los sistemas dinámicos: la conjugación topológica y la estabilidad estructural.
+
+    **Guion:**
+
+    1. Define la conjugación topológica de dos IFS y prueba que dos IFS conjugados por un homeomorfismo $h$ tienen atractores homeomorfos: $K'=h(K)$. Da un ejemplo de dos IFS en $[0,1]$ con atractores homeomorfos que no son conjugados.
+    2. Enuncia el teorema de Hartman–Grobman clásico y la versión para IFS en $\mathbb R$ de [@nr19].
+    3. Explica la noción de estabilidad estructural de un IFS y la condición necesaria que se prueba en el artículo.

@@ -1,0 +1,214 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Propiedades del conjunto de Julia
+
+En esta sección probamos que $\mathcal J(f)$ es un compacto perfecto, que las preimágenes de cualquiera de sus puntos son densas en él, que es la frontera de cada cuenca de atracción y que es la clausura de los puntos periódicos repulsores. Seguimos la sección 14.1 de Falconer y completamos algunos detalles.
+
+## Puntos excepcionales y densidad de las órbitas inversas
+
+!!!lema:#lem-excepcional Puntos excepcionales
+    Sea
+
+    $$ E(f)=\{v\in\mathbb C:\ f^{-1}(v)=\{v\}\}. $$
+
+    Entonces:
+
+    1. $E(f)$ tiene a lo sumo un punto. Si $v\in E(f)$, entonces $f(z)=v+a(z-v)^d$ para cierto $a\neq0$, $v$ es un punto fijo superatractor y $E(f)\cap\mathcal J(f)=\emptyset$.
+    2. Si $w\in\mathcal J(f)$, $U$ es un entorno abierto de $w$ y $j\geq1$, entonces
+
+       $$ W_j=\bigcup_{k=j}^\infty f^k(U)\supset\mathbb C\setminus E(f). $$
+
+       Es decir, los iterados de cualquier entorno de un punto de $\mathcal J$ cubren todo el plano salvo a lo sumo un punto, que es el mismo para todos los $w$, $U$ y $j$.
+
+!!!demo
+    (1) Si $v\in E(f)$, el polinomio $f(z)-v$, de grado $d$, solo se anula en $v$, luego $f(z)-v=a(z-v)^d$. Entonces $f'(v)=0$ y $v$ es un punto fijo superatractor. Conjugando por $h(z)=z+v$, $f$ es conjugado a $az^d$, cuyo conjunto de Julia es la circunferencia $|z|=|a|^{-1/(d-1)}$ (escribiendo $a=b^{d-1}$, $az^d$ es conjugado a $z^d$ mediante $z\mapsto z/b$). Por la proposición [4](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-prop-conjJ), $\mathcal J(f)$ es la circunferencia de centro $v$ y radio $|a|^{-1/(d-1)}$, y $v\notin\mathcal J(f)$. Si hubiera otro punto $v'\ne v$ en $E(f)$, el polinomio $f(z)-v'=a(z-v)^d+(v-v')$ tendría que tener una única raíz. Pero sus raíces son los $d\ge2$ puntos distintos $v+\big(\frac{v'-v}{a}\big)^{1/d}$, contradicción.
+
+    (2) Por la proposición [1](../P4_Familias_Normales_y_el_Conjunto_de_Fatou/index.html#mdp-prop-normal), la familia $\{f^k\}_{k\geq j}$ no es normal en $U$ (añadir o quitar un número finito de funciones no altera la normalidad). Por el teorema [1](../P4_Introduccion/index.html#mdp-thm-montel3), $W_j$ omite a lo sumo un punto de $\mathbb C$. Supongamos que $v\notin W_j$. Como $f(W_j)=\bigcup_{k\ge j+1}f^k(U)\subset W_j$, si $f(z)=v$ entonces $z\notin W_j$ (si $z\in W_j$, sería $v=f(z)\in W_j$). Como $\mathbb C\setminus W_j\subset\{v\}$, ha de ser $z=v$. Luego $f^{-1}(v)=\{v\}$, es decir, $v\in E(f)$.
+
+!!!note: Comentario
+    Para $f(z)=z^d$, $E(f)=\{0\}$: los iterados de un entorno de un punto de la circunferencia unidad cubren todo $\mathbb C\setminus\{0\}$, pero nunca el origen. Para un polinomio que no es conjugado a $z^d$, $E(f)=\emptyset$. Si incluimos el punto $\infty$, siempre es $f^{-1}(\infty)=\{\infty\}$, y $\infty$ es un punto excepcional en $\widehat{\mathbb C}$. Por eso solo puede haber otro excepcional en $\mathbb C$: el teorema de Montel permite omitir dos valores de $\widehat{\mathbb C}$.
+
+El siguiente corolario es la base del algoritmo de iteración inversa para dibujar conjuntos de Julia.
+
+!!!corolario:#cor-preimagenes
+    1. Si $z\in\mathbb C\setminus E(f)$ y $U$ es un abierto que corta a $\mathcal J(f)$, entonces $f^{-k}(z)\cap U\neq\emptyset$ para infinitos valores de $k$.
+    2. Si $z\in\mathcal J(f)$, entonces
+
+       $$ \mathcal J(f)=\overline{\bigcup_{k=1}^\infty f^{-k}(z)}. $$
+
+!!!demo
+    (1) Sea $w\in U\cap\mathcal J$. Por el lema [[##lem-excepcional]], para cada $j$ es $z\in W_j$, luego existe $k\geq j$ con $z\in f^k(U)$, es decir, $f^{-k}(z)\cap U\neq\emptyset$. Como $j$ es arbitrario, hay infinitos de tales $k$.
+
+    (2) Si $z\in\mathcal J$, por la invariancia completa todas sus preimágenes están en $\mathcal J$, y como $\mathcal J$ es cerrado, la clausura de la unión está contenida en $\mathcal J$. Recíprocamente, $z\notin E(f)$ porque $E(f)\cap\mathcal J=\emptyset$. Así, por (1), todo abierto que corta a $\mathcal J$ contiene alguna preimagen de $z$, y $\mathcal J$ está contenido en la clausura.
+
+!!!note:#rem-brolin Iteración inversa y juego del caos
+    Un polinomio de grado $d$ tiene $d$ preimágenes por punto (contando multiplicidades), de modo que $f^{-k}(z)$ tiene “típicamente” $d^k$ puntos. El corolario dice que, partiendo de cualquier $z\in\mathcal J$ (por ejemplo, un punto fijo repulsor, teorema [[##thm-repulsores]]), el conjunto $f^{-k}(z)$ se va extendiendo por todo $\mathcal J$. Como calcular los $d^k$ puntos es costoso, en la práctica se elige en cada paso *una* preimagen al azar, cada una con probabilidad $1/d$. Es el juego del caos del tema 2 aplicado al “IFS” de las ramas de $f^{-1}$. H. Brolin [@brolin] probó en 1965 que las medidas $\mu_k=d^{-k}\sum_{u\in f^{-k}(z)}\delta_u$ (contando multiplicidades) convergen débilmente, para todo $z\notin E(f)$, a una medida de probabilidad $\mu$ soportada en $\mathcal J$ que no depende de $z$ y cumple $\mu(f^{-1}(B))=\mu(B)$. Es la *medida de Brolin*, que coincide con la medida armónica de $K(f)$ vista desde $\infty$. M. Lyubich [@lyubich83] y A. Freire, A. Lopes y R. Mañé [@flm] la extendieron a funciones racionales, y la iteración inversa aleatoria se distribuye según ella. Este algoritmo tiene un inconveniente práctico: la medida $\mu$ puede estar muy concentrada en algunas partes de $\mathcal J$ y ser casi nula en otras, y entonces las imágenes que produce dejan zonas en blanco. Para evitarlo se usa la *iteración inversa modificada* que describe Falconer: en cada paso se calculan todas las preimágenes y se descartan las que caen en una cuadrícula ya visitada. Así se han dibujado algunas figuras de este tema (véase el trabajo [6](../P4_Propuestas_de_Trabajo/index.html#mdp-tr-dibujar)).
+
+!!!note:#rem-autosemejanza Autosemejanza local de $\mathcal J$
+    El corolario [[##cor-preimagenes]] explica por qué los conjuntos de Julia son “fractales” en el sentido de que las mismas formas reaparecen a todas las escalas (Gamelin, XII.3). Sea $z_0\in\mathcal J$ un punto que no está en la órbita de ningún punto crítico, y sea $z_1\in\mathcal J$ cualquiera. Por el corolario, arbitrariamente cerca de $z_1$ hay puntos $w$ con $f^n(w)=z_0$ para algún $n\geq1$, y $(f^n)'(w)\neq0$ (si $f'(f^j(w))=0$, $z_0$ estaría en la órbita de un punto crítico). Por tanto $f^n$ es inyectiva y conforme en un disco pequeño $V$ centrado en $w$, y lleva $V$ sobre un entorno $f^n(V)$ de $z_0$. Por la invariancia completa, $f^n$ lleva $\mathcal J\cap V$ sobre $\mathcal J\cap f^n(V)$. Como una aplicación conforme en un disco pequeño es casi una semejanza, *la forma de $\mathcal J$ cerca de $z_0$ reaparece, reducida aproximadamente por el factor $|(f^n)'(w)|^{-1}$, arbitrariamente cerca de cada punto de $\mathcal J$*. Así se ve en las ampliaciones por ordenador. En la sección [Caracterización de los cuasicírculos por la dimensión](../P4_Caracterizacion_de_los_Cuasicirculos_por_la_Dimension/index.html) esta idea se convierte en la condición de cuasiautosemejanza de los cuasicírculos.
+
+## $\mathcal J(f)$ es un conjunto perfecto
+
+!!!proposicion:#prop-perfecto
+    $\mathcal J(f)$ es un conjunto perfecto (cerrado y sin puntos aislados) y, por tanto, no numerable.
+
+!!!demo
+    Sea $v\in\mathcal J$ y sea $U$ un entorno abierto de $v$. Hay que encontrar en $U$ un punto de $\mathcal J$ distinto de $v$. Distinguimos tres casos.
+
+    (i) *$v$ no es periódico.* Por el corolario [[##cor-preimagenes]](2) aplicado a $z=v$, $U$ contiene un punto $u\in f^{-k}(v)$ con $k\geq1$, que está en $\mathcal J$ por la invariancia. Si fuese $u=v$, sería $f^k(v)=v$ y $v$ sería periódico. Luego $u\neq v$.
+
+    (ii) *$f(v)=v$.* Como $v\in\mathcal J$, $v\notin E(f)$, y existe $w\neq v$ con $f(w)=v$. Por la invariancia, $w\in\mathcal J$, y por el corolario [[##cor-preimagenes]](2) aplicado a $z=w$, $U$ contiene un punto $u\in f^{-k}(w)\subset\mathcal J$ para algún $k\ge1$. Si fuese $u=v$, tendríamos $w=f^k(u)=f^k(v)=v$. Luego $u\ne v$.
+
+    (iii) *$f^p(v)=v$ con $p > 1$.* Por la proposición [3](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-prop-iterados), $\mathcal J(f^p)=\mathcal J(f)$, y aplicamos (ii) al polinomio $f^p$ y a su punto fijo $v$.
+
+    Así $\mathcal J$ no tiene puntos aislados. Que todo compacto perfecto no vacío es no numerable es el lema siguiente.
+
+!!!lema:#lem-perfectonumerable Falconer, ejercicio 14.1
+    Sea $P\subset\mathbb R^n$ un compacto perfecto no vacío. Existe una aplicación continua e inyectiva del espacio de códigos $\Sigma=\{1,2\}^\mathbb N$ en $P$. En particular, $P$ tiene el cardinal del continuo. Más aún, si $U$ es un abierto con $U\cap P\neq\emptyset$, entonces $U\cap P$ no es numerable. En consecuencia, si $N$ es numerable, $P\setminus N$ es denso en $P$.
+
+!!!demo
+    Construimos, para cada palabra finita $\omega\in W_*$, una bola cerrada $B_\omega$ centrada en un punto de $P$, de radio $\leq2^{-|\omega|}$, de modo que $B_{\omega1}$ y $B_{\omega2}$ son disjuntas y están contenidas en el interior de $B_\omega$. Empezamos con $B_\emptyset=\overline B(p,1)$ con $p\in P$. Si $B_\omega$ está construida y su centro $q$ está en $P$, como $q$ no es aislado la bola abierta $\operatorname{int}B_\omega$ contiene infinitos puntos de $P$. Elegimos dos distintos, $q_1\ne q_2$, y bolas cerradas $B_{\omega1}$, $B_{\omega2}$ centradas en ellos, disjuntas, contenidas en $\operatorname{int}B_\omega$ y de radio $\le2^{-|\omega|-1}$.
+
+    Para $\omega\in\Sigma$, los compactos $P\cap B_{\omega_1\dots\omega_n}$ son no vacíos (contienen el centro) y decrecientes, con diámetro $\to0$. Su intersección es un único punto $x(\omega)\in P$. La aplicación $\omega\mapsto x(\omega)$ es continua (si $\omega$ y $\tau$ coinciden en las $n$ primeras letras, $|x(\omega)-x(\tau)|\leq2^{1-n}$) e inyectiva (si difieren por primera vez en la letra $n+1$, los puntos están en las bolas disjuntas $B_{\omega_1\dots\omega_n1}$ y $B_{\omega_1\dots\omega_n2}$). Como $\Sigma$ tiene el cardinal del continuo, $P$ también. Si $U$ es abierto y $p\in U\cap P$, empezamos la construcción con una bola $B_\emptyset=\overline B(p,\varepsilon)\subset U$, y obtenemos una inyección de $\Sigma$ en $U\cap P$.
+
+!!!note: Comentario
+    Es la misma construcción que la aplicación del espacio de códigos sobre el atractor del tema 1, ahora con bolas elegidas “a mano”. La imagen $x(\Sigma)$ es un conjunto de Cantor dentro de $P$: *todo compacto perfecto contiene un conjunto de Cantor*.
+
+## Cuencas de atracción
+
+!!!def:#
+    Si $w$ es un punto fijo atractor de $f$, su *cuenca de atracción* es
+
+    $$ A(w)=\{z\in\mathbb C: f^k(z)\to w\}. $$
+
+Si $\overline D(w,\delta)$ es un disco en el que $f^k\to w$ uniformemente, entonces $A(w)=\bigcup_kf^{-k}(D(w,\delta))$ es abierto y completamente invariante. Además $D(w,\delta)\subset\mathcal F(f)$, porque allí $\{f^k\}$ está acotada.
+
+!!!lema:#lem-frontera Falconer, lema 14.11
+    Si $w$ es un punto fijo atractor de $f$, entonces $\partial A(w)=\mathcal J(f)$. Lo mismo es cierto para $w=\infty$.
+
+!!!demo
+    Para $w=\infty$ es la definición: $\partial A(\infty)=\partial(\mathbb C\setminus K)=\partial K=\mathcal J$. Sea $w\in\mathbb C$ atractor y sea $D=D(w,\delta)$ como antes.
+
+    *$\mathcal J\subset\partial A(w)$.* Si $z\in\mathcal J\cap A(w)$, entonces $f^k(z)\in D$ para $k$ grande. Pero $f^k(z)\in\mathcal J$ y $D\subset\mathcal F$, contradicción. Luego $\mathcal J\cap A(w)=\emptyset$. Por otro lado, si $z\in\mathcal J$ y $U$ es un entorno de $z$, el lema [[##lem-excepcional]] dice que $\bigcup_kf^k(U)$ cubre todo $\mathbb C$ salvo a lo sumo un punto, y por tanto corta al disco $D$. Si $f^k(u)\in D$ con $u\in U$, entonces $u\in A(w)$. Luego $z\in\overline{A(w)}\setminus A(w)=\partial A(w)$.
+
+    *$\partial A(w)\subset\mathcal J$.* Sea $z\in\partial A(w)$ y supongamos que $z\in\mathcal F$. Sea $V$ un disco centrado en $z$ en el que $\{f^k\}$ es normal, y sea $f^{k_j}$ una subsucesión de la sucesión completa $(f^k)$ que converge uniformemente sobre compactos de $V$ a una función $g$, holomorfa o $\equiv\infty$. En el abierto no vacío $V\cap A(w)$, $f^{k_j}\to w$, luego $g\equiv w$ en él y, por el principio de prolongación analítica, $g\equiv w$ en todo $V$. En particular $f^{k_j}(z)\to w$, de modo que $f^{k_j}(z)\in D$ para algún $j$ y $z\in A(w)$. Pero $A(w)$ es abierto y $z\in\partial A(w)$, luego $z\notin A(w)$. Contradicción.
+
+!!!note: Comentario
+    El lema es sorprendente cuando hay varias cuencas. La cuenca $A(w)$ puede tener infinitas componentes conexas, y sin embargo su frontera es *todo* $\mathcal J$, no solo una parte. Si $f$ tiene dos puntos fijos atractores $w_1,w_2$ en $\mathbb C$, todo punto de la frontera de $A(w_1)$ está en la frontera de $A(w_2)$ y en la de $A(\infty)$. Intentar dibujar tres abiertos disjuntos con la misma frontera convence enseguida de que esa frontera tiene que ser complicadísima. (Un ejemplo clásico es el de los “lagos de Wada”, y el método de Newton para $z^3-1$ produce otro; véase el trabajo [8](../P4_Propuestas_de_Trabajo/index.html#mdp-tr-newton).)
+
+El lema se aplica igual a un ciclo atractor $\{w_0,\dots,w_{p-1}\}$ de periodo $p$: su cuenca es $A=\{z: f^{kp+j}(z)-w_j\to0$ para algún $j\}$, la unión de las cuencas de los $w_j$ para $f^p$, y $\partial A=\mathcal J(f^p)=\mathcal J(f)$.
+
+El siguiente resultado (Falconer, ejercicios 14.17 y 14.18) explica por qué la órbita del punto crítico $0$ es tan importante para $z^2+c$.
+
+!!!teorema:#thm-criticos Fatou
+    La cuenca de atracción de cada ciclo atractor de $f$ contiene al menos un punto crítico de $f$. En consecuencia, $f$ tiene a lo sumo $d-1$ ciclos atractores en $\mathbb C$. En particular, un polinomio cuadrático tiene a lo sumo un ciclo atractor en $\mathbb C$.
+
+Necesitamos un lema sobre ramas de la inversa de un polinomio.
+
+!!!lema:#lem-ramas
+    Sean $P$ un polinomio no constante, $\Omega\subset\mathbb C$ un abierto simplemente conexo que no contiene ningún valor crítico de $P$, $b\in\Omega$ y $a\in P^{-1}(b)$. Existe una única función holomorfa $G\colon\Omega\to\mathbb C$ con $P\circ G=\mathrm{id}_\Omega$ y $G(b)=a$.
+
+!!!demo
+    Como $P'(a)\neq0$, por el teorema de la función inversa existe una inversa local holomorfa $G$ de $P$ en un entorno de $b$ con $G(b)=a$. Esta inversa local se puede prolongar analíticamente a lo largo de cualquier camino $\gamma$ en $\Omega$ que empiece en $b$. En efecto, si la prolongación está definida a lo largo de $\gamma|_{[0,t)}$, los valores $G(\gamma(s))$ están en el compacto $P^{-1}(\gamma([0,1]))$ ($P$ es propia), y un punto de acumulación $a'$ de $G(\gamma(s))$ cuando $s\to t$ cumple $P(a')=\gamma(t)$ y $P'(a')\neq0$ porque $\gamma(t)$ no es valor crítico. La inversa local en $a'$ permite seguir. Por el teorema de monodromía, como $\Omega$ es simplemente conexo, la prolongación define una función holomorfa en todo $\Omega$, y $P\circ G=\mathrm{id}$ por prolongación analítica.
+
+!!!demo: Demostración del teorema [[##thm-criticos]]
+    Empezamos por un punto fijo atractor $w$ con multiplicador $\lambda=f'(w)$. Si $\lambda=0$, $w$ es un punto crítico y está en su cuenca. Supongamos $0 < |\lambda| < 1$ y que $A(w)$ no contiene ningún punto crítico. Entonces $A(w)$ no contiene ningún valor crítico: si $f(z)\in A(w)$ con $f'(z)=0$, por la invariancia $z\in A(w)$.
+
+    Los valores críticos de $f^k$ son los puntos $f^j(v)$ con $v$ valor crítico de $f$ y $0\leq j\leq k-1$. En efecto, $(f^k)'(z)=\prod_{i=0}^{k-1}f'(f^i(z))$ se anula si y solo si algún $f^i(z)$ es punto crítico de $f$, y entonces $f^k(z)=f^{k-1-i}(f(f^i(z)))$. Como $A(w)$ es completamente invariante y no contiene valores críticos de $f$, tampoco contiene valores críticos de $f^k$ (si $f^j(v)\in A(w)$, entonces $v\in A(w)$).
+
+    Sea $D=D(w,\delta)\subset A(w)$. Por el lema [[##lem-ramas]], para cada $k$ existe $g_k\colon D\to\mathbb C$ holomorfa con $f^k\circ g_k=\mathrm{id}$ y $g_k(w)=w$. Como $f^k(g_k(z))=z\in A(w)$, se tiene $g_k(D)\subset A(w)\subset K(f)\subset D(0,r)$. La familia $\{g_k\}$ está uniformemente acotada y, por el teorema de Montel, alguna subsucesión $g_{k_j}$ converge uniformemente sobre compactos de $D$ a una función holomorfa $G$. Por el teorema de Weierstrass, $g_{k_j}'(w)\to G'(w)$. Pero derivando $f^k\circ g_k=\mathrm{id}$ en $w$ se obtiene $\lambda^kg_k'(w)=1$, es decir, $|g_k'(w)|=|\lambda|^{-k}\to\infty$. Contradicción.
+
+    Si $\{w_0,\dots,w_{p-1}\}$ es un ciclo atractor de periodo $p$, $w_0$ es un punto fijo atractor de $f^p$, y por lo anterior su cuenca para $f^p$ contiene un punto crítico $z$ de $f^p$. Por la regla de la cadena existe $i < p$ tal que $u=f^i(z)$ es un punto crítico de $f$. Como $f^{kp}(z)\to w_0$, se tiene $f^{kp}(u)=f^i(f^{kp}(z))\to w_i$: el punto crítico $u$ de $f$ está en la cuenca del ciclo.
+
+    Por último, un mismo punto crítico no puede estar en las cuencas de dos ciclos atractores distintos (su órbita no puede acercarse a ambos), y $f$ tiene a lo sumo $d-1$ puntos críticos.
+
+!!!note: Comentario
+    Para $f_c(z)=z^2+c$, el único punto crítico es $0$. Por tanto, *si $f_c$ tiene un ciclo atractor, la órbita de $0$ converge a él*. Así se “encuentra” numéricamente el ciclo atractor, si existe, y por eso las regiones del conjunto de Mandelbrot se etiquetan con el periodo del ciclo atractor (sección [Polinomios cuadráticos: el conjunto de Mandelbrot](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html)). Fatou demostró además que el número de ciclos *indiferentes* también es finito. M. Shishikura [@shishikura87] obtuvo en 1987 la cota óptima: un polinomio de grado $d$ tiene a lo sumo $d-1$ ciclos no repulsores en $\mathbb C$ (para funciones racionales, $2d-2$ en $\widehat{\mathbb C}$). Falconer usa implícitamente este hecho en su demostración del teorema siguiente. Nosotros lo evitaremos con el lema de Zalcman.
+
+## Los puntos periódicos repulsores son densos en $\mathcal J(f)$
+
+!!!teorema:#thm-repulsores Fatou, Julia; Falconer, teorema 14.10
+    $\mathcal J(f)$ es la clausura del conjunto de los puntos periódicos repulsores de $f$.
+
+!!!demo
+    La demostración tiene dos pasos. El primero es el de Falconer. Para el segundo seguimos la indicación de los ejercicios XII.2.11 y XII.3.25 de Gamelin [@gamelin], que reproduce el argumento de F. Berteloot y J. Duval [@bertelootduval] con el lema de Zalcman.
+
+    *Paso 1: los puntos periódicos repulsores están en $\mathcal J$.* Sea $w$ repulsor de periodo $p$, punto fijo de $g=f^p$ con $|g'(w)| > 1$. Si $\{g^k\}$ fuese normal en un entorno $V$ de $w$, una subsucesión $g^{k_j}$ convergería uniformemente sobre compactos de $V$ a $G$ holomorfa (no a $\infty$, porque $g^k(w)=w$), y por el teorema de Weierstrass $(g^{k_j})'(w)\to G'(w)$. Pero $(g^{k})'(w)=g'(w)^{k}$ y $|g'(w)|^{k_j}\to\infty$. Luego $w\in\mathcal J(g)=\mathcal J(f)$ (proposición [3](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-prop-iterados)). Como $\mathcal J$ es cerrado, la clausura de los repulsores está contenida en $\mathcal J$.
+
+    *Paso 2: todo punto de un subconjunto denso de $\mathcal J$ es límite de puntos periódicos repulsores.* Sea $C$ el conjunto (numerable) de los puntos de las órbitas de los puntos críticos de $f$, $C=\{f^j(q): j\ge0,\ f'(q)=0\}$. Por el lema [[##lem-perfectonumerable]], $\mathcal J\setminus C$ es denso en $\mathcal J$, y basta probar que todo $z_0\in\mathcal J\setminus C$ es límite de puntos periódicos repulsores.
+
+    *El reescalado.* Como $z_0\in\mathcal J$, la familia $\{f^n\}$ no es normal en $z_0$. El lema de Zalcman da iterados $f^{n_k}$, puntos $z_k\to z_0$ y números $\rho_k\to0$ tales que
+
+    $$ G_k(\zeta)=f^{n_k}(z_k+\rho_k\zeta)\longrightarrow G(\zeta) $$
+
+    uniformemente sobre los compactos de $\mathbb C$, con $G$ no constante. Las $G_k$ son holomorfas, luego $G$ es entera (teorema sobre límites de funciones holomorfas en $C(\Omega,\widehat{\mathbb C})$ de [@vc]). Además $n_k\to\infty$: si una subsucesión tuviese $n_k=N$ fijo, sería $G_k(\zeta)\to f^N(z_0)$, constante.
+
+    *Elección de un punto “bueno” en la imagen de $G$.* Por el pequeño teorema de Picard (corolario [1](../P4_Los_Teoremas_de_Zalcman_Montel_y_Picard/index.html#mdp-cor-picard)), $G$ toma todos los valores de $\mathbb C$ salvo a lo sumo uno. El conjunto de los valores críticos de $G$ es numerable, porque los ceros de $G'$ son aislados. Como $\mathcal J$ no es numerable, existe $v\in\mathcal J$ que no es valor crítico de $G$ y es de la forma $v=G(\zeta_1)$. Entonces $G'(\zeta_1)\ne0$, $G$ es inyectiva en un disco pequeño $\Delta$ centrado en $\zeta_1$ en el que $G'\neq0$, y $G(\Delta)$ es un entorno abierto de $v\in\mathcal J$. Por el corolario [[##cor-preimagenes]](2), las preimágenes de $z_0$ son densas en $\mathcal J$, luego existen $m\geq1$ y $w_0\in G(\Delta)$ con $f^m(w_0)=z_0$. Sea $\zeta_0\in\Delta$ con $G(\zeta_0)=w_0$, de modo que $G'(\zeta_0)\neq0$. Como $z_0\notin C$, también $(f^m)'(w_0)\neq0$: si fuese $f'(f^j(w_0))=0$ para algún $j < m$, sería $z_0=f^{m-j}(f^j(w_0))\in C$.
+
+    *Construcción de los puntos periódicos.* Sea $\psi=f^m$, de modo que $\psi(w_0)=z_0$ y $\psi'(w_0)\ne0$. En un disco pequeño $\Delta_0$ centrado en $\zeta_0$ consideramos las funciones holomorfas
+
+    $$ H_k(\zeta)=\psi(G_k(\zeta))-(z_k+\rho_k\zeta). $$
+
+    Como $G_k\to G$ uniformemente en $\Delta_0$ (en la métrica cordal, y por tanto en la euclídea, porque $G$ es finita allí), $H_k\to H=\psi\circ G-z_0$ uniformemente en $\Delta_0$. Ahora $H(\zeta_0)=\psi(w_0)-z_0=0$ y $H'(\zeta_0)=\psi'(w_0)G'(\zeta_0)\neq0$, de modo que $H$ no es idénticamente nula y tiene un cero en $\zeta_0$. Por el teorema de Hurwitz, para $k$ grande $H_k$ tiene un cero $\zeta_k$, con $\zeta_k\to\zeta_0$. El punto
+
+    $$ \eta_k=z_k+\rho_k\zeta_k\longrightarrow z_0 $$
+
+    cumple $\psi(f^{n_k}(\eta_k))=\psi(G_k(\zeta_k))=\eta_k$, es decir, $f^{m+n_k}(\eta_k)=\eta_k$: *es un punto periódico*.
+
+    *Los puntos $\eta_k$ son repulsores.* Por la regla de la cadena,
+
+    $$ (\psi\circ G_k)'(\zeta)=\rho_k\,(f^{m+n_k})'(z_k+\rho_k\zeta), $$
+
+    y en $\zeta=\zeta_k$, usando el teorema de Weierstrass,
+
+    $$ \rho_k\,(f^{m+n_k})'(\eta_k)=\psi'(G_k(\zeta_k))\,G_k'(\zeta_k)\longrightarrow\psi'(w_0)\,G'(\zeta_0)\neq0. $$
+
+    Como $\rho_k\to0$, $|(f^{m+n_k})'(\eta_k)|\to\infty$, y $\eta_k$ es un punto periódico repulsor para $k$ grande. Así $z_0$ es límite de puntos periódicos repulsores, y la demostración está completa.
+
+!!!note:#rem-falconerrepulsores La demostración de Falconer
+    Falconer demuestra que los puntos *periódicos* son densos en $\mathcal J$ con un argumento más sencillo. Si $w\in\mathcal J$ no es valor crítico, tiene una preimagen $v\neq w$ con $f'(v)\ne0$, y hay una rama local $g$ de $f^{-1}$ cerca de $w$ con $g(w)=v$. Las funciones $h_k=\frac{f^k(z)-z}{g(z)-z}$ no pueden omitir a la vez $0$ y $1$ en ningún entorno $U$ de $w$, porque entonces serían normales por el teorema de Montel y $\{f^k\}$ también lo sería. Si $h_k(z)=0$, $z$ es fijo por $f^k$, y si $h_k(z)=1$, entonces $f^{k+1}(z)=z$. Pero así no se sabe si los puntos periódicos obtenidos son repulsores, y para concluir hay que saber que los ciclos no repulsores son un número finito (Fatou; Shishikura [@shishikura87]). La demostración con el lema de Zalcman da directamente la expansión, porque el reescalado convierte la explosión de las derivadas en una función límite con derivada no nula.
+
+## Dinámica caótica sobre $\mathcal J(f)$
+
+Falconer comenta al final de la sección 14.1 que *$f$ actúa caóticamente sobre $\mathcal J$*. Con lo anterior podemos demostrarlo.
+
+!!!proposicion:#prop-mezcla
+    Si $U$ es un abierto que corta a $\mathcal J(f)$, existe $N$ tal que $f^n(U\cap\mathcal J)=\mathcal J$ para todo $n\geq N$.
+
+!!!demo
+    Por el teorema [[##thm-repulsores]] existe un punto periódico repulsor $q\in U$, de periodo $p$. Sea $g=f^p$ y $\lambda=g'(q)$, $|\lambda| > 1$. Hay una inversa local holomorfa $G$ de $g$ en un disco $D(q,\varepsilon')$ con $G(q)=q$ y $|G'(q)|=|\lambda|^{-1} < 1$. Tomando $\varepsilon\le\varepsilon'$ pequeño, $|G(z)-q|\leq\mu|z-q|$ en $V=D(q,\varepsilon)\subset U$ para cierto $\mu < 1$, de modo que $G(V)\subset V$ y, aplicando $g$, $V\subset g(V)$. Así $V\subset g(V)\subset g^2(V)\subset\cdots$ es una sucesión creciente de abiertos. Por el lema [[##lem-excepcional]] aplicado a $g$ (recordemos que $\mathcal J(g)=\mathcal J(f)$), su unión contiene a $\mathbb C\setminus E(g)\supset\mathcal J$. Como $\mathcal J$ es compacto, existe $m$ con $\mathcal J\subset g^m(V)=f^{mp}(V)$. Si $n\geq N=mp$, entonces $f^n(V)\supset f^{n-mp}(\mathcal J)=\mathcal J$. Por último, si $x\in\mathcal J$ y $x=f^n(u)$ con $u\in V\subset U$, por la invariancia completa $u\in\mathcal J$. Luego $f^n(U\cap\mathcal J)\supset\mathcal J$, y la otra inclusión es la invariancia.
+
+!!!corolario:#cor-caos Caos en el sentido de Devaney [@devaney]
+    La restricción $f\colon\mathcal J\to\mathcal J$ cumple:
+
+    1. *Los puntos periódicos son densos* en $\mathcal J$.
+    2. *Es topológicamente transitiva*: si $U,V$ son abiertos que cortan a $\mathcal J$, existe $n$ con $f^n(U\cap\mathcal J)\cap V\neq\emptyset$. De hecho existen puntos de $\mathcal J$ cuya órbita es densa en $\mathcal J$.
+    3. *Tiene dependencia sensible de las condiciones iniciales*: para todo $x\in\mathcal J$ y todo entorno $U$ de $x$ existen $y\in U\cap\mathcal J$ y $n\ge1$ con $|f^n(x)-f^n(y)|\geq\frac12\operatorname{diam}\mathcal J$.
+
+!!!demo
+    (1) es el teorema [[##thm-repulsores]], y (2) se sigue de la proposición [[##prop-mezcla]]. La existencia de órbitas densas se deduce de (2) con el teorema de Baire (ejercicio). Para (3), por la proposición [[##prop-mezcla]], $f^n(U\cap\mathcal J)=\mathcal J$ para $n$ grande, luego existen $y_1,y_2\in U\cap\mathcal J$ con $|f^n(y_1)-f^n(y_2)|=\operatorname{diam}\mathcal J > 0$, y uno de los dos dista de $f^n(x)$ al menos $\frac12\operatorname{diam}\mathcal J$.
+
+La dependencia sensible tiene una consecuencia práctica que señala Falconer: es imposible calcular con precisión órbitas largas de puntos de $\mathcal J$, porque los errores de redondeo se amplifican. Las imágenes de los conjuntos de Julia se obtienen con algoritmos que no dependen de calcular bien una órbita concreta: la iteración inversa, que es contractiva, o el examen de si una órbita escapa o no.
+
+Recogemos lo probado hasta ahora.
+
+!!!teorema:# Resumen, Falconer 14.12
+    Sea $f$ un polinomio de grado $d\ge2$. El conjunto de Julia $\mathcal J(f)$ es la frontera del conjunto de puntos cuya órbita tiende a $\infty$. Es un compacto no vacío, perfecto y no numerable, con interior vacío, completamente invariante por $f$, y $\mathcal J(f^p)=\mathcal J(f)$ para todo $p\geq1$. Si $z\in\mathcal J(f)$, entonces $\mathcal J(f)=\overline{\bigcup_{k\ge1}f^{-k}(z)}$. El conjunto de Julia es la frontera de la cuenca de atracción de cada punto fijo atractor, incluido $\infty$, y es la clausura de los puntos periódicos repulsores. Sobre $\mathcal J$, $f$ es caótica.
+
+!!!ejercicio:#
+    1. Prueba que los puntos periódicos de $f(z)=z^2$ son $0$ y las raíces de la unidad de orden $2^p-1$, $p\geq1$. Calcula sus multiplicadores y comprueba el teorema [[##thm-repulsores]] en este ejemplo.
+    2. (Falconer 14.5) Sea $f(z)=z^2-2$. Comprueba que $2$ es un punto fijo repulsor. Deduce del corolario [[##cor-preimagenes]] que $\mathcal J(f)\subset[-2,2]$. Usando el teorema [1](../P4_Polinomios_Cuadraticos_el_Conjunto_de_Mandelbrot/index.html#mdp-thm-fundamental) (más adelante), prueba que $\mathcal J(f)$ es conexo y deduce que $\mathcal J(f)=[-2,2]$. (Compáralo con el ejemplo [2](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-ej-chebyshev).)
+    3. Completa la demostración del corolario [[##cor-caos]](2): si $\{V_m\}$ es una base numerable de abiertos de $\mathcal J$, cada conjunto $\bigcup_nf^{-n}(V_m)\cap\mathcal J$ es abierto y denso en $\mathcal J$, y su intersección en $m$ es no vacía por el teorema de Baire. Sus puntos tienen órbita densa.
+    4. Prueba que la cuenca de un punto fijo atractor $w\in\mathbb C$ tiene una única componente conexa $A^*(w)$ que contiene a $w$ (la *cuenca inmediata*) y que es un abierto simplemente conexo. (Indicación: para la simple conexión usa el principio del módulo máximo como en la proposición [1](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-prop-compacto).) ¿Por qué en la demostración del teorema [[##thm-criticos]] basta trabajar en un disco $D\subset A(w)$?
+    5. Prueba que, si $f$ tiene un punto fijo indiferente con multiplicador $\lambda=e^{2\pi i p/q}$ (parabólico), ese punto está en $\mathcal J(f)$. (Indicación: estudia $f^q(z)=z+a(z-w)^{m+1}+\cdots$ con $a\ne0$ y prueba que la familia $\{(f^{qk})^{(m+1)}(w)\}$ no está acotada.)
+    6. (Falconer 14.17) Sea $w$ un punto fijo atractor de $f_c$. Prueba directamente que $c\in A(w)$, siguiendo la indicación de Falconer: si no, las ramas inversas $f_c^{-k}$ con $f_c^{-k}(w)=w$ estarían bien definidas y formarían una familia normal en un entorno de $w$, lo que es imposible porque $w$ es un punto fijo repulsor de esas ramas.
+    7. (El índice holomorfo de un punto fijo; Gamelin, XII.3.18–23.) Si $z_0\in\mathbb C$ es un punto fijo de una función racional $f$, su *índice holomorfo* es $\iota(f,z_0)=\operatorname{Res}\Big(\dfrac1{z-f(z)},z_0\Big)$.
+
+       1. Prueba que si el multiplicador es $\lambda\neq1$, entonces $\iota(f,z_0)=\frac1{1-\lambda}$, y que el índice es un invariante por conjugación.
+       2. Si $\infty$ es un punto fijo, se define $\iota(f,\infty)$ como el índice de $1/f(1/\zeta)$ en $\zeta=0$. Prueba la *fórmula del punto fijo holomorfo*: la suma de los índices de todos los puntos fijos de $f$ en $\widehat{\mathbb C}$ vale $1$. (Indicación: integra $\frac1{z-f(z)}$ sobre una circunferencia grande.)
+       3. Sea $f$ un polinomio de grado $d\ge2$ cuyos puntos fijos en $\mathbb C$ son simples. Prueba que $\sum_{j=1}^d\frac1{1-\lambda_j}=0$, donde $\lambda_j$ son sus multiplicadores. Usando que $\operatorname{Re}\frac1{1-\lambda} > \frac12$ si $|\lambda| < 1$ y $=\frac12$ si $|\lambda|=1$, $\lambda\ne1$, deduce que $f$ tiene al menos un punto fijo repulsor. (Este punto sirve para empezar el algoritmo de iteración inversa, sin necesidad del teorema [[##thm-repulsores]].)
+       4. Determina los puntos fijos de $R(z)=\frac{3z^2+1}{z^2+3}$ y sus índices. Prueba que $R$ conserva $\mathbb D$ y $\widehat{\mathbb C}\setminus\overline{\mathbb D}$, y deduce que $\mathcal J(R)=\partial\mathbb D$. ¿De qué tipo es el punto fijo $z=1$?
+    8. (Gamelin, XII.4.10.) Sea $z_0$ un punto fijo de un polinomio $P$. Prueba que, o bien $\{z_0\}$ es una componente conexa de $\mathcal J(P)$, o bien la componente conexa de $z_0$ en $K(P)$ contiene un punto crítico de $P$.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

@@ -1,0 +1,140 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Propuestas de trabajo
+
+Como en los temas anteriores, cada ficha indica qué parte de las referencias hay que leer y qué preguntas hay que resolver. Las fichas tienen siempre la misma estructura:
+
+- **Referencias**: dónde está el material.
+- **Nivel**: de $\star$ (se puede hacer con lo visto en clase y algo de trabajo) a $\star\star\star$ (exige aprender teoría nueva).
+- **Requisitos**: secciones de estos apuntes en las que se apoya.
+- **Objetivo** y **guion**: lo que hay que demostrar, calcular o programar, de lo más sencillo a lo más difícil. Los últimos apartados del guion son opcionales.
+
+El **entregable** es, salvo que se diga otra cosa, un texto en LaTeX de unas 10 páginas, con las demostraciones completas, escrito con la notación de estos apuntes, y una exposición de unos 20 minutos.
+
+!!!ejercicio:#tr-isodiametrica Trabajo: La constante de $\mathcal H^d$ y la desigualdad isodiamétrica
+    **Referencias:** L. C. Evans y R. F. Gariepy [@evansgariepy], secciones 1.5 y 2.1–2.2; Falconer [@falconerfg], sección 3.1.
+
+    **Nivel:** $\star\star$. **Requisitos:** sección [Medidas de Hausdorff](../P3Medidas_de_Hausdorff/index.html).
+
+    **Objetivo:** probar que $\mathcal L^d=\frac{\omega_d}{2^d}\mathcal H^d$ en $\mathbb R^d$.
+
+    **Guion:**
+
+    1. Prueba el teorema de recubrimiento de Vitali para bolas cerradas y deduce que todo abierto $U\subset\mathbb R^d$ contiene una familia numerable de bolas disjuntas que recubren $U$ salvo un conjunto de medida de Lebesgue nula.
+    2. Prueba la desigualdad isodiamétrica $\mathcal L^d(A)\le\omega_d(|A|/2)^d$ usando la simetrización de Steiner.
+    3. Deduce que $\mathcal L^d\le\frac{\omega_d}{2^d}\mathcal H^d$ y, usando el apartado 1, la desigualdad contraria.
+    4. (Opcional) Prueba que $\mathcal H^1(\gamma)$ es la longitud de una curva inyectiva rectificable (ejercicio [1](../P3Medidas_de_Hausdorff/index.html#mdp-ej-longitud)).
+
+!!!ejercicio:#tr-schief Trabajo: El teorema de Schief
+    **Referencias:** A. Schief [@schief]; C. Bandt y S. Graf [@bandtgraf].
+
+    **Nivel:** $\star\star\star$. **Requisitos:** sección [Dimensión de atractores: el teorema de Moran](../P3Dimension_de_Atractores_el_Teorema_de_Moran/index.html).
+
+    **Objetivo:** probar el teorema [3](../P3Dimension_de_Atractores_el_Teorema_de_Moran/index.html#mdp-thm-schief): para un IFS de semejanzas, la OSC equivale a $\mathcal H^s(K) > 0$.
+
+    **Guion:**
+
+    1. Explica el resultado de Bandt y Graf: $\mathcal H^s(K) > 0$ si y solo si existe $\varepsilon > 0$ tal que $\|f_\omega^{-1}\circ f_\tau-\mathrm{Id}\|\ge\varepsilon$ para todas las palabras $\omega\ne\tau$ con razones comparables (las piezas no son “casi iguales”).
+    2. Explica cómo Schief construye a partir de esta condición un abierto $V$ que cumple la condición de abierto fuerte.
+    3. Da un ejemplo de IFS de semejanzas en $\mathbb R$ con $\dim_H K=s$ y $\mathcal H^s(K)=0$. (Sugerencia: un IFS con una coincidencia exacta y dimensión de semejanza calculada después de quitar la coincidencia, o Bandt–Graf, ejemplo final.)
+
+!!!ejercicio:#tr-mcmullen Trabajo: La dimensión de Hausdorff de las alfombras de Bedford–McMullen
+    **Referencias:** C. T. McMullen [@mcmullen]; T. Bedford [@bedford]; Falconer [@falconerfg], sección 9.5; Bishop y Peres [@bishopperes], capítulo 4.
+
+    **Nivel:** $\star\star$. **Requisitos:** secciones [Técnicas para calcular la dimensión de Hausdorff](../P3Tecnicas_Para_Calcular_la_Dimension_de_Hausdorff/index.html) y [Más ejemplos: conjuntos autoafines, gráficas y conjuntos patológicos](../P3Mas_Ejemplos_Conjuntos_Autoafines_Graficas_y_Conjuntos/index.html).
+
+    **Objetivo:** probar la fórmula $\dim_H K=\log_m\sum_jt_j^{\log_nm}$ del teorema [1](../P3Mas_Ejemplos_Conjuntos_Autoafines_Graficas_y_Conjuntos/index.html#mdp-thm-bm).
+
+    **Guion:**
+
+    1. Prueba la versión del principio de distribución de masa con cuadrados aproximados en vez de bolas (Billingsley).
+    2. Calcula $\mu(\text{cuadrado aproximado})$ para la medida de Bernoulli con pesos que solo dependen de la fila y aplica la ley fuerte de los grandes números para obtener la cota inferior.
+    3. Prueba la cota superior siguiendo a McMullen.
+    4. Dibuja la alfombra del tema 1 y otra con $\dim_H K=\dim_B K$. (Opcional) Estudia la medida de Hausdorff de $K$ en la dimensión: es infinita si los $t_j$ no son iguales (Peres, 1994).
+
+!!!ejercicio:#tr-weierstrass Trabajo: La dimensión por cajas de la función de Weierstrass
+    **Referencias:** Falconer [@falconerfg], sección 11.1 y ejemplo 11.3; J. L. Kaplan, J. Mallet-Paret y J. A. Yorke [@kmy]; W. Shen [@shen] (introducción).
+
+    **Nivel:** $\star\star$. **Requisitos:** sección [Dimensión de gráficas de funciones](../P3Mas_Ejemplos_Conjuntos_Autoafines_Graficas_y_Conjuntos/index.html#dimensi%C3%B3n_de_gr%C3%A1ficas_de_funciones).
+
+    **Objetivo:** probar que la gráfica de $W(x)=\sum_k\lambda^{(s-2)k}\sin(\lambda^kx)$ tiene dimensión por cajas $s$ si $\lambda$ es suficientemente grande.
+
+    **Guion:**
+
+    1. Prueba que $W$ es hölderiana de exponente $2-s$ y deduce la cota superior.
+    2. Siguiendo a Falconer, prueba la estimación de la oscilación que da la cota inferior para $\lambda$ grande.
+    3. Dibuja las gráficas de $W$ y estima numéricamente su dimensión por cajas con el método de la figura [2](../P3La_Dimension_por_Cajas/index.html#figura_figloglog).
+    4. (Opcional) Explica la idea de la demostración de Shen de que la dimensión de Hausdorff es la misma.
+
+!!!ejercicio:#tr-newhouse Trabajo: Espesor, lema del hueco y sumas de conjuntos de Cantor
+    **Referencias:** J. Palis y F. Takens [@palistakens], capítulo 4; S. Newhouse [@newhouse]; B. Hawkes [@hawkes].
+
+    **Nivel:** $\star$ (apartados 1–3), $\star\star$ (apartado 4). **Requisitos:** secciones [La dimensión por cajas](../P3La_Dimension_por_Cajas/index.html) y [Más ejemplos: conjuntos autoafines, gráficas y conjuntos patológicos](../P3Mas_Ejemplos_Conjuntos_Autoafines_Graficas_y_Conjuntos/index.html).
+
+    **Objetivo:** estudiar el espesor de un conjunto de Cantor y sus aplicaciones.
+
+    **Guion:**
+
+    1. Define el espesor $\tau(A)$ y calcúlalo para los $C_\lambda$ y para el Cantor de razones $\frac12$ y $\frac14$.
+    2. Prueba el lema del hueco de Newhouse.
+    3. Prueba que $\dim_H A\ge\frac{\log2}{\log(2+1/\tau(A))}$ y que si $\tau(A)\ge1$ entonces $A+A$ es un intervalo. Aplícalo a $C_\lambda+C_\lambda$.
+    4. Prueba que $\dim_H(C\cap(C+t))=\frac13\frac{\log2}{\log3}$ para casi todo $t\in[-1,1]$.
+
+!!!ejercicio:#tr-marstrand Trabajo: El teorema de proyección de Marstrand
+    **Referencias:** Falconer [@falconerfg], capítulo 6; J. M. Marstrand [@marstrand]; R. Kaufman [@kaufman]; Mattila [@mattila], capítulo 9.
+
+    **Nivel:** $\star\star$. **Requisitos:** sección [Técnicas para calcular la dimensión de Hausdorff](../P3Tecnicas_Para_Calcular_la_Dimension_de_Hausdorff/index.html).
+
+    **Objetivo:** probar que para $F\subset\mathbb R^2$ de Borel, $\dim_H\operatorname{proj}_\theta F=\min\{1,\dim_H F\}$ para casi todo $\theta$.
+
+    **Guion:**
+
+    1. Prueba la fórmula $\int_0^\pi|\operatorname{proj}_\theta x|^{-t}d\theta=c_t|x|^{-t}$ para $0 < t < 1$.
+    2. Siguiendo a Kaufman, prueba el teorema con el método de la energía (teorema [3](../P3Tecnicas_Para_Calcular_la_Dimension_de_Hausdorff/index.html#mdp-thm-energia)).
+    3. Prueba que si $\dim_H F > 1$, casi todas las proyecciones tienen medida positiva (usa la transformada de Fourier).
+    4. Aplícalo a $C\times C$: ¿para qué direcciones puedes calcular explícitamente la proyección? (Opcional) Explica el teorema de Kenyon sobre las proyecciones del “polvo de Cantor de un cuarto”.
+
+!!!ejercicio:#tr-multifractal Trabajo: Medidas autosemejantes y análisis multifractal
+    **Referencias:** Falconer [@falconerfg], capítulo 17; R. Cawley y R. D. Mauldin [@cawleymauldin].
+
+    **Nivel:** $\star\star$. **Requisitos:** secciones [Técnicas para calcular la dimensión de Hausdorff](../P3Tecnicas_Para_Calcular_la_Dimension_de_Hausdorff/index.html) y [Dimensión de atractores: el teorema de Moran](../P3Dimension_de_Atractores_el_Teorema_de_Moran/index.html); tema 2.
+
+    **Objetivo:** calcular el espectro multifractal de una medida autosemejante.
+
+    **Guion:**
+
+    1. Para un IFS de semejanzas con la SSC y pesos $p_i$, prueba que la dimensión local de $\mu_p$ en casi todo punto es $\frac{\sum p_i\log p_i}{\sum p_i\log r_i}$ y que $\dim_H\mu_p\le s$, con igualdad si y solo si $p_i=r_i^s$.
+    2. Define $\beta(q)$ por $\sum_ip_i^qr_i^{\beta(q)}=1$ y prueba que $\beta$ es convexa y decreciente.
+    3. Prueba que el conjunto de puntos con dimensión local $\alpha=-\beta'(q)$ tiene dimensión $f(\alpha)=\beta(q)+q\alpha$ (transformada de Legendre).
+    4. Dibuja el espectro $f(\alpha)$ para la medida de Cantor de pesos $(\frac13,\frac23)$.
+
+!!!ejercicio:#tr-numerico Trabajo: Estimación numérica de dimensiones
+    **Referencias:** Falconer [@falconerfg], sección 3.1; B. Mandelbrot [@mandelbrotcoast]; tema 1 (juego del caos).
+
+    **Nivel:** $\star$. **Requisitos:** sección [La dimensión por cajas](../P3La_Dimension_por_Cajas/index.html).
+
+    **Objetivo:** programar el método de conteo de cajas y comprobar sus límites.
+
+    **Guion:**
+
+    1. Programa el conteo de cajas para conjuntos generados con el juego del caos y reproduce la figura [2](../P3La_Dimension_por_Cajas/index.html#figura_figloglog).
+    2. Estima la dimensión de la alfombra de Bedford–McMullen del tema 1 y compárala con $\dim_B K$ y $\dim_H K$. ¿Cuál de las dos se aproxima?
+    3. Estima la dimensión de la costa de algún país a partir de un mapa (método del compás de Richardson y Mandelbrot), y la de la frontera del conjunto de Mandelbrot y de algunos conjuntos de Julia del tema 4.
+    4. Explica por qué el método converge lentamente para conjuntos con “lagunaridad” alta (como el Cantor con razones $\frac12$ y $\frac14$).
+
+!!!ejercicio:#tr-topologica Trabajo: Dimensión topológica: invariancia de la dimensión y el teorema de Szpilrajn
+    **Referencias:** Edgar [@edgar], capítulo 3 y sección 6.3; W. Hurewicz y H. Wallman [@hurewiczwallman], capítulos IV, V y VII; E. Szpilrajn [@szpilrajn].
+
+    **Nivel:** $\star\star$ (apartados 1–3), $\star\star\star$ (apartado 4). **Requisitos:** secciones [Medidas de Hausdorff](../P3Medidas_de_Hausdorff/index.html) y [Dimensión topológica y la definición de fractal](../P3Dimension_Topologica_y_la_Definicion_de_Fractal/index.html).
+
+    **Objetivo:** completar la teoría de la dimensión topológica que hemos esbozado y relacionarla con la dimensión de Hausdorff.
+
+    **Guion:**
+
+    1. Prueba los teoremas del subconjunto y de la suma para la dimensión de recubrimiento (Edgar, sección 3.2).
+    2. Prueba que si $S$ es compacto, $\operatorname{ind} S=\operatorname{Ind} S=\operatorname{Cov} S$, y la caracterización mediante aplicaciones de un compacto de dimensión cero que son como mucho $(n+1)$ a $1$ (Edgar, teorema 3.4.19). Úsala con la aplicación del espacio de códigos para calcular la dimensión topológica de los atractores del tema 1.
+    3. Prueba que $\operatorname{Cov}\mathbb R^d=d$ admitiendo el teorema del punto fijo de Brouwer en dimensión $d$, y deduce la invariancia de la dimensión.
+    4. Explica la demostración del teorema de Szpilrajn: $\dim_T S=\inf\dim_H(S,d')$, el ínfimo sobre las métricas equivalentes.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

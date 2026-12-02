@@ -1,0 +1,150 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# El laplaciano en el triángulo de Sierpinski
+
+## Definición débil
+
+Siguiendo la fórmula (1) del intervalo, definimos el laplaciano por integración por partes contra funciones que se anulan en la frontera.
+
+!!!def:#
+    Sea $u\in\mathcal F$. Diremos que $u\in\operatorname{dom}\Delta$ si existe $f\in C(K)$ tal que
+
+    $$ \mathcal E(u,v)=-\int_Kf\,v\,d\mu\qquad\text{para toda }v\in\mathcal F_0. $$
+
+    En tal caso escribimos $\Delta u=f$, y decimos que $f$ es el *laplaciano* de $u$.
+
+Antes de nada hay que comprobar que $f$ es única. Para ello usamos las splines como “aproximaciones de la delta de Dirac”.
+
+!!!lema:#lem-deltas
+    Sea $f\in C(K)$ y sea $\omega_f(t)=\sup\{|f(x)-f(y)|:|x-y|\leq t\}$ su módulo de continuidad. Para todo $x\in V_m\setminus V_0$,
+
+    $$ \Big|\frac{\int_Kf\,\psi_{x,m}\,d\mu}{\int_K\psi_{x,m}\,d\mu}-f(x)\Big|\leq\omega_f(2^{-m}). $$
+
+    En particular, si $\int_Kfv\,d\mu=0$ para toda $v\in\mathcal F_0$, entonces $f=0$, y el laplaciano, si existe, es único.
+
+!!!demo
+    $\psi_{x,m}\geq0$ se anula fuera de las dos celdas de nivel $m$ que contienen a $x$, cuyos puntos están a distancia $\leq2^{-m}$ de $x$. Así,
+
+    $$ \Big|\int_K\big(f-f(x)\big)\psi_{x,m}\,d\mu\Big|\leq\omega_f(2^{-m})\int_K\psi_{x,m}\,d\mu. $$
+
+    Si $\int fv\,d\mu=0$ para toda $v\in\mathcal F_0$, como $\psi_{x,m}\in\mathcal F_0$ para $x\notin V_0$, obtenemos $|f(x)|\leq\omega_f(2^{-m})$ para todo $m$ con $x\in V_m$, es decir, $f=0$ en $V_*\setminus V_0$, que es denso en $K$.
+
+!!!ejemplo:#
+    Si $h$ es armónica, $h\in\operatorname{dom}\Delta$ y $\Delta h=0$, porque $\mathcal E(h,v)=0$ para toda $v\in\mathcal F_0$ (proposición [1](../P5_La_Energia_y_la_Medida_en_el_Triangulo_de_Sierpinski/index.html#mdp-prop-energia)). Recíprocamente, si $u\in\operatorname{dom}\Delta$ y $\Delta u=0$, entonces $\mathcal E(u,v)=0$ para toda $v\in\mathcal F_0$, y si $h$ es la armónica con $h|_{V_0}=u|_{V_0}$, tomando $v=u-h$, $\mathcal E(u-h)=\mathcal E(u,u-h)-\mathcal E(h,u-h)=0$, luego $u-h$ es constante, y es nula en $V_0$. Así que las funciones armónicas son exactamente las soluciones de $\Delta u=0$.
+
+## El laplaciano como límite de laplacianos discretos
+
+Recordemos que el laplaciano discreto de nivel $m$ es $\Delta_mu(x)=\sum_{y\sim_mx}(u(y)-u(x))$, $x\in V_m$.
+
+!!!lema:#lem-ggdiscreta Fórmula de Gauss-Green discreta
+    Para $u,v:V_m\to\mathbb R$,
+
+    $$ \mathcal E_m(u,v)=-\Big(\frac53\Big)^m\sum_{x\in V_m}\Delta_mu(x)\,v(x). $$
+
+    En particular, si $v$ es $m$-armónica y $u\in C(K)$, entonces $\mathcal E_n(u,v)=\mathcal E_m(u,v)$ para todo $n\geq m$, y si $u\in\mathcal F$, $\mathcal E(u,v)=\mathcal E_m(u,v)$.
+
+!!!demo
+    La primera fórmula es la del intervalo (lema [1](../P5_El_Modelo_Energia_y_Laplaciano_en_el_Intervalo/index.html#mdp-lem-gginter)): en $\sum_{x\sim_my}(u(x)-u(y))(v(x)-v(y))$, el coeficiente de $v(x)$ es $\sum_{y\sim_mx}(u(x)-u(y))=-\Delta_mu(x)$. Para la segunda, intercambiando los papeles de $u$ y $v$, $\mathcal E_n(u,v)=-(\frac53)^n\sum_{x\in V_n}\Delta_nv(x)\,u(x)$. Si $v$ es $m$-armónica y $x\in V_n\setminus V_m$, entonces $x$ está en una sola celda $K_w$ de nivel $m$ (lema [1](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-lem-grafo)), sus vecinos de nivel $n$ están en $K_w$ y $v\circ f_w$ es armónica, así que $\Delta_nv(x)=0$. Por tanto $\mathcal E_n(u,v)$ solo depende de los valores de $u$ en $V_m$, y es igual a $\mathcal E_n(\tilde u,v)$, donde $\tilde u$ es la función $m$-armónica que coincide con $u$ en $V_m$. Polarizando la igualdad $\mathcal E_n(g)=\mathcal E_m(g)$, válida para las funciones $m$-armónicas $g=\tilde u\pm v$, obtenemos $\mathcal E_n(\tilde u,v)=\mathcal E_m(\tilde u,v)=\mathcal E_m(u,v)$.
+
+El siguiente teorema es el análogo de la proposición [3](../P5_El_Modelo_Energia_y_Laplaciano_en_el_Intervalo/index.html#mdp-prop-lapinter) y de su recíproco. Es el resultado principal de la construcción de Kigami: el laplaciano definido de forma débil es el límite uniforme de los laplacianos discretos renormalizados.
+
+!!!teorema:#thm-puntual Kigami
+    Sean $u\in\mathcal F$ y $f\in C(K)$. Entonces $u\in\operatorname{dom}\Delta$ y $\Delta u=f$ si y solo si
+
+    $$ \lim_{m\to\infty}\ \max_{x\in V_m\setminus V_0}\Big|\frac32\,5^m\,\Delta_mu(x)-f(x)\Big|=0. $$
+
+    En particular, si $u\in\operatorname{dom}\Delta$, para cada $x\in V_*\setminus V_0$,
+
+    $$ \Delta u(x)=\frac32\lim_{m\to\infty}5^m\Delta_mu(x). $$
+
+!!!demo
+    ($\Rightarrow$) Sea $x\in V_m\setminus V_0$ y tomemos $v=\psi_{x,m}\in\mathcal F_0$. Por el lema [[##lem-ggdiscreta]], como $\psi_{x,m}$ es $m$-armónica y vale $1$ en $x$ y $0$ en el resto de $V_m$,
+
+    $$ \mathcal E(u,\psi_{x,m})=\mathcal E_m(u,\psi_{x,m})=-\Big(\frac53\Big)^m\sum_{y\in V_m}\Delta_mu(y)\psi_{x,m}(y)=-\Big(\frac53\Big)^m\Delta_mu(x). $$
+
+    Por la definición de $\Delta u$, esto es igual a $-\int f\psi_{x,m}\,d\mu$. Dividiendo por $\int\psi_{x,m}\,d\mu=\frac2{3^{m+1}}$ (ejemplo [1](../P5_La_Energia_y_la_Medida_en_el_Triangulo_de_Sierpinski/index.html#mdp-ej-integrales)),
+
+    $$ \frac32\,5^m\Delta_mu(x)=\frac{3^{m+1}}2\Big(\frac53\Big)^m\Delta_mu(x)=\frac{\int f\psi_{x,m}\,d\mu}{\int\psi_{x,m}\,d\mu}, $$
+
+    y por el lema [[##lem-deltas]] esto difiere de $f(x)$ en a lo sumo $\omega_f(2^{-m})$, que no depende de $x$.
+
+    ($\Leftarrow$) Sea $\varepsilon_m=\max_{x\in V_m\setminus V_0}|\frac32 5^m\Delta_mu(x)-f(x)|$, y sea $v\in\mathcal F_0$. Como $v=0$ en $V_0$, por el lema [[##lem-ggdiscreta]] y la misma cuenta de antes,
+
+    $$ \mathcal E_m(u,v)=-\Big(\frac53\Big)^m\sum_{x\in V_m\setminus V_0}\Delta_mu(x)v(x)=-\sum_{x\in V_m\setminus V_0}\Big(\frac32 5^m\Delta_mu(x)\Big)v(x)\int_K\psi_{x,m}\,d\mu. $$
+
+    Sustituyendo $\frac32 5^m\Delta_mu(x)$ por $f(x)$ cometemos un error menor o igual que
+
+    $$ \varepsilon_m\|v\|_\infty\sum_{x\in V_m}\int\psi_{x,m}\,d\mu=\varepsilon_m\|v\|_\infty, $$
+
+    porque $\sum_{x\in V_m}\psi_{x,m}=1$. Ahora, $\sum_{x\in V_m\setminus V_0}f(x)v(x)\int\psi_{x,m}\,d\mu=\int_Kg_m\,d\mu$, donde $g_m=\sum_{x\in V_m}(fv)(x)\psi_{x,m}$ es la función $m$-armónica que coincide con $fv$ en $V_m$ (de nuevo usamos $v=0$ en $V_0$). En cada celda $K_w$ de nivel $m$, $g_m$ es una combinación convexa de los valores de $fv$ en los vértices de $K_w$ (porque las $\psi_{x,m}$ son $\geq0$ y suman $1$), así que $\|g_m-fv\|_\infty\leq\max_w\operatorname{osc}_{K_w}(fv)\to0$ por la continuidad uniforme de $fv$. Por tanto
+
+    $$ \mathcal E(u,v)=\lim_m\mathcal E_m(u,v)=-\lim_m\int_Kg_m\,d\mu=-\int_Kfv\,d\mu. $$
+
+!!!note:#rem-factores ¿Por qué $\frac32\,5^m$?
+    El factor tiene tres orígenes, como en el intervalo:
+
+    |  | intervalo $[0,1]$ | triángulo de Sierpinski |
+    |—|—|—|
+    | renormalización de la energía $r^{-m}$ | $2^m$ | $(\frac53)^m$ |
+    | medida de una celda de nivel $m$ | $2^{-m}$ | $3^{-m}$ |
+    | $\int\psi_{x,m}$, $x\in V_m\setminus V_0$ | $2\cdot\frac12\cdot2^{-m}$ | $2\cdot\frac13\cdot3^{-m}$ |
+    | renormalización del laplaciano | $4^m$ | $\frac32\,5^m$ |
+
+    El laplaciano se renormaliza con el producto del factor de la energía por el inverso de la integral de la spline. En el intervalo cada vértice está en dos celdas y la integral de la spline sobre cada celda es la mitad de la medida de la celda. En el triángulo cada vértice está también en dos celdas, pero la integral de $\psi_i$ es un tercio de la medida. De ahí el factor $\frac32$.
+
+    Observemos también que $\frac53$ es el inverso del factor de resistencia $r=\frac35$ y $3$ el número de piezas: $5=\frac{3}{r}$. Si escalamos el espacio por $\frac12$ (pasamos a una celda), la energía se multiplica por $\frac53$ y la medida por $\frac13$, de modo que, si $u\in\operatorname{dom}\Delta$,
+
+    $$ \Delta(u\circ f_i)=\frac15\,(\Delta u)\circ f_i\qquad\text{(ejercicio~1)}. $$
+
+    En $\mathbb R^d$, $\Delta(u(\frac x2))=\frac14(\Delta u)(\frac x2)$. El laplaciano de $K$ “escala” con $5$ en vez de con $4=2^2$. Por eso a veces se dice que $K$ tiene “dimensión de paseo” $d_w=\frac{\log5}{\log2}\approx2{,}32$, en lugar de $2$: un paseo aleatorio en $\Gamma_m$ tarda del orden de $5^m$ pasos, y no $4^m$, en recorrer una distancia comparable al tamaño de $K$.
+
+!!!note:#rem-noarm Las funciones $m$-armónicas no están en el dominio
+    Si $g$ es $m$-armónica y $x\in V_m\setminus V_0$, se tiene $\Delta_ng(x)=\frac35\Delta_{n-1}g(x)$ para $n > m$ (es la cuenta del ejercicio sobre las derivadas normales de la sección [Funciones armónicas en el triángulo de Sierpinski](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html), hecha en las dos celdas de nivel $m$ que contienen a $x$). Así, $\Delta_ng(x)=(\frac35)^{n-m}\Delta_mg(x)$ y
+
+    $$ \frac32\,5^n\Delta_ng(x)=\frac32\,3^n\Big(\frac53\Big)^m\Delta_mg(x)\longrightarrow\pm\infty\qquad(n\to\infty) $$
+
+    salvo que $\Delta_mg(x)=0$. Por el teorema [[##thm-puntual]], una función $m$-armónica está en $\operatorname{dom}\Delta$ solo si es armónica. Su “laplaciano” es una combinación de deltas de Dirac en los puntos de $V_m\setminus V_0$. En particular, las splines no están en $\operatorname{dom}\Delta$.
+
+!!!note: Comentario: Los productos no están en el dominio
+    En $\mathbb R^d$, si $u,v\in C^2$ también $uv\in C^2$ y $\Delta(uv)=u\Delta v+v\Delta u+2\nabla u\cdot\nabla v$. En el triángulo de Sierpinski no hay regla de Leibniz: O. Ben-Bassat, R. Strichartz y A. Teplyaev [@bst] probaron que si $u\in\operatorname{dom}\Delta$ no es constante, entonces $u^2\notin\operatorname{dom}\Delta$. En particular, $\psi_1^2\notin\operatorname{dom}\Delta$. La razón es que la “medida de energía” $|\nabla u|^2\,dx$ de una función de $\operatorname{dom}\Delta$ es singular respecto de $\mu$ (S. Kusuoka [@kusuoka89]). Es uno de los fenómenos que hacen que el análisis en fractales sea distinto del análisis clásico.
+
+## El problema de Dirichlet
+
+Como en el caso clásico, el problema de Dirichlet $\Delta u=f$ en $K\setminus V_0$, $u=\rho$ en $V_0$, tiene solución única, y se puede escribir mediante una función de Green. Lo enunciamos sin demostración (Kigami [@kigami], capítulo 3, y Strichartz [@strichartz], capítulo 2).
+
+!!!teorema:#thm-green
+    Existe una función continua $G:K\times K\to[0,+\infty)$, simétrica y nula si $x$ o $y$ están en $V_0$, tal que para toda $f\in C(K)$ y toda $\rho:V_0\to\mathbb R$ la función
+
+    $$ u(x)=h_\rho(x)-\int_KG(x,y)f(y)\,d\mu(y), $$
+
+    donde $h_\rho$ es la función armónica con valores $\rho$ en $V_0$, es la única $u\in\operatorname{dom}\Delta$ con $\Delta u=f$ y $u|_{V_0}=\rho$. Además,
+
+    $$ G(x,y)=\sum_{m=0}^\infty\Big(\frac35\Big)^m\sum_{w\in W_m}\ \sum_{z,z'\in f_w(V_1)\setminus f_w(V_0)}g(z,z')\,\psi_{z,m+1}(x)\,\psi_{z',m+1}(y), $$
+
+    con $g(z,z')=\frac9{50}$ si $z=z'$ y $g(z,z')=\frac3{50}$ si $z\neq z'$.
+
+La unicidad es fácil: si $u_1,u_2$ son soluciones, $u_1-u_2\in\operatorname{dom}\Delta$, se anula en $V_0$ y tiene laplaciano nulo, así que es armónica con valores nulos en la frontera, y es cero. La existencia se reduce a comprobar la fórmula de $G$, que se construye nivel a nivel: el término de nivel $m$ corrige, en cada celda de nivel $m$, la diferencia entre la función $(m+1)$-armónica y la $m$-armónica que interpolan a $u$ (trabajo [1](../P5_Propuestas_de_Trabajo/index.html#mdp-tr-gaussgreen)).
+
+## Ejercicios
+
+!!!ejercicio:#ej-escala
+    Sea $u\in\operatorname{dom}\Delta$. Prueba que $u\circ f_i\in\operatorname{dom}\Delta$ y que $\Delta(u\circ f_i)=\frac15(\Delta u)\circ f_i$. Deduce que $\Delta(u\circ f_w)=5^{-m}(\Delta u)\circ f_w$ si $w\in W_m$. (Indicación: usa el teorema [[##thm-puntual]] y que $\Delta_n(u\circ f_i)(x)=\Delta_{n+1}u(f_i(x))$ si $x\in V_n\setminus V_0$.)
+
+!!!ejercicio:#
+    (Sáenz [@saenz], ejercicio 11.11.) Prueba directamente, a partir de la regla $\frac15$–$\frac25$, que si $h$ es armónica entonces $\Delta_mh(x)=0$ para $x\in V_m\setminus V_0$.
+
+!!!ejercicio:#
+    Sea $u\in\operatorname{dom}\Delta$ con $u|_{V_0}=0$. Prueba que $\mathcal E(u)=-\int_Ku\,\Delta u\,d\mu$ y deduce que si $\Delta u=-\lambda u$ con $u\neq0$, entonces $\lambda > 0$.
+
+!!!ejercicio:#
+    Sea $u\in\operatorname{dom}\Delta$ y sea $h$ la función armónica con $h|_{V_0}=u|_{V_0}$. Prueba la *fórmula de Gauss-Green*: para toda $v\in\mathcal F$,
+
+    $$ \mathcal E(u,v)=-\int_Kv\,\Delta u\,d\mu+\sum_{i=1}^3v(p_i)\,\partial_nu(p_i),\qquad \partial_nu(p_i)=-\lim_{m\to\infty}\Big(\frac53\Big)^m\Delta_mu(p_i), $$
+
+    probando en particular que el límite que define la *derivada normal* $\partial_nu(p_i)$ existe. (Indicación: escribe $v=(v-h_v)+h_v$, donde $h_v$ es la armónica con los valores de $v$ en $V_0$, y usa el lema [[##lem-ggdiscreta]] con $h_v$, que es $0$-armónica.)
+
+!!!ejercicio:#
+    Comprueba que la función $G$ del teorema [[##thm-green]] se anula si $x\in V_0$ y que $G(x,x) > 0$ si $x\notin V_0$. Calcula $\int_KG(x,y)\,d\mu(y)$ en $x=q_1$, es decir, el valor en $q_1$ de la solución de $\Delta u=-1$ con $u|_{V_0}=0$. (Indicación: el valor en $q_1$ solo depende del término $m=0$.)
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

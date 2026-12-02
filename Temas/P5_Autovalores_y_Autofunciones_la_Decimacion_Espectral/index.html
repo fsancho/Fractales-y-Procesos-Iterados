@@ -1,0 +1,296 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Autovalores y autofunciones: la decimación espectral
+
+En el tema 3 de la asignatura del grado se resuelve el problema de Dirichlet en el disco desarrollando en serie de Fourier, es decir, en autofunciones $\sin kx$, $\cos kx$ del operador $\frac{d^2}{dx^2}$. En esta sección estudiamos el problema de autovalores
+
+$$ \Delta u=-\lambda u,\qquad u\in\operatorname{dom}\Delta,\ u\neq0, $$
+
+en el triángulo de Sierpinski. Si además $u|_{V_0}=0$, diremos que $u$ es una *autofunción de Dirichlet* y que $\lambda$ es un *autovalor de Dirichlet*. (El signo menos es el habitual: con él los autovalores de Dirichlet son positivos, como $\lambda=k^2\pi^2$ para $\sin k\pi x$ en $[0,1]$.)
+
+En $K$ no hay fórmulas como $\sin k\pi x$, pero hay algo casi igual de bueno: un algoritmo, análogo a la regla $\frac15$–$\frac25$, que construye las autofunciones nivel a nivel a partir de autofunciones de los laplacianos discretos $\Delta_m$. Es el método de la *decimación espectral* de Rammal, Shima y Fukushima, que seguimos en la versión de Sáenz [@saenz] (capítulo 12) y Strichartz [@strichartz] (capítulo 3).
+
+## El modelo: el intervalo
+
+En el intervalo $[0,1]$, con $\Delta_mu(x)=u(x-2^{-m})+u(x+2^{-m})-2u(x)$, la función $\phi(x)=\sin(\pi x)$ cumple
+
+$$ \Delta_m\phi(x)=\big(2\cos(\pi2^{-m})-2\big)\phi(x)=-\lambda_m\phi(x),\qquad \lambda_m=4\sin^2\Big(\frac\pi{2^{m+1}}\Big), $$
+
+es decir, su restricción a $V_m$ es una autofunción discreta, y $4^m\lambda_m\to\pi^2$. Por la fórmula del ángulo doble,
+
+$$ \lambda_{m-1}=4\sin^2(2\theta)=16\sin^2\theta\cos^2\theta=\lambda_m(4-\lambda_m),\qquad\theta=\frac\pi{2^{m+1}}. $$
+
+Esta relación entre los autovalores de dos niveles consecutivos no es casual.
+
+!!!proposicion:#prop-decimintervalo
+    Sea $u:V_{m-1}\to\mathbb R$ con $\Delta_{m-1}u=-\lambda_{m-1}u$ en $V_{m-1}\setminus V_0$, y sea $\lambda_m\neq2$ con $\lambda_{m-1}=\lambda_m(4-\lambda_m)$. Si extendemos $u$ a $V_m$ mediante
+
+    $$ u\Big(\frac{2k+1}{2^m}\Big)=\frac{u\big(\frac k{2^{m-1}}\big)+u\big(\frac{k+1}{2^{m-1}}\big)}{2-\lambda_m}, $$
+
+    entonces $\Delta_mu=-\lambda_mu$ en $V_m\setminus V_0$.
+
+!!!demo
+    En los puntos nuevos $y=\frac{2k+1}{2^m}$, la ecuación $\Delta_mu(y)=-\lambda_mu(y)$ es exactamente $(2-\lambda_m)u(y)=u(y-2^{-m})+u(y+2^{-m})$, que es la fórmula de extensión. En un punto $x\in V_{m-1}\setminus V_0$, con vecinos de nivel $m-1$ $x\pm2^{1-m}$ y de nivel $m$ $x\pm2^{-m}$, la fórmula de extensión da
+
+    $$ u(x-2^{-m})+u(x+2^{-m})=\frac{2u(x)+u(x-2^{1-m})+u(x+2^{1-m})}{2-\lambda_m}=\frac{2+2-\lambda_{m-1}}{2-\lambda_m}u(x), $$
+
+    y $\frac{4-\lambda_m(4-\lambda_m)}{2-\lambda_m}=\frac{(2-\lambda_m)^2}{2-\lambda_m}=2-\lambda_m$. Así, $\Delta_mu(x)=(2-\lambda_m)u(x)-2u(x)=-\lambda_mu(x)$.
+
+Despejando, $\lambda_m=2\pm\sqrt{4-\lambda_{m-1}}$, y para que $4^m\lambda_m$ converja hay que elegir el signo menos a partir de un nivel (ejercicio [[##ej-intervalopi]]). Empezando en $\lambda_1=2$, $u(\frac12)=1$ y eligiendo siempre el signo menos obtenemos $\sin\pi x$ y $\pi^2$. El valor $\lambda_m=2$ está prohibido, y es de donde salen las autofunciones nuevas: las de $\Delta_m$ con $\lambda_m=2$ son las restricciones de $\sin(2^{m-1}\pi x)$ y $\cos(2^{m-1}\pi x)$, que no se obtienen extendiendo autofunciones de $\Delta_{m-1}$.
+
+!!!note: Comentario: Chebyshev
+    Con el cambio $\lambda=2-2\cos\theta$, la aplicación $R(\lambda)=\lambda(4-\lambda)$ se convierte en $\theta\mapsto2\theta$: $R(2-2\cos\theta)=2-2\cos2\theta$. Y con el cambio $z=2-\lambda$, $R$ se convierte en $z\mapsto z^2-2$, el polinomio de Chebyshev del ejemplo del tema 4, cuyo conjunto de Julia es $[-2,2]$, que corresponde a $\lambda\in[0,4]$: el intervalo donde están los autovalores de todos los $\Delta_m$. Los autovalores de $\Delta_{m}$ se obtienen iterando hacia atrás $R$, es decir, aplicando las dos ramas de $R^{-1}$, que en la variable $\theta$ son $\theta\mapsto\frac\theta2$ y $\theta\mapsto\pi-\frac\theta2$.
+
+## La decimación espectral en el triángulo de Sierpinski
+
+Sea $u:V_{m-1}\to\mathbb R$ con $\Delta_{m-1}u=-\lambda_{m-1}u$ en $V_{m-1}\setminus V_0$. Queremos extender $u$ a $V_m$ de modo que $\Delta_mu=-\lambda_mu$ en $V_m\setminus V_0$. Fijemos una celda de nivel $m-1$ con vértices $x_1,x_2,x_3$, y sean $y_1,y_2,y_3$ los puntos de $V_m\setminus V_{m-1}$ de la celda, con $y_i$ opuesto a $x_i$ (figura [[##fig-celdas]], izquierda). Las ecuaciones en $y_1,y_2,y_3$ son
+
+$$ \begin{aligned}
+u(x_2)+u(x_3)+u(y_2)+u(y_3)&=(4-\lambda_m)u(y_1),\\
+u(x_1)+u(x_3)+u(y_1)+u(y_3)&=(4-\lambda_m)u(y_2),\\
+u(x_1)+u(x_2)+u(y_1)+u(y_2)&=(4-\lambda_m)u(y_3).
+\end{aligned} \tag{3} $$
+
+![](img/tikz-10.svg width=40%) ![Figura [fig-celdas]: Izquierda: una celda de nivel $m-1$ con vértices $x_1,x_2,x_3\in V_{m-1}$ y los puntos $y_1,y_2,y_3\in V_m\setminus V_{m-1}$, con $y_i$ opuesto a $x_i$. Derecha: un punto $x_1\in V_{m-1}\setminus V_0$ está en dos celdas de nivel $m-1$, y sus cuatro vecinos de nivel $m$ son $y_2,y_3,y_4,y_5$. (Los dibujos no respetan las orientaciones de $K$.)](img/tikz-11.svg width=40%)
+
+!!!proposicion:#prop-shima Shima
+    Sea $m\geq1$ y sean $\lambda_m\notin\{2,5,6\}$ y $\lambda_{m-1}=\lambda_m(5-\lambda_m)$.
+
+    1. Si $u:V_{m-1}\to\mathbb R$ cumple $\Delta_{m-1}u=-\lambda_{m-1}u$ en $V_{m-1}\setminus V_0$, y la extendemos a $V_m$ poniendo, en cada celda de nivel $m-1$,
+
+       $$ u(y_i)=\frac{2u(x_i)+(4-\lambda_m)\big(u(x_j)+u(x_k)\big)}{(2-\lambda_m)(5-\lambda_m)},\qquad\{i,j,k\}=\{1,2,3\}, \tag{4} $$
+
+       entonces $\Delta_mu=-\lambda_mu$ en $V_m\setminus V_0$.
+    2. Recíprocamente, si $u:V_m\to\mathbb R$ cumple $\Delta_mu=-\lambda_mu$ en $V_m\setminus V_0$, entonces $u|_{V_{m-1}}$ cumple $\Delta_{m-1}u=-\lambda_{m-1}u$ en $V_{m-1}\setminus V_0$, y los valores de $u$ en $V_m\setminus V_{m-1}$ vienen dados por (4).
+
+Si $\lambda_m=0$ (y entonces $\lambda_{m-1}=0$), (4) es la regla $\frac15$–$\frac25$.
+
+!!!demo
+    *Paso 1: las ecuaciones en los puntos nuevos.* Fijados $u(x_1),u(x_2),u(x_3)$, el sistema (3) en las incógnitas $u(y_1),u(y_2),u(y_3)$ tiene matriz $(5-\lambda_m)I-J$, donde $J$ es la matriz con todos los coeficientes iguales a $1$. Sus autovalores son $5-\lambda_m$ (doble) y $2-\lambda_m$, así que para $\lambda_m\neq2,5$ tiene solución única. Sumando las tres ecuaciones,
+
+    $$ (2-\lambda_m)\big(u(y_1)+u(y_2)+u(y_3)\big)=2\big(u(x_1)+u(x_2)+u(x_3)\big), $$
+
+    y sumando $u(y_i)$ a los dos miembros de la ecuación $i$-ésima y sustituyendo,
+
+    $$ u(x_j)+u(x_k)+\frac{2\big(u(x_1)+u(x_2)+u(x_3)\big)}{2-\lambda_m}=(5-\lambda_m)u(y_i), $$
+
+    que es (4). Así que, para $\lambda_m\neq2,5$, las ecuaciones en los puntos de $V_m\setminus V_{m-1}$ equivalen a (4). Esto se hace celda a celda porque, por el lema [1](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-lem-grafo), cada punto nuevo está en una sola celda de nivel $m-1$ y sus cuatro vecinos están en ella.
+
+    *Paso 2: las ecuaciones en los puntos viejos.* Sea $x_1\in V_{m-1}\setminus V_0$, que está en dos celdas de nivel $m-1$, con vértices $x_1,x_2,x_3$ y $x_1,x_4,x_5$, y cuyos vecinos de nivel $m$ son los puntos medios $y_2,y_3,y_4,y_5$ (figura [[##fig-celdas]], derecha). Supongamos que $u$ cumple (4). En la primera celda $y_3$ es opuesto a $x_2$ e $y_2$ a $x_3$ (con nuestra notación de la figura, $y_2$ es el punto medio de $x_1x_2$ e $y_3$ el de $x_1x_3$), y escribiendo $D=(2-\lambda_m)(5-\lambda_m)$ y $u_k=u(x_k)$,
+
+    $$ \begin{aligned}u(y_2)+u(y_3)&=\frac{2u_3+(4-\lambda_m)(u_1+u_2)+2u_2+(4-\lambda_m)(u_1+u_3)}D\\
+&=\frac{2(4-\lambda_m)u_1+(6-\lambda_m)(u_2+u_3)}D.\end{aligned} $$
+
+    Sumando lo mismo para la segunda celda,
+
+    $$ \sum_{k=2}^5u(y_k)=\frac{4(4-\lambda_m)u_1+(6-\lambda_m)S}D,\qquad S=\sum_{k=2}^5u_k. \tag{5} $$
+
+    La ecuación de nivel $m$ en $x_1$ es $\sum_{k=2}^5u(y_k)=(4-\lambda_m)u_1$, y la de nivel $m-1$ es $S=(4-\lambda_{m-1})u_1$. Usando $D=10-7\lambda_m+\lambda_m^2$, se comprueba que
+
+    $$ (4-\lambda_m)D-4(4-\lambda_m)=(4-\lambda_m)(6-\lambda_m)(1-\lambda_m), $$
+
+    así que, por (5), la ecuación de nivel $m$ en $x_1$ equivale a
+
+    $$ \begin{aligned}(6-\lambda_m)S&=(6-\lambda_m)(4-\lambda_m)(1-\lambda_m)u_1\\
+&=(6-\lambda_m)\big(4-\lambda_m(5-\lambda_m)\big)u_1=(6-\lambda_m)(4-\lambda_{m-1})u_1.\end{aligned} $$
+
+    Si $\lambda_m\neq6$, esto es exactamente la ecuación de nivel $m-1$ en $x_1$. Los pasos 1 y 2 prueban (1) y (2).
+
+Las soluciones de $\lambda_{m-1}=\lambda_m(5-\lambda_m)$ son
+
+$$ \lambda_m=\phi_\pm(\lambda_{m-1}),\qquad \phi_\pm(z)=\frac{5\pm\sqrt{25-4z}}2, $$
+
+las dos ramas de la inversa del polinomio $R(z)=z(5-z)$. Si $0\leq z\leq\frac{25}4$, $\phi_-(z)\in[0,\frac52]$ y $\phi_+(z)\in[\frac52,5]$. Para que la sucesión $\lambda_m$ pueda converger a $0$ como $5^{-m}$ habrá que elegir el signo menos a partir de un nivel. Escribiremos $\lambda_m=\phi_{\varepsilon_m}(\lambda_{m-1})$ con $\varepsilon_m\in\{+,-\}$.
+
+!!!teorema:#thm-construccion Construcción de autofunciones
+    Sean $m_0\geq1$, $\lambda_{m_0}\in(0,\frac{25}4]$ y $u:V_{m_0}\to\mathbb R$, no idénticamente nula, con $\Delta_{m_0}u=-\lambda_{m_0}u$ en $V_{m_0}\setminus V_0$. Sean $\varepsilon_m\in\{+,-\}$, $m > m_0$, con $\varepsilon_m=-$ para todo $m$ mayor que un cierto $M$, y sea $\lambda_m=\phi_{\varepsilon_m}(\lambda_{m-1})$. Supongamos que $\lambda_m\notin\{2,5,6\}$ para todo $m > m_0$. Extendemos $u$ a $V_*$ mediante (4), nivel a nivel. Entonces:
+
+    1. existe el límite $\displaystyle\lambda=\frac32\lim_{m\to\infty}5^m\lambda_m$, y $\lambda > 0$;
+    2. $u$ se extiende a una función continua en $K$, y $u\in\mathcal F$;
+    3. $u\in\operatorname{dom}\Delta$ y $\Delta u=-\lambda u$;
+    4. si $u|_{V_0}=0$, $u$ es una autofunción de Dirichlet.
+
+!!!demo
+    (1) Si $m > M$, $\lambda_m=\phi_-(\lambda_{m-1})\leq\frac52$, y de $\lambda_m(5-\lambda_m)=\lambda_{m-1}$ se obtiene
+
+    $$ \lambda_m=\frac{\lambda_{m-1}}{5-\lambda_m}\leq\frac25\lambda_{m-1}. $$
+
+    Así que $\lambda_m\leq(\frac25)^{m-M}\lambda_M$ y $\sum_m\lambda_m < \infty$. Además
+
+    $$ 5^m\lambda_m=5^{m-1}\lambda_{m-1}\cdot\frac5{5-\lambda_m}=5^M\lambda_M\prod_{k=M+1}^m\Big(1-\frac{\lambda_k}5\Big)^{-1}, $$
+
+    y el producto converge porque $\sum\lambda_k < \infty$. Como $\phi_\pm(z) > 0$ si $z > 0$, $\lambda_M > 0$ y el límite es positivo. De paso, como los factores del producto son mayores que $1$, $5^m\lambda_m\leq\frac23\lambda$ para $m\geq M$, es decir,
+
+    $$ \lambda_m\leq\frac{2\lambda}3\,5^{-m}\qquad(m\geq M). \tag{6} $$
+
+    (2) Por la proposición [[##prop-shima]], $\Delta_mu=-\lambda_mu$ en $V_m\setminus V_0$ para todo $m\geq m_0$. Sea $m_1\geq M$ tal que $\lambda_m\leq1$ para $m\geq m_1$. Para $m > m_1$ los dos coeficientes de (4) son positivos y suman $\frac{2(5-\lambda_m)}{(2-\lambda_m)(5-\lambda_m)}=\frac2{2-\lambda_m}$, así que $M_m=\max_{V_m}|u|$ cumple
+
+    $$ M_m\leq\frac{M_{m-1}}{1-\lambda_m/2}\leq M_{m_1}\prod_{k > m_1}\Big(1-\frac{\lambda_k}2\Big)^{-1}=:C < \infty. $$
+
+    Para las oscilaciones $\delta_m=\max\{|u(x)-u(y)|:x\sim_my\}$, un cálculo como el de la proposición [3](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-prop-oscilacion) a partir de (4) da, con la notación de la figura [[##fig-celdas]] (izquierda),
+
+    $$ \begin{aligned}u(y_i)-u(y_j)&=-\frac{u(x_i)-u(x_j)}{5-\lambda_m},\\
+u(x_i)-u(y_j)&=\frac{2\big(u(x_i)-u(x_j)\big)+(4-\lambda_m)\big(u(x_i)-u(x_k)\big)}{(2-\lambda_m)(5-\lambda_m)}-\frac{\lambda_m\,u(x_i)}{2-\lambda_m}.\end{aligned} $$
+
+    Por tanto $\delta_m\leq a_m\delta_{m-1}+2C\lambda_m$, con $a_m=\frac{6-\lambda_m}{(2-\lambda_m)(5-\lambda_m)}\to\frac35$. Fijemos $\frac35 < a < \gamma < 1$. Para $m$ grande $a_m\leq a$, y por (6), $\delta_m\leq a\delta_{m-1}+C'5^{-m}$. De aquí se sigue por inducción que $\delta_m\leq A\gamma^m$ para una constante $A$ adecuada (basta que $C'5^{-m}\leq A\gamma^{m-1}(\gamma-a)$). En particular $\sum_m\delta_m < \infty$, y por el lema [3](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-lem-cadena) $u$ se extiende a una función continua en $K$.
+
+    Veamos que $u\in\mathcal F$. Para $m > m_1$, sea $\tilde h$ la función en $V_m$ que coincide con $u$ en $V_{m-1}$ y se obtiene con la regla $\frac15$–$\frac25$ en $V_m\setminus V_{m-1}$. Por la proposición [1](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-prop-estructura), $\mathcal E_m(\tilde h)=\mathcal E_{m-1}(u)$, y como $\tilde h$ minimiza $\mathcal E_m$ con los valores en $V_{m-1}$ fijados, $\Delta_m\tilde h=0$ en $V_m\setminus V_{m-1}$ (como en la proposición [2](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-prop-armonicas)(2)). Como $u-\tilde h$ se anula en $V_{m-1}$, por la fórmula de Gauss-Green discreta $\mathcal E_m(\tilde h,u-\tilde h)=0$ y
+
+    $$ \mathcal E_m(u)=\mathcal E_m(\tilde h)+\mathcal E_m(u-\tilde h)=\mathcal E_{m-1}(u)+\mathcal E_m(u-\tilde h). $$
+
+    Los coeficientes de (4) difieren de $\frac15,\frac25$ en $O(\lambda_m)$, así que $|u-\tilde h|\leq C''\lambda_m\leq C'''5^{-m}$ en $V_m$, y como $\Gamma_m$ tiene $3^{m+1}$ aristas,
+
+    $$ \mathcal E_m(u-\tilde h)\leq\Big(\frac53\Big)^m3^{m+1}\big(2C'''5^{-m}\big)^2=12\,C'''^2\,5^{-m}. $$
+
+    Así que $\mathcal E_m(u)\leq\mathcal E_{m_1}(u)+\sum_{k > m_1}12C'''^25^{-k}$ está acotada.
+
+    (3) Para $m\geq m_0$ y $x\in V_m\setminus V_0$, $\frac32 5^m\Delta_mu(x)=-\frac325^m\lambda_m\,u(x)$, y
+
+    $$ \max_{x\in V_m\setminus V_0}\Big|\frac32\,5^m\Delta_mu(x)-(-\lambda u(x))\Big|\leq\Big|\frac32\,5^m\lambda_m-\lambda\Big|\,\|u\|_\infty\longrightarrow0. $$
+
+    Por el teorema [1](../P5_El_Laplaciano_en_el_Triangulo_de_Sierpinski/index.html#mdp-thm-puntual), $u\in\operatorname{dom}\Delta$ y $\Delta u=-\lambda u$. Finalmente $u\neq0$: la extensión no cambia los valores en $V_{m_0}$.
+
+    (4) Los valores en $V_0$ no cambian al extender.
+
+!!!note: Comentario
+    Sáenz enuncia la convergencia de $\frac325^m\lambda_m$ en el plano complejo, con la rama principal de la raíz cuadrada, y deja como ejercicio la continuidad de $u$ (sus ejercicios 12.3 y 12.4). La demostración real que hemos dado es más sencilla y basta para los autovalores de Dirichlet, que son reales. La versión compleja aparece en la subsección [La función de Poincaré de $R(z)=z(5-z)$](#la_funci%C3%B3n_de_poincar%C3%A9_de_rzz5z).
+
+## Las autofunciones de Dirichlet de los laplacianos discretos
+
+Los valores prohibidos $2,5,6$ de la proposición [[##prop-shima]] son precisamente los que dan lugar a autofunciones “nuevas”, que no son extensión de las de un nivel anterior. Veamos primero el nivel $1$. Una función $u$ en $V_1$ nula en $V_0$ es un vector $(u(q_1),u(q_2),u(q_3))$, y la ecuación $\Delta_1u=-\lambda_1u$ en $V_1\setminus V_0$ es $(4I-(J-I))u=\lambda_1u$, es decir, $(5I-J)u=\lambda_1u$. Los autovalores de $5I-J$ son $2$, con autovector $(1,1,1)$, y $5$, con el plano $\{u(q_1)+u(q_2)+u(q_3)=0\}$ (figura [[##fig-dir1]]).
+
+![](img/tikz-12.svg width=25%) ![](img/tikz-13.svg width=25%) ![Figura [fig-dir1]: Las autofunciones de Dirichlet de $\Delta_1$: $\lambda_1=2$ (simple) y $\lambda_1=5$ (doble). Solo se indican los valores no nulos. La tercera rotación de la autofunción con $\lambda_1=5$ es combinación lineal de las otras dos.](img/tikz-14.svg width=25%)
+
+En $V_2$ hay $\#(V_2\setminus V_0)=12$ incógnitas. Seis autofunciones de Dirichlet se obtienen extendiendo las de $V_1$ con la proposición [[##prop-shima]]: de $\lambda_1=2$ salen $\lambda_2=\frac{5\pm\sqrt{17}}2$, y de $\lambda_1=5$, $\lambda_2=\frac{5\pm\sqrt5}2$, cada una doble. Las otras seis tienen que corresponder a los valores prohibidos (si no, por la proposición [[##prop-shima]](2), serían extensiones de autofunciones de $V_1$). Con $\lambda_2=5$ y $\lambda_2=6$ hay tres de cada, que se obtienen “pegando” autofunciones de nivel $1$ de dos celdas contiguas (figura [[##fig-dir2]]). Con $\lambda_2=2$ no hay ninguna (ejercicio [[##ej-no2]]).
+
+![](img/tikz-15.svg width=35%) ![Figura [fig-dir2]: Dos autofunciones de Dirichlet de $\Delta_2$. La de $\lambda_2=5$ está soportada en las celdas $K_1$ y $K_2$ y sus rotaciones dan otras dos. La de $\lambda_2=6$ está “centrada” en el punto $q_3\in V_1$, y hay una para cada punto de $V_1\setminus V_0$. Solo se indican los valores no nulos.](img/tikz-16.svg  width=35%)
+
+El mismo análisis en todos los niveles da la descripción completa del espectro de Dirichlet de $\Delta_m$. Lo enunciamos sin demostración completa (Sáenz [@saenz], sección 12.3; Strichartz [@strichartz], capítulo 3).
+
+!!!teorema:#thm-discreto
+    Sea $m\geq2$. El espacio de las funciones en $V_m$ nulas en $V_0$ tiene dimensión $\frac{3^{m+1}-3}2$ y tiene una base de autofunciones de Dirichlet de $\Delta_m$, con los siguientes autovalores:
+
+    1. $\lambda_m=6$, con multiplicidad $\frac{3^m-3}2=\#(V_{m-1}\setminus V_0)$: hay una autofunción centrada en cada punto de $V_{m-1}\setminus V_0$;
+    2. $\lambda_m=5$, con multiplicidad $\frac{3^{m-1}+3}2$;
+    3. $\lambda_m=\phi_\pm(\lambda_{m-1})$, para cada autovalor de Dirichlet $\lambda_{m-1}\neq6$ de $\Delta_{m-1}$, con la misma multiplicidad que $\lambda_{m-1}$; y $\lambda_m=\phi_+(6)=3$, con multiplicidad $\frac{3^{m-1}-3}2$ ($\phi_-(6)=2$ está prohibido).
+
+    $2$ no es autovalor de Dirichlet de $\Delta_m$ si $m\geq2$.
+
+!!!demo: Esbozo
+    Las autofunciones de (3) se obtienen con la proposición [[##prop-shima]], y la extensión es inyectiva. Las de (1) se construyen pegando dos autofunciones de $\Delta_1$ con $\lambda_1=6$ (que existen para cualesquiera valores en $V_0$, porque $6$ no es autovalor de $5I-J$) en las dos celdas de nivel $m-1$ que contienen a cada punto de $V_{m-1}\setminus V_0$, como en la figura [[##fig-dir2]]. Las de (2) se construyen pegando autofunciones de $\Delta_1$ con $\lambda_1=5$ alrededor de cada uno de los $\frac{3^{m-1}-1}2$ “agujeros” (triángulos invertidos) de los niveles $1,\dots,m-1$, y a lo largo de dos de los lados de $K$. Se comprueba que todas son linealmente independientes, y basta contar:
+
+    $$ 2\cdot3^{m-1}+\frac{3^{m-1}-3}2+\frac{3^m-3}2+\frac{3^{m-1}+3}2=\frac{3^{m+1}-3}2, $$
+
+    donde $2\cdot3^{m-1}$ cuenta las extensiones de los $\frac{3^m-3}2-\frac{3^{m-1}-3}2=3^{m-1}$ autovalores de nivel $m-1$ distintos de $6$.
+
+Hemos comprobado numéricamente este teorema hasta $m=5$, calculando directamente los autovalores de la matriz de $-\Delta_m$ en $V_m\setminus V_0$.
+
+## El espectro de Dirichlet del laplaciano
+
+Combinando los teoremas [[##thm-construccion]] y [[##thm-discreto]], cada autofunción de Dirichlet de $\Delta_{m_0}$ con $\lambda_{m_0}\in\{2,5,6\}$ genera, para cada elección de los signos $\varepsilon_m$ (con $\varepsilon_m=-$ a partir de un nivel, y $\varepsilon_{m_0+1}=+$ si $\lambda_{m_0}=6$), una autofunción de Dirichlet del laplaciano en $K$. M. Fukushima y T. Shima [@fukushimashima] probaron que así se obtienen todas.
+
+!!!teorema:#thm-dirichlet Fukushima-Shima
+    Los autovalores de Dirichlet del laplaciano en $K$ son exactamente los números
+
+    $$ \lambda=\frac32\lim_{m\to\infty}5^m\lambda_m, $$
+
+    donde $\lambda_m=\phi_{\varepsilon_m}(\lambda_{m-1})$ para $m > m_0$, con $\varepsilon_m=-$ a partir de un nivel, y
+
+    - *serie del $2$*: $m_0=1$, $\lambda_1=2$; multiplicidad $1$;
+    - *serie del $5$*: $m_0\geq1$, $\lambda_{m_0}=5$; multiplicidad $\frac{3^{m_0-1}+3}2$;
+    - *serie del $6$*: $m_0\geq2$, $\lambda_{m_0}=6$, $\varepsilon_{m_0+1}=+$ (es decir, $\lambda_{m_0+1}=3$); multiplicidad $\frac{3^{m_0}-3}2$.
+
+    Todas las autofunciones de Dirichlet se obtienen con la construcción del teorema [[##thm-construccion]].
+
+![](img/tikz-17.svg width=25%) ![](img/tikz-18.svg width=25%) ![Figura [fig-autofunciones]: Tres autofunciones de Dirichlet (azul positivo, rojo negativo), calculadas con la decimación espectral hasta el nivel $6$. Izquierda: la primera, de la serie del $2$ con todos los signos $\varepsilon_m=-$. Centro: una de las dos de la serie del $5$ con $m_0=1$. Derecha: serie del $2$ con $\varepsilon_2=+$.](img/tikz-19.svg width=25%)
+
+| $\lambda$ | multiplicidad | origen |
+|—|—|—|
+| $16{,}8160$ | $1$ | $\lambda_1=2$ |
+| $55{,}8858$ | $2$ | $\lambda_1=5$ |
+| $172{,}3645$ | $2$ | $\lambda_1=5$, $\varepsilon_2=+$ |
+| $240{,}1686$ | $1$ | $\lambda_1=2$, $\varepsilon_2=+$ |
+| $279{,}4291$ | $3$ | $\lambda_2=5$ |
+| $677{,}8606$ | $3$ | $\lambda_2=6$, $\varepsilon_3=+$ |
+| $861{,}8226$ | $3$ | $\lambda_2=5$, $\varepsilon_3=+$ |
+| $920{,}6197$ | $1$ | $\lambda_1=2$, $\varepsilon_2=\varepsilon_3=+$ |
+| $1032{,}0357$ | $2$ | $\lambda_1=5$, $\varepsilon_2=\varepsilon_3=+$ |
+| $1262{,}0295$ | $2$ | $\lambda_1=5$, $\varepsilon_3=+$ |
+| $1354{,}2973$ | $1$ | $\lambda_1=2$, $\varepsilon_3=+$ |
+| $1397{,}1457$ | $6$ | $\lambda_3=5$ |
+
+Los primeros autovalores de Dirichlet de $K$, calculados con la decimación espectral (todos los signos no indicados son $-$). Hemos comprobado que coinciden con los autovalores de la matriz $\frac32\,5^7(-\Delta_7)$ en $V_7\setminus V_0$ con un error relativo menor que $10^{-3}$. Los valores de las series que empiezan en $\lambda_1=2$ y en $\lambda_1=5$ coinciden con los que da Sáenz [@saenz] en sus figuras 12.11 y 12.12.
+
+!!!note: Comentario: Una corrección
+    Si $\lambda$ es de la serie del $5$ con $\lambda_{m_0}=5$, entonces $5\lambda$ es el autovalor de la serie del $5$ que se obtiene empezando en $\lambda_{m_0+1}=5$ con los mismos signos, y lo mismo ocurre con la serie del $6$. Por ejemplo, $279{,}4291=5\cdot55{,}8858$. Sáenz (observación 12.16) afirma que esto es cierto para todos los autovalores de Dirichlet, pero no lo es para la serie del $2$, porque $\lambda_m=2$ solo es autovalor de Dirichlet de $\Delta_m$ para $m=1$. Por ejemplo, $5\cdot16{,}8160=84{,}08$ *no* es autovalor de Dirichlet: en la tabla no hay ningún autovalor entre $55{,}89$ y $172{,}36$.
+
+!!!note: Comentario: Ley de Weyl y dimensión espectral
+    Sea $N(x)$ el número de autovalores de Dirichlet menores o iguales que $x$, contados con multiplicidad. En un dominio acotado de $\mathbb R^d$, la ley de Weyl dice que $N(x)\sim c\,x^{d/2}$. En el triángulo de Sierpinski, Fukushima y Shima [@fukushimashima] y J. Kigami y M. Lapidus [@kigamilapidus] probaron que
+
+    $$ 0 < \liminf_{x\to\infty}\frac{N(x)}{x^{d_s/2}}\leq\limsup_{x\to\infty}\frac{N(x)}{x^{d_s/2}} < \infty,\qquad d_s=\frac{2\log3}{\log5}\approx1{,}365, $$
+
+    y que el cociente $N(x)/x^{d_s/2}$ *no* tiene límite: oscila. El número $d_s$ es la *dimensión espectral* de $K$. Es fácil entender el exponente: al pasar de la escala $5^m$ a la $5^{m+1}$ los autovalores se multiplican por $5$ y su número, aproximadamente, por $3$ (el número de celdas), así que $N(5x)\approx3N(x)$ y $N(x)\approx x^{\log3/\log5}$. Fíjate en que $d_s < \dim_HK=\frac{\log3}{\log2}$. En $\mathbb R^d$ las tres “dimensiones” coinciden.
+
+## La función de Poincaré de $R(z)=z(5-z)$
+
+Terminamos la sección con la relación entre el espectro y la dinámica del polinomio $R(z)=z(5-z)$, que nos lleva de vuelta al tema 4. El punto $0$ es un punto fijo repulsor de $R$, con multiplicador $R'(0)=5$, y $\phi_-$ es la rama de $R^{-1}$ que fija $0$, con $\phi_-'(0)=\frac15$.
+
+!!!proposicion:#prop-poincare
+    1. El límite $\Psi(z)=\lim_{m\to\infty}5^m\phi_-^m(z)$ ($\phi_-^m$ es la iterada $m$-ésima) existe uniformemente sobre los compactos del disco $D(0,2)$, y define una función holomorfa con $\Psi(0)=0$, $\Psi'(0)=1$ y $\Psi\circ\phi_-=\frac15\Psi$.
+    2. Existe una función entera $\Phi$ con $\Phi(0)=0$, $\Phi'(0)=1$, $\Phi\circ\Psi=\mathrm{id}$ cerca de $0$, y
+
+       $$ R\big(\Phi(w)\big)=\Phi(5w)\qquad\text{para todo }w\in\mathbb C. $$
+
+       ($\Phi$ es la *función de Poincaré* del punto fijo repulsor $0$ de $R$.)
+    3. Si $\lambda$ y $(\lambda_m)_{m\geq m_0}$ son como en el teorema [[##thm-construccion]], entonces
+
+       $$ \lambda_m=\Phi\Big(\frac{2\lambda}{3\cdot5^m}\Big)\qquad\text{para todo }m\geq m_0. $$
+
+!!!demo: Esbozo
+    (1) Con la rama principal de la raíz, $\phi_-(z)=\frac{2z}{5+\sqrt{25-4z}}$ es holomorfa en $D(0,\frac{25}4)$. Si $|z| < 2$, $\sqrt{25-4z}$ tiene parte real mayor que $4$, y $|\phi_-(z)|\leq\frac{2|z|}9$. Así $\phi_-$ lleva $D(0,2)$ en sí mismo, $|\phi_-^m(z)|\leq2(\frac29)^m$, y
+
+    $$ 5^m\phi_-^m(z)=z\prod_{k=0}^{m-1}\frac{5\phi_-(z_k)}{z_k}=z\prod_{k=0}^{m-1}\frac{10}{5+\sqrt{25-4z_k}},\qquad z_k=\phi_-^k(z), $$
+
+    es un producto que converge uniformemente porque sus factores son $1+O(|z_k|)$. Por el teorema de Weierstrass, $\Psi$ es holomorfa, y $\Psi'(0)=1$ porque cada $5^m\phi_-^m$ tiene derivada $1$ en $0$. La ecuación funcional es inmediata.
+
+    (2) Como $\Psi'(0)=1$, $\Psi$ es inyectiva en un entorno de $0$ y tiene una inversa holomorfa $\Phi$ definida en un disco $D(0,\rho)$. De $\Psi(\phi_-(z))=\frac15\Psi(z)$ se obtiene $\Phi(\frac w5)=\phi_-(\Phi(w))$, y aplicando $R$, $R(\Phi(\frac w5))=\Phi(w)$ para $|w| < \rho$. Definimos entonces $\Phi(w)=R^n\big(\Phi(w/5^n)\big)$ con $n$ tal que $|w| < 5^n\rho$. La ecuación anterior prueba que no depende de $n$, así que $\Phi$ es entera, y cumple $R\circ\Phi=\Phi(5\,\cdot)$.
+
+    (3) Sea $t_m=\frac{2\lambda}{3\cdot5^m}$. Para $m\geq M$, $\lambda_m=\phi_-^{m-M}(\lambda_M)$ y, pasando al límite, $\frac23\lambda=5^M\Psi(\lambda_M)$, es decir, $\Psi(\lambda_M)=t_M$. Si $M$ es grande, $\lambda_M$ está en el disco donde $\Phi\circ\Psi=\mathrm{id}$, y $\lambda_M=\Phi(t_M)$. Para $m_0\leq m < M$, $\lambda_m=R(\lambda_{m+1})$ cualquiera que sea el signo $\varepsilon_{m+1}$, y por la ecuación funcional $\lambda_m=R(\Phi(t_{m+1}))=\Phi(5t_{m+1})=\Phi(t_m)$. Para $m > M$ se razona igual con $\phi_-$.
+
+Por (3), todo el teorema [[##thm-dirichlet]] se resume en una frase: *los autovalores de Dirichlet de $K$ son los números $\lambda=\frac32 5^{m_0}t$, con $t > 0$ y $\Phi(t)\in\{2,5,6\}$*, con las restricciones de la serie del $2$ ($m_0=1$) y de la serie del $6$ ($m_0\geq2$ y $\Phi(t/5)=3$). Así, la serie del $2$ son los números $\frac{15}2t$ con $t > 0$ y $\Phi(t)=2$, y la serie del $5$ los números $\frac32 5^{m_0}t$ con $\Phi(t)=5$ y $m_0\geq1$, lo que explica de otra forma que la serie del $5$ sea invariante por multiplicación por $5$ y la del $2$ no.
+
+!!!note: Comentario: El conjunto de Julia de $R$
+    Con el cambio de variable $z=\frac52-w$, el polinomio $R(z)=z(5-z)=\frac{25}4-w^2$ se convierte en $w\mapsto w^2-\frac{15}4$. Como $c=-\frac{15}4$ está fuera del conjunto de Mandelbrot ($|c| > 2$), por el teorema fundamental del tema 4 su conjunto de Julia es un conjunto de Cantor, en este caso contenido en $\mathbb R$. Para $R$, es un conjunto de Cantor $J\subset[0,5]$, el atractor del IFS $\{\phi_-,\phi_+\}$ en $[0,5]$. Las sucesiones $\lambda_m$ de la decimación espectral son órbitas hacia atrás de $R$, y los autovalores renormalizados $\frac32 5^m\lambda$ se acumulan según la estructura de $J$. Esto explica que el espectro de $K$ tenga *huecos* (intervalos grandes sin autovalores), algo que no ocurre en $[0,1]$, donde el conjunto de Julia de $z^2-2$ es un intervalo. Véase el trabajo [4](../P5_Propuestas_de_Trabajo/index.html#mdp-tr-dinamica).
+
+## Ejercicios
+
+!!!ejercicio:#ej-intervalopi
+    (Sáenz [@saenz], ejercicios 12.1 y 12.2.) Sea $\phi(z)=2-\sqrt{4-z}$.
+
+    1. Prueba que $\phi(z)=\frac z4+O(z^2)$ y que si $0 < \lambda_1 < 4$ y $\lambda_m=\phi(\lambda_{m-1})$, entonces $4^m\lambda_m$ converge.
+    2. Prueba que si $\lambda_1=2$ el límite es $\pi^2$. (Indicación: $\lambda_m=4\sin^2\frac\pi{2^{m+1}}$.)
+    3. ¿Qué autovalor se obtiene con $\lambda_1=2$, $\lambda_2=2+\sqrt2$ y el signo menos a partir de $m=3$? ¿Y qué autofunción?
+
+!!!ejercicio:#
+    (Sáenz [@saenz], ejercicios 12.5 y 12.6.) Calcula los autovalores y autovectores de la matriz $\begin{pmatrix}4&-1&-1\\-1&4&-1\\-1&-1&4\end{pmatrix}$. Prueba que si $u:V_1\to\mathbb R$ cumple $\Delta_1u=-5u$ en $V_1\setminus V_0$, entonces $u(p_1)=u(p_2)=u(p_3)$, y que si cumple $\Delta_1u=-2u$, entonces $u(p_1)+u(p_2)+u(p_3)=0$.
+
+!!!ejercicio:#ej-no2
+    (Sáenz [@saenz], ejercicio 12.7.) Prueba que si $m\geq2$, $\Delta_m$ no tiene autofunciones de Dirichlet con $\lambda_m=2$. (Indicación: la restricción de una tal $u$ a cada celda de nivel $m-1$ es una autofunción de $\Delta_1$ con $\lambda_1=2$, y por el ejercicio anterior la suma de sus valores en los vértices de la celda es $0$. Empieza por una celda que contenga un punto de $V_0$.)
+
+!!!ejercicio:#
+    Comprueba que las funciones de la figura [[##fig-dir2]] son autofunciones de Dirichlet de $\Delta_2$ con $\lambda_2=5$ y $\lambda_2=6$. Construye la autofunción de $\Delta_3$ con $\lambda_3=5$ que rodea el agujero central (Sáenz, figura 12.10).
+
+!!!ejercicio:#
+    Sea $u$ la autofunción de Dirichlet de la serie del $2$ con todos los signos $\varepsilon_m=-$ (la primera de la figura [[##fig-autofunciones]]). Prueba que $u > 0$ en $K\setminus V_0$ (Sáenz, ejercicio 12.10). (Indicación: si $0 < \lambda_m < 2$ los coeficientes de (4) son positivos.)
+
+!!!ejercicio:#
+    Calcula los cuatro primeros términos de la sucesión $\lambda_m$ que da el autovalor $16{,}8160$ y comprueba que $\frac325^4\lambda_4\approx16{,}80$. ¿Cuántos niveles hacen falta para obtener las cuatro primeras cifras correctas?
+
+!!!ejercicio:#
+    Prueba que si $\lambda$ es un autovalor de Dirichlet de la serie del $5$ o del $6$, también lo es $5\lambda$, y que $5\cdot16{,}8160$ no es autovalor de Dirichlet.
+
+!!!ejercicio:#
+    (*Autovalores que no son de Dirichlet.*) Sea $\lambda > 0$ un número que no es autovalor de Dirichlet. Prueba que el espacio de las $u\in\operatorname{dom}\Delta$ con $\Delta u=-\lambda u$ tiene dimensión a lo sumo $3$. (Indicación: la aplicación $u\mapsto u|_{V_0}$ es inyectiva en ese espacio.) Sáenz (sección 12.2) prueba, usando la función $\Psi$ y el teorema de la aplicación abierta, que si la dimensión es positiva es igual a $3$ y todas las autofunciones se obtienen con el teorema [[##thm-construccion]]. Lee y completa su argumento.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

@@ -1,0 +1,248 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# El laplaciano en los conjuntos postcríticamente finitos
+
+La construcción que hemos hecho en el triángulo de Sierpinski solo ha usado tres cosas: que $K$ se aproxima por los grafos finitos $\Gamma_m$, compatibles entre sí; que existe una sucesión de energías $\mathcal E_m$ autosemejantes y compatibles (proposición [1](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-prop-estructura)), y que hay una medida autosimilar. En esta sección, que sigue el capítulo 13 de Sáenz [@saenz] y el capítulo 3 de Kigami [@kigami], vemos que la construcción funciona en cualquier conjunto p.c.f. en el que exista una *estructura armónica*.
+
+## Conjuntos p.c.f
+
+Recordemos de la sección 7 del tema 1 que si $\mathcal L=(K,S,(f_i)_{i\in S})$ es una estructura autosimilar, con $S=\{1,\dots,N\}$ y proyección $\pi:\Sigma\to K$, su conjunto crítico es $\mathcal C=\pi^{-1}\big(\bigcup_{i\neq j}K_i\cap K_j\big)$, su conjunto postcrítico es $\mathcal P=\bigcup_{n\geq1}\sigma^n(\mathcal C)$, su *frontera* es $V_0=\pi(\mathcal P)$, y $\mathcal L$ es p.c.f. si $\mathcal P$ es finito. En ese caso los conjuntos
+
+$$ V_m=\bigcup_{w\in W_m}f_w(V_0)=\bigcup_{i=1}^Nf_i(V_{m-1}) $$
+
+son finitos y crecientes, $V_*=\bigcup_mV_m$ es denso en $K$, y si $w\neq v$ son palabras de la misma longitud, $K_w\cap K_v=f_w(V_0)\cap f_v(V_0)$. Como en el triángulo, dos puntos $x\neq y$ de $V_m$ son vecinos de nivel $m$, $x\sim_my$, si están en un mismo $f_w(V_0)$ con $w\in W_m$.
+
+!!!note: Comentario
+    Sáenz define el conjunto postcrítico de forma más directa, como el conjunto de todas las preimágenes del conjunto crítico,
+
+    $$ V_0=\bigcup_{m\geq1}\ \bigcup_{w\in W_m}f_w^{-1}\Big(\bigcup_{i\neq j}K_i\cap K_j\Big) $$
+
+     (con las $f_i$ restringidas a $K$). En los ejemplos que vamos a ver (el intervalo, el triángulo de Sierpinski y el árbol de Hata) las dos definiciones dan el mismo $V_0$. Usaremos la de Kigami, que es la del tema 1.
+
+!!!ejemplo:#
+    Recordemos los ejemplos del tema 1.
+
+    1. El intervalo, con $f_1(x)=\frac x2$ y $f_2(x)=\frac{x+1}2$: $V_0=\{0,1\}$.
+    2. El triángulo de Sierpinski: $V_0=\{p_1,p_2,p_3\}$.
+    3. El árbol de Hata, con $c=\frac12+\frac{\sqrt3}6i$, $f_1(z)=c\overline z$ y $f_2(z)=\frac23\overline z+\frac13$: $K_1\cap K_2=\{\frac13\}$, $V_0=\{c,0,1\}$ y $V_1=\{c,0,1,\frac13,d\}$, con $d=f_2(c)=\frac23-\frac{\sqrt3}9i$ (figura [[##fig-hata]]). Observemos que $\frac13=f_1(c)=f_2(0)$, $c=f_1(1)$, y $0$ y $1$ son los puntos fijos de $f_1$ y $f_2$.
+    4. Las curvas de Koch $K(\alpha)$ del tema 1 tienen $V_0=\{0,1\}$, y su estructura autosimilar es isomorfa a la del intervalo.
+
+![Figura [fig-hata]: El árbol de Hata para $c=\frac12+\frac{\sqrt3}6i$ (dibujado como $F^{(9)}(A)$, $A=[0,1]\cup[0,c]$) y los puntos de $V_1=\{c,0,1,\frac13,d\}$.](img/tikz-20.svg)
+
+## Formas de Dirichlet y laplacianos en conjuntos finitos
+
+Sea $V$ un conjunto finito y sea $\ell(V)$ el espacio de las funciones $u:V\to\mathbb R$, con el producto escalar $\langle u,v\rangle=\sum_{x\in V}u(x)v(x)$. Identificamos los operadores lineales $T$ de $\ell(V)$ con sus matrices $T_{xy}=\langle T\chi_{\{y\}},\chi_{\{x\}}\rangle$ en la base $\{\chi_{\{x\}}\}$, y a cada operador simétrico $T$ le asociamos la forma bilineal simétrica $B(u,v)=-\langle Tu,v\rangle$. (El signo menos es para que los laplacianos sean semidefinidos negativos, como el clásico.) Escribimos $B(u)=B(u,u)$.
+
+!!!def:#
+    Una forma bilineal simétrica $\mathcal E$ en $\ell(V)$ es una *forma de Dirichlet* si
+
+    1. $\mathcal E(u)\geq0$ para toda $u\in\ell(V)$;
+    2. $\mathcal E(u)=0$ si y solo si $u$ es constante;
+    3. (*propiedad de Markov*) $\mathcal E(\bar u)\leq\mathcal E(u)$ para toda $u$, donde $\bar u=\min\{1,\max\{0,u\}\}$ es la función “cortada” a $[0,1]$.
+
+La propiedad de Markov expresa, en lenguaje de energías, el principio del máximo: truncar una función no aumenta su energía.
+
+!!!proposicion:#prop-conductancias
+    Sea $\mathcal E(u,v)=\sum_{\{x,y\}}c_{xy}(u(x)-u(y))(v(x)-v(y))$, donde la suma recorre los pares no ordenados de puntos distintos de $V$ y $c_{xy}=c_{yx}\geq0$ (las *conductancias*). Entonces $\mathcal E$ es una forma de Dirichlet si y solo si el grafo $G$ de vértices $V$ y aristas $\{x,y\}$ con $c_{xy} > 0$ es conexo.
+
+!!!demo
+    $\mathcal E(u)=\sum c_{xy}(u(x)-u(y))^2\geq0$. Como $t\mapsto\min\{1,\max\{0,t\}\}$ es $1$-lipschitziana, $|\bar u(x)-\bar u(y)|\leq|u(x)-u(y)|$, y $\mathcal E(\bar u)\leq\mathcal E(u)$. Finalmente, $\mathcal E(u)=0$ si y solo si $u(x)=u(y)$ siempre que $c_{xy} > 0$, es decir, si y solo si $u$ es constante en cada componente conexa de $G$.
+
+!!!def:#
+    Un operador simétrico $H$ en $\ell(V)$ es un *laplaciano* si
+
+    1. $H$ es semidefinido negativo: $\langle Hu,u\rangle\leq0$;
+    2. $Hu=0$ si y solo si $u$ es constante;
+    3. $H_{xy}\geq0$ si $x\neq y$.
+
+El ejemplo típico es el laplaciano de un grafo conexo, $\Delta u(x)=\sum_{y\sim x}(u(y)-u(x))$. En el triángulo de Sierpinski, la forma $\mathcal E_m$ está inducida por $H_m=(\frac53)^m\Delta_m$ (lema [2](../P5_El_Laplaciano_en_el_Triangulo_de_Sierpinski/index.html#mdp-lem-ggdiscreta)).
+
+!!!proposicion:#prop-dirichletlaplaciano
+    Sea $H$ un operador simétrico en $\ell(V)$ y $\mathcal E(u,v)=-\langle Hu,v\rangle$. Entonces $\mathcal E$ es una forma de Dirichlet si y solo si $H$ es un laplaciano.
+
+!!!demo
+    La condición (1) de forma de Dirichlet es (a). Si se cumple (a), por el teorema espectral $-H=A^2$ con $A$ simétrico semidefinido positivo, y $\mathcal E(u)=\|Au\|^2$. Así $\mathcal E(u)=0\iff Au=0\iff Hu=0$, y (2) equivale a (b).
+
+    Supongamos (a), (b) y (c). Como las constantes están en el núcleo de $H$, $\sum_yH_{xy}=0$ para todo $x$, y
+
+    $$ \begin{aligned}\mathcal E(u,v)&=-\sum_{x,y}H_{xy}u(y)v(x)=-\sum_{x,y}H_{xy}\big(u(y)-u(x)\big)v(x)\\
+&=\frac12\sum_{x,y}H_{xy}\big(u(x)-u(y)\big)\big(v(x)-v(y)\big),\end{aligned} $$
+
+    donde la última igualdad se obtiene simetrizando en $x,y$. Es decir, $\mathcal E$ es de la forma de la proposición [[##prop-conductancias]] con $c_{xy}=H_{xy}\geq0$, y cumple la propiedad de Markov.
+
+    Recíprocamente, supongamos que $\mathcal E$ es de Dirichlet pero $H_{xy} < 0$ para algún $x\neq y$. Sea $u=\chi_{\{x\}}+t\chi_{\{y\}}$ con $t < 0$. Entonces $\bar u=\chi_{\{x\}}$ y
+
+    $$ \mathcal E(u)=\mathcal E(\chi_{\{x\}})+2t\,\mathcal E(\chi_{\{x\}},\chi_{\{y\}})+t^2\mathcal E(\chi_{\{y\}}),\qquad \mathcal E(\chi_{\{x\}},\chi_{\{y\}})=-H_{yx} > 0. $$
+
+    Para $t < 0$ pequeño, $2t\,\mathcal E(\chi_{\{x\}},\chi_{\{y\}})+t^2\mathcal E(\chi_{\{y\}}) < 0$, es decir, $\mathcal E(u) < \mathcal E(\bar u)$, en contra de la propiedad de Markov.
+
+!!!note: Comentario
+    La demostración de la segunda implicación que da Sáenz (proposición 13.19) usa la función $\chi_{\{x\}}+t\chi_{\{y\}}$ con la cuenta $\mathcal E(u)=-(1-t)^2+At^2+B$ y afirma que $A,B\geq0$, lo que no está justificado (las demás entradas de $H$ también podrían ser negativas). La que damos aquí evita el problema.
+
+## La traza de una forma de Dirichlet
+
+El paso clave de la regla $\frac15$–$\frac25$ era minimizar la energía fijando los valores en una parte de los vértices. Sea $U\subsetneq V$ y escribamos la matriz de un laplaciano $H$ en bloques, según $V=U\cup(V\setminus U)$, y cada $u\in\ell(V)$ como $u=(u_0,u_1)$, con $u_0=u|_U$ y $u_1=u|_{V\setminus U}$:
+
+$$ H=\begin{pmatrix}T&J^t\\J&X\end{pmatrix},\qquad Hu=\begin{pmatrix}Tu_0+J^tu_1\\Ju_0+Xu_1\end{pmatrix}. $$
+
+!!!proposicion:#prop-traza
+    Sea $H$ un laplaciano en $\ell(V)$ y $\mathcal E$ su forma de Dirichlet.
+
+    1. $X$ es invertible y definido negativo.
+    2. Para cada $u_0\in\ell(U)$,
+
+       $$ \min\{\mathcal E(u):u|_U=u_0\}=\mathcal E'(u_0)=-\langle H'u_0,u_0\rangle,\qquad H'=T-J^tX^{-1}J, $$
+
+       y el mínimo se alcanza en una única función, la que tiene $u_1=-X^{-1}Ju_0$. Esa función está caracterizada por $Hu=0$ en $V\setminus U$.
+    3. (*Principio del máximo*.) Si $Hu=0$ en $V\setminus U$, entonces $\min_Uu\leq u(x)\leq\max_Uu$ para todo $x\in V$.
+
+    $H'$ es un laplaciano en $\ell(U)$ (ejercicio [[##ej-traza]]), y $\mathcal E'$ se llama la *traza* de $\mathcal E$ en $U$.
+
+!!!demo
+    (1) Si $v\in\ell(V\setminus U)$ y $u=(0,v)$, entonces $\mathcal E(u)=-\langle Xv,v\rangle$. Si $\langle Xv,v\rangle=0$, $\mathcal E(u)=0$, $u$ es constante y, como se anula en $U\neq\emptyset$, $v=0$. Así que $-X$ es definido positivo.
+
+    (2) Completando cuadrados, como $X$ es simétrico,
+
+    $$ \begin{aligned}\mathcal E(u)&=-\langle Tu_0,u_0\rangle-2\langle Ju_0,u_1\rangle-\langle Xu_1,u_1\rangle\\
+&=-\langle(T-J^tX^{-1}J)u_0,u_0\rangle-\big\langle X(u_1+X^{-1}Ju_0),u_1+X^{-1}Ju_0\big\rangle.\end{aligned} $$
+
+    El segundo término es $\geq0$ y se anula solo si $u_1=-X^{-1}Ju_0$, es decir, si $Ju_0+Xu_1=0$, que es la condición $Hu=0$ en $V\setminus U$.
+
+    (3) Como $\sum_yH_{xy}=0$, $Hu(x)=\sum_{y\neq x}H_{xy}(u(y)-u(x))$. Sea $M=\max_Vu$ y $A=\{x\in V:u(x)=M\}$. Si $x\in A\setminus U$, entonces $Hu(x)=0$ es una suma de términos $\leq0$ (porque $H_{xy}\geq0$), así que todos son nulos y $u(y)=M$ siempre que $H_{xy} > 0$. Si $A$ no cortara a $U$, todo vecino (en el grafo de las aristas con $H_{xy} > 0$) de un punto de $A$ estaría en $A$, y como ese grafo es conexo (proposición [[##prop-conductancias]]), $A=V$, lo que contradice $A\cap U=\emptyset$. Así que $\max_Vu=\max_Uu$. Lo mismo con el mínimo.
+
+!!!note: Comentario
+    Sáenz (13.24 y 13.30) afirma además el principio del máximo *fuerte*: si se alcanza el máximo en un punto de $V\setminus U$, $u$ es constante. Eso es cierto en el triángulo de Sierpinski (proposición [2](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-prop-armonicas)), pero no en general. En el árbol de Hata (ejemplo [[##ej-hata]]), la función armónica con $u(0)=u(1)=1$ y $u(c)=0$ vale $1$ en $\frac13$ y en $d$, que no están en $V_0$, y no es constante.
+
+## Estructuras armónicas
+
+!!!def:#
+    Sea $\mathcal L$ una estructura autosimilar p.c.f. Sean $\mathcal E_0$ una forma de Dirichlet en $\ell(V_0)$ y $r=(r_1,\dots,r_N)$ con $0 < r_i < 1$. Para $m\geq1$ y $u,v\in\ell(V_m)$ definimos
+
+    $$ \mathcal E_m(u,v)=\sum_{w\in W_m}\frac1{r_w}\mathcal E_0(u\circ f_w,v\circ f_w),\qquad r_w=r_{w_1}r_{w_2}\cdots r_{w_m}. $$
+
+    Diremos que $(\mathcal E_0,r)$ es una *estructura armónica* en $K$ si se cumple la *compatibilidad*: para todo $m\geq1$ y toda $v\in\ell(V_{m-1})$,
+
+    $$ \mathcal E_{m-1}(v)=\min\{\mathcal E_m(u):\ u\in\ell(V_m),\ u|_{V_{m-1}}=v\}. $$
+
+Por definición, las energías son autosemejantes: $\mathcal E_m(u)=\sum_{i=1}^N\frac1{r_i}\mathcal E_{m-1}(u\circ f_i)$. Cada $\mathcal E_m$ es una forma de Dirichlet en $\ell(V_m)$ (ejercicio), y por la proposición [[##prop-dirichletlaplaciano]] está inducida por un laplaciano $H_m$, que es $H_m=\sum_{w\in W_m}r_w^{-1}R_w^tH_0R_w$, donde $R_wu=u\circ f_w$ es la restricción a $f_w(V_0)$. La compatibilidad dice que la traza de $H_m$ en $V_{m-1}$ es $H_{m-1}$. En el triángulo de Sierpinski, $\mathcal E_0(u)=\sum_{i < j}(u(p_i)-u(p_j))^2$, $r_i=\frac35$, y la proposición [1](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-prop-estructura) dice que $(\mathcal E_0,r)$ es una estructura armónica.
+
+Basta comprobar la compatibilidad en el primer nivel (Sáenz, ejercicio 13.4):
+
+!!!proposicion:#prop-primernivel
+    Si la compatibilidad se cumple para $m=1$, se cumple para todo $m\geq1$.
+
+!!!demo
+    Agrupando las palabras de longitud $m$ según sus $m-1$ primeras letras y usando $r_{wi}=r_wr_i$,
+
+    $$ \mathcal E_m(u)=\sum_{w\in W_{m-1}}\frac1{r_w}\sum_{i=1}^N\frac1{r_i}\mathcal E_0(u\circ f_{wi})=\sum_{w\in W_{m-1}}\frac1{r_w}\mathcal E_1(u\circ f_w). $$
+
+    Fijamos $u=v$ en $V_{m-1}$. Cada punto de $V_m\setminus V_{m-1}$ está en una sola celda de nivel $m-1$: si estuviera en $K_w\cap K_{w'}$ con $w\neq w'$, estaría en $f_w(V_0)\subset V_{m-1}$. Así que los valores libres de $u$ se reparten entre los sumandos, y cada sumando depende solo de los suyos. Minimizando cada sumando por separado, la compatibilidad de nivel $1$ da $\min\mathcal E_1(u\circ f_w)=\mathcal E_0(v\circ f_w)$, y el mínimo total es $\sum_{w\in W_{m-1}}r_w^{-1}\mathcal E_0(v\circ f_w)=\mathcal E_{m-1}(v)$.
+
+Encontrar una estructura armónica en un conjunto p.c.f. dado no es fácil: hay que encontrar un laplaciano $H_0$ en $V_0$ y unos pesos $r_i$ tales que la traza de $H_1$ en $V_0$ sea $H_0$. Es un problema de punto fijo no lineal (el *problema de renormalización*). T. Lindstrøm [@lindstrom] probó que tiene solución para una clase amplia de fractales muy simétricos (los *fractales anidados*), pero hay conjuntos p.c.f. sin estructuras armónicas y conjuntos con muchas (Kigami [@kigami], capítulo 3).
+
+!!!def:#
+    Sea $(\mathcal E_0,r)$ una estructura armónica. Una función $h:V_*\to\mathbb R$ es *armónica* si $\mathcal E_m(h)=\mathcal E_0(h)$ para todo $m$.
+
+!!!proposicion:#prop-armpcf
+    Sea $(\mathcal E_0,r)$ una estructura armónica en $K$.
+
+    1. Para cada $\rho\in\ell(V_0)$ hay una única función armónica $h$ con $h|_{V_0}=\rho$. Las funciones armónicas forman un espacio vectorial de dimensión $\#V_0$.
+    2. $h$ es armónica si y solo si $H_mh=0$ en $V_m\setminus V_0$ para todo $m$, y se obtiene nivel a nivel con la fórmula $h|_{V_m\setminus V_{m-1}}=-X_m^{-1}J_m\,h|_{V_{m-1}}$, donde $X_m,J_m$ son los bloques de $H_m$ respecto de $V_{m-1}$.
+    3. (*Principio del máximo*.) $\min_{V_0}h\leq h\leq\max_{V_0}h$.
+    4. $h$ es uniformemente continua en $V_*$ y se extiende a una función continua en $K$.
+
+!!!demo: Esbozo
+    (1), (2) y (3) se siguen, como en el triángulo de Sierpinski, de la proposición [[##prop-traza]] aplicada con $V=V_m$ y $U=V_{m-1}$ en cada nivel. Para (4), como $\mathcal E_0$ se anula solo en las constantes, es una forma cuadrática definida positiva en $\ell(V_0)$ módulo constantes, y existe $C$ con $|v(x)-v(y)|^2\leq C\,\mathcal E_0(v)$ para toda $v\in\ell(V_0)$ y todo $x,y\in V_0$. Si $x,y\in f_w(V_0)$, $|w|=m$, aplicándolo a $v=h\circ f_w$,
+
+    $$ |h(x)-h(y)|^2\leq C\,\mathcal E_0(h\circ f_w)\leq C\,r_w\,\mathcal E_m(h)=C\,r_w\,\mathcal E_0(h)\leq C\,\bar r^{\,m}\mathcal E_0(h), $$
+
+     donde $\bar r=\max_ir_i < 1$,
+    así que la oscilación de $h$ en las aristas de nivel $m$ decrece geométricamente, y un argumento como el del lema [3](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-lem-cadena) da la continuidad (Kigami [@kigami], capítulo 3; el mismo argumento prueba que toda función de energía finita es continua). La demostración de Sáenz (13.31) usa el principio del máximo fuerte, que, como hemos visto, no siempre es cierto.
+
+!!!ejemplo:#ej-intervalor El intervalo
+    Sea $K=[0,1]$, $f_1(x)=\frac x2$, $f_2(x)=\frac{x+1}2$, $\mathcal E_0(u)=(u(0)-u(1))^2$ y $r=(r_1,r_2)$. Si $u(0)=a$, $u(\frac12)=x$, $u(1)=b$,
+
+    $$ \mathcal E_1(u)=\frac{(a-x)^2}{r_1}+\frac{(x-b)^2}{r_2}, $$
+
+    que alcanza su mínimo en $x=r_2a+r_1b$ (si $r_1+r_2=1$) con valor $\frac{(a-b)^2}{r_1+r_2}$. Así que *$(\mathcal E_0,r)$ es una estructura armónica si y solo si $r_1+r_2=1$*. Con $r_1=r_2=\frac12$ obtenemos la de la sección [El modelo: energía y laplaciano en el intervalo](../P5_El_Modelo_Energia_y_Laplaciano_en_el_Intervalo/index.html), cuyas armónicas son las funciones afines. Pero si $r_1\neq\frac12$, la función armónica $h$ con $h(0)=0$ y $h(1)=1$ cumple
+
+    $$ h\Big(\frac x2\Big)=r_1h(x),\qquad h\Big(\frac{x+1}2\Big)=r_1+r_2h(x), $$
+
+    que son las ecuaciones de la función de distribución $h(x)=\nu([0,x])$ de la medida invariante $\nu$ del IFS probabilístico $\{f_1,f_2;r_1,r_2\}$ del tema 2. Para $r_1\neq\frac12$ es una función continua, estrictamente creciente y singular. Una misma estructura autosimilar admite muchas estructuras armónicas, y las funciones armónicas dependen de la elección.
+
+!!!ejemplo:#ej-hata El árbol de Hata
+    (Sáenz, ejemplo 13.14.) Sea $K$ el árbol de Hata, con $V_0=\{c,0,1\}$, y para $h > 1$ sea
+
+    $$ \mathcal E_0(u)=\big(u(0)-u(1)\big)^2+h\big(u(0)-u(c)\big)^2, $$
+
+    que es una forma de Dirichlet por la proposición [[##prop-conductancias]] (conductancias $1$ entre $0$ y $1$, $h$ entre $0$ y $c$, y $0$ entre $c$ y $1$). Con $f_1(0)=0$, $f_1(1)=c$, $f_1(c)=\frac13$, $f_2(0)=\frac13$, $f_2(1)=1$ y $f_2(c)=d$, si $u(c)=\alpha$, $u(0)=\beta$, $u(1)=\gamma$, $u(\frac13)=x$, $u(d)=y$,
+
+    $$ \mathcal E_1(u)=\frac1{r_1}\Big((\beta-\alpha)^2+h(\beta-x)^2\Big)+\frac1{r_2}\Big((x-\gamma)^2+h(x-y)^2\Big). $$
+
+    El mínimo en $y$ se alcanza en $y=x$, y el mínimo en $x$ en
+
+    $$ x=y=\frac{hr_2\beta+r_1\gamma}{hr_2+r_1},\qquad\text{con valor}\qquad\frac1{r_1}(\alpha-\beta)^2+\frac h{hr_2+r_1}(\beta-\gamma)^2. $$
+
+    Para que sea igual a $\mathcal E_0(u)=h(\alpha-\beta)^2+(\beta-\gamma)^2$ para todo $\alpha,\beta,\gamma$ hace falta y basta que $\frac1{r_1}=h$ y $hr_2+r_1=h$, es decir,
+
+    $$ r_1=\frac1h,\qquad r_2=1-\frac1{h^2}. $$
+
+    Así obtenemos una familia de estructuras armónicas en el árbol de Hata, una para cada $h > 1$. La extensión armónica es
+
+    $$ u\Big(\frac13\Big)=u(d)=\Big(1-\frac1{h^2}\Big)u(0)+\frac1{h^2}u(1), $$
+
+    que no depende de $u(c)$.
+
+## La medida y el laplaciano
+
+Sea $(\mathcal E_0,r)$ una estructura armónica. Como en el triángulo, $\mathcal E_m(u)$ es creciente para $u\in C(K)$, y definimos
+
+$$ \mathcal F=\{u\in C(K):\sup_m\mathcal E_m(u) < \infty\},\qquad\mathcal E(u,v)=\lim_m\mathcal E_m(u,v), $$
+
+ y $\mathcal F_0=\{v\in\mathcal F:v|_{V_0}=0\}$.
+Las funciones armónicas, las $m$-armónicas (las $u$ con $u\circ f_w$ armónica para $|w|=m$) y las splines $\psi_{x,m}$ están en $\mathcal F$.
+
+Para la medida, sea $d > 0$ la solución de $r_1^d+\cdots+r_N^d=1$ y sea $\mu$ la medida invariante del IFS probabilístico $\{f_1,\dots,f_N;\ r_1^d,\dots,r_N^d\}$ (tema 2). Como las intersecciones $K_i\cap K_j$ son finitas y $\mu$ no tiene átomos, $\mu(K_w)=r_w^d$. (Se puede usar cualquier otro vector de probabilidades: cada medida da un laplaciano distinto. Con esta elección, $d$ es la dimensión de Hausdorff de $K$ respecto de la distancia de resistencia efectiva, y $\mu$ es la medida de Hausdorff correspondiente, Kigami [@kigami].)
+
+!!!def:#
+    Sea $u\in\mathcal F$. Diremos que $u\in\operatorname{dom}\Delta_\mu$ y $\Delta_\mu u=f$, con $f\in C(K)$, si $\mathcal E(u,v)=-\int_Kfv\,d\mu$ para toda $v\in\mathcal F_0$.
+
+!!!teorema:#thm-puntualpcf
+    (Sáenz, teorema 13.35.) Sea $\mu_{x,m}=\int_K\psi_{x,m}\,d\mu$. Si $u\in\mathcal F$ y $f\in C(K)$, entonces $u\in\operatorname{dom}\Delta_\mu$ y $\Delta_\mu u=f$ si y solo si
+
+    $$ \lim_{m\to\infty}\max_{x\in V_m\setminus V_0}\Big|\frac1{\mu_{x,m}}H_mu(x)-f(x)\Big|=0. $$
+
+La demostración es la del teorema [1](../P5_El_Laplaciano_en_el_Triangulo_de_Sierpinski/index.html#mdp-thm-puntual), palabra por palabra (ejercicio). En el triángulo de Sierpinski, $H_m=(\frac53)^m\Delta_m$ y $\mu_{x,m}=\frac2{3^{m+1}}$, y recuperamos el factor $\frac325^m$. En el intervalo con $r_1=r_2=\frac12$, $d=1$, $\mu$ es la medida de Lebesgue, $H_m=2^m\Delta_m$, $\mu_{x,m}=2^{-m}$, y recuperamos $4^m\Delta_m$.
+
+!!!note: Comentario: Dimensiones
+    En el triángulo de Sierpinski, $3(\frac35)^d=1$ da $d=\frac{\log3}{\log(5/3)}\approx2{,}15$, y $r_i^d=\frac13$: la medida es la de siempre. Kigami y Lapidus [@kigamilapidus] probaron que, en un conjunto p.c.f. con una estructura armónica regular y esta medida, el número de autovalores de Dirichlet menores que $x$ es del orden de $x^{d_s/2}$, con
+
+    $$ d_s=\frac{2d}{d+1}. $$
+
+    En el triángulo, $d_s=\frac{2\log3}{\log3+\log(5/3)}=\frac{2\log3}{\log5}$, como habíamos visto. En el intervalo, $d=1$ y $d_s=1$: la ley de Weyl clásica. En el árbol de Hata con $h=2$, $r_1=\frac12$, $r_2=\frac34$, $d\approx1{,}507$ y $d_s\approx1{,}20$.
+
+## Ejercicios
+
+!!!ejercicio:#
+    (Sáenz, ejercicio 13.6.) Sea $H$ simétrico y semidefinido negativo en $\ell(V)$ y $\mathcal E(u,v)=-\langle Hu,v\rangle$. Prueba que $\mathcal E(u)=0$ si y solo si $Hu=0$.
+
+!!!ejercicio:#ej-traza
+    Prueba que la traza $H'=T-J^tX^{-1}J$ de un laplaciano es un laplaciano en $\ell(U)$. (Indicación: para (a) y (b) usa la proposición [[##prop-traza]](2). Para (c), prueba que $-X^{-1}$ tiene todas sus entradas $\geq0$ escribiendo $-X=D-N$, con $D$ diagonal y $N\geq0$, y $(-X)^{-1}=\sum_k(D^{-1}N)^kD^{-1}$; observa que $J\geq0$.)
+
+!!!ejercicio:#
+    (Sáenz, ejercicios 13.7, 13.8 y 13.11.) Calcula el laplaciano $H_0$ del triángulo de Sierpinski y el del árbol de Hata del ejemplo [[##ej-hata]]. Calcula $H_1$ en el árbol de Hata y comprueba directamente que su traza en $V_0$ es $H_0$. Calcula también la traza de $H_1$ en el triángulo de Sierpinski.
+
+!!!ejercicio:#
+    (Sáenz, ejercicios 13.9 y 13.10.) Sea $R_ju=u\circ f_j$. Prueba que la autosemejanza de las energías equivale a $H_m=\sum_jr_j^{-1}R_j^tH_{m-1}R_j$, y que $H_m=\sum_{w\in W_m}r_w^{-1}R_w^tH_0R_w$.
+
+!!!ejercicio:#
+    (Sáenz, ejercicio 13.5.) Comprueba los detalles del ejemplo [[##ej-intervalor]]. Prueba que si $r_1\neq\frac12$ la función armónica $h$ con $h(0)=0$, $h(1)=1$ tiene derivada nula en casi todo punto. (Indicación: tema 2, medidas autosimilares en $[0,1]$.) ¿Qué estructuras armónicas tiene la curva de Koch?
+
+!!!ejercicio:#
+    Escribe la regla de extensión armónica del árbol de Hata con $h=2$ y dibuja (con un programa) la función armónica con valores $0,0,1$ en $c,0,1$ y la de valores $1,0,0$ (Sáenz, figura 13.2). ¿Qué ocurre en la rama que va de $0$ a $c$?
+
+!!!ejercicio:#
+    (Sáenz, ejercicio 13.13.) Demuestra el teorema [[##thm-puntualpcf]].
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

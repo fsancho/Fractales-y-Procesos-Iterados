@@ -1,0 +1,153 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Más ejemplos: conjuntos autoafines, gráficas y conjuntos patológicos
+
+## Alfombras de Bedford–McMullen
+
+Volvemos a las alfombras del tema 1. Fijamos enteros $n > m\ge2$, un conjunto $D\subset\{0,\dots,n-1\}\times\{0,\dots,m-1\}$ con $N=\operatorname{Card} D\ge2$ elementos, y el IFS
+
+$$ f_{(i,j)}(x,y)=\Big(\frac{x+i}n,\frac{y+j}m\Big),\qquad(i,j)\in D, $$
+
+que lleva el cuadrado unidad en el rectángulo de anchura $\frac1n$ y altura $\frac1m$ de la columna $i$ y la fila $j$. Sea $K$ su atractor, $t_j$ el número de elementos de $D$ en la fila $j$ y $s$ el número de filas no vacías ($t_j\ge1$). El IFS cumple la OSC con $V=(0,1)^2$, pero sus aplicaciones no son semejanzas: el teorema de Moran no se aplica. Con razones $\frac1n$ y $\frac1m$, ni $\frac{\log N}{\log n}$ ni $\frac{\log N}{\log m}$ es la respuesta.
+
+!!!teorema:#thm-bm Bedford [@bedford], McMullen [@mcmullen]
+    $$ \dim_B K=\log_ms+\log_n\frac Ns,\qquad\dim_H K=\log_m\Big(\sum_{j=0}^{m-1}t_j^{\log_nm}\Big). $$
+
+    Las dos dimensiones coinciden si y solo si todas las filas no vacías tienen el mismo número de elementos.
+
+!!!demo: Demostración de la fórmula de la dimensión por cajas
+    Las piezas de nivel $k$, $K_\omega$ con $\omega\in D^k$, están en rectángulos de anchura $n^{-k}$ y altura $m^{-k}$, mucho más altos que anchos ($m^{-k}\gg n^{-k}$). Para recubrirlos con cuadrados de lado $n^{-k}$ hay que mirar más niveles en la dirección vertical. Sea $\ell=\ell(k)$ el entero con
+
+    $$ m^{-\ell}\le n^{-k} < m^{-\ell+1},\qquad\text{es decir, }\ell=\Big\lceil k\frac{\log n}{\log m}\Big\rceil\geq k. $$
+
+    Un punto de $K$ es $\pi(\omega)$ con $\omega=(i_1,j_1)(i_2,j_2)\dots$, y sus coordenadas son $x=\sum_ki_kn^{-k}$, $y=\sum_kj_km^{-k}$ (en bases $n$ y $m$). Llamamos *cuadrado aproximado* de nivel $k$ al conjunto de puntos de $K$ con $(i_1,j_1),\dots,(i_k,j_k)$ y $j_{k+1},\dots,j_\ell$ fijados. Está contenido en un rectángulo de anchura $n^{-k}$ y altura $m^{-\ell}\in(n^{-k}/m,n^{-k}]$, que es “casi” un cuadrado de lado $n^{-k}$. El número de cuadrados aproximados no vacíos es
+
+    $$ A_k=N^k\,s^{\ell-k}, $$
+
+    pues hay $N$ elecciones para cada $(i_p,j_p)$, $p\le k$, y $s$ elecciones (las filas no vacías) para cada $j_p$, $k < p\le\ell$, y cada elección se realiza por algún punto de $K$. Cada cuadrado aproximado corta como mucho a $6$ cuadrados de la malla de lado $n^{-k}$, y cada cuadrado de la malla corta como mucho a $3(m+2)$ cuadrados aproximados (rectángulos de interiores disjuntos, alineados con las columnas de la malla, de anchura $n^{-k}$ y altura $\geq n^{-k}/m$). Así
+
+    $$ \frac{A_k}{3(m+2)}\leq N'_{n^{-k}}(K)\le6A_k, $$
+
+    donde $N'_\delta$ cuenta los cuadrados de la malla de lado $\delta$ que cortan a $K$. Como $\ell=k\frac{\log n}{\log m}+O(1)$,
+
+    $$ \frac{\log A_k}{k\log n}=\frac{k\log N+(\ell-k)\log s}{k\log n}\longrightarrow\frac{\log N}{\log n}+\Big(\frac{\log n}{\log m}-1\Big)\frac{\log s}{\log n}, $$
+
+    que es $\log_n N+\log_ms-\log_ns$.
+    Por el lema [2](../P3La_Dimension_por_Cajas/index.html#mdp-lem-sucesion) (con $\varepsilon_k=n^{-k}$), $\dim_B K$ existe y vale $\log_ms+\log_n\frac Ns$.
+
+!!!note: Comentario: La fórmula de la dimensión de Hausdorff
+    La cota inferior de $\dim_H K$ se prueba con el principio de distribución de masa en su versión local (proposición [2](../P3Tecnicas_Para_Calcular_la_Dimension_de_Hausdorff/index.html#mdp-prop-densidad)). Se toma una medida de Bernoulli con pesos $p_{(i,j)}$ que solo dependen de la fila, $p_{(i,j)}=t_j^{\theta-1}/\sum_lt_l^\theta$ con $\theta=\log_nm$, y se calcula $\mu$ de los cuadrados aproximados, que hacen el papel de bolas. Por la ley de los grandes números, para $\mu$-casi todo punto
+
+    $$ \lim_{k\to\infty}\frac{\log\mu(\text{cuadrado aproximado de nivel }k\text{ que contiene a }x)}{\log n^{-k}}=\log_m\Big(\sum_jt_j^{\theta}\Big). $$
+
+    McMullen prueba que la elección de pesos es óptima, lo que da la cota superior, y Bedford obtiene la fórmula en su tesis. Es el trabajo [3](../P3Propuestas_de_Trabajo/index.html#mdp-tr-mcmullen). En el ejemplo del tema 1 ($n=3$, $m=2$, $D=\{(0,0),(1,1),(2,0)\}$) se obtiene $\dim_H K=\log_2(2^{\log_32}+1)\approx1{,}350 < 1{,}369\approx1+\log_3\frac32=\dim_B K$. Por la desigualdad de Jensen aplicada a la función cóncava $t\mapsto t^\theta$, $\dim_H K\le\dim_B K$, con igualdad si y solo si los $t_j$ no nulos son iguales.
+
+## Dimensión de gráficas de funciones
+
+Sea $f\colon[0,1]\to\mathbb R$ continua y $\operatorname{graf}f=\{(t,f(t)):t\in[0,1]\}\subset\mathbb R^2$. Si $f$ es lipschitziana, la gráfica es una curva rectificable y tiene dimensión $1$. Si $f$ es muy irregular, la gráfica puede tener dimensión mayor que $1$. Para $0\le t_1 < t_2\le1$ sea
+
+$$ R_f[t_1,t_2]=\sup\{|f(t)-f(u)|:t_1\le t,u\le t_2\} $$
+
+la oscilación de $f$ en $[t_1,t_2]$.
+
+!!!lema:#lem-oscilacion
+    Sea $0 < \delta < 1$ y $m=\lceil1/\delta\rceil$. Si $N_\delta$ es el número de cuadrados de la malla de lado $\delta$ que cortan a $\operatorname{graf}f$, entonces
+
+    $$ \delta^{-1}\sum_{i=0}^{m-1}R_f[i\delta,(i+1)\delta]\le N_\delta\le2m+\delta^{-1}\sum_{i=0}^{m-1}R_f[i\delta,(i+1)\delta], $$
+
+    donde se toma $(i+1)\delta\wedge1$ en el último intervalo.
+
+!!!demo
+    La parte de la gráfica sobre $[i\delta,(i+1)\delta]$ es conexa (por la continuidad de $f$) y su proyección vertical es un intervalo de longitud $R_f[i\delta,(i+1)\delta]$. Así, en la columna $i$ de la malla corta al menos a $R_f/\delta$ cuadrados y como mucho a $2+R_f/\delta$. Se suma en $i$.
+
+!!!corolario:#cor-graficas
+    Sea $f\colon[0,1]\to\mathbb R$ continua y $1\le s\le2$.
+
+    1. Si $|f(t)-f(u)|\leq c|t-u|^{2-s}$ para todo $t,u$, entonces $\mathcal H^s(\operatorname{graf}f) < \infty$ y $\dim_H\operatorname{graf}f\le\overline{\dim}_B\operatorname{graf}f\le s$.
+    2. Si existen $c > 0$ y $\delta_0 > 0$ tales que para cada $t\in[0,1]$ y cada $0 < \delta\leq\delta_0$ existe $u$ con $|t-u|\leq\delta$ y $|f(t)-f(u)|\ge c\delta^{2-s}$, entonces $\underline{\dim}_B\operatorname{graf}f\geq s$.
+
+!!!demo
+    (1) $R_f[i\delta,(i+1)\delta]\le c\delta^{2-s}$, luego por el lema $N_\delta\le2m+mc\delta^{1-s}\le c_1\delta^{-s}$. La cota de $\mathcal H^s$ se obtiene de la misma forma, usando los cuadrados de la malla como recubrimiento.
+
+    (2) $R_f[i\delta,(i+1)\delta]\geq c(\delta/2)^{2-s}$ (aplica la hipótesis al punto medio del intervalo con $\delta/2$), luego $N_\delta\ge\delta^{-1}m\,c(\delta/2)^{2-s}\ge c_2\delta^{-s}$.
+
+!!!ejemplo:#ej-takagi La función de Takagi–Landsberg
+    Sea $\varphi(x)=\operatorname{dist}(x,\mathbb Z)$ la función “diente de sierra” y, para $\frac12 < w < 1$,
+
+    $$ T_w(x)=\sum_{k=0}^\infty w^k\varphi(2^kx). $$
+
+    ($T_{1/2}$ es la función de Takagi del tema 1, cuya gráfica tiene dimensión $1$.) Entonces $\dim_B\operatorname{graf}T_w=2+\log_2w\in(1,2)$.
+
+    *Cota superior.* Sean $x\ne y$ y $n$ con $2^{-n-1} < |x-y|\le2^{-n}$. Como $\varphi$ es $1$-lipschitziana y $0\le\varphi\leq\frac12$,
+
+    $$ |T_w(x)-T_w(y)|\leq\sum_{k < n}w^k2^k|x-y|+\sum_{k\ge n}\frac{w^k}2\le\frac{(2w)^n}{2w-1}2^{-n}+\frac{w^n}{2(1-w)}=c\,w^n. $$
+
+    Como $w^n=(2^{-n})^{-\log_2w}\le(2|x-y|)^{-\log_2w}$, $T_w$ es hölderiana de exponente $\alpha=-\log_2w=2-s$ con $s=2+\log_2w$. Por el corolario, $\overline{\dim}_B\operatorname{graf}T_w\le s$.
+
+    *Cota inferior.* Sea $I=[j2^{-n},(j+1)2^{-n}]$ un intervalo diádico. Para $k < n$, la función $\varphi(2^kx)$ es lineal en $I$ (sus puntos de no derivabilidad son múltiplos de $2^{-k-1}$). Para $k\geq n$, $\varphi(2^kx)=\varphi(2^{k-n}(2^nx-j))$. Por tanto
+
+    $$ T_w(x)=L(x)+w^nT_w(2^nx-j)\qquad(x\in I), $$
+
+    con $L$ afín. Sean $a$, $b$ los extremos de $I$ y $c$ su punto medio. Como $T_w(0)=T_w(1)=0$ y $T_w(\frac12)=\frac12$, y $L(c)=\frac{L(a)+L(b)}2$,
+
+    $$ T_w(c)-\frac{T_w(a)+T_w(b)}2=\frac{w^n}2. $$
+
+    Así $R_{T_w}(I)\ge\frac{w^n}{2}$, y con $\delta=2^{-n}$, el lema [[##lem-oscilacion]] da $N_\delta\geq2^n\cdot2^n\frac{w^n}2=\frac12(4w)^n$. Por tanto $\underline{\dim}_B\operatorname{graf}T_w\geq\lim_n\frac{\log(4w)^n}{n\log2}=2+\log_2w$.
+
+![Figura [fig-takagi]: Gráficas de la función de Takagi–Landsberg $T_w$ para $w=0{,}6$ (dimensión por cajas $2+\log_20{,}6\approx1{,}263$) y $w=0{,}8$ (dimensión $\approx1{,}678$). Cuanto mayor es $w$, más “rugosa” es la gráfica.](img/tikz-8.svg width=80%)
+
+!!!note: Comentario
+    1. La gráfica de $T_w$ es el atractor del IFS afín $\{(x/2,\ wy+x/2),\ ((x+1)/2,\ wy+(1-x)/2)\}$ (compruébalo usando $T_w(x)=\varphi(x)+wT_w(2x)$). Es un conjunto autoafín, y por eso la dimensión no es la de semejanza.
+    2. La *función de Weierstrass* $W(x)=\sum_{k\geq0}a^k\cos(2\pi b^kx)$, con $b\ge2$ entero y $\frac1b < a < 1$, tiene $\dim_B\operatorname{graf}W=2+\frac{\log a}{\log b}$ (Kaplan, Mallet-Paret y Yorke [@kmy]). La demostración de la cota superior es la misma que para $T_w$. La inferior es más delicada, porque los términos no son lineales a trozos (trabajo [4](../P3Propuestas_de_Trabajo/index.html#mdp-tr-weierstrass)). Que la dimensión de Hausdorff coincide fue un problema abierto durante décadas, resuelto por W. Shen [@shen] en 2018, tras los trabajos de Barański, Bárány y Romanowska (2014).
+    3. Para la dimensión de Hausdorff de la gráfica de $T_w$, F. Ledrappier (1992) relacionó el problema con las convoluciones de Bernoulli: $\dim_H\operatorname{graf}T_w=2+\log_2w$ si la convolución de Bernoulli de parámetro $1/(2w)$ es absolutamente continua, lo que ocurre para casi todo $w$ (Solomyak, 1995).
+    4. Una trayectoria del movimiento browniano en $\mathbb R$, como función de $t$, tiene casi seguro gráfica de dimensión $\frac32$ (Hausdorff y por cajas), y es hölderiana de todo exponente $ < \frac12$ (Falconer, capítulo 16).
+
+## Dimensiones inferior y superior distintas
+
+!!!ejemplo:#ej-inferiorsuperior
+    Sea $m_k=10^{k^2}$ (basta que $m_{k+1}/m_k\to\infty$) y sea $F$ el conjunto de los $x\in[0,1]$ cuyo desarrollo decimal $x=0.x_1x_2\dots$ cumple
+
+    $$ x_i=0\qquad\text{si }m_{2j-1} < i\le m_{2j}\text{ para algún }j\ge1. $$
+
+    Es decir, alternamos bloques de cifras libres ($m_{2j} < i\le m_{2j+1}$) y bloques de ceros, cada vez mucho más largos. $F$ es compacto. Sea $L(n)$ el número de cifras libres entre las $n$ primeras. Las $10^{L(n)}$ elecciones de las cifras libres dan intervalos de longitud $10^{-n}$ que recubren $F$, y cada uno contiene puntos de $F$, luego $N_{10^{-n}}(F)\asymp10^{L(n)}$ y
+
+    $$ \underline{\dim}_B F=\liminf_n\frac{L(n)}n,\qquad\overline{\dim}_B F=\limsup_n\frac{L(n)}n. $$
+
+    Para $n=m_{2j}$, $L(n)\le m_{2j-1}$, luego $L(n)/n\leq m_{2j-1}/m_{2j}\to0$. Para $n=m_{2j+1}$, $L(n)\ge m_{2j+1}-m_{2j}$, luego $L(n)/n\to1$. Así
+
+    $$ \dim_H F=\underline{\dim}_B F=0 < 1=\overline{\dim}_B F. $$
+
+!!!note: Comentario
+    Este ejemplo muestra que $\underline{\dim}_B$ y $\overline{\dim}_B$ pueden ser muy distintas, y que en ese caso las fórmulas de productos de la proposición [3](../P3Tecnicas_Para_Calcular_la_Dimension_de_Hausdorff/index.html#mdp-prop-productoH) pueden ser estrictas. Con bloques intercalados se construyen conjuntos $E,F$ de dimensión de Hausdorff $0$ con $\dim_H(E\times F)=1$: basta tomar $E$ con cifras libres en los bloques en que $F$ tiene ceros y viceversa, porque entonces $E+F=[0,1]$, que es la imagen de $E\times F$ por la aplicación lipschitziana $(x,y)\mapsto x+y$ (ejercicio 4 de esta sección).
+
+## Intersecciones y sumas de conjuntos de Cantor
+
+La dimensión de una suma $A+B=\{a+b:a\in A,b\in B\}$ o de una intersección $A\cap(B+t)$ no está determinada por las dimensiones de $A$ y $B$. Para el conjunto de Cantor $C$:
+
+!!!proposicion:#prop-CmasC
+    $C+C=[0,2]$ y $C-C=[-1,1]$. En particular, $C\cap(C+t)\ne\emptyset$ si y solo si $t\in[-1,1]$.
+
+!!!demo
+    $C$ es el conjunto de los $\sum_ka_k3^{-k}$ con $a_k\in\{0,2\}$, luego $\frac12C$ es el de los $\sum_kb_k3^{-k}$ con $b_k\in\{0,1\}$. Así $\frac12C+\frac12C$ es el conjunto de los $\sum_kc_k3^{-k}$ con $c_k\in\{0,1,2\}$, que es $[0,1]$. Multiplicando por $2$, $C+C=[0,2]$. Como $C=1-C$, $C-C=C+C-1=[-1,1]$.
+
+Así, $C\times C$ (de dimensión $1{,}26$) se proyecta, en la dirección de $45^\circ$, sobre un intervalo. Esto es coherente con el teorema de Marstrand, que asegura que casi todas las proyecciones tienen dimensión $\min\{1,\dim_H(C\times C)\}=1$. Pero también hay direcciones en las que la proyección tiene dimensión $ < 1$ (por ejemplo, la vertical, que da $C$).
+
+!!!note: Comentario: Intersecciones
+    Para $t\in[-1,1]$ escribimos $t=\sum_kt_k3^{-k}$ con $t_k\in\{-2,0,2\}$. Si este desarrollo es único, $C\cap(C+t)$ es el conjunto de los $\sum a_k3^{-k}\in C$ con $a_k=2$ si $t_k=2$, $a_k=0$ si $t_k=-2$, y $a_k$ libre si $t_k=0$. Es un conjunto de tipo Cantor con libertad en las posiciones en que $t_k=0$. Si la frecuencia de ceros en $(t_k)$ es $\gamma$, entonces $\dim_H(C\cap(C+t))=\gamma\frac{\log2}{\log3}$. Para casi todo $t\in[-1,1]$ (respecto de Lebesgue), las cifras $t_k$ son independientes y equiprobables, luego $\gamma=\frac13$ y
+
+    $$ \dim_H(C\cap(C+t))=\frac13\,\frac{\log2}{\log3}\qquad\text{para casi todo }t\in[-1,1] $$
+
+    (Hawkes [@hawkes]). Observa que $\frac13\frac{\log2}{\log3} < 2\frac{\log2}{\log3}-1$: la “fórmula genérica” $\dim_H(A\cap(B+t))=\dim_H A+\dim_H B-1$, que sí vale para conjuntos “aleatorios” o en posición general (Falconer, capítulo 8; Mattila), falla para este par tan especial.
+
+!!!note: Comentario: Espesor y lema del hueco de Newhouse
+    Un criterio para que dos conjuntos de Cantor $A,B\subset\mathbb R$ se corten es el *espesor*. Si $A$ se obtiene de un intervalo quitando huecos abiertos sucesivos, para cada hueco $G$ y cada uno de los dos “puentes” $P$ que lo flanquean en el momento de quitarlo se considera $|P|/|G|$, y $\tau(A)$ es el ínfimo de estos cocientes. Para $C$, $\tau(C)=1$. El *lema del hueco* de S. Newhouse (1970) dice que si $\tau(A)\tau(B)\ge1$ y ninguno de los dos conjuntos está contenido en un hueco del otro, entonces $A\cap B\neq\emptyset$. Aplicado a $A=C$ y $B=C+t$, $t\in[-1,1]$, se recupera la proposición anterior. Newhouse lo usó para probar la existencia de infinitos atractores en sistemas dinámicos (el *fenómeno de Newhouse*). Hay una relación con la dimensión: $\dim_H A\ge\frac{\log2}{\log(2+1/\tau(A))}$. Es el trabajo [5](../P3Propuestas_de_Trabajo/index.html#mdp-tr-newhouse).
+
+!!!ejercicio:#
+    1. Prueba la fórmula $\dim_B K=\log_ms+\log_n\frac Ns$ para la alfombra con $n=4$, $m=2$ y $D=\{(0,0),(1,1),(2,0),(3,1)\}$ y compara con $\dim_H K$. ¿Qué conjunto es?
+    2. Comprueba que la gráfica de $T_w$ es el atractor del IFS afín de la observación anterior y que el IFS cumple la OSC con $V=(0,1)\times\mathbb R$ (¡no acotado!). Da otra demostración de la cota superior de $\overline{\dim}_B\operatorname{graf}T_w$, recubriendo las piezas de nivel $k$, que son paralelogramos de anchura $2^{-k}$ y altura $\approx w^k$, por cuadrados de lado $2^{-k}$.
+    3. Prueba que si $f\colon[0,1]\to\mathbb R$ es continua, entonces $1\le\dim_H\operatorname{graf}f\le\overline{\dim}_B\operatorname{graf}f\le2$. Prueba que si $f$ es de variación acotada, $\dim_B\operatorname{graf}f=1$.
+    4. Sea $F$ el conjunto del ejemplo [[##ej-inferiorsuperior]] y $E$ el conjunto análogo con los bloques de ceros y de cifras libres intercambiados. Prueba que $\dim_H E=\dim_H F=0$ y que $E+F=[0,1]$ salvo detalles con el desarrollo de $1$. Deduce que $\dim_H(E\times F)\ge1$.
+    5. Prueba que $C_{\lambda}+C_\lambda$ es un intervalo si $\lambda\le\frac13$ y tiene medida nula si $\lambda > \frac13$. (Indicación: para la primera parte, usa el lema del hueco; para la segunda, $C_\lambda+C_\lambda$ es el atractor de un IFS de tres semejanzas de razón $\frac{1-\lambda}2$; calcula su dimensión de semejanza.)
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

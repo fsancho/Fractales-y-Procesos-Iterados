@@ -1,0 +1,18 @@
+\begin{tikzpicture}[scale=5.5]
+\fill[blue!12] (0,0) -- (0.125,0) -- (0.125,0.25) -- (0.375,0.25) -- (0.375,0.5) -- (0.625,0.5) -- (0.625,0.75) -- (0.875,0.75) -- (0.875,1) -- (1,1) -- cycle;
+\draw[gray!70, line width=0.3pt] (0,0) -- (1.04,0);
+\draw[gray!70, line width=0.3pt] (0,0) -- (0,1.06);
+\foreach \x/\l in {0/0,0.25/\frac14,0.5/\frac12,0.75/\frac34,1/1} {\draw[gray!70] (\x,0) -- (\x,-0.02) node[below] {\scriptsize $\l$};}
+\foreach \y/\l in {0.25/\frac14,0.5/\frac12,0.75/\frac34,1/1} {\draw[gray!70] (0,\y) -- (-0.02,\y) node[left] {\scriptsize $\l$};}
+\draw[blue!70!black, line width=0.8pt] (0,0) -- (1,1);
+\draw[red!70!black, line width=1pt] (0,0) -- (0.125,0);
+\draw[red!70!black, line width=1pt] (0.125,0.25) -- (0.375,0.25);
+\draw[red!70!black, line width=1pt] (0.375,0.5) -- (0.625,0.5);
+\draw[red!70!black, line width=1pt] (0.625,0.75) -- (0.875,0.75);
+\draw[red!70!black, line width=1pt] (0.875,1) -- (1,1);
+\foreach \x/\y in {0.125/0.25,0.375/0.5,0.625/0.75,0.875/1} {\fill[red!70!black] (\x,\y) circle (0.009);}
+\foreach \x/\y in {0.125/0,0.375/0.25,0.625/0.5,0.875/0.75} {\draw[red!70!black, fill=white, line width=0.5pt] (\x,\y) circle (0.009);}
+\foreach \x in {0.125,0.375,0.625,0.875} {\fill[red!70!black] (\x,0) circle (0.012);}
+\node[blue!70!black] at (0.83,0.6) {\small $F_{\mathcal L}(t)=t$};
+\node[red!70!black] at (0.2,0.45) {\small $F_{\mu_4}$};
+\end{tikzpicture}

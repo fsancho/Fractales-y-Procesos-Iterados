@@ -1,0 +1,9 @@
+\begin{tikzpicture}[scale=4.2]
+\coordinate (X1) at (0.5,0.866); \coordinate (X2) at (0,0); \coordinate (X3) at (1,0);
+\coordinate (Y1) at (0.5,0); \coordinate (Y2) at (0.75,0.433); \coordinate (Y3) at (0.25,0.433);
+\draw[thick] (X1)--(X2)--(X3)--cycle; \draw (Y1)--(Y2)--(Y3)--cycle;
+\foreach \p in {X1,X2,X3} \fill (\p) circle (0.3pt);
+\foreach \p in {Y1,Y2,Y3} \filldraw[fill=white] (\p) circle (0.3pt);
+\node[above] at (X1) {$x_1$}; \node[below left] at (X2) {$x_2$}; \node[below right] at (X3) {$x_3$};
+\node[below] at (Y1) {$y_1$}; \node[right] at (Y2) {$y_2$}; \node[left] at (Y3) {$y_3$};
+\end{tikzpicture}

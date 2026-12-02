@@ -1,0 +1,236 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Dimensión topológica y la definición de fractal
+
+En 1975 B. Mandelbrot acuñó la palabra *fractal*, y en su libro *The Fractal Geometry of Nature* [@mandelbrotfgn] propuso esta definición: *un fractal es un conjunto cuya dimensión de Hausdorff es estrictamente mayor que su dimensión topológica*. Para entenderla necesitamos la dimensión topológica, que es de naturaleza muy distinta a las que hemos visto. Es un número entero, no depende de la métrica sino solo de la topología (dos espacios homeomorfos tienen la misma dimensión topológica), y no mide “cuánto ocupa” un conjunto sino “cuántos grados de libertad” tiene. Seguimos el capítulo 3 del libro de G. Edgar [@edgar]. La referencia clásica es el libro de W. Hurewicz y H. Wallman [@hurewiczwallman], y la moderna, el de R. Engelking [@engelking].
+
+**Un poco de historia.**  En 1878 G. Cantor construyó una biyección entre $[0,1]$ y $[0,1]^2$, y en 1890 G. Peano una aplicación continua y sobreyectiva de $[0,1]$ en $[0,1]^2$. Ninguna de las dos es un homeomorfismo, pero mostraban que la dimensión no se conserva por biyecciones ni por aplicaciones continuas, y planteaban la pregunta de si $\mathbb R^m$ y $\mathbb R^n$ podían ser homeomorfos con $m\neq n$. L. E. J. Brouwer probó en 1911 que no (*invariancia de la dimensión*). H. Poincaré (1912) sugirió definir la dimensión de forma inductiva: un espacio tiene dimensión $n$ si se puede “cortar” en trozos mediante conjuntos de dimensión $n-1$. Para encerrar a un punto del espacio hace falta una pared de dimensión $2$ (una esfera); para encerrarlo en el plano, una de dimensión $1$ (una circunferencia); en la recta, dos puntos; y en un espacio formado por puntos aislados no hace falta ninguna pared. Esta idea la precisaron Brouwer (1913), P. Urysohn (1922) y K. Menger (1923). Por otro lado, H. Lebesgue observó en 1911 que un cuadrado se puede recubrir por “ladrillos” pequeños que se cortan como mucho de tres en tres (figura [[##fig-ladrillos]]), pero no de dos en dos, lo que da la *dimensión de recubrimiento*.
+
+En toda la sección $S$ es un espacio métrico. Un conjunto $A\subset S$ es *abierto-cerrado* si es a la vez abierto y cerrado en $S$.
+
+## Espacios de dimensión cero
+
+!!!def:#
+    Una *partición abierto-cerrada* de $S$ es un recubrimiento de $S$ por conjuntos abierto-cerrados disjuntos dos a dos. Si $\mathcal A$ y $\mathcal B$ son recubrimientos abiertos de $S$, decimos que $\mathcal B$ *refina* a $\mathcal A$ si cada $B\in\mathcal B$ está contenido en algún $A\in\mathcal A$. El espacio $S$ es *de dimensión cero* si todo recubrimiento abierto finito de $S$ tiene un refinamiento finito que es una partición abierto-cerrada.
+
+!!!ejemplo:#
+    1. Todo espacio finito es de dimensión cero: los conjuntos unitarios son abierto-cerrados y forman una partición que refina a cualquier recubrimiento.
+    2. El conjunto de Cantor $C$ es de dimensión cero. Sea $\mathcal A$ un recubrimiento abierto de $C$. Para cada $x\in C$ hay un $A\in\mathcal A$ y un $r > 0$ con $B(x,r)\cap C\subset A$, y un $n$ con $3^{-n} < r$. El intervalo $I_x$ de nivel $n$ que contiene a $x$ cumple $I_x\cap C\subset A$, y $I_x\cap C$ es abierto-cerrado en $C$, porque su complementario en $C$ es la intersección de $C$ con una unión finita de intervalos cerrados. Por compacidad, un número finito de ellos, $I_1\cap C,\dots,I_k\cap C$, recubre $C$. Los conjuntos $J_1=I_1\cap C$, $J_j=(I_j\cap C)\setminus(J_1\cup\dots\cup J_{j-1})$ son abierto-cerrados, disjuntos, recubren $C$ y refinan $\mathcal A$.
+    3. El mismo argumento prueba que el atractor $K$ de un IFS que cumple la condición de separación fuerte es de dimensión cero, porque los $K_\omega$ con $\omega\in W_n$ son abierto-cerrados en $K$ y tienen diámetro que tiende a $0$. (De hecho, por el tema 1, $K$ es homeomorfo al espacio de códigos $\Sigma$.)
+
+!!!proposicion:#prop-Rnocero
+    Los únicos subconjuntos abierto-cerrados de un intervalo $[a,b]$ (o de $\mathbb R$) son $\emptyset$ y el total. Por tanto, $[a,b]$ y $\mathbb R$ no son de dimensión cero.
+
+!!!demo
+    Es la conexión del intervalo. Recordemos el argumento de bisección. Si $A\neq\emptyset$ y $A\neq[a,b]$, tomamos $x_0\in A$, $y_0\notin A$ y, en cada paso, sustituimos uno de los dos por el punto medio $z_n=\frac{x_n+y_n}2$ de forma que $x_n\in A$, $y_n\notin A$. Las dos sucesiones convergen al mismo punto $x$, que es un punto frontera de $A$, luego $A$ no es abierto-cerrado. Sea $c=\frac{a+b}2$ y consideremos el recubrimiento abierto de $[a,b]$ formado por $[a,c)$ y $(\frac{a+c}2,b]$. Una partición abierto-cerrada de $[a,b]$ está formada por conjuntos que son $\emptyset$ o $[a,b]$, luego contiene a $[a,b]$, que no está contenido en ninguno de los dos abiertos. Así, este recubrimiento no tiene refinamientos que sean particiones abierto-cerradas. Para $\mathbb R$ se razona igual.
+
+!!!corolario:#
+    No existe ninguna aplicación continua de $[0,1]$ sobre el conjunto de Cantor $C$.
+
+!!!demo
+    Si $h\colon[0,1]\to C$ fuese continua y sobreyectiva, como $M=C\cap[0,\frac13]$ es abierto-cerrado en $C$, distinto de $\emptyset$ y de $C$, el conjunto $h^{-1}(M)$ sería abierto-cerrado en $[0,1]$, distinto de $\emptyset$ y de $[0,1]$.
+
+La dimensión cero se puede caracterizar de varias formas. Usaremos la siguiente (Edgar, proposiciones 3.1.9–3.1.11): *si $S$ es separable, $S$ es de dimensión cero si y solo si tiene una base de la topología formada por conjuntos abierto-cerrados*. Por ejemplo, $\mathbb Q$ es de dimensión cero (los intervalos $(a,b)\cap\mathbb Q$ con $a,b$ irracionales son una base de abierto-cerrados), y también lo es $\mathbb R\setminus\mathbb Q$. Así, $\mathbb R=\mathbb Q\cup(\mathbb R\setminus\mathbb Q)$ es unión de dos conjuntos de dimensión cero, pero no tiene dimensión cero. La dimensión topológica no es finitamente estable para conjuntos arbitrarios, aunque sí lo es para cerrados (teorema de la suma, más abajo).
+
+## La dimensión de recubrimiento
+
+!!!def:#
+    Sea $n\geq-1$ un entero. Una familia $\mathcal A$ de conjuntos tiene *orden* $\le n$ si cualesquiera $n+2$ de sus elementos (distintos) tienen intersección vacía, es decir, si cada punto está en como mucho $n+1$ elementos de $\mathcal A$. Decimos que $S$ tiene *dimensión de recubrimiento* $\operatorname{Cov} S\le n$ si todo recubrimiento abierto finito de $S$ tiene un refinamiento abierto (finito) de orden $\le n$. Escribimos $\operatorname{Cov} S=n$ si $\operatorname{Cov} S\leq n$ pero no $\operatorname{Cov} S\leq n-1$, y $\operatorname{Cov} S=\infty$ si $\operatorname{Cov} S\leq n$ no se cumple para ningún $n$.
+
+$\operatorname{Cov} S=-1$ si y solo si $S=\emptyset$. Un recubrimiento abierto de orden $0$ está formado por abiertos disjuntos, que son abierto-cerrados (el complementario de cada uno es la unión de los demás). Así, para $S\ne\emptyset$, $\operatorname{Cov} S=0$ si y solo si $S$ es de dimensión cero. La dimensión de recubrimiento también se llama *dimensión de Lebesgue*.
+
+![](img/tikz-9.svg width=50%) ![Figura [fig-ladrillos]: Izquierda: los intervalos $(\frac{k-1}n,\frac{k+1}n)$ recubren $\mathbb R$ y cada punto está en como mucho dos de ellos (orden $1$). Derecha: los “ladrillos” recubren el plano y, ligeramente agrandados para que sean abiertos, cada punto está en como mucho tres de ellos (orden $2$). Los puntos marcados son puntos en que se cortan tres ladrillos.](img/tikz-10.svg width=30%)
+
+!!!teorema:#thm-Covequiv
+    Sea $n\ge0$. Son equivalentes:
+
+    1. $\operatorname{Cov} S\le n$.
+    2. Para todo recubrimiento abierto $\{U_1,\dots,U_{n+2}\}$ de $S$ existen abiertos $B_i\subset U_i$ con $\bigcup_iB_i=S$ y $\bigcap_{i=1}^{n+2}B_i=\emptyset$.
+    3. Para todo recubrimiento abierto $\{U_1,\dots,U_{n+2}\}$ de $S$ existen cerrados $F_i\subset U_i$ con $\bigcup_iF_i=S$ y $\bigcap_{i=1}^{n+2}F_i=\emptyset$.
+
+!!!demo
+    (1)$\Rightarrow$(2). Sea $\mathcal W$ un refinamiento abierto finito de orden $\le n$. Para cada $W\in\mathcal W$ elegimos un índice $i(W)$ con $W\subset U_{i(W)}$ y ponemos $B_i=\bigcup\{W:i(W)=i\}$. Los $B_i$ son abiertos, $B_i\subset U_i$ y recubren $S$. Un punto de $\bigcap_iB_i$ estaría en $n+2$ elementos distintos de $\mathcal W$ (uno por cada $i$, distintos porque cada $W$ tiene un solo índice), lo que es imposible.
+
+    (2)$\Rightarrow$(1). Sea $\{U_1,\dots,U_k\}$ un recubrimiento abierto. Si $k\le n+1$ ya tiene orden $\le n$. Si no, fijamos un conjunto $I=\{i_1,\dots,i_{n+2}\}$ de índices y aplicamos (2) al recubrimiento $U_{i_1},\dots,U_{i_{n+1}},\ U_{i_{n+2}}\cup\bigcup_{i\notin I}U_i$, obteniendo $V_1,\dots,V_{n+2}$. Ponemos $B_{i_j}=V_j$ para $j\le n+1$ y $B_i=V_{n+2}\cap U_i$ para los demás índices. Así obtenemos un recubrimiento $\{B_i\}$ con $B_i\subset U_i$ y $\bigcap_{i\in I}B_i=\emptyset$. Como al encoger los conjuntos las intersecciones vacías siguen siéndolo, repitiendo el proceso con cada uno de los subconjuntos de $n+2$ índices se obtiene un refinamiento de orden $\le n$.
+
+    (2)$\Rightarrow$(3). Sean $B_i$ como en (2) y $\phi_i(x)=\operatorname{dist}(x,S\setminus B_i)$ (con $\phi_i\equiv1$ si $B_i=S$). La función $\phi=\sum_i\phi_i$ es continua y positiva, porque los $B_i$ recubren $S$. Los conjuntos $F_i=\{x:\phi_i(x)\ge\phi(x)/(n+2)\}$ son cerrados, $F_i\subset B_i\subset U_i$ (en $F_i$, $\phi_i > 0$), recubren $S$ (algún $\phi_i(x)$ es mayor o igual que la media) y $\bigcap F_i\subset\bigcap B_i=\emptyset$.
+
+    (3)$\Rightarrow$(2). Sean $F_i$ como en (3), y $g_i(x)=\operatorname{dist}(x,F_i)$ (con $g_i\equiv1$ si $F_i=\emptyset$). Como $\bigcap F_i=\emptyset$, $g=\sum_ig_i > 0$. Los conjuntos $B_i=U_i\cap\{x:g_i(x) < g(x)/(n+2)\}$ son abiertos, contienen a $F_i$ (donde $g_i=0$), luego recubren $S$, y si $x\in\bigcap B_i$, sumando, $g(x) < g(x)$.
+
+!!!corolario:#cor-separacion Separación
+    Si $\operatorname{Cov} S\le1$ y $A,B,C\subset S$ son cerrados con $A\cap B\cap C=\emptyset$, existen abiertos $U\supset A$, $V\supset B$, $W\supset C$ con $U\cup V\cup W=S$ y $U\cap V\cap W=\emptyset$.
+
+!!!demo
+    Los complementarios $S\setminus A$, $S\setminus B$, $S\setminus C$ forman un recubrimiento abierto. Por el teorema (3) hay cerrados $F\subset S\setminus A$, $G\subset S\setminus B$, $H\subset S\setminus C$ con $F\cup G\cup H=S$ y $F\cap G\cap H=\emptyset$. Basta tomar $U=S\setminus F$, $V=S\setminus G$, $W=S\setminus H$.
+
+Para compactos, la definición se simplifica y se parece a las de las dimensiones fractales. El *tamaño* de un recubrimiento es el supremo de los diámetros de sus elementos.
+
+!!!proposicion:#prop-Covcompacto
+    Si $S$ es compacto, $\operatorname{Cov} S\leq n$ si y solo si para todo $\varepsilon > 0$ existe un recubrimiento abierto de $S$ de orden $\le n$ y tamaño $\le\varepsilon$.
+
+!!!demo
+    Si $\operatorname{Cov} S\le n$, se refina el recubrimiento por todos los abiertos de diámetro $\le\varepsilon$ (y, por compacidad, uno finito de ellos). Recíprocamente, sea $\mathcal U$ un recubrimiento abierto finito y $\lambda > 0$ su número de Lebesgue: todo conjunto de diámetro $ < \lambda$ está contenido en algún elemento de $\mathcal U$. Un recubrimiento de orden $\le n$ y tamaño $ < \lambda$ refina a $\mathcal U$.
+
+Observa la diferencia con la dimensión por cajas: allí contamos *cuántos* conjuntos de tamaño $\varepsilon$ hacen falta; aquí solo nos importa *cuántos se solapan* en cada punto.
+
+!!!ejemplo:#
+    1. $\operatorname{Cov}[a,b]=1$. Los intervalos $(\frac{k-1}m,\frac{k+1}m)$, $k\in\mathbb Z$, cortados con $[a,b]$, forman un recubrimiento de orden $1$ y tamaño $\frac2m$ (figura [[##fig-ladrillos]]), luego $\operatorname{Cov}[a,b]\le1$, y por la proposición [[##prop-Rnocero]], $\operatorname{Cov}[a,b]\neq0$.
+    2. Todo arco (imagen homeomorfa de $[0,1]$) tiene $\operatorname{Cov}=1$, porque, como veremos, la dimensión de recubrimiento es un invariante topológico. En particular, la curva de Koch y el grafo de cualquier función continua $f\colon[0,1]\to\mathbb R$ tienen dimensión topológica $1$.
+    3. El triángulo de Sierpinski $T$ tiene $\operatorname{Cov} T=1$. Sea $T_k$ la unión de los $3^k$ triángulos de nivel $k$, de lado $2^{-k}$. Dos de ellos o se tocan en un vértice o están a distancia $\ge\frac{\sqrt3}22^{-k}$ (la altura de un hueco). Si $r < 2^{-k}/\sqrt3$, los $r$-entornos de las intersecciones de $T$ con estos triángulos forman un recubrimiento abierto de $T$ de orden $1$ (cada punto está en como mucho dos) y tamaño $\le2^{-k}+2r$. Así $\operatorname{Cov} T\le1$, y como $T$ contiene segmentos, $\operatorname{Cov} T\geq1$ (usando el teorema del subconjunto de más abajo).
+    4. El mismo argumento prueba que la alfombra de Sierpinski tiene $\operatorname{Cov}=1$, aunque hay que tener más cuidado, porque los cuadrados de nivel $k$ comparten lados. (La esponja de Menger también tiene dimensión topológica $1$; es una “curva universal”: K. Menger probó en 1926 que todo compacto de dimensión topológica $1$ es homeomorfo a un subconjunto suyo.)
+
+Recogemos, sin demostración, las propiedades básicas (Edgar, sección 3.2).
+
+!!!teorema:#thm-propiedadesCov
+    Sea $S$ un espacio métrico.
+
+    1. (Invariancia topológica.) Si $S$ y $T$ son homeomorfos, $\operatorname{Cov} S=\operatorname{Cov} T$.
+    2. (Teorema del subconjunto.) Si $T\subset S$, entonces $\operatorname{Cov} T\le\operatorname{Cov} S$.
+    3. (Teorema de la suma.) Si $F_1,F_2,\dots$ son cerrados de $S$ con $\operatorname{Cov} F_i\le n$ para todo $i$, entonces $\operatorname{Cov}\bigcup_iF_i\le n$.
+
+La invariancia topológica es inmediata, porque la definición solo usa abiertos. La demostración del teorema del subconjunto para $T$ cerrado es sencilla (ejercicio): si $\mathcal A$ es un recubrimiento abierto de $T$, sus elementos son de la forma $E\cap T$ con $E$ abierto en $S$, y se refina en $S$ el recubrimiento formado por esos $E$ y por $S\setminus T$. Para $T$ arbitrario se usa el teorema de la suma. Del teorema de la suma y el ejemplo anterior se deduce que $\operatorname{Cov}\mathbb R=1$, y la figura [[##fig-ladrillos]] muestra que $\operatorname{Cov}\mathbb R^2\le2$. La igualdad es más difícil.
+
+!!!teorema:#thm-CovR2
+    $\operatorname{Cov}\mathbb R^2=2$.
+
+!!!demo
+    Sea $M$ un triángulo equilátero cerrado (con su interior). Por el teorema del subconjunto, basta ver que $\operatorname{Cov} M\ge2$. Usaremos el *teorema del punto fijo de Brouwer*: toda aplicación continua de $M$ (que es homeomorfo al disco cerrado) en sí mismo tiene un punto fijo.
+
+    Supongamos que $\operatorname{Cov} M\le1$. Llamamos $a,b,c$ a los vértices y $A=[b,c]$, $B=[c,a]$, $C=[a,b]$ a los lados opuestos. Como $A\cap B\cap C=\emptyset$, por el corolario [[##cor-separacion]] hay abiertos (de $M$) $U\supset A$, $V\supset B$, $W\supset C$ con $U\cup V\cup W=M$ y $U\cap V\cap W=\emptyset$. Como $a\in B\cap C\subset V\cap W$, se tiene $a\notin U$, y análogamente $b\notin V$, $c\notin W$. Definimos
+
+    $$ \alpha(x)=x+\frac{\operatorname{dist}(x,M\setminus U)}{|a-x|}(a-x)\quad(x\neq a),\qquad\alpha(a)=a. $$
+
+    Como $a\notin U$, $\operatorname{dist}(x,M\setminus U)\le|a-x|$, así que $\alpha(x)$ está en el segmento $[x,a]\subset M$, y $\alpha$ es continua (también en $a$). Además, $\alpha(x)=x$ si y solo si $x\notin U$. Definimos análogamente $\beta$ (moviendo hacia $b$, con $V$) y $\gamma$ (hacia $c$, con $W$), y
+
+    $$ \varphi(x)=\tfrac13\big(\alpha(x)+\beta(x)+\gamma(x)\big), $$
+
+    que es continua de $M$ en $M$ por la convexidad. Sea $x_0$ un punto fijo de $\varphi$.
+
+    Si $x_0\in A\subset U$, entonces $\alpha(x_0)$ está en el segmento $(x_0,a]$, fuera de la recta $bc$ y del lado de $a$, mientras que $\beta(x_0),\gamma(x_0)\in M$. El baricentro de los tres puntos tiene coordenada baricéntrica positiva respecto de $a$, luego $\varphi(x_0)\notin A$, contradicción. Por tanto $x_0\notin A\cup B\cup C$, y $x_0$ está en el interior de $M$. Como $U\cap V\cap W=\emptyset$ y $U\cup V\cup W=M$, $x_0$ está en uno o en dos de los tres abiertos. Si está solo en $U$, entonces $\beta(x_0)=\gamma(x_0)=x_0\neq\alpha(x_0)$, y $\varphi(x_0)\ne x_0$. Si está en $U$ y $V$ pero no en $W$, entonces $\varphi(x_0)-x_0=\frac13\big(t(a-x_0)+u(b-x_0)\big)$ con $t,u > 0$, que solo se anula si $x_0$ está en el segmento $[a,b]=C$, imposible. En todos los casos $\varphi(x_0)\ne x_0$, contradicción.
+
+!!!note: Comentario
+    Con la versión $d$-dimensional del teorema de Brouwer se prueba igual que $\operatorname{Cov}\mathbb R^d=d$ (Lebesgue 1911, Brouwer 1913). En particular, $\mathbb R^m$ y $\mathbb R^n$ no son homeomorfos si $m\ne n$, porque la dimensión de recubrimiento es un invariante topológico. Este es el *teorema de invariancia de la dimensión* de Brouwer.
+
+## Las dimensiones inductivas
+
+La idea de Poincaré da lugar a la siguiente definición, por inducción.
+
+!!!def:#
+    La *dimensión inductiva pequeña* $\operatorname{ind} S\in\{-1,0,1,2,\dots,\infty\}$ se define así: $\operatorname{ind}\emptyset=-1$, y para $k\geq0$, $\operatorname{ind} S\le k$ si $S$ tiene una base de abiertos $U$ cuyas fronteras cumplen $\operatorname{ind}\partial U\le k-1$. La *dimensión inductiva grande* $\operatorname{Ind} S$ se define igual, pero exigiendo que cada par de cerrados disjuntos $A,B$ se pueda separar por un conjunto $L$ con $\operatorname{Ind} L\le k-1$ (es decir, $S\setminus L=U\cup V$ con $U\supset A$, $V\supset B$ abiertos disjuntos).
+
+En el plano, cada punto tiene entornos arbitrariamente pequeños (discos) cuya frontera (una circunferencia) tiene dimensión $1$, porque cada punto de la circunferencia tiene entornos pequeños (arcos) cuya frontera (dos puntos) tiene dimensión $0$. Así $\operatorname{ind}\mathbb R^2\le2$, y como en el caso de $\operatorname{Cov}$, la igualdad es más difícil. $\operatorname{ind} S=0$ significa que $S$ tiene una base de abiertos con frontera vacía, es decir, de abierto-cerrados.
+
+!!!proposicion:#
+    1. Si $S$ y $T$ son homeomorfos, $\operatorname{ind} S=\operatorname{ind} T$.
+    2. Si $T\subset S$, entonces $\operatorname{ind} T\le\operatorname{ind} S$.
+
+!!!demo
+    (1) Por inducción sobre $k=\operatorname{ind} S$. Si $h\colon S\to T$ es un homeomorfismo y $\mathcal B$ es una base de $S$ con $\operatorname{ind}\partial B\le k-1$, entonces $\{h(B)\}$ es una base de $T$, $\partial h(B)=h(\partial B)$ es homeomorfo a $\partial B$, y por la hipótesis de inducción $\operatorname{ind}\partial h(B)\le k-1$.
+
+    (2) Por inducción. Si $x\in T$ y $V\cap T$ es un entorno de $x$ en $T$, con $V$ abierto en $S$, hay un abierto $U$ de $S$ con $x\in U\subset V$ e $\operatorname{ind}\partial_SU\le k-1$. Como $\partial_T(U\cap T)\subset\partial_SU$, por inducción $\operatorname{ind}\partial_T(U\cap T)\le k-1$.
+
+El espacio de códigos del tema 1 tiene un papel especial: es el espacio “universal” de dimensión cero.
+
+!!!teorema:#thm-universalcero
+    Sea $S$ un espacio métrico separable no vacío. Entonces $\operatorname{ind} S=0$ si y solo si $S$ es homeomorfo a un subconjunto de $\Sigma=\{0,1\}^\mathbb N$.
+
+!!!demo
+    Los cilindros son abierto-cerrados y forman una base de $\Sigma$, luego $\operatorname{ind}\Sigma=0$, y por la proposición anterior, todo subconjunto de $\Sigma$ (y todo espacio homeomorfo a él) tiene dimensión $0$.
+
+    Recíprocamente, si $\operatorname{ind} S=0$, como $S$ es separable, tiene una base numerable $\{U_1,U_2,\dots\}$ de abierto-cerrados (por la propiedad de Lindelöf). Definimos $h\colon S\to\Sigma$ por $h(x)_i=1$ si $x\in U_i$ y $h(x)_i=0$ si $x\notin U_i$. La preimagen del cilindro $\Sigma_{e_1\dots e_k}$ es $U_1(e_1)\cap\dots\cap U_k(e_k)$, con $U_i(1)=U_i$ y $U_i(0)=S\setminus U_i$, que es abierto. Así $h$ es continua. Es inyectiva: si $x\ne y$, hay un $U_i$ con $x\in U_i\subset S\setminus\{y\}$. Y $h(U_i)=h(S)\cap\{\omega:\omega_i=1\}$ es abierto en $h(S)$, luego $h^{-1}\colon h(S)\to S$ es continua.
+
+!!!note: Comentario
+    Más aún, L. E. J. Brouwer probó en 1910 que todo espacio métrico compacto, de dimensión cero y sin puntos aislados es homeomorfo al conjunto de Cantor. Así, todos los atractores de IFS con la condición de separación fuerte (y $N\ge2$) son homeomorfos entre sí y a $C$, sea cual sea su dimensión de Hausdorff.
+
+Las tres dimensiones topológicas coinciden en los espacios que nos interesan. Llamaremos *dimensión topológica*, $\dim_T S$, a su valor común.
+
+!!!teorema:#thm-indIndCov Hurewicz–Wallman [@hurewiczwallman], capítulo V
+    Si $S$ es un espacio métrico separable, $\operatorname{ind} S=\operatorname{Ind} S=\operatorname{Cov} S$. Además, si $\dim_T S=k < \infty$, $S$ es unión de $k+1$ conjuntos de dimensión cero.
+
+Por ejemplo, $\mathbb R^2$ es unión de los tres conjuntos de dimensión cero formados por los puntos con $0$, $1$ y $2$ coordenadas racionales. Edgar (sección 3.4) prueba el teorema para $S$ compacto, junto con esta curiosa caracterización: *un compacto $S$ tiene dimensión topológica $\le n$ si y solo si es la imagen de un compacto de dimensión cero por una aplicación continua que es, como mucho, $(n+1)$ a $1$*. Compárese con la aplicación del espacio de códigos del tema 1: para el triángulo de Sierpinski, $\pi\colon\Sigma\to T$ es como mucho $2$ a $1$, lo que da otra prueba de que $\dim_T T\le1$.
+
+## Dimensión topológica y dimensión de Hausdorff
+
+!!!teorema:#thm-CovH Szpilrajn
+    Para todo espacio métrico $S$, $\dim_T S\le\dim_H S$. En particular, si $S\subset\mathbb R^d$ es acotado,
+
+    $$ \dim_T S\le\dim_H S\le\underline{\dim}_B S\le\overline{\dim}_B S. $$
+
+!!!demo: Demostración para $S$ compacto
+    Sea $n=\operatorname{Cov} S$, y supongamos $n\geq1$ (si $n\le0$ no hay nada que probar). Como no es $\operatorname{Cov} S\leq n-1$, por el teorema [[##thm-Covequiv]](3) hay un recubrimiento abierto $\{U_1,\dots,U_{n+1}\}$ de $S$ tal que, para cualesquiera cerrados $F_i\subset U_i$ con $\bigcup F_i=S$, se tiene $\bigcap_{i=1}^{n+1}F_i\neq\emptyset$. (Ningún $U_i$ es $S$: si $U_1=S$ podríamos tomar $F_1=S$ y $F_i=\emptyset$ para $i\ge2$.) Sean
+
+    $$ d_i(x)=\operatorname{dist}(x,S\setminus U_i),\qquad d(x)=\sum_{i=1}^{n+1}d_i(x). $$
+
+    Son funciones lipschitzianas, $d > 0$ porque los $U_i$ recubren $S$, y por compacidad existen $0 < a\le b$ con $a\le d\le b$. La aplicación
+
+    $$ h\colon S\to\mathbb R^{n+1},\qquad h(x)=\Big(\frac{d_1(x)}{d(x)},\dots,\frac{d_{n+1}(x)}{d(x)}\Big) $$
+
+    es lipschitziana, porque
+
+    $$ \Big|\frac{d_i(x)}{d(x)}-\frac{d_i(y)}{d(y)}\Big|\le\frac{d(x)|d_i(y)-d_i(x)|+d_i(x)|d(x)-d(y)|}{d(x)d(y)}\le\frac{b(n+2)}{a^2}|x-y|. $$
+
+    Veamos que $h(S)$ contiene al símplice abierto $\Delta=\{t\in\mathbb R^{n+1}:t_i > 0,\ \sum_it_i=1\}$. Dado $t\in\Delta$, los conjuntos $F_i=\{x:d_i(x)/d(x)\ge t_i\}$ son cerrados, están contenidos en $U_i$ (porque $t_i > 0$) y recubren $S$ (si $x\notin F_i$ para todo $i$, sumando, $1 < 1$). Por la elección de los $U_i$, hay un $x\in\bigcap F_i$, es decir, $d_i(x)/d(x)\ge t_i$ para todo $i$, y como las dos sumas valen $1$, $h(x)=t$.
+
+    $\Delta$ es isométrico a un abierto de $\mathbb R^n$, luego $\dim_H\Delta=n$. Como $h$ es lipschitziana, $n=\dim_H\Delta\le\dim_H h(S)\le\dim_H S$.
+
+La demostración para espacios arbitrarios se debe a E. Szpilrajn [@szpilrajn] (1937). Szpilrajn probó además que la desigualdad es óptima en el sentido siguiente.
+
+!!!teorema:# Szpilrajn
+    Si $(S,d)$ es un espacio métrico separable,
+
+    $$ \dim_T S=\inf\{\dim_H(S,d'):\ d'\ \text{es una métrica en }S\text{ equivalente a }d\}. $$
+
+Es decir, la dimensión topológica es la menor dimensión de Hausdorff que puede tener el espacio al cambiar la métrica sin cambiar la topología. Por ejemplo, en el espacio de códigos $\Sigma=\{1,2\}^\mathbb N$ con la métrica $\delta_r(\omega,\tau)=r^{s(\omega,\tau)}$ del tema 1 (todas equivalentes), $\dim_H(\Sigma,\delta_r)=\frac{\log2}{\log(1/r)}$ (sección [Medidas de Hausdorff](../P3Medidas_de_Hausdorff/index.html)), que tiende a $0=\dim_T\Sigma$ cuando $r\to0$.
+
+!!!corolario:#
+    Si $F\subset\mathbb R^d$ cumple $\dim_H F < 1$, entonces $\dim_T F=0$ y $F$ es totalmente disconexo. Si $\dim_H F < d$, entonces $F$ tiene interior vacío.
+
+!!!demo
+    La primera afirmación es el teorema, y un espacio de dimensión cero es totalmente disconexo (sus componentes conexas son puntos, porque una base de abierto-cerrados separa dos puntos cualesquiera). La segunda se debe a que un abierto de $\mathbb R^d$ tiene dimensión de Hausdorff $d$.
+
+## La definición de Mandelbrot
+
+!!!def:# Mandelbrot
+    Un conjunto $F\subset\mathbb R^d$ es un *fractal* (en el sentido de Mandelbrot) si $\dim_T F < \dim_H F$.
+
+Por el teorema [[##thm-CovH]], siempre $\dim_T F\le\dim_H F$. Como $\dim_T F$ es entero, $F$ es un fractal en este sentido si $\dim_H F$ no es entera, y también si es entera pero mayor que la topológica. La tabla siguiente recoge los ejemplos del curso.
+
+| Conjunto | $\dim_T$ | $\dim_H$ | ¿Fractal? |
+|---|---|---|---|
+| Segmento, cuadrado, cubo | $1,2,3$ | $1,2,3$ | no |
+| $\mathbb Q\cap[0,1]$ ($\dim_B=1$) | $0$ | $0$ | no |
+| Conjunto de Cantor $C$ | $0$ | $\log2/\log3\approx0{,}631$ | sí |
+| Polvo de Cantor $C\times C$ | $0$ | $\log4/\log3\approx1{,}262$ | sí |
+| $\bigcup_kC_{1/k}$ (medida nula) | $0$ | $1$ | sí |
+| Curva de Koch | $1$ | $\log4/\log3\approx1{,}262$ | sí |
+| Triángulo de Sierpinski | $1$ | $\log3/\log2\approx1{,}585$ | sí |
+| Alfombra de Sierpinski | $1$ | $\log8/\log3\approx1{,}893$ | sí |
+| Esponja de Menger | $1$ | $\log20/\log3\approx2{,}727$ | sí |
+| $C\times[0,1]$ | $1$ | $1+\log2/\log3$ | sí |
+| Gráfica de Takagi $T_{1/2}$ | $1$ | $1$ | no |
+| Gráfica de $T_w$, $\frac12 < w < 1$, c.t.p. $w$ | $1$ | $2+\log_2w$ | sí |
+| Julia de $z^2$ (circunferencia), de $z^2-2$ ($[-2,2]$) | $1$ | $1$ | no |
+| Julia de $z^2+c$, $c\neq0$ en la cardioide principal | $1$ | $ > 1$ | sí |
+
+Algunas justificaciones: $\dim_T(C\times[0,1])\ge1$ porque contiene segmentos, y $\dim_T(C\times[0,1])\le1$ por el teorema [[##thm-indIndCov]] y la fórmula $\operatorname{ind}(S\times T)\le\operatorname{ind} S+\operatorname{ind} T$ (Edgar, ejercicio 3.4.5). Para $T_w$ sabemos que $\dim_B\operatorname{graf}T_w=2+\log_2w > 1$, y por los resultados citados en la sección [Dimensión de gráficas de funciones](../P3Mas_Ejemplos_Conjuntos_Autoafines_Graficas_y_Conjuntos/index.html#dimensi%C3%B3n_de_gr%C3%A1ficas_de_funciones), para casi todo $w$ también $\dim_H\operatorname{graf}T_w=2+\log_2w$. Para el conjunto de Julia de $z^2+c$ con $c\ne0$ en la cardioide principal, $J_c$ es una curva de Jordan (un cuasicírculo), luego $\dim_T J_c=1$, y A. Zdunik [@zdunik] probó que si el conjunto de Julia de un polinomio es conexo, su dimensión de Hausdorff es $ > 1$, salvo que el polinomio sea conjugado a $z^d$ (y $J$ sea una circunferencia) o a un polinomio de Chebyshev (y $J$ sea un segmento). Para $c$ pequeño esto lo había probado D. Ruelle (tema 4).
+
+!!!note: Comentario: Las objeciones de Mandelbrot
+    El propio Mandelbrot expresó reservas sobre su definición [@mandelbrotfgn, pág. 159], por dos motivos opuestos.
+
+    1. *Deja fuera “fractales de frontera”.* La gráfica de la función de Takagi $T_{1/2}$ es una curva que no es derivable en ningún punto, tiene longitud infinita ($\mathcal H^1=\infty$, porque $T_{1/2}$ no es de variación acotada) y se ve “igual de rugosa” a todas las escalas, pero su dimensión de Hausdorff (y por cajas) es $1$, igual que su dimensión topológica (ejercicio [[##ej-takagiunmedio]]). No es un fractal según la definición. Lo mismo ocurre con las curvas de Peano que llenan el cuadrado: tienen $\dim_T=\dim_H=2$.
+    2. *Admite “verdadero caos geométrico”.* Cualquier conjunto suficientemente desordenado, sin ninguna estructura de autosemejanza, es un fractal según la definición. Por ejemplo, $\bigcup_kC_{1/k}$, o un conjunto de Borel arbitrario de medida nula y dimensión $1$.
+
+    S. J. Taylor propuso llamar fractales a los conjuntos cuya dimensión de Hausdorff coincide con la *dimensión de empaquetamiento* (una versión “por arriba” de la dimensión de Hausdorff, Falconer, sección 3.5), que son los que tienen un comportamiento “regular” a todas las escalas (Edgar, sección 6.2). El propio Mandelbrot terminó proponiendo usar la palabra *fractal* sin una definición “pedante”, y *dimensión fractal* como término genérico para todas las variantes, eligiendo en cada caso la más adecuada. Es lo que hicimos en el tema 1 y lo que haremos en el resto del curso.
+
+!!!ejercicio:#ej-takagiunmedio
+    1. Prueba que $\mathbb Q$ y $\mathbb R\setminus\mathbb Q$ tienen dimensión topológica $0$, y que $\{(x,y)\in\mathbb R^2:x\in\mathbb Q\text{ o }y\in\mathbb Q\}$ tiene dimensión topológica $1$.
+    2. Prueba el teorema del subconjunto para $T\subset S$ cerrado.
+    3. Prueba que si $F_1,F_2$ son cerrados de dimensión cero, $F_1\cup F_2$ tiene dimensión cero. (Edgar, teorema 3.1.14.) Da un ejemplo que muestre que no basta con que sean de dimensión cero si no son cerrados.
+    4. Prueba que $\operatorname{Cov}\mathbb R^2\le2$ construyendo explícitamente, para cada $\varepsilon$, un recubrimiento abierto de orden $2$ por “ladrillos” de diámetro $\le\varepsilon$. Haz lo mismo en $\mathbb R^3$ con orden $3$.
+    5. Prueba que la alfombra de Sierpinski tiene dimensión topológica $1$.
+    6. (La gráfica de Takagi.) Sea $T=T_{1/2}$. Repite la cota superior del ejemplo [1](../P3Mas_Ejemplos_Conjuntos_Autoafines_Graficas_y_Conjuntos/index.html#mdp-ej-takagi) para probar que $|T(x)-T(y)|\le|x-y|\big(2+\log_2\frac1{|x-y|}\big)$ si $|x-y|\leq\frac12$. Usa el lema [1](../P3Mas_Ejemplos_Conjuntos_Autoafines_Graficas_y_Conjuntos/index.html#mdp-lem-oscilacion) para deducir que $N_\delta(\operatorname{graf}T)\le c\,\delta^{-1}\log\frac1\delta$ y que $\dim_H\operatorname{graf}T=\dim_B\operatorname{graf}T=1$. Prueba que $T$ no es de variación acotada y deduce que la gráfica tiene longitud (y $\mathcal H^1$) infinita.
+    7. Prueba que el atractor $K$ de un IFS de semejanzas en $\mathbb R^d$ con la OSC y dimensión de semejanza $s < 1$ es totalmente disconexo. ¿Es cierto si no se cumple la OSC?
+    8. Prueba que si $S$ es compacto y $\pi\colon\Sigma\to S$ es continua, sobreyectiva y como mucho $2$ a $1$, entonces $\dim_T S\le1$, usando la proposición [[##prop-Covcompacto]]: los conjuntos $\pi(\Sigma_\omega)$, $\omega\in W_n$, “engordados” un poco, dan recubrimientos de orden $1$. Aplícalo al triángulo de Sierpinski y a la curva de Koch.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

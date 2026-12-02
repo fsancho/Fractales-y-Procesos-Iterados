@@ -1,0 +1,30 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+B. Mandelbrot introdujo en 1975 [@mandelbrot1975] la palabra *fractal*, del latín *fractus* (roto, quebrado), para describir conjuntos que no se dejan tratar con la geometría euclídea clásica. No hay una definición única. Se suele llamar fractal a un conjunto que tiene algunas de estas propiedades: estructura fina a todas las escalas, una forma demasiado irregular para describirla con el lenguaje clásico, algún tipo de autosemejanza (es unión de copias reducidas de sí mismo) y una dimensión “fraccionaria”. La propuesta original de Mandelbrot [@mandelbrot] era que un fractal es un conjunto cuya dimensión de Hausdorff es estrictamente mayor que su dimensión topológica. Hoy la geometría fractal tiene su propio código en la clasificación MSC (28A80) y está a caballo entre la teoría de la medida, el análisis y los sistemas dinámicos. Tiene además aplicaciones en física, biología o tratamiento de imágenes, porque los fractales modelan mejor que las figuras euclídeas objetos como árboles, costas, nubes o procesos de difusión.
+
+## Un poco de historia
+
+Los fractales son muy anteriores a Mandelbrot. En 1872 K. Weierstrass presentó en la Academia de Berlín una función continua y no derivable en ningún punto [@weierstrass],
+
+$$ W(x)=\sum_{n=0}^\infty a^n \cos(b^n \pi x), $$
+
+con $0 < a < 1$, $b$ entero impar y $ab > 1+\frac{3\pi}{2}$ (G. H. Hardy probó en 1916 que basta $ab\geq1$ [@hardy]). Su gráfica puede considerarse el primer fractal (figura [[##fig-weierstrass]]). Después llegaron el conjunto de Cantor (1883) [@cantor], la curva de von Koch (1904) [@koch] y el triángulo (1915) [@sierpinski1915] y la alfombra (1916) [@sierpinski1916] de Sierpinski. En 1918 F. Hausdorff definió la dimensión que lleva su nombre [@hausdorff1919], que A. S. Besicovitch usó a partir de finales de los años veinte para desarrollar la teoría geométrica de la medida [@besicovitch]. En 1928 G. Bouligand introdujo la dimensión por cajas [@bouligand], más intuitiva y fácil de calcular. Los problemas de dimensión siguen siendo difíciles: hasta 2018 no se probó que la gráfica de $W$ tiene dimensión de Hausdorff $2+\log_b a$ (W. Shen) [@shen]. También hacia 1918, P. Fatou [@fatou] y G. Julia [@julia] empezaron a estudiar la iteración de funciones racionales, y con ella los conjuntos de Julia, que están entre los fractales más bellos. La teoría moderna de los sistemas de funciones iteradas empieza con J. E. Hutchinson (1981) [@hutchinson] y M. F. Barnsley (años ochenta) [@barnsleydemko; @barnsleyfe]. El análisis sobre fractales (laplacianos, formas de Dirichlet) se desarrolla a partir de finales de los ochenta, con los trabajos de Kigami [@kigamitams].
+
+![Figura [fig-weierstrass]: La suma de los seis primeros términos de la función de Weierstrass $W(x)=\sum_{n\geq0}a^n\cos(b^n\pi x)$ con $a=\frac12$ y $b=3$ en el intervalo $[0,2]$ (un periodo).](img/tikz-1.svg width=60%)
+
+## Contenido del curso
+
+El curso se organiza en cinco temas:
+
+1. **Sistemas de funciones iteradas (IFS).** El espacio de compactos con la distancia de Hausdorff, el teorema de Hutchinson, conjuntos autosimilares y autoafines, el espacio de códigos y las estructuras autosimilares de Kigami. Son la herramienta básica para *construir* fractales.
+2. **IFS probabilísticos.** El juego del caos como algoritmo para dibujar el atractor. El espacio $\mathcal M(X)$ de las medidas de probabilidad con una distancia que lo hace completo. Asignando probabilidades a las aplicaciones de un IFS se obtiene una contracción en $\mathcal M(X)$, cuyo punto fijo es una medida invariante (autosimilar) soportada en el atractor.
+3. **Medida y dimensión.** La medida y la dimensión de Hausdorff, la dimensión por cajas y otras dimensiones, para *medir* los conjuntos y medidas de los temas anteriores. El resultado central es el teorema de Moran: si un IFS de semejanzas de razones $r_1,\dots,r_N$ cumple la condición del conjunto abierto, la dimensión de su atractor es la solución $s$ de $\sum_ir_i^s=1$.
+4. **Conjuntos de Julia.** Dinámica de polinomios complejos, conjuntos de Julia y de Fatou y el conjunto de Mandelbrot, siguiendo el libro *Fractal Geometry* de K. Falconer [@falconerfg].
+5. **El laplaciano en fractales.** Cómo hacer análisis sobre un fractal, en particular sobre el triángulo de Sierpinski: aproximación por grafos, formas de Dirichlet y el laplaciano de Kigami.
+
+El triángulo de Sierpinski es un hilo conductor del curso. En el tema 1 es el atractor de tres homotecias; en el tema 2 soporta una medida natural; en el tema 3 calcularemos que su dimensión es $\log3/\log2$; y en el tema 5 construiremos sobre él un laplaciano a partir de sus aproximaciones por grafos.
+
+## Bibliografía general
+
+Como textos de referencia para todo el curso recomendamos los libros de K. Falconer [@falconerfg; @falconergfs], el de M. F. Barnsley [@barnsleyfe] y su continuación más avanzada [@barnsleysf], el de G. A. Edgar [@edgar], el de M. L. Lapidus y G. Radunović [@lapidus] y, para el análisis sobre fractales, el de J. Kigami [@kigami]. Una referencia moderna y más avanzada sobre conjuntos y medidas autosimilares y autoafines es el libro de B. Bárány, K. Simon y B. Solomyak [@baranysimonsolomyak].
+
+

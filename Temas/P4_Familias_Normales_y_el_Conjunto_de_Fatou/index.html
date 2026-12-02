@@ -1,0 +1,45 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Familias normales y el conjunto de Fatou
+
+Para avanzar necesitamos describir $\mathcal J(f)$ en términos de la normalidad de la familia de iterados $\{f^k\}$. Así enlazamos con la definición de [@vc] y podemos usar los teoremas de Montel.
+
+!!!def:#
+    Sea $U\subset\mathbb C$ abierto. Una familia $\mathcal G\subset\mathcal H(U)$ es *normal en $U$* si toda sucesión de $\mathcal G$ tiene una subsucesión que converge uniformemente sobre los compactos de $U$, bien a una función holomorfa, bien a $\infty$. La familia es *normal en el punto $z\in U$* si es normal en algún entorno abierto de $z$.
+
+Esta es la definición de Falconer. Por lo recordado en la subsección [Lo que usaremos de variable compleja](../P4_Introduccion/index.html#lo_que_usaremos_de_variable_compleja), es la normalidad en sentido esférico de [@vc], al menos sobre abiertos conexos. Una familia normal en $\mathcal H(U)$ (localmente acotada) es normal en este sentido, pero no al revés: $\{f_k\equiv k\}$ es normal en este sentido y no está localmente acotada.
+
+!!!proposicion:#prop-normal
+    $$ \mathcal J(f)=\{z\in\mathbb C:\ \text{la familia $\{f^k\}_{k\geq1}$ no es normal en $z$}\}. $$
+
+    Equivalentemente, $\mathcal F(f)$ es el mayor abierto de $\mathbb C$ en el que $\{f^k\}$ es normal.
+
+!!!demo
+    Sea $r$ el radio de escape del lema [1](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-lem-escape).
+
+    *Si $z\in\mathcal J$, $\{f^k\}$ no es normal en $z$.* Sea $V$ un disco abierto centrado en $z$ y supongamos que una subsucesión $f^{k_j}$ converge uniformemente sobre compactos de $V$. No puede converger a $\infty$, porque $|f^{k_j}(z)| < r$ para todo $j$. Luego converge a una función holomorfa $g$, en particular puntualmente a valores finitos en todo $V$. Pero $V$ contiene puntos $u\in A(\infty)$, para los que $f^{k_j}(u)\to\infty$. Contradicción.
+
+    *Si $z\in\operatorname{int}K$*, tomamos un disco $V$ con $z\in V\subset\operatorname{int}K$. Entonces $f^k(V)\subset K\subset D(0,r)$ para todo $k$, y la familia $\{f^k\}$ está uniformemente acotada en $V$. Por el teorema de Montel es normal en $V$ (las subsucesiones convergen a funciones holomorfas).
+
+    *Si $z\in A(\infty)$*, existe $m$ con $|f^m(z)| > r$, y por continuidad $|f^m| > r$ en un disco $V$ centrado en $z$. Por el lema [1](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-lem-escape), $|f^{m+k}(u)|\geq2^kr$ para todo $u\in V$, de modo que $f^k\to\infty$ uniformemente en $V$, y $\{f^k\}$ es normal en $V$.
+
+    Como $\mathbb C=\mathcal J\cup\operatorname{int}K\cup A(\infty)$, la prueba está completa. Por último, la normalidad es local, de modo que $\{f^k\}$ es normal en el abierto $\mathcal F(f)$, y cualquier abierto donde sea normal está formado por puntos de normalidad.
+
+!!!note: Comentario: Comparación con la definición de Variable Compleja
+    En [@vc], para una función racional $R\colon\widehat{\mathbb C}\to\widehat{\mathbb C}$, se definió $\mathcal F(R)$ como el conjunto de puntos $z\in\widehat{\mathbb C}$ con un entorno en el que $\{R^k\}$ es normal en sentido esférico, y $\mathcal J(R)=\widehat{\mathbb C}\setminus\mathcal F(R)$. Si $R=f$ es un polinomio, el punto $\infty$ está en el conjunto de Fatou: en el entorno $\{|z| > r\}\cup\{\infty\}$ los iterados convergen uniformemente a la constante $\infty$ (por el lema [1](../P4_Dinamica_de_Polinomios_Primeras_Definiciones/index.html#mdp-lem-escape)). La proposición [[##prop-normal]] dice entonces que las dos definiciones del conjunto de Julia coinciden. A partir de ahora podemos usar libremente los resultados de [@vc]. Por ejemplo, el teorema de Marty da una tercera descripción:
+
+    $$ z\in\mathcal J(f)\iff\text{la sucesión de derivadas esféricas }\{(f^k)^\sharp\}\text{ no está acotada en ningún entorno de }z. $$
+
+!!!note: Comentario
+    La expresión de la proposición [[##prop-normal]] se toma como *definición* de $\mathcal J$ en los textos más avanzados (Beardon [@beardon], Carleson-Gamelin [@carlesongamelin], Milnor [@milnor]), porque se aplica a funciones racionales, meromorfas y enteras trascendentes, para las que no hay “conjunto de Julia lleno”. Para funciones racionales $\mathcal J$ puede no estar acotado, y puede ser toda la esfera. Falconer cita el ejemplo $R(z)=\big(\frac{z-2}{z}\big)^2$, que es un ejemplo de Lattès, con $\mathcal J(R)=\widehat{\mathbb C}$.
+
+!!!ejemplo:#
+    Para $f(z)=z^2$ se tiene $(f^k)^\sharp(z)=\frac{2\cdot2^k|z|^{2^k-1}}{1+|z|^{2^{k+1}}}$, que vale $2^k$ en $|z|=1$ y tiende a $0$ uniformemente en los compactos de $\{|z|\neq1\}$. Por Marty, $\mathcal J(z^2)=\partial\mathbb D$, como ya sabíamos.
+
+!!!ejercicio:#
+    1. Prueba que $\mathcal F(f)$ es completamente invariante usando directamente la caracterización de la proposición [[##prop-normal]], sin pasar por $K(f)$. (Indicación: si $\{f^k\}$ es normal en un entorno $V$ de $f(z)$, también lo es en el entorno $f^{-1}(V)$ de $z$, porque $f^{k+1}=f^k\circ f$ y $f$ lleva compactos en compactos.)
+    2. Sea $f(z)=z^2-2$. Calcula $(f^k)^\sharp(2)$ y $(f^k)^\sharp(0)$ y comprueba que no están acotadas. (Indicación: $\pm2$ y los ceros de los $f^k$ son preimágenes del punto fijo repulsor $2$.)
+    3. Prueba que, si $U$ es un abierto conexo contenido en $\mathcal F(f)$ y $U\cap A(\infty)\neq\emptyset$, entonces $U\subset A(\infty)$. Deduce que toda componente conexa de $\mathcal F(f)$ está contenida en $A(\infty)$ o en $\operatorname{int}K(f)$.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

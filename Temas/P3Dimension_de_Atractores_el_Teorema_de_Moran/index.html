@@ -1,0 +1,183 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Dimensión de atractores: el teorema de Moran
+
+En esta sección $\{f_1,\dots,f_N\}$ es un IFS en $\mathbb R^d$ con atractor $K$, y usamos la notación del tema 1: $W_n$ son las palabras de longitud $n$, $W_*=\bigcup_nW_n$, $f_\omega=f_{\omega_1}\circ\dots\circ f_{\omega_n}$, $K_\omega=f_\omega(K)$, $\Sigma=\{1,\dots,N\}^\mathbb N$, $\Sigma_\omega$ el cilindro de las sucesiones que empiezan por $\omega$, y $\pi\colon\Sigma\to K$ la aplicación del espacio de códigos. Recordemos que $K=\bigcup_{\omega\in W_n}K_\omega$ para cada $n$ y $K_\omega=\pi(\Sigma_\omega)$.
+
+## La dimensión de semejanza
+
+Supongamos que cada $f_i$ es una *semejanza* de razón $r_i\in(0,1)$: $|f_i(x)-f_i(y)|=r_i|x-y|$. Escribimos $r_\omega=r_{\omega_1}\cdots r_{\omega_n}$, que es la razón de $f_\omega$, de modo que $|K_\omega|=r_\omega|K|$.
+
+!!!lema:#
+    La función $h(t)=\sum_{i=1}^Nr_i^t$ es continua y estrictamente decreciente en $[0,\infty)$, con $h(0)=N$ y $\lim_{t\to\infty}h(t)=0$. Por tanto, si $N\ge2$, existe un único $s > 0$ con
+
+    $$ \sum_{i=1}^Nr_i^s=1. \tag{1} $$
+
+    Además, $\sum_{\omega\in W_n}r_\omega^s=\Big(\sum_{i=1}^Nr_i^s\Big)^n=1$ para todo $n$.
+
+La ecuación (1) se llama *ecuación de Moran* y su solución $s$, la *dimensión de semejanza* del IFS. Si todas las razones son iguales, $r_i=r$, entonces $s=\frac{\log N}{\log(1/r)}$.
+
+![Figura [fig-moranh]: La función $h(t)=\sum_ir_i^t$ para la curva de Koch ($4\cdot3^{-t}$), el triángulo de Sierpinski ($3\cdot2^{-t}$) y el conjunto de Cantor de razones $\frac12$ y $\frac14$ ($2^{-t}+4^{-t}$). La dimensión de semejanza es el punto en que la gráfica corta a la recta $h=1$.](img/tikz-5.svg width=70%)
+
+La heurística ya la comentamos en la sección [Medidas de Hausdorff](../P3Medidas_de_Hausdorff/index.html): si $K=\bigcup_iK_i$ con $K_i=f_i(K)$ “casi disjuntos” y $0 < \mathcal H^s(K) < \infty$ para el valor correcto de $s$, la propiedad de escala obliga a que $\mathcal H^s(K)=\sum_ir_i^s\mathcal H^s(K)$, es decir, a (1). La heurística para la dimensión por cajas es parecida: si $N_\varepsilon(K)\approx c\varepsilon^{-s}$, entonces $N_\varepsilon(K_i)=N_{\varepsilon/r_i}(K)\approx cr_i^s\varepsilon^{-s}$, y sumando, $c\varepsilon^{-s}\approx\sum_icr_i^s\varepsilon^{-s}$. Pero si las piezas se solapan mucho, la dimensión puede ser menor: el IFS $\{x/2,\,x/2+1/4,\,x/2+1/2\}$ tiene como atractor $[0,1]$, de dimensión $1$, mientras que su dimensión de semejanza es $\frac{\log3}{\log2} > 1$. Necesitamos una condición que controle los solapamientos.
+
+## La cota superior: IFS de contracciones arbitrarias
+
+La cota superior no necesita ninguna hipótesis de separación, ni siquiera que las $f_i$ sean semejanzas.
+
+!!!teorema:#thm-cotasuperior
+    Sea $\{f_1,\dots,f_N\}$ un IFS en un cerrado de $\mathbb R^d$ con $\operatorname{Lip}(f_i)\le r_i < 1$, y sea $s$ la solución de $\sum_ir_i^s=1$. Entonces $\mathcal H^s(K)\le|K|^s < \infty$ y
+
+    $$ \dim_H K\leq\underline{\dim}_B K\le\overline{\dim}_B K\leq s. $$
+
+!!!demo
+    Como $|K_\omega|\le r_\omega|K|$, el recubrimiento $\{K_\omega:\omega\in W_n\}$ es un $(\max_ir_i)^n|K|$-recubrimiento de $K$ con
+
+    $$ \sum_{\omega\in W_n}|K_\omega|^s\le|K|^s\sum_{\omega\in W_n}r_\omega^s=|K|^s. $$
+
+    Haciendo $n\to\infty$, $\mathcal H^s(K)\le|K|^s$.
+
+    Para la dimensión por cajas necesitamos recubrimientos por conjuntos del *mismo* tamaño. Las palabras de longitud fija no sirven, porque si las razones son distintas, los $K_\omega$ con $\omega\in W_n$ tienen tamaños muy distintos. La idea es cortar cada sucesión en el momento en que su pieza alcanza el tamaño deseado. Sea $r_{\min}=\min_ir_i$ y, para $0 < \rho < 1$,
+
+    $$ Q_\rho=\{\omega=\omega_1\dots\omega_k\in W_*:\ r_{\omega_1\dots\omega_k}\le\rho < r_{\omega_1\dots\omega_{k-1}}\}. $$
+
+    (*Conjunto de corte* de nivel $\rho$.) Cada sucesión $\xi\in\Sigma$ tiene exactamente un prefijo en $Q_\rho$, ya que $r_{\xi_1\dots\xi_k}$ decrece estrictamente a $0$ con $k$. Así los cilindros $\Sigma_\omega$, $\omega\in Q_\rho$, forman una partición de $\Sigma$, y
+
+    $$ K=\bigcup_{\omega\in Q_\rho}K_\omega,\qquad\sum_{\omega\in Q_\rho}r_\omega^s=1,\qquad r_{\min}\rho < r_\omega\le\rho\ \ (\omega\in Q_\rho). \tag{2} $$
+
+    La igualdad $\sum_{Q_\rho}r_\omega^s=1$ se prueba por inducción sobre la longitud máxima de las palabras de $Q_\rho$, sustituyendo $r_\omega^s$ por $\sum_ir_{\omega i}^s$, o, más elegantemente, observando que $\sum_{\omega\in Q_\rho}r_\omega^s=\sum_{\omega\in Q_\rho}P(\Sigma_\omega)=P(\Sigma)=1$, donde $P$ es la medida de Bernoulli de pesos $p_i=r_i^s$ (que cumple $P(\Sigma_\omega)=r_\omega^s$). De (2), $1\ge\operatorname{Card}(Q_\rho)(r_{\min}\rho)^s$, es decir,
+
+    $$ \operatorname{Card}(Q_\rho)\le r_{\min}^{-s}\rho^{-s}. $$
+
+    Los $K_\omega$, $\omega\in Q_\rho$, recubren $K$ y tienen diámetro $\le\rho|K|$. Por tanto $N_{\rho|K|}(K)\le r_{\min}^{-s}\rho^{-s}$, que da $\overline{\dim}_B K\le s$ (usando la definición de $N_\varepsilon$ con conjuntos de diámetro $\le\varepsilon$, proposición [1](../P3La_Dimension_por_Cajas/index.html#mdp-prop-equivalentes)).
+
+!!!note: Comentario
+    El conjunto de corte $Q_\rho$ será la herramienta clave también para la cota inferior. Su papel es convertir un IFS con razones distintas en uno “uniforme”: todas las piezas $K_\omega$ con $\omega\in Q_\rho$ tienen tamaño comparable a $\rho$, entre $r_{\min}\rho|K|$ y $\rho|K|$.
+
+## La condición de abierto
+
+!!!def:#
+    Un IFS $\{f_1,\dots,f_N\}$ en $\mathbb R^d$ cumple la *condición de abierto* (OSC, *open set condition*) si existe un abierto acotado no vacío $V\subset\mathbb R^d$ tal que
+
+    $$ \bigcup_{i=1}^Nf_i(V)\subset V,\qquad f_i(V)\cap f_j(V)=\emptyset\ \ (i\ne j). $$
+
+    Cumple la *condición de separación fuerte* (SSC) si los $K_i=f_i(K)$ son disjuntos dos a dos.
+
+!!!note:#rem-OSC
+    1. Si $f_i(V)\subset V$ para todo $i$, el operador de Hutchinson $\mathcal F(A)=\bigcup_if_i(A)$ deja invariante el compacto $\overline V$, luego $\mathcal F^n(\overline V)\to K$ y $\mathcal F^n(\overline V)\subset\overline V$, de donde $K\subset\overline V$. Así $K_\omega\subset f_\omega(\overline V)$ para todo $\omega$. **Pero $K$ no tiene por qué estar contenido en $V$**: en general $K$ toca la frontera de $V$, y los $K_i$ pueden cortarse (en puntos de $\partial f_i(V)$). La OSC permite solapamientos “pequeños”.
+    2. La OSC se itera: los conjuntos $f_\omega(V)$, $\omega\in W_n$, son disjuntos dos a dos, y si $\omega$ no es prefijo de $\tau$ ni $\tau$ de $\omega$, entonces $f_\omega(V)\cap f_\tau(V)=\emptyset$. En efecto, si $\alpha$ es el mayor prefijo común, $\omega=\alpha i\omega'$, $\tau=\alpha j\tau'$ con $i\neq j$, y $f_\omega(V)\subset f_\alpha(f_i(V))$, $f_\tau(V)\subset f_\alpha(f_j(V))$, que son disjuntos por la inyectividad de $f_\alpha$. En particular, los $f_\omega(V)$ con $\omega\in Q_\rho$ son disjuntos dos a dos.
+    3. SSC $\Rightarrow$ OSC: si los $K_i$ son disjuntos, sea $\eta=\min_{i\ne j}\operatorname{dist}(K_i,K_j) > 0$ y $V=\{x:\operatorname{dist}(x,K) < \eta/2\}$. Entonces $f_i(V)\subset\{x:\operatorname{dist}(x,K_i) < r_i\eta/2\}\subset V$, y estos entornos son disjuntos para $i\neq j$. (Funciona para semejanzas, y en general para IFS de aplicaciones lipschitzianas inyectivas.)
+
+!!!ejemplo:#
+    1. (Cantor) $f_1(x)=x/3$, $f_2(x)=x/3+2/3$: vale $V=(0,1)$, ya que $f_1(V)=(0,\frac13)$ y $f_2(V)=(\frac23,1)$. También cumple la SSC.
+    2. (Sierpinski) Las tres homotecias de razón $\frac12$ con centros en los vértices de un triángulo $T$: vale $V=\operatorname{int}T$. Los $K_i$ se cortan (en los puntos medios de los lados), así que no se cumple la SSC.
+    3. (Koch) Las cuatro semejanzas de razón $\frac13$ que llevan $[0,1]$ en los cuatro segmentos de la poligonal generadora: vale como $V$ el interior del triángulo isósceles de base $[0,1]$ y ángulos en la base de $30^\circ$ (figura [[##fig-OSC]]).
+    4. (Alfombra de Sierpinski, Cantor $\times$ Cantor, Bedford–McMullen) Vale $V=(0,1)^2$.
+    5. (Intervalo con solapamiento) $\{x/2,\,x/2+1/4,\,x/2+1/2\}$ no cumple la OSC, ya que, como veremos, la OSC implica $\dim_H K=s=\frac{\log3}{\log2} > 1$.
+
+![](img/tikz-6.svg width=40%) ![Figura [fig-OSC]: Condición de abierto. Izquierda: para la curva de Koch, $V$ es el interior del triángulo de base $[0,1]$ y ángulos de $30^\circ$, y las imágenes $f_i(V)$ (sombreadas) son cuatro triángulos disjuntos dentro de $V$. Derecha: para el triángulo de Sierpinski, $V$ es el interior del triángulo, y los $f_i(V)$ son disjuntos aunque las piezas $K_i$ se toquen.](img/tikz-7.svg width=40%)
+
+## El teorema de Moran
+
+El ingrediente geométrico es un lema de empaquetamiento: en $\mathbb R^d$ no caben muchos abiertos disjuntos “gordos” de tamaño $\rho$ cerca de una bola de radio $\rho$.
+
+!!!lema:#lem-empaquetamiento
+    Sea $\{V_j\}$ una familia de abiertos disjuntos dos a dos en $\mathbb R^d$ tales que cada $V_j$ contiene una bola de radio $a_1\rho$ y está contenido en una bola de radio $a_2\rho$. Entonces toda bola $B$ de radio $\rho$ corta como mucho a $q=(1+2a_2)^da_1^{-d}$ de las clausuras $\overline V_j$.
+
+!!!demo
+    Sea $B=B(x,\rho)$. Si $\overline V_j$ corta a $B$, como $\overline V_j$ está en una bola de radio $a_2\rho$, se tiene $\overline V_j\subset B(x,(1+2a_2)\rho)$. Si hay $m$ clausuras que cortan a $B$, las $m$ bolas disjuntas de radio $a_1\rho$ contenidas en los correspondientes $V_j$ están en $B(x,(1+2a_2)\rho)$, y comparando volúmenes,
+
+    $$ m\,\omega_d(a_1\rho)^d\leq\omega_d(1+2a_2)^d\rho^d, $$
+
+    es decir, $m\le q$.
+
+!!!teorema:#thm-moran Moran [@moran], Hutchinson [@hutchinson]
+    Sea $\{f_1,\dots,f_N\}$ un IFS de semejanzas de $\mathbb R^d$ con razones $r_1,\dots,r_N\in(0,1)$, que cumple la condición de abierto, y sea $K$ su atractor. Si $s$ es la solución de $\sum_{i=1}^Nr_i^s=1$, entonces
+
+    $$ \dim_H K=\dim_B K=s,\qquad 0 < \mathcal H^s(K)\le|K|^s < \infty. $$
+
+    Es decir, $K$ es un $s$-conjunto.
+
+!!!demo
+    Por el teorema [[##thm-cotasuperior]], $\mathcal H^s(K)\le|K|^s$ y $\dim_H K\le\underline{\dim}_B K\le\overline{\dim}_B K\leq s$. Basta probar que $\mathcal H^s(K) > 0$, que da $\dim_H K\ge s$ y por tanto todas las igualdades.
+
+    *Paso 1: la distribución de masa.* Sea $P$ la medida de Bernoulli en $\Sigma$ de pesos $p_i=r_i^s$ (son probabilidades por (1)), de modo que $P(\Sigma_\omega)=r_\omega^s$, y sea $\mu=\pi_*P$, es decir, $\mu(A)=P(\pi^{-1}(A))$. Es la medida invariante del IFS con probabilidades $(p_i)$ del tema 2: la única probabilidad con $\mu=\sum_ip_i\,\mu\circ f_i^{-1}$. Su soporte es $K$ y $\mu(K_\omega)\ge P(\Sigma_\omega)=r_\omega^s$.
+
+    *Paso 2: geometría de las piezas.* Sea $V$ el abierto de la OSC. Como $V$ es abierto y acotado, contiene una bola de radio $a_1$ y está contenido en una bola de radio $a_2$. Dado $0 < \rho < 1$, consideramos el conjunto de corte $Q_\rho$ de (2). Para $\omega\in Q_\rho$, el abierto $f_\omega(V)$ contiene una bola de radio $r_\omega a_1 > r_{\min}a_1\rho$ y está contenido en una bola de radio $r_\omega a_2\le a_2\rho$. Por la observación [[##rem-OSC]](2), los $f_\omega(V)$, $\omega\in Q_\rho$, son disjuntos dos a dos. Por el lema [[##lem-empaquetamiento]] (con constantes $r_{\min}a_1$ y $a_2$), toda bola $B$ de radio $\rho$ corta como mucho a
+
+    $$ q=(1+2a_2)^d\,(r_{\min}a_1)^{-d} $$
+
+    de los conjuntos $f_\omega(\overline V)$, $\omega\in Q_\rho$. Esta cota no depende de $\rho$.
+
+    *Paso 3: la estimación de la masa.* Sea $B$ una bola de radio $\rho < 1$. Como los cilindros $\Sigma_\omega$, $\omega\in Q_\rho$, son una partición de $\Sigma$,
+
+    $$ \mu(B)=P(\pi^{-1}(B))=\sum_{\omega\in Q_\rho}P(\pi^{-1}(B)\cap\Sigma_\omega)\le\sum\big\{P(\Sigma_\omega):\ \omega\in Q_\rho,\ K_\omega\cap B\neq\emptyset\big\}. $$
+
+    (Si $\pi^{-1}(B)\cap\Sigma_\omega\neq\emptyset$, entonces $K_\omega=\pi(\Sigma_\omega)$ corta a $B$.) Como $K_\omega\subset f_\omega(\overline V)$, hay como mucho $q$ sumandos no nulos, y cada uno vale $r_\omega^s\le\rho^s$. Así
+
+    $$ \mu(B)\leq q\rho^s. $$
+
+    Si $U$ es un conjunto con $0 < |U| < 1$, está contenido en una bola de radio $|U|$, luego $\mu(U)\le q|U|^s$. Por el principio de distribución de masa (teorema [1](../P3Tecnicas_Para_Calcular_la_Dimension_de_Hausdorff/index.html#mdp-thm-mdp)), $\mathcal H^s(K)\ge1/q > 0$.
+
+!!!note: Comentario
+    1. La demostración prueba algo más: $\mu(B(x,\rho))\leq q\rho^s$ para toda bola. Con un argumento parecido se prueba la cota inversa $\mu(B(x,\rho))\geq c\rho^s$ para $x\in K$ (la bola contiene una pieza $K_\omega$, $\omega\in Q_{\rho'}$, con $\rho'$ comparable a $\rho$). Los conjuntos con una medida que cumple $c^{-1}\rho^s\le\mu(B(x,\rho))\le c\rho^s$ se llaman *Ahlfors-regulares* de dimensión $s$, y para ellos todas las dimensiones razonables coinciden. En particular, se tiene $\mu=\mathcal H^s|_K/\mathcal H^s(K)$: la medida de Hausdorff normalizada es la medida invariante con pesos $r_i^s$, y los solapamientos $K_i\cap K_j$ tienen $\mathcal H^s$-medida nula (ejercicio).
+    2. La medida con $p_i=r_i^s$ es la “natural” en el siguiente sentido: entre todas las medidas autosemejantes $\mu_p$ con pesos $p=(p_1,\dots,p_N)$, la dimensión de la medida $\dim\mu_p=\frac{\sum p_i\log p_i}{\sum p_i\log r_i}$ alcanza su máximo, igual a $s$, exactamente cuando $p_i=r_i^s$ (ejercicio: usa la desigualdad de Jensen o multiplicadores de Lagrange). Esta es una versión del *principio variacional*.
+    3. La condición de que las $f_i$ sean semejanzas se usó en el paso 2, para que $f_\omega(V)$ fuera “gordo” (contuviera una bola de radio comparable a su diámetro). Para aplicaciones afines no semejanzas esto falla: $f_\omega(V)$ puede ser un rectángulo muy alargado. Por eso los carpets de Bedford–McMullen (sección [Más ejemplos: conjuntos autoafines, gráficas y conjuntos patológicos](../P3Mas_Ejemplos_Conjuntos_Autoafines_Graficas_y_Conjuntos/index.html)) tienen dimensiones de Hausdorff y por cajas distintas y no dadas por la ecuación de Moran.
+
+!!!ejemplo:#ej-moran Cálculo de dimensiones con el teorema de Moran
+    1. Conjunto de Cantor: $2\cdot3^{-s}=1$, $s=\frac{\log2}{\log3}\approx0{,}6309$.
+    2. Conjunto de Cantor $C_\lambda$ de proporción central $\lambda\in(0,1)$ eliminada: $2\big(\frac{1-\lambda}2\big)^s=1$, $s=\frac{\log2}{\log\frac2{1-\lambda}}$.
+    3. Curva de Koch: $4\cdot3^{-s}=1$, $s=\frac{\log4}{\log3}\approx1{,}2619$. El copo de nieve, unión de tres curvas de Koch, tiene la misma dimensión por la estabilidad finita.
+    4. Triángulo de Sierpinski: $3\cdot2^{-s}=1$, $s=\frac{\log3}{\log2}\approx1{,}5850$.
+    5. Alfombra de Sierpinski: $8\cdot3^{-s}=1$, $s=\frac{\log8}{\log3}\approx1{,}8928$. La esponja de Menger: $20\cdot3^{-s}=1$, $s=\frac{\log20}{\log3}\approx2{,}7268$.
+    6. Polvo de Cantor $C\times C$: $4\cdot3^{-s}=1$, $s=\frac{\log4}{\log3}$, la misma dimensión que la curva de Koch. La dimensión no distingue entre un conjunto conexo y uno totalmente disconexo.
+    7. Cantor con dos razones, $f_1(x)=x/2$, $f_2(x)=x/4+3/4$: con $u=2^{-s}$, la ecuación es $u+u^2=1$, luego $u=\frac{\sqrt5-1}2$ y $s=\frac{\log\varphi}{\log2}\approx0{,}6942$, con $\varphi$ el número de oro.
+    8. Curva de Koch modificada con ángulo $\theta$ (las dos piezas centrales forman un pico de ángulo $\theta$ con la horizontal): si cada una de las cuatro piezas tiene razón $r=\frac1{2(1+\cos\theta)}$, la dimensión es $\frac{\log4}{\log(2+2\cos\theta)}$, que varía entre $1$ ($\theta=0$) y $2$ ($\theta=\pi/2$). La OSC se cumple para $0\le\theta < \pi/2$ con un triángulo como en la figura [[##fig-OSC]].
+
+## Comentarios: más allá de la condición de abierto
+
+**El teorema de Schief.**  La condición de abierto es, de hecho, necesaria para que $K$ sea un $s$-conjunto.
+
+!!!teorema:#thm-schief Schief [@schief]
+    Sea $\{f_1,\dots,f_N\}$ un IFS de semejanzas en $\mathbb R^d$ con atractor $K$ y dimensión de semejanza $s$. Son equivalentes:
+
+    1. El IFS cumple la condición de abierto.
+    2. El IFS cumple la *condición de abierto fuerte*: existe $V$ como en la OSC con $V\cap K\neq\emptyset$.
+    3. $\mathcal H^s(K) > 0$.
+
+La implicación (1)$\Rightarrow$(3) es el teorema de Moran, y (2)$\Rightarrow$(1) es trivial. La parte difícil, (3)$\Rightarrow$(2), usa que si $\mathcal H^s(K) > 0$ no puede haber demasiadas piezas $K_\omega$ “casi iguales” (trabajo [2](../P3Propuestas_de_Trabajo/index.html#mdp-tr-schief)). Así, para semejanzas, o bien $K$ es un $s$-conjunto (OSC), o bien $\mathcal H^s(K)=0$. En el segundo caso la dimensión puede ser $s$ o menor.
+
+**Solapamientos.**  Sin la OSC, $\dim_H K\le\min\{d,s\}$, y la desigualdad puede ser estricta. Ocurre, por ejemplo, si hay *coincidencias exactas*, $f_\omega=f_\tau$ con $\omega\ne\tau$, porque entonces el IFS “tiene menos piezas de las que parece”. La conjetura de que esta es la única obstrucción en $\mathbb R$ es uno de los grandes problemas abiertos de la geometría fractal. M. Hochman [@hochman] probó que si los $f_\omega$ con $\omega\in W_n$ están *exponencialmente separados* (una condición genérica), entonces $\dim_H K=\min\{1,s\}$. Un caso famoso son las *convoluciones de Bernoulli*, las medidas autosemejantes del IFS $\{\lambda x-1,\lambda x+1\}$ con pesos $\frac12$, $\frac12 < \lambda < 1$, que se estudian desde los años 30 (Erdős, Garsia, Solomyak, Varjú).
+
+**Resultados “casi seguros”.**  K. Falconer [@falconer88] probó que para aplicaciones afines $f_i(x)=T_ix+a_i$ con $\|T_i\| < \frac12$ fijas, para casi todo $(a_1,\dots,a_N)\in\mathbb R^{dN}$ la dimensión del atractor es $\min\{d,s(T_1,\dots,T_N)\}$, donde $s(T)$ es la *dimensión afín*, definida a partir de los valores singulares de las $T_\omega$. Para semejanzas, la dimensión afín es la dimensión de semejanza. (La constante $\frac12$ la mejoró Solomyak.)
+
+**Sistemas no lineales.**  Si las $f_i$ no son semejanzas pero cumplen $b_i|x-y|\le|f_i(x)-f_i(y)|\le r_i|x-y|$, se tienen las cotas siguientes (que usamos en el tema 4 para conjuntos de Julia).
+
+!!!proposicion:#prop-nolineal
+    Sea $\{f_1,\dots,f_N\}$ un IFS en un cerrado $D\subset\mathbb R^d$ con
+
+    $$ b_i|x-y|\leq|f_i(x)-f_i(y)|\leq r_i|x-y|\qquad(x,y\in D), $$
+
+    con $0 < b_i\le r_i < 1$, que cumple la condición de separación fuerte. Si $\sum_ib_i^t=1$ y $\sum_ir_i^s=1$, entonces $t\le\dim_H K\le\underline{\dim}_B K\le\overline{\dim}_B K\le s$.
+
+!!!demo
+    La cota superior es el teorema [[##thm-cotasuperior]]. Para la inferior, sea $\eta=\min_{i\neq j}\operatorname{dist}(K_i,K_j) > 0$. Por inducción, si $\omega=\alpha i\omega'$ y $\tau=\alpha j\tau'$ con $i\neq j$, entonces $\operatorname{dist}(K_\omega,K_\tau)\ge\operatorname{dist}(f_\alpha(K_i),f_\alpha(K_j))\geq b_\alpha\eta$, donde $b_\alpha=b_{\alpha_1}\cdots b_{\alpha_k}$. Sea $P$ la medida de Bernoulli de pesos $b_i^t$ y $\mu=\pi_*P$. Dado $U$ con $|U| < \eta$, sea $\alpha$ la palabra más larga tal que $U\cap K$ está contenido en $K_\alpha$ (existe porque $U\cap K\subset K$ y si $|U| < b_\alpha\eta$, entonces $U$ solo puede cortar a uno de los $K_{\alpha i}$). Por maximalidad, $U$ corta al menos a dos de los $K_{\alpha i}$, luego $|U|\ge b_\alpha\eta$. Así $\mu(U)\le\mu(K_\alpha)=P(\Sigma_\alpha)=b_\alpha^t\le\eta^{-t}|U|^t$, donde usamos que $\pi^{-1}(K_\alpha)=\Sigma_\alpha$ por la SSC. El principio de distribución de masa da $\mathcal H^t(K)\ge\eta^t$.
+
+!!!ejercicio:#
+    1. Calcula la dimensión de Hausdorff de los atractores de los IFS siguientes, comprobando la OSC:
+
+       1. El conjunto de los números de $[0,1]$ cuyo desarrollo en base $5$ solo usa las cifras $0$, $2$ y $4$.
+       2. Las cinco semejanzas de razón $\frac13$ que dejan fijo el centro y las cuatro esquinas del cuadrado $[0,1]^2$ (el “fractal de Vicsek”).
+       3. El IFS de $\mathbb R$ formado por $f_1(x)=rx$, $f_2(x)=rx+1-r$, para $0 < r < \frac12$, y para $r=\frac12$ y $\frac12 < r < 1$.
+    2. Construye un IFS de semejanzas en $\mathbb R$ con atractor de dimensión $\frac12$, y otro con atractor de dimensión $s$ para cualquier $s\in(0,1)$ dado. ¿Puede hacerse con dos semejanzas de la misma razón?
+    3. Prueba que bajo la OSC, $\mathcal H^s(K_i\cap K_j)=0$ para $i\neq j$, y deduce que $\mathcal H^s|_K/\mathcal H^s(K)$ es la medida invariante con pesos $r_i^s$. (Indicación: $\mathcal H^s(K)\le\sum_i\mathcal H^s(K_i)=\sum_ir_i^s\mathcal H^s(K)=\mathcal H^s(K)$, luego la unión es disjunta salvo conjuntos de medida nula, y $\mathcal H^s|_K/\mathcal H^s(K)$ cumple la ecuación de invariancia del tema 2.)
+    4. Sea $\{f_1,\dots,f_N\}$ un IFS de semejanzas con la OSC y dimensión $s$. Prueba que si $s=d$, entonces $K$ tiene interior no vacío. (Indicación: $\mathcal L^d(K) > 0$; usa el teorema de densidad de Lebesgue y que $K$ contiene copias $K_\omega$ arbitrariamente pequeñas de sí mismo.)
+    5. Sean $p=(p_1,\dots,p_N)$ pesos y $\mu_p$ la medida autosemejante de un IFS de semejanzas con la SSC. Prueba que para $\mu_p$-casi todo $x$,
+
+       $$ \lim_{r\to0}\frac{\log\mu_p(B(x,r))}{\log r}=\frac{\sum_ip_i\log p_i}{\sum_ip_i\log r_i}, $$
+
+       y que este valor es $\le s$, con igualdad si y solo si $p_i=r_i^s$. (Usa la ley fuerte de los grandes números en $(\Sigma,P)$.)
+    6. (Conjuntos de Cantor de fracciones continuas.) Sea $E_2$ el conjunto de los $x\in(0,1)$ cuyo desarrollo en fracción continua solo usa los cocientes parciales $1$ y $2$. Es el atractor del IFS no lineal $\{1/(1+x),1/(2+x)\}$. Usa la proposición [[##prop-nolineal]] para probar que $0{,}44 < \dim_H E_2 < 0{,}66$ (el valor exacto es $0{,}5312\dots$). *Hay que trabajar en un intervalo invariante adecuado y estimar las derivadas, o mejor, usar un iterado del IFS.*
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

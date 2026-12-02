@@ -1,0 +1,120 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Propuestas de trabajo
+
+Como en los temas anteriores, cada trabajo parte de uno o varios artículos o capítulos de libro, y la ficha indica qué parte leer y qué preguntas concretas resolver. Las fichas tienen la estructura habitual (**Referencias**, **Nivel** de $\star$ a $\star\star\star$, **Requisitos**, **Objetivo** y **Guion**). El entregable es, salvo que se diga otra cosa, un texto en LaTeX de unas 10 páginas con las demostraciones completas, escrito con la notación de estos apuntes, y una exposición de unos 20 minutos.
+
+!!!ejercicio:#tr-gaussgreen Trabajo: Derivadas normales, fórmula de Gauss-Green y función de Green
+    **Referencias:** R. S. Strichartz [@strichartz], capítulo 2; J. Kigami [@kigami], capítulo 3.
+
+    **Nivel:** $\star\star$. **Requisitos:** secciones [Funciones armónicas en el triángulo de Sierpinski](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html), [La energía y la medida en el triángulo de Sierpinski](../P5_La_Energia_y_la_Medida_en_el_Triangulo_de_Sierpinski/index.html) y [El laplaciano en el triángulo de Sierpinski](../P5_El_Laplaciano_en_el_Triangulo_de_Sierpinski/index.html) de estos apuntes.
+
+    **Objetivo:** completar la teoría del laplaciano en el triángulo de Sierpinski con las derivadas normales y resolver el problema de Dirichlet.
+
+    **Guion:**
+
+    1. Prueba que si $u\in\operatorname{dom}\Delta$ existe la derivada normal
+
+       $$ \partial_nu(p_i)=\lim_{m\to\infty}\Big(\frac53\Big)^m\sum_{y\sim_mp_i}\big(u(p_i)-u(y)\big) $$
+
+        y demuestra la fórmula de Gauss-Green de los ejercicios de la sección [El laplaciano en el triángulo de Sierpinski](../P5_El_Laplaciano_en_el_Triangulo_de_Sierpinski/index.html).
+    2. Define las derivadas normales en un punto $x\in V_*\setminus V_0$ desde cada una de las dos celdas que lo contienen, y prueba las *condiciones de pegado*: una función definida a trozos en dos celdas que se tocan en $x$ está en $\operatorname{dom}\Delta$ si y solo si lo está cada trozo, coinciden los laplacianos en $x$ y la suma de las dos derivadas normales en $x$ es $0$.
+    3. Demuestra el teorema [2](../P5_El_Laplaciano_en_el_Triangulo_de_Sierpinski/index.html#mdp-thm-green): comprueba que la serie que define $G$ converge uniformemente y que $u=-\int G(\cdot,y)f(y)\,d\mu(y)$ resuelve $\Delta u=f$, $u|_{V_0}=0$.
+    4. Calcula explícitamente la solución de $\Delta u=-1$ con $u|_{V_0}=0$ en los puntos de $V_2$ y compara con un cálculo numérico.
+
+!!!ejercicio:#tr-numerico Trabajo: La decimación espectral en el ordenador
+    **Referencias:** R. S. Strichartz [@strichartz], capítulo 3; K. Dalrymple, R. S. Strichartz y J. P. Vinson [@dsv]; Sáenz [@saenz], capítulo 12.
+
+    **Nivel:** $\star$. **Requisitos:** sección [Autovalores y autofunciones: la decimación espectral](../P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html); saber programar (Python, Mathematica o similar).
+
+    **Objetivo:** comprobar numéricamente toda la sección [Autovalores y autofunciones: la decimación espectral](../P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html) y producir buenas figuras de las autofunciones.
+
+    **Guion:**
+
+    1. Programa la construcción de $V_m$, de los grafos $\Gamma_m$ y de la matriz de $\Delta_m$. Calcula los autovalores de Dirichlet de $-\Delta_m$ para $m\leq6$ y comprueba las multiplicidades del teorema [2](../P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html#mdp-thm-discreto).
+    2. Programa la decimación espectral (proposición [2](../P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html#mdp-prop-shima)) y reproduce la tabla de autovalores y la figura [4](../P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html#figura_figautofunciones). Compara con los autovalores de $\frac32 5^m(-\Delta_m)$: ¿con qué velocidad convergen?
+    3. Haz lo mismo con el problema de Neumann ($\partial_nu=0$ en $V_0$). ¿Cuáles son las series de autovalores de Neumann?
+    4. Dibuja la función $N(x)/x^{d_s/2}$ y comprueba que oscila.
+
+!!!ejercicio:#tr-resistencia Trabajo: La distancia de resistencia efectiva
+    **Referencias:** J. Kigami [@kigami94] y [@kigami], capítulos 2 y 3; R. S. Strichartz [@strichartz], capítulo 1.
+
+    **Nivel:** $\star\star$. **Requisitos:** secciones [La energía y la medida en el triángulo de Sierpinski](../P5_La_Energia_y_la_Medida_en_el_Triangulo_de_Sierpinski/index.html) y [El laplaciano en los conjuntos postcríticamente finitos](../P5_El_Laplaciano_en_los_Conjuntos_Postcriticamente_Finit/index.html); tema 3 (dimensión de Hausdorff).
+
+    **Objetivo:** estudiar la distancia natural del análisis en fractales.
+
+    **Guion:**
+
+    1. Interpreta la energía $\mathcal E_m$ como la de una red eléctrica con resistencias en las aristas, y define la resistencia efectiva $R_m(x,y)$ entre dos puntos de $V_m$. Prueba que $R_m(x,y)^{-1}=\min\{\mathcal E_m(u):u(x)=1,u(y)=0\}$ y que $R_m$ no depende de $m$ en $V_m$.
+    2. Prueba que $R(x,y)=\sup\{|u(x)-u(y)|^2/\mathcal E(u)\}$ es una distancia en el triángulo de Sierpinski, que $R(x,y)\asymp|x-y|^{\log(5/3)/\log2}$, y que la dimensión de Hausdorff de $K$ respecto de $R$ es $\frac{\log3}{\log(5/3)}$.
+    3. Calcula $R(p_1,p_2)$ y $R(p_1,q_1)$.
+    4. Explica por qué, en un conjunto p.c.f. con estructura armónica, la dimensión que define la medida en la sección [El laplaciano en los conjuntos postcríticamente finitos](../P5_El_Laplaciano_en_los_Conjuntos_Postcriticamente_Finit/index.html) es la dimensión de Hausdorff respecto de $R$.
+
+!!!ejercicio:#tr-dinamica Trabajo: Decimación espectral y dinámica compleja
+    **Referencias:** A. Teplyaev [@teplyaev98]; L. Malozemov y A. Teplyaev [@malozemovteplyaev]; M. Fukushima y T. Shima [@fukushimashima].
+
+    **Nivel:** $\star\star\star$. **Requisitos:** sección [Autovalores y autofunciones: la decimación espectral](../P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html); tema 4.
+
+    **Objetivo:** entender el espectro del laplaciano a través de la dinámica del polinomio $R(z)=z(5-z)$.
+
+    **Guion:**
+
+    1. Completa la demostración de la proposición [3](../P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html#mdp-prop-poincare). Prueba que la función de Poincaré $\Phi$ es entera de orden $\frac{\log2}{\log5}$ y que es real en $\mathbb R$.
+    2. Prueba que el conjunto de Julia de $R$ es un conjunto de Cantor contenido en $[0,5]$ y describe sus huecos. Relaciónalo con los huecos del espectro de Dirichlet de $K$.
+    3. Explica el resultado de Teplyaev: en el triángulo de Sierpinski *infinito* (la unión creciente de las copias $f_1^{-m}(K)$), el laplaciano tiene espectro *puramente puntual*, con autofunciones de soporte compacto.
+    4. Compara con el intervalo, donde $R(z)=z(4-z)$ es conjugado al polinomio de Chebyshev $z^2-2$.
+
+!!!ejercicio:#tr-weyl Trabajo: La ley de Weyl en el triángulo de Sierpinski
+    **Referencias:** M. Fukushima y T. Shima [@fukushimashima]; J. Kigami y M. L. Lapidus [@kigamilapidus]; Kigami [@kigami], capítulo 4.
+
+    **Nivel:** $\star\star\star$. **Requisitos:** sección [Autovalores y autofunciones: la decimación espectral](../P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html).
+
+    **Objetivo:** estudiar la función de recuento de los autovalores y la dimensión espectral.
+
+    **Guion:**
+
+    1. Usando el teorema [3](../P5_Autovalores_y_Autofunciones_la_Decimacion_Espectral/index.html#mdp-thm-dirichlet), prueba que $N(x)\asymp x^{d_s/2}$ con $d_s=\frac{2\log3}{\log5}$.
+    2. Prueba que $N(x)/x^{d_s/2}$ no tiene límite cuando $x\to\infty$. (Indicación: las multiplicidades de la serie del $6$ crecen como $3^{m_0}$ y la serie es invariante por multiplicación por $5$.)
+    3. Explica el principio del min-max y cómo Kigami y Lapidus lo usan para obtener la ley de Weyl en un conjunto p.c.f. general, con $d_s=\frac{2d}{d+1}$.
+
+!!!ejercicio:#tr-dominio Trabajo: Lo que no está en el dominio del laplaciano
+    **Referencias:** O. Ben-Bassat, R. S. Strichartz y A. Teplyaev [@bst]; S. Kusuoka [@kusuoka89].
+
+    **Nivel:** $\star\star$. **Requisitos:** secciones [La energía y la medida en el triángulo de Sierpinski](../P5_La_Energia_y_la_Medida_en_el_Triangulo_de_Sierpinski/index.html) y [El laplaciano en el triángulo de Sierpinski](../P5_El_Laplaciano_en_el_Triangulo_de_Sierpinski/index.html).
+
+    **Objetivo:** probar que en el triángulo de Sierpinski no hay regla de Leibniz.
+
+    **Guion:**
+
+    1. Prueba que si $u$ es armónica y no constante, $u^2\notin\operatorname{dom}\Delta$. (Indicación: calcula $\frac32 5^m\Delta_m(u^2)(x)$ y usa las matrices $A_i$ de la observación [1](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#mdp-rem-matrices).)
+    2. Sigue el artículo para extender el resultado a toda $u\in\operatorname{dom}\Delta$ no constante.
+    3. Define la *medida de energía* $\nu_u$ de una función $u\in\mathcal F$ ($\nu_u(K_w)=\lim_m\mathcal E_m$ restringida a la celda) y explica el resultado de Kusuoka: $\nu_u$ es singular respecto de $\mu$.
+
+!!!ejercicio:#tr-kirillov Trabajo: El triángulo de Sierpinski según Kirillov
+    **Referencias:** A. A. Kirillov [@kirillov], primera parte; A. Teplyaev [@teplyaev00].
+
+    **Nivel:** $\star$. **Requisitos:** sección [Funciones armónicas en el triángulo de Sierpinski](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html).
+
+    **Objetivo:** estudiar las funciones armónicas del triángulo de Sierpinski desde el punto de vista geométrico de Kirillov.
+
+    **Guion:**
+
+    1. Expón cómo construye Kirillov las funciones armónicas y compáralo con la regla $\frac15$–$\frac25$ de estos apuntes.
+    2. Estudia la restricción de las funciones armónicas a un lado del triángulo (figura [4](../P5_Funciones_Armonicas_en_el_Triangulo_de_Sierpinski/index.html#figura_figpsi1)): ecuaciones funcionales, monotonía, derivadas.
+    3. Dibuja la imagen de $K$ por la aplicación $x\mapsto(\psi_1(x)-\psi_2(x),\ \psi_3(x))$, o por otra pareja adecuada de funciones armónicas (el *triángulo de Sierpinski armónico*), y explica qué propiedades tiene.
+
+!!!ejercicio:#tr-paseos Trabajo: Paseos aleatorios y movimiento browniano
+    **Referencias:** M. T. Barlow y E. A. Perkins [@barlowperkins]; M. T. Barlow [@barlow]; S. Goldstein [@goldstein].
+
+    **Nivel:** $\star\star$. **Requisitos:** sección [El laplaciano en el triángulo de Sierpinski](../P5_El_Laplaciano_en_el_Triangulo_de_Sierpinski/index.html); probabilidad básica (cadenas de Markov).
+
+    **Objetivo:** entender el factor $5$ desde el punto de vista probabilístico.
+
+    **Guion:**
+
+    1. Considera el paseo aleatorio simple en $\Gamma_m$. Prueba que el tiempo medio que tarda, saliendo de $p_1$, en llegar a $\{p_2,p_3\}$, observando solo los instantes en que está en $V_{m-1}$, se multiplica por $5$ al pasar de $m-1$ a $m$. (Indicación: es un cálculo en $\Gamma_1$.)
+    2. Deduce que el paseo en $\Gamma_m$, con pasos de duración $5^{-m}$, debería converger a un proceso en $K$, y explica la dimensión de paseo $d_w=\frac{\log5}{\log2}$.
+    3. Explica la relación entre el generador de ese proceso y el laplaciano de la sección [El laplaciano en el triángulo de Sierpinski](../P5_El_Laplaciano_en_el_Triangulo_de_Sierpinski/index.html), y la estimación del núcleo del calor de Barlow y Perkins.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

@@ -1,0 +1,51 @@
+\begin{tikzpicture}[scale=14]
+
+\def\displaystyle{0.5}
+
+
+
+
+\draw[thick] (0,0) -- (1,0);
+
+\node[above] at (0,0) {$0$};
+\node[above] at (1/3,0) {$\frac{1}{3}$};
+\node[above] at (1/9,0) {$\frac{1}{9}$};
+\node[above] at (2/9,0) {$\frac{2}{9}$};
+\node[above] at (7/27,0) {$\frac{7}{27}$};
+\node[above] at (8/27,0) {$\frac{8}{27}$};
+\node[above] at (1/3,0) {$\frac{1}{3}$};
+
+\node[above] at (1,0) {$1$};
+
+
+
+
+\draw[line width= 2pt] (0,0) -- (1/3,0);
+
+
+
+
+\draw[line width=4pt] (2/9,0) -- (1/3,0);
+
+
+
+
+\draw[line width=6pt] (8/27,0) -- (1/3,0);
+
+
+\node[above] at (2/9,0) {$\frac{2}{9}$};
+\node[above] at (8/27,0) {$\frac{8}{27}$};
+
+
+
+
+\coordinate (m) at ({(8/27+1/3)/2},0);
+
+
+\node[below=10pt] (etiqueta) at (m)
+{$f_1\circ f_2\circ f_2([0,1])$};
+
+
+
+
+\end{tikzpicture}

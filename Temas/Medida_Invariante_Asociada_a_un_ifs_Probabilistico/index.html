@@ -1,0 +1,431 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Medida invariante asociada a un IFS probabilístico
+
+En esta sección $(X,d)$ es un espacio métrico compacto y $\{f_1,\dots,f_N;\,p_1,\dots,p_N\}$ es un *IFS probabilístico* en $X$: las $f_j:X\to X$ son contracciones, con constantes de contractividad $c_j < 1$, y $p_1,\dots,p_N > 0$ son probabilidades, $p_1+\cdots+p_N=1$. Ponemos $c=\max\{c_1,\dots,c_N\} < 1$ y denotamos por $K$ el atractor del IFS $\{f_1,\dots,f_N\}$. Usaremos la notación del tema 1 para las palabras: si $\alpha=\alpha_1\cdots\alpha_n\in W_n$,
+
+$$ f_\alpha=f_{\alpha_1}\circ\cdots\circ f_{\alpha_n},\qquad K_\alpha=f_\alpha(K),\qquad p_\alpha=p_{\alpha_1}\cdots p_{\alpha_n}, $$
+
+y $\sum_{|\alpha|=n}p_\alpha=(p_1+\cdots+p_N)^n=1$.
+
+El atractor $K$ es el compacto que se ve al jugar al juego del caos. Pero, como vimos en la figura [2](../El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/index.html#figura_figcaosprob), el juego del caos no sólo dibuja $K$: dibuja $K$ con más o menos densidad según las probabilidades. El objeto que recoge esa densidad es una medida de probabilidad.
+
+!!!def:#
+    Diremos que $\nu\in\mathcal M(X)$ es una *medida invariante* (o *autosimilar*) del IFS probabilístico $\{f_1,\dots,f_N;\,p_1,\dots,p_N\}$ si
+
+    $$ \nu(B)=p_1\,\nu(f_1^{-1}(B))+\cdots+p_N\,\nu(f_N^{-1}(B))\qquad\text{para todo Boreliano } B\subset X, \tag{2} $$
+
+    es decir, si $\nu=\sum_{j=1}^Np_j\,(f_j)_*\nu$.
+
+La ecuación (2) es la versión para medidas de la ecuación $K=f_1(K)\cup\cdots\cup f_N(K)$ del atractor: la masa de $B$ se reparte entre las $N$ copias $f_j(\cdot)$, cada una con peso $p_j$. Vamos a probar que existe una única medida invariante, y lo haremos de dos maneras. La primera, siguiendo a Hutchinson [@hutchinson81, 4.4(1)], imita la prueba de la existencia del atractor: el operador de Markov es una contracción de $(\mathcal M(X),d_H)$ y basta aplicar el teorema del punto fijo de Banach. La segunda, también de Hutchinson [@hutchinson81, 4.4(4)], construye la medida directamente: es la imagen por la aplicación de códigos $\pi:\Sigma\to K$ de la medida de probabilidad $\mathbb P$ sobre $\Sigma$ que construimos en la sección 1. La primera es más rápida; la segunda nos dice qué aspecto tiene la medida y es la que usaremos para estudiar el juego del caos.
+
+## El operador de Markov
+
+!!!def:#
+    Sea $(X,d)$ un espacio métrico compacto y $\{f_1,\dots, f_N; p_1,\dots, p_N\}$ un sistema de funciones iteradas con probabilidades  en $(X,d)$. Definimos el operador de Markov asociado
+
+    $$ M:\mathcal{M}(X)\to \mathcal{M}(X) $$
+
+    	dado por la siguiente fórmula:
+
+    $$ M(\mu)(B)=p_1\ \mu (f_1^{-1}(B))+p_2\  \mu(f_2^{-1}(B))+\cdots +p_N\  \mu(f_N^{-1}(B)) $$
+
+    	para toda $\mu\in \mathcal M(X)$ y para todo conjunto de Borel $B$. Con la notación de la sección anterior, $M(\mu)=\sum_{j=1}^Np_j\,(f_j)_*\mu$.
+
+$M(\mu)$ es una medida de probabilidad por ser combinación convexa de las medidas de probabilidad $(f_j)_*\mu$, así que $M$ está bien definido. Las medidas invariantes son exactamente los puntos fijos de $M$.
+
+El lema siguiente es importante y nos explica cómo integrar respecto de $M(\mu)$ en términos de $\mu$.
+
+!!!lema:#lem-intM
+    Para cualquier función $f:X\to\mathbb R$ medible Borel y acotada (en particular, continua) se tiene que
+
+    $$ \int_X f\, dM(\mu)=\sum_{j=1}^N p_j\int_X  f\circ f_j \, d\mu. $$
+
+!!!demo
+    Basta probarlo para las características $f=\chi_B$. Si lo probamos para las características luego podemos pasar a funciones simples,  y de las simples a las medibles no negativas, y de las medibles no negativas a las integrables por un procedimiento estándar con la integral de Lebesgue. Para las características es claro que
+
+    $$ \int_X \chi_B\, dM(\mu)=M(\mu)(B)=\sum_{j=1}^N p_j \mu(f^{-1}_j(B))=\sum_{j=1}^N p_j \int_X \chi_B\circ f_j\,d \mu, $$
+
+    puesto que
+
+    $$ \chi_{f_j^{-1}(B)}=\chi_B\circ f_j, $$
+
+    para todo $j=1,\dots,N$. (También se puede aplicar directamente el lema [1](../El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre/index.html#mdp-lem-cambio) de cambio de variable a cada sumando $(f_j)_*\mu$.)
+
+!!!lema:#lem-Mn
+    Para todo $n\in\mathbb N$ y para toda $\mu\in\mathcal M(X)$:
+
+    $$ M^{(n)}(\mu)=\sum_{|\alpha|=n}p_\alpha\,(f_\alpha)_*\mu,\qquad\text{es decir,}\qquad M^{(n)}(\mu)(B)=\sum_{|\alpha|=n} p_{\alpha} \,\mu (f_{\alpha}^{-1}(B)) $$
+
+    		para todo Boreliano $B$ de $X$. La suma se extiende a todas las palabras finitas $\alpha=\alpha_1\cdots\alpha_n$ de longitud $n$ en el alfabeto $\{1,2,\dots,N\}$. En consecuencia, para toda $f$ medible Borel y acotada,
+
+    $$ \int f \, dM^{(n)}(\mu)=\sum_{|\alpha|=n}p_\alpha \int  f\circ f_\alpha \,d\mu. $$
+
+    Si $\nu$ es una medida invariante, entonces $\nu=\sum_{|\alpha|=n}p_\alpha(f_\alpha)_*\nu$ para todo $n$:
+
+    $$ \nu(B)=\sum_{|\alpha|=n} p_{\alpha}\, \nu (f_{\alpha}^{-1}(B)),\qquad \int f\,d\nu=\sum_{|\alpha|=n}p_\alpha\int f\circ f_\alpha\,d\nu. $$
+
+!!!demo
+    Por inducción en $n$. Para $n=1$ es la definición. Si es cierto para $n$, usando que $f_*$ es lineal y que $(f\circ g)_*=f_*\circ g_*$ (ambas cosas son inmediatas a partir de la definición),
+
+    $$ M^{(n+1)}(\mu)=M\big(M^{(n)}(\mu)\big)=\sum_{j=1}^Np_j\,(f_j)_*\Big(\sum_{|\alpha|=n}p_\alpha (f_\alpha)_*\mu\Big)=\sum_{j=1}^N\sum_{|\alpha|=n}p_jp_\alpha\,(f_j\circ f_\alpha)_*\mu=\sum_{|\beta|=n+1}p_\beta\,(f_\beta)_*\mu, $$
+
+    porque las palabras de longitud $n+1$ son exactamente las $\beta=j\alpha$, con $p_\beta=p_jp_\alpha$ y $f_\beta=f_j\circ f_\alpha$. La fórmula para las integrales se sigue del lema [1](../El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre/index.html#mdp-lem-cambio). Para la última afirmación basta observar que $M^{(n)}(\nu)=\nu$.
+
+!!!note:#rem-ley El operador de Markov y el juego del caos
+    Sea $x_0\in X$ y sea $(x_n)$ la sucesión del juego del caos: $x_n=f_{\omega_n}(x_{n-1})$, donde los símbolos $\omega_1,\omega_2,\dots$ se eligen de forma independiente con $\mathbb P(\omega_k=j)=p_j$. Entonces
+
+    $$ x_n=f_{\omega_n}\circ f_{\omega_{n-1}}\circ\cdots\circ f_{\omega_1}(x_0), $$
+
+    y la *ley* (o distribución) de la variable aleatoria $x_n$, es decir, la medida $B\mapsto\mathbb P(x_n\in B)$, es
+
+    $$ \mathbb P(x_n\in B)=\sum_{|\alpha|=n}p_\alpha\,\delta_{x_0}\big((f_{\alpha_n}\circ\cdots\circ f_{\alpha_1})^{-1}(B)\big)=M^{(n)}(\delta_{x_0})(B). $$
+
+    (Para la última igualdad, invertimos el orden de las palabras: $\alpha\mapsto\alpha_n\cdots\alpha_1$ es una biyección de $W_n$ que conserva $p_\alpha$, y aplicamos el lema [[##lem-Mn]].) Más en general, si $x_0$ es aleatorio con ley $\mu$ e independiente de los $\omega_k$, la ley de $x_1$ es $M(\mu)$. Así que $M$ hace evolucionar la *distribución* del punto que se mueve en el juego del caos, y una medida invariante es una distribución *estacionaria*: si $x_0$ se elige con ley $\nu$, todos los $x_n$ tienen ley $\nu$. En el lenguaje de la Probabilidad, $(x_n)$ es una cadena de Markov con probabilidades de transición $P(x,B)=\sum_jp_j\chi_B(f_j(x))$, y $M$ es su operador de transición actuando sobre medidas (de ahí el nombre).
+
+## Primera demostración: el operador de Markov es contractivo
+
+!!!teorema:#thm-Mcontr
+    En las condiciones anteriores, el operador de Markov
+
+    $$ M: \mathcal M(X)\to\mathcal M(X) $$
+
+    	es contractivo para la métrica $d_H$:
+
+    $$ d_H\big(M(\mu),M(\nu)\big)\leq \Big(\sum_{j=1}^Np_jc_j\Big)\,d_H(\mu,\nu)\leq c\,d_H(\mu,\nu)\qquad\text{para todo } \mu,\nu\in\mathcal M(X). $$
+
+!!!demo
+    Sean $\mu, \nu\in\mathcal{M}(X)$. Tomemos $f:X\to \mathbb{R}$   con $|f(x)-f(y)|\le d(x,y)$ para todo $x,y\in X$. Para cada $j$, la función $f\circ f_j$ es lipschitziana de constante $c_j$, así que $\frac1{c_j}f\circ f_j$ es no expansiva (si $c_j=0$, $f\circ f_j$ es constante y el sumando correspondiente es nulo). Por el lema [[##lem-intM]],
+
+    $$ \begin{aligned}
+	\left| \int f\, d M(\nu)-\int f\, d M(\mu)\right|  =& \left| \sum_{j=1}^N p_j \int f\circ f_j \, d\nu-\sum_{j=1}^N p_j \int f\circ f_j \, d\mu\right|\\
+	 \le & \displaystyle{\sum_{j=1}^N p_j \left|  \int f\circ f_j \, d\nu- \int f\circ f_j\, d\mu\right|}\\
+	 = & \displaystyle{\sum_{j=1}^N p_jc_j  \left|  \int {1\over c_j}f\circ f_j \, d\nu- \int {1\over c_j}f\circ f_j \, d\mu\right|}\\
+	 \le & \Big(\sum_{j=1}^Np_jc_j\Big)\, d_H(\nu,\mu).
+\end{aligned} $$
+
+    Tomando el supremo en $f$ obtenemos la primera desigualdad, y la segunda es obvia porque $\sum_jp_j=1$. (Es exactamente lo que dicen los apartados 1 y 3 de la proposición [3](../El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre/index.html#mdp-prop-lip-push).)
+
+Como consecuencia obtenemos el siguiente corolario.
+
+!!!corolario:#fractal_measure
+    Sea $(X,d)$ un espacio métrico compacto y $\{f_1,\dots, f_N; p_1,\dots,p_N\}$ un IFS  probabilístico en $(X,d)$. Entonces existe una única $\nu$ medida de probabilidad   definida en los conjuntos de Borel de $X$ tal que
+
+    $$ \begin{aligned}
+	 \nu(B)&=M(\nu)(B)\\
+	 &=p_1\ \nu(f_1^{-1}(B))+p_2\  \nu(f_2^{-1}(B))+\cdots +p_N\  \nu(f_N^{-1}(B))
+	 \end{aligned} \tag{3} $$
+
+    	para todo $B\subset X$ conjunto de Borel. Además, para toda $\mu\in \mathcal M(X)$ ocurre que
+
+    $$ \lim_{n\to+\infty} M^{(n)}(\mu)=\nu $$
+
+    	en la distancia de Hutchinson $d_H$, con la estimación
+
+    $$ d_H\big(M^{(n)}(\mu),\nu\big)\leq c^n\,d_H(\mu,\nu)\leq c^n\operatorname{diam}(X). $$
+
+!!!demo
+    Basta considerar el único punto fijo del operador de Markov obtenido como consecuencia del teorema anterior y del teorema del punto fijo de Banach para aplicaciones contractivas, que se puede aplicar porque $(\mathcal M(X),d_H)$ es completo (de hecho, compacto). La estimación es la del teorema de Banach: $d_H(M^{(n)}(\mu),\nu)=d_H(M^{(n)}(\mu),M^{(n)}(\nu))\leq c^nd_H(\mu,\nu)$, y $d_H\leq\operatorname{diam}(X)$.
+
+A la medida $\nu$ la llamaremos la *medida invariante* del IFS probabilístico. También se la llama medida autosimilar, medida de Hutchinson, *medida fractal* o, por analogía con $K$, *atractor* del IFS probabilístico.
+
+!!!note: Comentario
+    Si $\nu$ es la medida invariante  de un IFS probabilístico entonces,  por el lema [[##lem-intM]],  para toda $f$ medible Borel y acotada:
+
+    $$ \int_X f\, d\nu=  p_1 \int_X f \circ f_1 \, d\nu+  p_2 \int_X f\circ f_2 \, d\nu+\dots +  p_N \int_X f\circ f_N\,  d\nu. $$
+
+    Recíprocamente, si $\nu\in\mathcal M(X)$ cumple esta igualdad para toda $f\in C(X,\mathbb R)$, entonces $\int f\,d\nu=\int f\,dM(\nu)$ para toda $f$ continua, luego $\nu=M(\nu)$ (una medida de $\mathcal M(X)$ queda determinada por las integrales de las funciones continuas; véase el ejercicio de la sección 2 sobre la unicidad del límite). Por tanto, *$\nu$ es la única medida de probabilidad que cumple la igualdad anterior para toda $f\in C(X,\mathbb R)$*. Esta caracterización es muy cómoda para identificar la medida invariante en los ejemplos.
+
+!!!note: Comentario
+    Hemos supuesto que $X$ es compacto para que $(\mathcal M(X),d_H)$ sea completo. Si $(X,d)$ es sólo completo, la medida invariante sigue existiendo y es única: basta trabajar en una bola cerrada que contenga a $K$ y sea invariante por todas las $f_j$ (véase el ejercicio [[##ej-bola]]). Hutchinson [@hutchinson81, 4.3 y 4.4] trabaja directamente en $\mathbb R^n$, con las medidas de soporte acotado.
+
+!!!ejercicio:#ej-bola
+    Sea $(X,d)$ completo y $\{f_1,\dots,f_N\}$ un IFS de contracciones con constante $c < 1$. Sea $x_0\in X$ y $R\geq\frac{1}{1-c}\max_jd(f_j(x_0),x_0)$.
+
+    1. Prueba que $f_j(\overline B(x_0,R))\subset\overline B(x_0,R)$ para todo $j$, y deduce que $K\subset\overline B(x_0,R)$.
+    2. Si $\overline B(x_0,R)$ es compacta (por ejemplo, en $\mathbb R^n$), aplica el corolario [[##fractal_measure]] en $\overline B(x_0,R)$ y prueba que la medida que se obtiene no depende de $x_0$ ni de $R$.
+
+## Segunda demostración: la medida imagen de la medida de Bernoulli
+
+Recordemos los ingredientes. Por un lado, en el tema 1 construimos la aplicación de códigos
+
+$$ \pi:\Sigma\to K,\qquad \pi(\omega)=\bigcap_{n\geq1}K_{\omega_1\cdots\omega_n}=\lim_{n\to\infty}f_{\omega_1}\circ\cdots\circ f_{\omega_n}(x_0), $$
+
+que es continua y sobreyectiva y cumple
+
+$$ \pi\circ\sigma_i=f_i\circ\pi,\qquad i=1,\dots,N, \tag{4} $$
+
+donde $\sigma_i(\omega_1\omega_2\cdots)=i\omega_1\omega_2\cdots$. Además, si $\omega$ empieza por la palabra $\alpha$, es decir, si $\omega\in C(\alpha)$, entonces $\pi(\omega)\in K_\alpha$, y por tanto $d(\pi(\omega),f_\alpha(x))\leq \operatorname{diam}(f_\alpha(X))\leq c^{|\alpha|}\operatorname{diam}(X)$ para todo $x\in X$.
+
+Por otro lado, en la sección 1 construimos sobre $\Sigma$ la medida de probabilidad $\mathbb P$ (la *medida de Bernoulli* de pesos $p_1,\dots,p_N$, o medida producto $(p_1,\dots,p_N)^{\mathbb N}$), caracterizada por
+
+$$ \mathbb P\big(C(\alpha_1\cdots\alpha_n)\big)=p_{\alpha_1}\cdots p_{\alpha_n}=p_\alpha. $$
+
+Es la ley de una sucesión de símbolos elegidos al azar, de forma independiente, con probabilidades $p_1,\dots,p_N$. Recordemos también que los cilindros forman un $\pi$-sistema que genera $\mathcal B(\Sigma)$, de modo que dos medidas de probabilidad sobre $\Sigma$ que coinciden sobre los cilindros son iguales.
+
+!!!lema:#lem-Pinv
+    La medida $\mathbb P$ es la medida invariante del IFS probabilístico $\{\sigma_1,\dots,\sigma_N;\,p_1,\dots,p_N\}$ sobre $\Sigma$:
+
+    $$ \mathbb P=\sum_{i=1}^Np_i\,(\sigma_i)_*\mathbb P. $$
+
+!!!demo
+    Las dos medidas son de probabilidad, así que basta comprobar que coinciden sobre los cilindros. Sea $C=C(\alpha_1\cdots\alpha_n)$. Como $\sigma_i(\tau)$ empieza por $i$,
+
+    $$ \sigma_i^{-1}(C)=\{\tau\in\Sigma:\ i\tau\in C\}=\begin{cases} C(\alpha_2\cdots\alpha_n) & \text{si } i=\alpha_1,\\ \emptyset & \text{si } i\neq \alpha_1,\end{cases} $$
+
+    donde, si $n=1$, $C(\alpha_2\cdots\alpha_n)=\Sigma$. Por tanto
+
+    $$ \sum_{i=1}^Np_i\,\mathbb P\big(\sigma_i^{-1}(C)\big)=p_{\alpha_1}\,\mathbb P\big(C(\alpha_2\cdots\alpha_n)\big)=p_{\alpha_1}p_{\alpha_2}\cdots p_{\alpha_n}=\mathbb P(C). $$
+
+Recordemos (tema 1) que, con la distancia $\delta_r$, las $\sigma_i$ son contracciones de razón $r$ y $\Sigma$ es el atractor de $\{\sigma_1,\dots,\sigma_N\}$. El lema dice que $\mathbb P$ es la medida invariante de este IFS “modelo”. La relación (4) dice que $\pi$ transforma el IFS modelo en el nuestro; el teorema siguiente dice que $\pi_*$ transforma la medida invariante del modelo en la nuestra.
+
+!!!teorema:#thm-piP
+    Sea $\{f_1,\dots,f_N;\,p_1,\dots,p_N\}$ un IFS probabilístico en el espacio métrico compacto $(X,d)$ y sea $\nu=\pi_*\mathbb P$, es decir,
+
+    $$ \nu(B)=\mathbb P\big(\{\omega\in\Sigma:\ \pi(\omega)\in B\}\big)\qquad\text{para todo Boreliano } B\subset X. $$
+
+    Entonces:
+
+    1. $\nu$ es una medida invariante: $M(\nu)=\nu$.
+    2. Para toda $\mu\in\mathcal M(X)$ y todo $n\in\mathbb N$,
+
+       $$ d_H\big(M^{(n)}(\mu),\nu\big)\leq c^n\operatorname{diam}(X). $$
+    3. En consecuencia, $\nu$ es la única medida invariante y $M^{(n)}(\mu)\to\nu$ para toda $\mu\in\mathcal M(X)$.
+
+!!!demo
+    1. Usando que $(f\circ g)_*=f_*\circ g_*$, la relación (4), la linealidad de $\pi_*$ y el lema [[##lem-Pinv]],
+
+    $$ M(\nu)=\sum_{i=1}^Np_i\,(f_i)_*\pi_*\mathbb P=\sum_{i=1}^Np_i\,(f_i\circ\pi)_*\mathbb P=\sum_{i=1}^Np_i\,(\pi\circ\sigma_i)_*\mathbb P=\pi_*\Big(\sum_{i=1}^Np_i\,(\sigma_i)_*\mathbb P\Big)=\pi_*\mathbb P=\nu. $$
+
+    2. Sea $h:X\to\mathbb R$ no expansiva. Por el lema [[##lem-Mn]],
+
+    $$ \int h\,dM^{(n)}(\mu)=\sum_{|\alpha|=n}p_\alpha\int_Xh(f_\alpha(x))\,d\mu(x). $$
+
+    Por otra parte, por el lema [1](../El_Espacio_Mathcal_m_x_de_las_Medidas_de_Probabilidad_Sobre/index.html#mdp-lem-cambio) y como $\Sigma$ es la unión disjunta de los cilindros $C(\alpha)$, $|\alpha|=n$, con $\mathbb P(C(\alpha))=p_\alpha$,
+
+    $$ \int h\,d\nu=\int_\Sigma h(\pi(\omega))\,d\mathbb P(\omega)=\sum_{|\alpha|=n}\int_{C(\alpha)}h(\pi(\omega))\,d\mathbb P(\omega)
+=\sum_{|\alpha|=n}p_\alpha\int_X\frac{1}{p_\alpha}\int_{C(\alpha)}h(\pi(\omega))\,d\mathbb P(\omega)\,d\mu(x). $$
+
+    Si $\omega\in C(\alpha)$ y $x\in X$, los puntos $\pi(\omega)$ y $f_\alpha(x)$ están en $f_\alpha(X)$, cuyo diámetro es a lo sumo $c^n\operatorname{diam}(X)$, luego $|h(\pi(\omega))-h(f_\alpha(x))|\leq c^n\operatorname{diam}(X)$. Restando las dos expresiones,
+
+    $$ \left|\int h\,dM^{(n)}(\mu)-\int h\,d\nu\right|\leq\sum_{|\alpha|=n}p_\alpha\int_X\frac1{p_\alpha}\int_{C(\alpha)}\big|h(f_\alpha(x))-h(\pi(\omega))\big|\,d\mathbb P(\omega)\,d\mu(x)\leq c^n\operatorname{diam}(X). $$
+
+    Tomando el supremo en $h$ obtenemos 2.
+
+    3. Si $\mu$ es invariante, $M^{(n)}(\mu)=\mu$ para todo $n$ y por 2, $d_H(\mu,\nu)\leq c^n\operatorname{diam}(X)\to0$, luego $\mu=\nu$. La convergencia es la de 2.
+
+!!!note: Comentario
+    Las dos demostraciones dan, como no podía ser de otra manera, la misma medida: la *única* medida invariante es
+
+    $$ \nu=\pi_*\mathbb P. $$
+
+    Obsérvese que la segunda demostración no usa el teorema de Banach ni la completitud de $(\mathcal M(X),d_H)$ (que probamos con el teorema de Banach–Alaoglu): sólo usa la existencia de $\mathbb P$ (teorema de Carathéodory) y las propiedades de $\pi$. A cambio, la primera da la constante $\sum_jp_jc_j$, que puede ser menor que $1$ aunque alguna $f_j$ no sea contractiva (IFS *contractivos en media*, véase [@be88], [@bdeg88] y el trabajo [5](../Propuestas_de_Trabajo/index.html#mdp-tr-media)); para esos IFS la aplicación de códigos $\pi$ no está definida en todo $\Sigma$, sólo en casi todo.
+
+    La fórmula $\nu=\pi_*\mathbb P$ tiene una lectura probabilística muy clara: *para elegir un punto de $K$ con ley $\nu$, elegimos al azar sus dígitos $\omega_1,\omega_2,\dots$ de forma independiente con probabilidades $p_1,\dots,p_N$, y tomamos el punto de $K$ con esa dirección, $\pi(\omega)$*. Por ejemplo, para $\{\frac x2,\frac x2+\frac12;\frac12,\frac12\}$ en $[0,1]$ la aplicación de códigos es $\pi(\omega)=\sum_{k\geq1}(\omega_k-1)2^{-k}$, y elegir los dígitos binarios al azar con probabilidad $\frac12$ da un punto uniformemente distribuido en $[0,1]$: la medida invariante es la medida de Lebesgue (véase el ejemplo [[##ej-lebesgue]]).
+
+!!!note:#rem-letac Composición hacia delante y hacia atrás. El principio de Letac
+    La segunda demostración esconde una tercera, puramente probabilística. En el juego del caos, $x_n=f_{\omega_n}\circ\cdots\circ f_{\omega_1}(x_0)$ (composición *hacia delante*), y por la observación [[##rem-ley]] su ley es $M^{(n)}(\delta_{x_0})$. Consideremos ahora la composición *hacia atrás*
+
+    $$ y_n=f_{\omega_1}\circ f_{\omega_2}\circ\cdots\circ f_{\omega_n}(x_0). $$
+
+    Como $(\omega_1,\dots,\omega_n)$ y $(\omega_n,\dots,\omega_1)$ tienen la misma ley, $x_n$ e $y_n$ tienen la misma ley, $M^{(n)}(\delta_{x_0})$. Pero su comportamiento es completamente distinto: $x_n$ salta por todo $K$ sin converger nunca, mientras que $y_n\to\pi(\omega)$ para *todo* $\omega$, y además $d(y_n,\pi(\omega))\leq c^n\operatorname{diam}(X)$. Como la convergencia puntual (incluso casi segura) de variables aleatorias implica la convergencia de sus leyes, la ley de $y_n$, que es $M^{(n)}(\delta_{x_0})$, converge a la ley de $\pi(\omega)$, que es $\pi_*\mathbb P$. Esta idea (si las composiciones hacia atrás convergen casi seguro, la cadena de Markov tiene una única distribución estacionaria, que es la ley del límite) se conoce como *principio de Letac* y funciona en contextos mucho más generales; véase el artículo de revisión de Diaconis y Freedman [@df99]. En los trabajos [5](../Propuestas_de_Trabajo/index.html#mdp-tr-media) y [8](../Propuestas_de_Trabajo/index.html#mdp-tr-mobius) se aplica a IFS cuyas aplicaciones no son todas contractivas.
+
+## Propiedades de la medida invariante
+
+Vamos a estudiar a continuación cómo es la medida invariante $\nu$. Recordemos que dada una medida $\mu$ definida en los conjuntos de Borel de un espacio métrico, diremos que $x\in X$ pertenece al soporte de $\mu$ si para todo $r > 0$, $\mu(B(x,r)) > 0$. Se define el soporte de $\mu$ por la fórmula
+
+$$ {\rm soporte}(\mu)=\{x\in X: \mu(B(x,r)) > 0\, \forall r > 0\}. $$
+
+El conjunto ${\rm soporte}(\mu)$ es siempre un conjunto cerrado.  Se puede ver probando que el complementario es abierto: si $x$ no está en el soporte existe $B(x,r)$ tal que $\mu(B(x,r))=0$. Ahora cualquier $y\in B(x,r)$ también está fuera del soporte pues puedo encontrar una pequeña bola alrededor de $y$ que quede dentro de $B(x,r)$ y por ello  de medida nula. Si $X$ es compacto (o, más en general, separable), $\mu(X\setminus\operatorname{soporte}(\mu))=0$, y el soporte es el menor cerrado de medida total.
+
+!!!teorema:#thm-soporte
+    Sea $(X,d)$ un espacio métrico compacto y sea $\{f_1,\dots, f_N; p_1,\dots, p_N\}$ un IFS probabilístico sobre $(X,d)$. Sea $K$ el atractor del IFS $\{f_1,\dots,f_N\}$. Sea $\nu$ la medida invariante  asociada al IFS probabilístico. Entonces
+
+    $$ \mbox{soporte}(\nu)=K. $$
+
+    	Además, $\nu(K_\alpha)\geq p_\alpha > 0$ para toda palabra finita $\alpha$.
+
+!!!demo
+    Vamos a comprobar en primer lugar que el soporte de $\nu$ está contenido en $K$, el atractor del IFS $(f_j)_{j=1}^N$.
+
+    Sea $x\in X\setminus K$. Como $K$ es cerrado, existe $\varepsilon > 0$ tal que $B(x,\varepsilon)\cap K=\emptyset$.
+    Vamos a probar que $\nu(B(x,\varepsilon))=0$, lo que implica que $x\notin \text{soporte}(\nu)$.
+
+    Para ello vamos a hacer uso de la demostración del teorema de la aplicación contractiva de Banach. Recordemos   que $\displaystyle \nu=\lim_{n\to+\infty} M^{(n)} (\mu)$ donde $\mu$ es cualquier medida  en $\mathcal{M}(X)$.
+
+    Fijemos $x_0\in K$ y tomemos como punto inicial la medida $\mu=\delta_{x_0}$, la delta de Dirac en $x_0$.
+    Observemos que  para todo $1\le j\le N$ se cumple que
+
+    $$ \delta_{x_0}(f_j^{-1}(B(x,\varepsilon)))=0 $$
+
+    ya que $f_j(x_0)\in K$, $K\cap B(x,\varepsilon)=\emptyset$ y por tanto $x_0\notin f_j^{-1}(B(x,\varepsilon))$. Lo anterior implica que $M(\delta_{x_0})(B(x,\varepsilon))=0$.
+
+    De igual forma, como $f_\alpha(x_0)\in K$ para toda palabra $\alpha$,
+
+    $$ f_{\alpha_1}\circ f_{\alpha_2}\circ \dots \circ f_{\alpha_n}(x_0)\notin B(x,\varepsilon) $$
+
+     para toda $\alpha=\alpha_1\cdots\alpha_n\in W_n$. Esto implica, por el lema [[##lem-Mn]], que
+
+    $$ M^{(n)}(\delta_{x_0})(B(x,\varepsilon))=\sum_{|\alpha|=n}p_\alpha\,\delta_{x_0}\big(f_\alpha^{-1}(B(x,\varepsilon))\big)=0 $$
+
+     para todo $n\in\mathbb{N}$.
+    Como $M^{(n)}(\delta_{x_0})\to\nu$ y $B(x,\varepsilon)$ es abierto, por las equivalencias para la convergencia en la métrica $d_H$ (sección 2) se cumple que
+
+    $$ 0\leq \nu(B(x,\varepsilon))\le \liminf_n M^{(n)}(\delta_{x_0})(B(x,\varepsilon))=0 $$
+
+     y por tanto $x\notin \text{soporte}(\nu)$, como queríamos demostrar.
+
+    Hemos probado además que para todo $x\in K^c$ existe una bola $B(x,r)$ abierta tal que $\nu(B(x,r))=0$.  Esto implica que
+
+    $$ \nu(K^c)=0. $$
+
+    En efecto, si $\nu(K^c) > 0$, por la regularidad, existiría $A\subset K^c$ cerrado (luego compacto, por serlo $X$) con $\nu(A) > 0$. Pero $A$ puede ser recubierto por una cantidad finita de bolas abiertas con medida nula todas ellas, lo cual es una contradicción.
+
+    Probemos ahora  que $K\subset \text{soporte}(\nu)$. Tomemos  $x\in K$ y $r > 0$. Vamos a probar que $\nu(B(x,r)) > 0$.
+
+    Tomemos un código  $\omega=(\omega_n)\in \Sigma$  tal que
+
+    $$ \{x\}
+=\bigcap_{n=1}^\infty f_{\omega_1}\circ f_{\omega_2}\circ\dots \circ f_{\omega_n}(K). $$
+
+    Como
+
+    $$ \lim_{n\to+\infty} {\rm diam}(f_{\omega_1}\circ f_{\omega_2}\circ\dots \circ f_{\omega_n}(K))=0, $$
+
+     existirá $n_0$ tal que
+
+    $$ f_{\omega_1}\circ f_{\omega_2}\circ\dots \circ f_{\omega_{n_0}}(K)\subset B(x,r). $$
+
+    Si probamos que $\nu(f_{\omega_1}\circ f_{\omega_2}\circ\dots \circ f_{\omega_{n_0}}(K)) > 0$, automáticamente deducimos que $x\in \text{soporte}(\nu)$. Vamos a comprobar que para todo $n\in\mathbb{N}$
+
+    $$ \nu(f_{\alpha_1}\circ f_{\alpha_2}\circ\dots \circ f_{\alpha_{n}}(K))\ge p_{\alpha_1} p_{\alpha_2}\dots p_{\alpha_n} > 0 $$
+
+    para cualquier palabra $\alpha=\alpha_1\dots\alpha_n\in W_n.$
+
+    Lo probamos por inducción. Para $n=1$ usamos  que $\nu$ es invariante y que $\nu(K)=1$:
+
+    $$ \begin{aligned}
+	\nu(f_{\alpha_1}(K))&=\sum_{j=1}^N p_j \nu(f_j^{-1}( f_{\alpha_1}(K)))\\
+	&\ge p_{\alpha_1}\nu(f^{-1}_{\alpha_1}( f_{\alpha_1}(K)))\\
+	&\ge p_{\alpha_1}\nu(K)=p_{\alpha_1},
+	\end{aligned} $$
+
+    pues $K\subset f_{\alpha_1}^{-1}(f_{\alpha_1}(K))$.
+    Supongamos ahora que la afirmación es cierta para las palabras de longitud $n-1$ y lo probamos para las de longitud $n$:
+
+    $$ \begin{aligned}
+	\nu(f_{\alpha_1}\circ f_{\alpha_2}\circ\dots \circ f_{\alpha_{n}}(K))& \ge  p_{\alpha_1}\nu\big(f_{\alpha_1}^{-1}( f_{\alpha_1}\circ f_{\alpha_2}\circ\dots \circ f_{\alpha_{n}}(K))\big)\\
+	& \ge  p_{\alpha_1}\nu (f_{\alpha_2}\circ\dots \circ f_{\alpha_{n}}(K))\\
+	& \ge  p_{\alpha_1} p_{\alpha_{2}}\dots p_{\alpha_n}.\\
+\end{aligned} $$
+
+    Tenemos entonces que
+
+    $$ \nu(B(x,r))\geq\nu(f_{\omega_{1}}\circ f_{\omega_2}\circ \dots \circ f_{\omega_{n_0}}(K))\geq p_{\omega_1}\dots p_{\omega_{n_0}} > 0. $$
+
+    La prueba está finalizada: $\text{soporte}(\nu)=K$.
+
+!!!note: Comentario: Otra demostración con $\nu=\pi_*\mathbb P$
+    Con la segunda construcción la demostración es inmediata. Como $\pi(\Sigma)=K$, $\nu(K)=\mathbb P(\pi^{-1}(K))=\mathbb P(\Sigma)=1$, y $K$ es cerrado, luego $\operatorname{soporte}(\nu)\subset K$. Si $\alpha$ es una palabra finita, $C(\alpha)\subset\pi^{-1}(K_\alpha)$, así que
+
+    $$ \nu(K_\alpha)=\mathbb P\big(\pi^{-1}(K_\alpha)\big)\geq\mathbb P(C(\alpha))=p_\alpha > 0. $$
+
+    Si $x=\pi(\omega)\in K$ y $r > 0$, para $n$ grande $K_{\omega_1\cdots\omega_n}\subset B(x,r)$, luego $\nu(B(x,r))\geq p_{\omega_1}\cdots p_{\omega_n} > 0$. Este es el argumento de Hutchinson [@hutchinson81, 4.4(4)].
+
+En general la desigualdad $\nu(K_\alpha)\geq p_\alpha$ puede ser estricta: los puntos de $K_\alpha$ pueden tener también códigos que no empiezan por $\alpha$. Pero si los solapamientos son pequeños, hay igualdad.
+
+!!!proposicion:#prop-masas
+    Supongamos que las $f_j$ son inyectivas y que $\nu(K_i\cap K_j)=0$ para todo $i\neq j$. Entonces
+
+    $$ \nu(K_\alpha)=p_\alpha\qquad\text{para toda palabra finita } \alpha. $$
+
+    En particular, esto ocurre si $K_i\cap K_j=\emptyset$ para $i\neq j$; en ese caso $\pi$ es un homeomorfismo de $\Sigma$ sobre $K$ y $\nu$ es “la misma” medida que $\mathbb P$.
+
+!!!demo
+    Lo hacemos en cuatro pasos. Recordemos que $\nu(X\setminus K)=0$.
+
+    *Paso 1. Si $\nu(E)=0$ entonces $\nu(f_j^{-1}(E))=0$ para todo $j$.* Por la invariancia, $0=\nu(E)=\sum_kp_k\nu(f_k^{-1}(E))\geq p_j\,\nu(f_j^{-1}(E))$, y $p_j > 0$.
+
+    *Paso 2. Si $E\subset K$ y $\nu(E)=0$ entonces $\nu(f_k(E))=0$ para todo $k$, y por tanto $\nu(f_w(E))=0$ para toda palabra $w$.* Por la invariancia,
+
+    $$ \nu(f_k(E))=p_k\,\nu\big(f_k^{-1}(f_k(E))\big)+\sum_{l\neq k}p_l\,\nu\big(f_l^{-1}(f_k(E))\big). $$
+
+    Como $f_k$ es inyectiva, $f_k^{-1}(f_k(E))=E$, que tiene medida nula. Si $l\neq k$, los puntos de $K$ que están en $f_l^{-1}(f_k(E))$ son puntos $y\in K$ con $f_l(y)\in f_k(K)\cap f_l(K)=K_k\cap K_l$, así que $f_l^{-1}(f_k(E))\cap K\subset f_l^{-1}(K_k\cap K_l)$, que tiene medida nula por el paso 1. Por tanto $\nu(f_k(E))=0$. Para $f_w$ basta iterar.
+
+    *Paso 3. Si $\alpha\neq\beta$ tienen la misma longitud, $\nu(K_\alpha\cap K_\beta)=0$.* Escribimos $\alpha=wi\alpha'$ y $\beta=wj\beta'$, con $w$ el prefijo común más largo e $i\neq j$. Como $f_w$ es inyectiva,
+
+    $$ K_\alpha\cap K_\beta\subset f_w(K_i)\cap f_w(K_j)=f_w(K_i\cap K_j), $$
+
+    que tiene medida nula por el paso 2.
+
+    *Paso 4.* Fijemos $n$. Por el teorema [[##thm-soporte]], $\nu(K_\alpha)\geq p_\alpha$ para todo $\alpha$. Como $K=\bigcup_{|\alpha|=n}K_\alpha$ y las intersecciones dos a dos tienen medida nula (paso 3),
+
+    $$ 1=\nu(K)=\sum_{|\alpha|=n}\nu(K_\alpha) $$
+
+    (la desigualdad $\leq$ es la subaditividad; la $\geq$ sale de $\nu(\bigcup_iA_i)\geq\sum_i\nu(A_i)-\sum_{i < j}\nu(A_i\cap A_j)$). Así que $\sum_{|\alpha|=n}(\nu(K_\alpha)-p_\alpha)=1-1=0$ y, como todos los sumandos son $\geq 0$, son todos nulos.
+
+!!!ejercicio:#
+    (Las medidas invariantes no tienen átomos.) Sea $\nu$ la medida invariante de un IFS probabilístico $\{f_1,\dots,f_N;\,p_1,\dots,p_N\}$ con las $f_j$ inyectivas. Un *átomo* de $\nu$ es un punto $x$ con $\nu(\{x\}) > 0$.
+
+    1. Prueba que si $\nu$ tiene átomos, existe un valor máximo $a > 0$ de $\nu(\{x\})$, y que el conjunto $A$ de los átomos de masa $a$ es finito.
+    2. Prueba que si $x\in A$ entonces $f_j^{-1}(\{x\})$ es un punto de $A$ para todo $j$. Deduce que $f_j(A)=A$ para todo $j$ y que $A=K$.
+    3. Concluye que si $K$ no se reduce a un punto, $\nu$ no tiene átomos. ¿Es necesaria la inyectividad? (Piensa en $\{0,\ \frac x2\}$ en $[0,1]$.)
+    4. Deduce de la proposición [[##prop-masas]] que si las $f_j$ son inyectivas y los conjuntos $K_i\cap K_j$ ($i\neq j$) son numerables, entonces $\nu(K_\alpha)=p_\alpha$. Aplícalo al triángulo de Sierpinski: con probabilidades $p_A,p_B,p_C$, la medida invariante da masa $p_{\alpha_1}\cdots p_{\alpha_n}$ a cada triángulo $K_\alpha$ de nivel $n$. Compara con la figura [2](../El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/index.html#figura_figcaosprob).
+
+!!!ejercicio:#
+    (Con solapamientos la desigualdad puede ser estricta.) Sea el IFS probabilístico $\{\frac{2x}3,\ \frac{2x}3+\frac13;\ \frac12,\frac12\}$ en $[0,1]$. Prueba que $K=[0,1]$, que $K_1\cap K_2=[\frac13,\frac23]$ y que $\nu(K_1)=\nu(K_2) > \frac12$. (La medida invariante de este IFS es una *convolución de Bernoulli*; ya aparecieron en el tema 1.)
+
+## Ejemplos: medidas autosimilares en $[0,1]$
+
+!!!ejemplo:#ej-lebesgue La medida de Lebesgue
+    Consideremos en $[0,1]$ el IFS probabilístico $\{\frac x2,\ \frac x2+\frac12;\ \frac12,\frac12\}$, cuyo atractor es $K=[0,1]$. Si $h$ es continua, cambiando de variable,
+
+    $$ \frac12\int_0^1h\Big(\frac x2\Big)dx+\frac12\int_0^1h\Big(\frac x2+\frac12\Big)dx=\int_0^{1/2}h(t)\,dt+\int_{1/2}^1h(t)\,dt=\int_0^1h(t)\,dt. $$
+
+    Por la caracterización de la medida invariante, $\nu$ es la medida de Lebesgue $\mathcal L$ de $[0,1]$. Lo mismo ocurre con $\{\frac{x+k}{m};\ \frac1m\}_{k=0}^{m-1}$ y, en el plano, con las cuatro homotecias de razón $\frac12$ del cuadrado unidad y probabilidades $\frac14$. Desde el punto de vista de los códigos, $\pi(\omega)=\sum_k(\omega_k-1)2^{-k}$ y el resultado dice algo bien conocido: si elegimos los dígitos binarios de un número al azar, independientes y con probabilidad $\frac12$, obtenemos un número uniformemente distribuido en $[0,1]$.
+
+!!!ejemplo:# La medida de Cantor
+    Sea $\{\frac x3,\ \frac x3+\frac23;\ \frac12,\frac12\}$ en $[0,1]$, cuyo atractor es el conjunto de Cantor $C$. Su medida invariante $\nu$ es la *medida de Cantor*: la ley de $\sum_k a_k3^{-k}$ con $a_k\in\{0,2\}$ elegidos al azar con probabilidad $\frac12$. Como $K_1\cap K_2=\emptyset$, por la proposición [[##prop-masas]] cada uno de los $2^n$ intervalos de la construcción de $C$ de nivel $n$ tiene medida $2^{-n}$. Su función de distribución $F(t)=\nu([0,t])$ cumple, por la invariancia,
+
+    $$ F(t)=\begin{cases}\frac12F(3t) & \text{si } 0\leq t\leq\frac13,\\[2pt] \frac12 & \text{si } \frac13\leq t\leq\frac23,\\[2pt] \frac12+\frac12F(3t-2) & \text{si }\frac23\leq t\leq 1.\end{cases} $$
+
+    (Por ejemplo, si $t\leq\frac13$, $f_1^{-1}([0,t])=[0,3t]$ y $f_2^{-1}([0,t])\cap[0,1]=\emptyset$.) Es la *función de Cantor* o *escalera del diablo* (figura [[##fig-cantor-salem]](a)): es continua (porque $\nu$ no tiene átomos), crece de $0$ a $1$ y sin embargo es constante en cada intervalo de $[0,1]\setminus C$, luego $F'=0$ en casi todo punto. La medida $\nu$ es *singular* respecto de la medida de Lebesgue: está concentrada en $C$, que tiene medida de Lebesgue nula.
+
+!!!ejemplo:#ej-salem Las medidas de Bernoulli y la función de Salem
+    Sea $0 < p < 1$ y consideremos en $[0,1]$ el IFS probabilístico $\{\frac x2,\ \frac x2+\frac12;\ p,1-p\}$, con medida invariante $\nu_p$. El atractor es $[0,1]$ para todo $p$, así que $\operatorname{soporte}(\nu_p)=[0,1]$; para $p=\frac12$, $\nu_{1/2}=\mathcal L$. Ahora $K_1\cap K_2=\{\frac12\}$ y, por el ejercicio de los átomos y la proposición [[##prop-masas]], cada intervalo diádico $[\frac{k}{2^n},\frac{k+1}{2^n}]$ cuya expresión binaria tiene $a$ ceros y $b$ unos ($a+b=n$) tiene medida $p^a(1-p)^b$. La función de distribución cumple
+
+    $$ F_p(t)=\begin{cases}p\,F_p(2t) & \text{si } 0\leq t\leq\frac12,\\[2pt] p+(1-p)\,F_p(2t-1) & \text{si } \frac12\leq t\leq1,\end{cases} $$
+
+    y es continua y estrictamente creciente (todo intervalo abierto contiene un intervalo diádico, que tiene medida positiva). Es la *función de Salem* [@salem43] (figura [[##fig-cantor-salem]](b)).
+
+    Si $p\neq\frac12$, la medida $\nu_p$ es singular respecto de la medida de Lebesgue, aunque las dos tengan soporte $[0,1]$. En efecto, sea $A_p$ el conjunto de los $x\in[0,1]$ cuya expresión binaria tiene una proporción asintótica de ceros igual a $p$:
+
+    $$ A_p=\Big\{x=\sum_k b_k2^{-k}:\ \lim_{n\to\infty}\frac{\#\{k\leq n:\ b_k=0\}}{n}=p\Big\}. $$
+
+    Como $\nu_p=\pi_*\mathbb P$ y los dígitos $b_k=\omega_k-1$ son independientes bajo $\mathbb P$ con $\mathbb P(b_k=0)=p$, la ley fuerte de los grandes números dice que $\nu_p(A_p)=1$. Pero, aplicando lo mismo con $p=\frac12$, $\mathcal L(A_{1/2})=1$ (es el teorema de Borel sobre los números normales en base $2$), y $A_p\cap A_{1/2}=\emptyset$, luego $\mathcal L(A_p)=0$. Por el teorema de diferenciación de Lebesgue, $F_p'=0$ en casi todo punto: $F_p$ es una función continua, estrictamente creciente, con derivada nula en casi todo punto. Más en general, $\nu_p$ y $\nu_q$ son mutuamente singulares si $p\neq q$: *las medidas invariantes de dos IFS probabilísticos con el mismo atractor y distintas probabilidades pueden ser “completamente distintas”*. Es lo que vimos en la figura [2](../El_Juego_del_Caos_un_Algoritmo_Para_Generar_el_Atractor_de_u/index.html#figura_figcaosprob). Estas medidas y la función de Salem se estudian con detalle en el trabajo [2](../Propuestas_de_Trabajo/index.html#mdp-tr-salem).
+
+![](img/tikz-9.svg width=40%) ![Figura [fig-cantor-salem]: Funciones de distribución $F(t)=\nu([0,t])$ de dos medidas invariantes en $[0,1]$. (a) La escalera del diablo de Cantor: es constante en cada intervalo quitado y crece sólo en el conjunto de Cantor. (b) La función de Salem: es continua y estrictamente creciente pero su derivada es $0$ en casi todo punto. En discontinuo, la función de distribución de la medida de Lebesgue, que se obtiene para $p=\frac12$.](img/tikz-10.svg width=40%)
+
+!!!ejercicio:#
+    (Momentos de las medidas autosimilares.) La invariancia permite calcular los momentos de $\nu$ sin conocer $\nu$: basta aplicar la igualdad $\int h\,d\nu=\sum_jp_j\int h\circ f_j\,d\nu$ a $h(x)=x^k$.
+
+    1. Prueba que la medida de Cantor tiene media $\frac12$ y varianza $\frac18$, y que la medida de Lebesgue de $[0,1]$ tiene varianza $\frac1{12}$.
+    2. Prueba que la medida $\nu_p$ del ejemplo [[##ej-salem]] tiene media $1-p$ y varianza $\frac{p(1-p)}3$. Comprueba el resultado escribiendo $x=\sum_kb_k2^{-k}$ con $b_k$ independientes.
+    3. Prueba que, en general, para un IFS de semejanzas $f_j(x)=r_jx+a_j$ en $\mathbb R$, el momento $m_k=\int x^k\,d\nu$ se calcula recursivamente:
+
+       $$ \Big(1-\sum_jp_jr_j^k\Big)m_k=\sum_{i=0}^{k-1}\binom ki m_i\sum_jp_j\,r_j^{i}a_j^{k-i}. $$
+
+    (Es el punto de partida del *método de los momentos* de Barnsley y Demko [@bd85] para el problema inverso: encontrar un IFS cuya medida invariante aproxime una medida dada; véase el trabajo [3](../Propuestas_de_Trabajo/index.html#mdp-tr-momentos).)
+
+!!!ejercicio:#
+    (Velocidad de convergencia.) Para el IFS $\{\frac x2,\ \frac x2+\frac12;\ \frac12,\frac12\}$ de medida invariante $\mathcal L$:
+
+    1. Prueba que $M^{(n)}(\delta_0)$ es la medida uniforme sobre $\{\frac k{2^n}:\ k=0,\dots,2^n-1\}$.
+    2. Usando el ejercicio de la sección 2 sobre la distancia $d_H$ en $[0,1]$, prueba que $d_H(M^{(n)}(\delta_0),\mathcal L)=2^{-(n+1)}$, y compara con la cota $c^n\operatorname{diam}(X)=2^{-n}$ del corolario [[##fractal_measure]].
+    3. Calcula $d_H(M^{(n)}(\delta_{1/2}),\mathcal L)$. ¿Qué punto inicial $x_0$ hace más rápida la convergencia?
+
+!!!ejercicio:#
+    (Conjugación.) Sea $\{f_1,\dots,f_N;\,p_1,\dots,p_N\}$ un IFS probabilístico en $X$ con medida invariante $\nu$ y sea $g:X\to Y$ una isometría sobreyectiva (o, más en general, un homeomorfismo bilipschitziano tal que las $g\circ f_j\circ g^{-1}$ sean contracciones). Prueba que la medida invariante de $\{g\circ f_j\circ g^{-1};\,p_j\}$ es $g_*\nu$. Deduce que la medida invariante del ejemplo [[##ej-salem]] con $p$ es la imagen de la de $1-p$ por la simetría $x\mapsto1-x$, es decir, $F_{1-p}(t)=1-F_p(1-t)$.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

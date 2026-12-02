@@ -1,0 +1,41 @@
+\begin{tikzpicture}[scale=6]
+
+\def\displaystyle{0.4}
+
+
+
+
+\draw[thick] (0,0) -- (1,0);
+
+\fill (0,0) circle (0.5pt);
+\node[above] at (0,0) {$0$};
+
+
+
+
+\draw[thick] (0,-\displaystyle) -- (1,-\displaystyle);
+
+\fill (0,-\displaystyle) circle (0.5pt);
+\fill (2/3,-\displaystyle) circle (0.5pt);
+
+\node[above] at (0,-\displaystyle) {$0$};
+\node[above] at (2/3,-\displaystyle) {$\frac{2}{3}$};
+
+
+
+
+\draw[thick] (0,-2*\displaystyle) -- (1,-2*\displaystyle);
+
+
+\fill (0,-2*\displaystyle) circle (0.5pt);
+\fill (2/9,-2*\displaystyle) circle (0.5pt);
+\fill (2/3,-2*\displaystyle) circle (0.5pt);
+\fill (8/9,-2*\displaystyle) circle (0.5pt);
+
+
+\node[above] at (0,-2*\displaystyle) {$0$};
+\node[above] at (2/9,-2*\displaystyle) {$\frac{2}{9}$};
+\node[above] at (2/3,-2*\displaystyle) {$\frac{2}{3}$};
+\node[above] at (8/9,-2*\displaystyle) {$\frac{8}{9}$};
+
+\end{tikzpicture}

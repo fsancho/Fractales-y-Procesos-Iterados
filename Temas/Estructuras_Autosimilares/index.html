@@ -1,0 +1,250 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Estructuras autosimilares
+
+
+
+Desde el punto de vista del análisis, lo que importa de un conjunto autosimilar es su estructura topológica, y no tanto la métrica del espacio ambiente. Esta sección sigue la sección 1.3 del libro de J. Kigami, *Analysis on Fractals* [@kigami]. Usaremos la notación de la sección anterior: $\Sigma=S^{\mathbb N}$, $W_m=S^m$, $W_*=\bigcup_{m\geq0}W_m$ (con $W_0=\{\emptyset\}$), $\sigma$ es el shift, $\sigma_i(\omega)=i\omega$, $\dot w=www\cdots$, y para $w=w_1\dots w_m\in W_*$ escribimos
+
+$$ \Sigma_w=\{\omega\in\Sigma:\omega_1\dots\omega_m=w_1\dots w_m\} $$
+
+para el cilindro asociado a $w$, que es abierto y cerrado en $\Sigma$. Recordemos que $s(\omega,\tau)$ es la longitud del mayor prefijo común de $\omega$ y $\tau$.
+
+## Motivación: la curva de Koch
+
+Sea $X=\mathbb C$ y $\alpha\in\{z\in\mathbb C: |z|^2+|1-z|^2 < 1\}$. Consideramos las transformaciones $f_1(z)=\alpha \overline z$ y $f_2(z)=(1-\alpha)(\overline z-1)+1$. Sea $D$ el triángulo cerrado de vértices $\{0,\alpha,1\}$. Se puede probar que $f_1(D)\cup f_2(D)\subset D$ y $f_1(D)\cap f_2(D)=\{\alpha\}$, luego $K(\alpha)\subset D$, siendo $K(\alpha)$ el atractor del IFS $\{f_1,f_2\}$. Se observa que $f_1(0)=0$, $f_2(1)=1$ y $f_2(0)=f_1(1)=\alpha$. Denotemos $\pi_\alpha:\Sigma\to K(\alpha)$ la correspondiente proyección. Entonces $\pi_\alpha(\dot{1})=0$, $\pi_\alpha(\dot{2})=1$ y $\pi_\alpha(1\dot{2})=\pi_\alpha(2\dot{1})=\alpha$. Además $C_K=K_1\cap K_2=\{\alpha\}$, y por la proposición de la sección anterior se demuestra que, si $\omega\neq\tau$,
+
+$$ \pi_\alpha(\omega)=\pi_\alpha(\tau)\iff \text{existe } w\in W_* \text{ tal que } \{\omega,\tau\}=\{w1\dot{2},\,w2\dot{1}\}. $$
+
+En particular $K(1/2)=[0,1]$, y $K(\alpha)$ es la curva de Koch para $\alpha=\frac{1}{2}+\frac{\sqrt 3}{6}i$. Como la relación de equivalencia “tener la misma imagen” es la misma para todo $\alpha$, la aplicación $\pi_\alpha\circ \pi_{1/2}^{-1}$ está bien definida y es un homeomorfismo entre $[0,1]$ y $K(\alpha)$ (ejercicio más abajo). Véase la figura [[##fig-koch]].
+
+![](img/tikz-36.svg) ![](img/tikz-37.svg) ![](img/tikz-38.svg) ![Figura [fig-koch]: La curva de Koch $K(\alpha)$ para $\alpha=\frac12+\frac{\sqrt3}{6}i$, atractor del IFS $f_1(z)=\alpha\overline z$, $f_2(z)=(1-\alpha)(\overline z-1)+1$. Aquí $|\alpha|^2=|1-\alpha|^2=\frac13$, así que $f_1(D)$ es el triángulo de vértices $0,\frac13,\alpha$ y $f_2(D)$ el de vértices $\alpha,\frac23,1$. Las aproximaciones $F^{(n)}([0,1])$ son las poligonales de vértices $f_w(0)$, $|w|=n$, seguidos del $1$. Las piezas $K_1$ y $K_2$ solo se tocan en $\alpha$.](img/tikz-39.svg)
+
+Existe por lo tanto un homeomorfismo natural entre las curvas de Koch y el intervalo $[0,1]$. Cualquier estructura analítica que demos sobre $[0,1]$ puede trasladarse a la curva de Koch, y de ese modo es fácil hacer análisis sobre la curva de Koch. La noción de estructura autosimilar formaliza esta idea: describe un conjunto autosimilar solo a través de su topología.
+
+### Definición y primeras propiedades
+
+!!!def:#
+    Sea $K$ un espacio topológico compacto metrizable y sea $S$ un conjunto finito. Sea $(f_i)_{i\in S}$ una familia de inyecciones continuas de $K$ en $K$. Diremos que $\mathcal L=(K,S,(f_i)_{i\in S})$ es una *estructura autosimilar* si existe una aplicación continua y sobreyectiva $\pi:\Sigma\to K$ tal que $f_i\circ \pi=\pi\circ \sigma_i$ para cada $i\in S$, donde $\Sigma=S^{\mathbb N}$ y $\sigma_i:\Sigma\to\Sigma$ está definida por
+    $\sigma_i(\omega_1\omega_2 \dots)=i\omega_1\omega_2\dots$ para cada $\omega=\omega_1\omega_2\dots\in\Sigma$.
+
+$\Sigma$ es el espacio shift con símbolos $S$. Si se quiere remarcar la dependencia de $S$ pondremos $\Sigma(S)$, $W_m(S)$, etc. En muchos casos pensaremos en $S=\{1,2,\dots,N\}$. Escribiremos $f_w=f_{w_1}\circ\dots\circ f_{w_m}$ y $K_w=f_w(K)$ para $w\in W_m$. Por inducción, $f_w\circ\pi=\pi\circ\sigma_w$, donde $\sigma_w(\omega)=w\omega$, y por tanto $K_w=\pi(\Sigma_w)$.
+
+Si $K$ es el atractor de un IFS $(f_j)_{j=1}^N$ de funciones inyectivas y contractivas, el teorema de la sección anterior dice que $(K,\{1,2,\dots,N\},(f_j)_{j=1}^N)$ es una estructura autosimilar. Puede ocurrir que dos conjuntos autosimilares distintos tengan la misma estructura topológica, como las curvas $K(\alpha)$. Esto se precisa así.
+
+!!!def:#
+    Sean $\mathcal L_j=(K_j, S_j, (f_i^j)_{i\in S_j})$ estructuras autosimilares para $j=1,2$, y sea $\pi_j:\Sigma(S_j)\to K_j$ la aplicación continua y sobreyectiva asociada a $\mathcal L_j$. Diremos que $\mathcal L_1$ y $\mathcal L_2$ son *isomorfas* si existe una biyección $\rho:S_1\to S_2$ de tal modo que $\pi_2\circ i_\rho\circ \pi_1^{-1}$ es un homeomorfismo bien definido entre $K_1$ y $K_2$, donde $i_\rho:\Sigma(S_1)\to\Sigma(S_2)$ es la biyección dada por
+
+    $$ i_\rho(\omega_1\omega_2\dots)=\rho(\omega_1)\rho(\omega_2)\dots $$
+
+Diremos que dos estructuras autosimilares son la misma si son isomorfas.
+
+!!!proposicion:#
+    Si $(K,S,(f_i)_{i\in S})$ es una estructura autosimilar, la aplicación $\pi$ es única. De hecho,
+
+    $$ \{\pi(\omega)\}=\bigcap_{m\geq0}K_{\omega_1\dots\omega_m} $$
+
+    para todo $\omega=\omega_1\omega_2\dots\in\Sigma$.
+
+!!!demo
+    Como $f_w\circ\pi=\pi\circ\sigma_w$ para todo $w\in W_*$, se tiene $\pi(\omega)=\pi(\omega_1\dots\omega_m\sigma^m\omega)=f_{\omega_1\dots\omega_m}(\pi(\sigma^m\omega))\in K_{\omega_1\dots\omega_m}$ para todo $m$. Recíprocamente, sea $x\in\bigcap_mK_{\omega_1\dots\omega_m}$. Como $K_{\omega_1\dots\omega_m}=\pi(\Sigma_{\omega_1\dots\omega_m})$, existe $\xi_m\in\Sigma_{\omega_1\dots\omega_m}$ con $\pi(\xi_m)=x$. Entonces $\xi_m\to\omega$ en $\Sigma$, y por continuidad de $\pi$, $x=\pi(\xi_m)\to\pi(\omega)$. Así $x=\pi(\omega)$. La fórmula determina $\pi$, luego es única.
+
+## Conjunto crítico y conjunto postcrítico
+
+!!!def:#
+    Sea $\mathcal L=(K,S,(f_i)_{i\in S})$ una estructura autosimilar. Definimos
+
+    $$ C_{\mathcal L,K}=\bigcup_{i,j\in S,\ i\neq j}\big(K_i\cap K_j\big),\qquad \mathcal C_{\mathcal L}=\pi^{-1}(C_{\mathcal L,K}),\qquad \mathcal P_{\mathcal L}=\bigcup_{n\geq1}\sigma^n(\mathcal C_{\mathcal L}). $$
+
+    $\mathcal C_{\mathcal L}$ se llama *conjunto crítico* y $\mathcal P_{\mathcal L}$ *conjunto postcrítico* de $\mathcal L$. Definimos también $V_0(\mathcal L)=\pi(\mathcal P_{\mathcal L})$.
+
+Escribiremos $\mathcal C$, $\mathcal P$ y $V_0$ si no hay confusión. Observemos que $C_{\mathcal L,K}$ es el conjunto $C_K$ de la sección anterior. El conjunto crítico y el postcrítico determinan la estructura topológica de un conjunto autosimilar. Por ejemplo, si $\mathcal C=\emptyset$ (y por tanto $\mathcal P=V_0=\emptyset$), $K$ es homeomorfo al conjunto de Cantor topológico $\Sigma$. Por otro lado, $V_0$ se interpreta como la “frontera” de $K$. Para $f_1(x)=x/2$, $f_2(x)=x/2+1/2$ en $K=[0,1]$ se tiene $\mathcal C=\{1\dot2,2\dot1\}$ y $\mathcal P=\{\dot1,\dot2\}$, luego $V_0=\{0,1\}$: la frontera del intervalo. Lo mismo ocurre para todas las curvas de Koch $K(\alpha)$.
+
+!!!proposicion:#
+    Sea $\mathcal L=(K,S,(f_i)_{i\in S})$ una estructura autosimilar.
+
+    1. $\pi^{-1}(V_0)=\mathcal P$.
+    2. Si $w,v\in W_*$ y $\Sigma_w\cap\Sigma_v=\emptyset$, entonces $K_w\cap K_v=f_w(V_0)\cap f_v(V_0)$.
+    3. $\mathcal C=\emptyset$ si y solo si $\pi$ es inyectiva, y en ese caso $\pi$ es un homeomorfismo entre $\Sigma$ y $K$.
+
+!!!demo
+    (1) Es claro que $\mathcal P\subset\pi^{-1}(V_0)$. Si $\pi(\omega)\in V_0$, existen $\tau\in\mathcal C$ y $m\geq1$ con $\pi(\sigma^m\tau)=\pi(\omega)$. Sea $\omega'=\tau_1\dots\tau_m\omega$. Entonces
+
+    $$ \pi(\omega')=f_{\tau_1\dots\tau_m}(\pi(\omega))=f_{\tau_1\dots\tau_m}(\pi(\sigma^m\tau))=\pi(\tau)\in C_{\mathcal L,K}, $$
+
+    luego $\omega'\in\mathcal C$ y $\omega=\sigma^m\omega'\in\mathcal P$.
+
+    (2) Es obvio que $f_w(V_0)\cap f_v(V_0)\subset K_w\cap K_v$. Sea $x\in K_w\cap K_v$. Podemos elegir $\omega,\tau\in\Sigma$ con $x=\pi(w\omega)=\pi(v\tau)$. Como $\Sigma_w\cap\Sigma_v=\emptyset$, ninguna de las palabras $w,v$ es prefijo de la otra, y existe $k < \min\{|w|,|v|\}$ tal que $w_1\dots w_k=v_1\dots v_k$ y $w_{k+1}\neq v_{k+1}$. Como $f_{w_1\dots w_k}$ es inyectiva, $\pi(\sigma^k(w\omega))=\pi(\sigma^k(v\tau))$, y este punto está en $K_{w_{k+1}}\cap K_{v_{k+1}}$. Así $\sigma^k(w\omega),\sigma^k(v\tau)\in\mathcal C$, y por tanto $\omega=\sigma^{|w|-k}(\sigma^k(w\omega))\in\mathcal P$ y $\tau\in\mathcal P$. Luego $x\in f_w(V_0)\cap f_v(V_0)$.
+
+    (3) Si $\pi$ es inyectiva y $x\in K_i\cap K_j$ con $i\neq j$, entonces $x=\pi(i\omega)=\pi(j\tau)$, lo cual es absurdo. Luego $C_{\mathcal L,K}=\emptyset$ y $\mathcal C=\emptyset$. Si $\pi$ no es inyectiva, sean $\omega\neq\tau$ con $\pi(\omega)=\pi(\tau)$ y $m=s(\omega,\tau)$. Como en la proposición de la sección anterior, $\pi(\sigma^m\omega)=\pi(\sigma^m\tau)\in K_{\omega_{m+1}}\cap K_{\tau_{m+1}}$, luego $\sigma^m\omega\in\mathcal C\neq\emptyset$. Una biyección continua de un compacto en un Hausdorff es un homeomorfismo.
+
+La siguiente proposición describe la topología local de una estructura autosimilar.
+
+!!!proposicion:#
+    Sea $\mathcal L=(K,S,(f_i)_{i\in S})$ una estructura autosimilar. Para $x\in K$ y $m\geq0$ definimos
+
+    $$ K_{m,x}=\bigcup_{w\in W_m:\ x\in K_w}K_w. $$
+
+    Entonces $\{K_{m,x}\}_{m\geq0}$ es un sistema fundamental de entornos de $x$.
+
+!!!demo
+    Sea $d$ una métrica sobre $K$ compatible con su topología. Veamos primero que $\max_{w\in W_m}\operatorname{diam}(K_w)\to0$. Si no, existen $\varepsilon > 0$ y palabras $w(m)\in W_m$, para infinitos $m$, con $\operatorname{diam}(K_{w(m)})\geq\varepsilon$. Elegimos $\omega(m)\in\Sigma_{w(m)}$; por compacidad, una subsucesión $\omega(m_i)\to\omega\in\Sigma$. Fijado $n$, para $i$ grande $w(m_i)$ empieza por $\omega_1\dots\omega_n$, así que $K_{w(m_i)}\subset K_{\omega_1\dots\omega_n}$ y $\operatorname{diam}(K_{\omega_1\dots\omega_n})\geq\varepsilon$ para todo $n$. Esto contradice la proposición anterior, pues los $K_{\omega_1\dots\omega_n}$ son compactos encajados con intersección $\{\pi(\omega)\}$.
+
+    Veamos ahora que $K_{m,x}$ es un entorno de $x$. Si no lo fuera, existiría una sucesión $x_n\to x$ con $x_n\notin K_{m,x}$. Elegimos $\omega^n\in\pi^{-1}(x_n)$; una subsucesión $\omega^{n_i}\to\omega$, y por continuidad $\pi(\omega)=x$. Para $i$ grande, $\omega^{n_i}\in\Sigma_{\omega_1\dots\omega_m}$, luego $x_{n_i}\in K_{\omega_1\dots\omega_m}\subset K_{m,x}$, una contradicción. Como $\operatorname{diam}K_{m,x}\leq2\max_{w\in W_m}\operatorname{diam}K_w\to0$, la familia es un sistema fundamental de entornos.
+
+## Estructuras minimales
+
+Una estructura autosimilar puede contener símbolos innecesarios. Por ejemplo, sea $K=[0,1]$, $S=\{1,2,3\}$, $f_1(x)=x/2$, $f_2(x)=x/2+1/2$ y $f_3(x)=x/2+1/4$. Entonces $K=f_1(K)\cup f_2(K)$ y no necesitamos $f_3$ para describir $K$. Para tratar ejemplos más naturales introducimos la siguiente notación.
+
+Sea $\mathcal L=(K,S,(f_i)_{i\in S})$ una estructura autosimilar y sea $W$ un subconjunto finito de $W_*\setminus W_0$. Entonces $\Sigma(W)=W^{\mathbb N}$ se identifica de forma natural con un subconjunto de $\Sigma(S)$ (por concatenación). Pongamos $K(W)=\pi(\Sigma(W))$. Entonces $(K(W),W,(f_w)_{w\in W})$ es una nueva estructura autosimilar, que denotaremos $\mathcal L(W)$. Con esta notación, el ejemplo anterior dice que $K(\{1,2\})=K(S)$.
+
+!!!ejemplo:#
+    Sea $K=[0,1]$, $S=\{1,2\}$, $f_1(x)=\frac34x$ y $f_2(x)=\frac34x+\frac14$. Entonces $\mathcal L=(K,S,(f_1,f_2))$ es una estructura autosimilar. Sea $W=\{11,22\}$. Como $f_{11}(K)=[0,9/16]$ y $f_{22}(K)=[7/16,1]$, se tiene $K=f_{11}(K)\cup f_{22}(K)$ y $K(W)=K$. Para describir $K$ no necesitamos las palabras $12$ y $21$.
+
+Este tipo de símbolo (o palabra) innecesario aparece cuando el solapamiento $C_{\mathcal L,K}$ (o equivalentemente $\mathcal C$) es “grande”. El siguiente teorema lo justifica.
+
+!!!teorema:#
+    Sea $\mathcal L=(K,S,(f_i)_{i\in S})$ una estructura autosimilar. Las siguientes condiciones son equivalentes. Si $\mathcal L$ cumple una de ellas, diremos que $\mathcal L$ es *minimal*.
+
+    - (Mi1) Si $\pi(A)=K$ para un cerrado $A\subset\Sigma$, entonces $A=\Sigma$.
+    - (Mi2) Para todo $w\in W_*$, $K_w\not\subset\bigcup_{v\in W_m\setminus\{w\}}K_v$, donde $m=|w|$.
+    - (Mi3) Si $K(W)=K$ con $W\subset W_m$, entonces $W=W_m$.
+    - (Mi4) $K_w\not\subset C_{\mathcal L,K}$ para todo $w\in W_*$.
+    - (Mi5) $\operatorname{int}(\mathcal C)=\emptyset$.
+    - (Mi6) $\operatorname{int}(\mathcal P)=\emptyset$.  (Mi6 $^*$) $\mathcal P\neq\Sigma$.
+    - (Mi7) $\operatorname{int}(V_0)=\emptyset$.  (Mi7 $^*$) $V_0\neq K$.
+
+Por (Mi3), una estructura minimal no tiene símbolos (ni palabras) innecesarios. Las estructuras autosimilares del conjunto de Cantor, la curva de Koch, el triángulo de Sierpinski y el árbol de Hata son minimales.
+
+!!!demo
+    Probaremos (Mi1) $\Rightarrow$ (Mi4) $\Rightarrow$ (Mi5) $\Rightarrow$ (Mi6 $^*$) $\Rightarrow$ (Mi2) $\Rightarrow$ (Mi1), luego veremos que  (Mi2) $\Leftrightarrow$ (Mi3) y finalmente (Mi6 $^*$) $\Rightarrow$ (Mi6) $\Rightarrow$ (Mi7) $\Rightarrow$ (Mi7 $^*$) $\Rightarrow$ (Mi6 $^*$).
+
+    (Mi1) $\Rightarrow$ (Mi4). Supongamos que $C_{\mathcal L,K}\supset K_w$ para algún $w\in W_*$. Podemos suponer $m=|w|\geq1$ (si $K\subset C_{\mathcal L,K}$, también $K_1\subset C_{\mathcal L,K}$). Sea $k=w_1$. Todo $x\in K_w$ está en algún $K_i\cap K_j$ con $i\neq j$, y como $x\in K_k$, está en algún $K_j$ con $j\neq k$. Sea $A=\bigcup_{v\in W_m\setminus\{w\}}\Sigma_v$, que es cerrado y distinto de $\Sigma$. Los puntos de $K\setminus K_w$ están en algún $K_v$ con $v\neq w$, y los de $K_w$ en algún $K_j=\bigcup_{|u|=m-1}K_{ju}$ con $ju\neq w$. Luego $\pi(A)=K$, en contra de (Mi1).
+
+    (Mi4) $\Rightarrow$ (Mi5). Si $\operatorname{int}(\mathcal C)\neq\emptyset$, entonces $\mathcal C\supset\Sigma_w$ para algún $w$, y $C_{\mathcal L,K}=\pi(\mathcal C)\supset\pi(\Sigma_w)=K_w$.
+
+    (Mi5) $\Rightarrow$ (Mi6 $^*$). Supongamos que $\mathcal P=\Sigma$. El conjunto $\mathcal C=\pi^{-1}(C_{\mathcal L,K})$ es cerrado en el compacto $\Sigma$, luego cada $\sigma^m(\mathcal C)$ es compacto. Como $\Sigma=\bigcup_{m\geq1}\sigma^m(\mathcal C)$, por el teorema de Baire algún $\sigma^m(\mathcal C)$ tiene interior no vacío, es decir, $\sigma^m(\mathcal C)\supset\Sigma_w$ para algún $w$. Entonces, con $k=m+|w|$, $\sigma^k(\mathcal C)\supset\sigma^{|w|}(\Sigma_w)=\Sigma$. Ahora $\Sigma=\sigma^k(\mathcal C)=\bigcup_{u\in W_k}\sigma^k(\Sigma_u\cap\mathcal C)$, unión finita de compactos, y de nuevo por Baire existen $u\in W_k$ y $v\in W_*$ con $\sigma^k(\Sigma_u\cap\mathcal C)\supset\Sigma_v$. Como $\sigma^k:\Sigma_u\to\Sigma$ es un homeomorfismo con inversa $\sigma_u$, resulta $\Sigma_u\cap\mathcal C\supset\sigma_u(\Sigma_v)=\Sigma_{uv}$. Así $\operatorname{int}(\mathcal C)\neq\emptyset$.
+
+    (Mi6 $^*$) $\Rightarrow$ (Mi2). Supongamos que $K_w\subset\bigcup_{v\in W_m\setminus\{w\}}K_v$ con $m=|w|$. Para todo $\omega\in\Sigma$ existen $v\in W_m\setminus\{w\}$ y $\tau\in\Sigma$ con $\pi(w\omega)=\pi(v\tau)$. Como $w\neq v$, existe $k < m$ con $w_1\dots w_k=v_1\dots v_k$ y $w_{k+1}\neq v_{k+1}$. Por la inyectividad de $f_{w_1\dots w_k}$, $\sigma^k(w\omega)\in\mathcal C$, luego $\omega=\sigma^{m-k}(\sigma^k(w\omega))\in\mathcal P$. Así $\mathcal P=\Sigma$.
+
+    (Mi2) $\Rightarrow$ (Mi1). Si $A\subset\Sigma$ es cerrado, $A\neq\Sigma$ y $\pi(A)=K$, el abierto no vacío $\Sigma\setminus A$ contiene algún cilindro $\Sigma_w$. Con $m=|w|$, $A\subset\bigcup_{v\in W_m\setminus\{w\}}\Sigma_v$, luego $K_w\subset K=\pi(A)\subset\bigcup_{v\in W_m\setminus\{w\}}K_v$.
+
+    (Mi2) $\Rightarrow$ (Mi3). Si $W\subsetneq W_m$ y $K(W)=K$, tomamos $w\in W_m\setminus W$: $K_w\subset K=\pi(\Sigma(W))\subset\bigcup_{v\in W}K_v$.
+
+    (Mi3) $\Rightarrow$ (Mi2). Si $K_w\subset\bigcup_{v\in W_m\setminus\{w\}}K_v$, entonces $K=\bigcup_{v\in W}f_v(K)$ con $W=W_m\setminus\{w\}$. Dado $x\in K$, elegimos sucesivamente $v^1,v^2,\dots\in W$ y $x_k\in K$ con $x_{k-1}=f_{v^k}(x_k)$ ($x_0=x$). Entonces $x\in K_{v^1\dots v^k}$ para todo $k$ y, por la proposición sobre la unicidad de $\pi$, $x=\pi(v^1v^2\cdots)\in K(W)$. Así $K(W)=K$.
+
+    (Mi6 $^*$) $\Rightarrow$ (Mi6). Si $\operatorname{int}(\mathcal P)\neq\emptyset$, $\mathcal P\supset\Sigma_w$ para algún $w$. Como $\sigma(\mathcal P)\subset\mathcal P$, con $m=|w|$ se tiene $\Sigma=\sigma^m(\Sigma_w)\subset\sigma^m(\mathcal P)\subset\mathcal P$.
+
+    (Mi6) $\Rightarrow$ (Mi7). Como $\pi^{-1}(V_0)=\mathcal P$, el abierto $\pi^{-1}(\operatorname{int}V_0)$ está contenido en $\operatorname{int}(\mathcal P)=\emptyset$, y como $\pi$ es sobreyectiva, $\operatorname{int}V_0=\emptyset$.
+
+    (Mi7) $\Rightarrow$ (Mi7 $^*$) es obvio, y (Mi7 $^*$ ) $\Rightarrow$ (Mi6 $^*$ ) también: si $\mathcal P=\Sigma$, $V_0=\pi(\Sigma)=K$.
+
+!!!note: Comentario
+    Parece razonable que la condición $\operatorname{int}(C_{\mathcal L,K})=\emptyset$ también sea equivalente a las del teorema. No es así: hay ejemplos con $\operatorname{int}(C_{\mathcal L,K})=\emptyset$ pero $\operatorname{int}(\mathcal C)\neq\emptyset$ (Kigami [@kigami], ejercicio 1.5).
+
+## Particiones y las aproximaciones $V_m$
+
+!!!def:#
+    Sea $S$ un conjunto finito. Un subconjunto finito $\Lambda\subset W_*(S)$ es una *partición* de $\Sigma(S)$ si $\Sigma_w\cap\Sigma_v=\emptyset$ para $w\neq v\in\Lambda$ y $\Sigma=\bigcup_{v\in\Lambda}\Sigma_v$. Una partición $\Lambda_1$ es un *refinamiento* de $\Lambda_2$ si, para todo $(w,v)\in\Lambda_1\times\Lambda_2$, o bien $\Sigma_w\subset\Sigma_v$ o bien $\Sigma_w\cap\Sigma_v=\emptyset$.
+
+$W_m$ es una partición para todo $m\geq0$, y $W_n$ es un refinamiento de $W_m$ si y solo si $n\geq m$.
+
+!!!lema:#
+    Sea $\mathcal L$ una estructura autosimilar y, para una partición $\Lambda$, sea $V(\Lambda)=\bigcup_{w\in\Lambda}f_w(V_0)$. Si $\Lambda_1$ es un refinamiento de $\Lambda_2$, entonces $V(\Lambda_1)\supset V(\Lambda_2)$.
+
+!!!demo
+    Sea $x=\pi(w\omega)$ con $w\in\Lambda_2$ y $\omega\in\mathcal P$. Como $\Lambda_1$ es una partición, $w\omega\in\Sigma_v$ para un $v\in\Lambda_1$, y como $\Sigma_v\cap\Sigma_w\neq\emptyset$, el refinamiento da $\Sigma_v\subset\Sigma_w$, es decir, $v=w\omega_1\dots\omega_k$ para algún $k\geq0$. Como $\sigma(\mathcal P)\subset\mathcal P$, $\omega_{k+1}\omega_{k+2}\dots\in\mathcal P$, y $x=f_v(\pi(\omega_{k+1}\omega_{k+2}\dots))\in V(\Lambda_1)$.
+
+!!!lema:#
+    Sea $V_m=V(W_m)=\bigcup_{w\in W_m}f_w(V_0)$. Entonces $V_m\subset V_{m+1}$ y
+
+    $$ V_{m+1}=\bigcup_{i\in S}f_i(V_m). $$
+
+    Además, si $V_0\neq\emptyset$, el conjunto $V_*=\bigcup_{m\geq0}V_m$ es denso en $K$.
+
+!!!demo
+    La inclusión se sigue del lema anterior, y la fórmula de que $f_i\circ f_w=f_{iw}$. Si $x=\pi(\omega)\in K$ y $\tau\in\mathcal P$, los puntos $x_n=\pi(\omega_1\dots\omega_n\tau)=f_{\omega_1\dots\omega_n}(\pi(\tau))\in V_n$ cumplen $x_n,x\in K_{\omega_1\dots\omega_n}$, cuyo diámetro tiende a $0$. Así $x_n\to x$.
+
+Si $\Lambda$ es una partición de $\Sigma(S)$ con $\Lambda\neq W_0$, la estructura $\mathcal L(\Lambda)=(K(\Lambda),\Lambda,(f_w)_{w\in\Lambda})$ cumple $K(\Lambda)=K$ y $\Sigma(\Lambda)=\Sigma(S)$ (identificando de forma natural). Es de esperar que $\mathcal L$ y $\mathcal L(\Lambda)$ tengan la misma estructura topológica.
+
+!!!proposicion:#
+    Sea $\mathcal L$ una estructura autosimilar y $\Lambda$ una partición de $\Sigma(S)$. Identificando $\Sigma(S)$ y $\Sigma(\Lambda)$, se tiene $\mathcal P_{\mathcal L}\supset\mathcal P_{\mathcal L(\Lambda)}$. Además, si $\Lambda=W_m(S)$ con $m\geq1$, entonces $\mathcal P_{\mathcal L}=\mathcal P_{\mathcal L(\Lambda)}$.
+
+!!!demo
+    Sea $\alpha=\alpha_1\alpha_2\dots\in\mathcal P_{\mathcal L(\Lambda)}$, con $\alpha_i\in\Lambda$. Existen $\beta=\beta_1\dots\beta_n$ con $\beta_i\in\Lambda$, $n\geq1$, y $\gamma\in\Sigma(\Lambda)$ con $\gamma_1\neq\beta_1$ y $\pi(\beta\alpha)=\pi(\gamma)$. Como sucesiones de $\Sigma(S)$, $\beta\alpha\in\Sigma_{\beta_1}$ y $\gamma\in\Sigma_{\gamma_1}$, que son disjuntos. Luego existe $k < |\beta_1|$ (longitud en $S$) tal que $\beta\alpha$ y $\gamma$ coinciden en las $k$ primeras posiciones y difieren en la $(k+1)$-ésima. Por inyectividad, $\sigma^k(\beta\alpha)\in\mathcal C_{\mathcal L}$, y $\alpha$ se obtiene aplicando $\sigma$ a $\sigma^k(\beta\alpha)$ al menos una vez más, así que $\alpha\in\mathcal P_{\mathcal L}$.
+
+    Sea ahora $\Lambda=W_m$ y $\omega\in\mathcal P_{\mathcal L}$. Existen $w\in W_*\setminus W_0$ y $\tau\in\Sigma$ con $\pi(w\omega)=\pi(\tau)$ y $w_1\neq\tau_1$. Elegimos $u\in W_*$ tal que $|uw|=jm$ es múltiplo de $m$. Las sucesiones $uw\omega$ y $u\tau$ tienen la misma imagen ($f_u$ aplicada a la igualdad anterior), y escritas en bloques de $\Lambda$ como $\beta_1\dots\beta_j\omega$ y $\gamma_1\gamma_2\dots$ difieren por primera vez en el bloque $i$ que contiene la posición $|u|+1$, con $i\leq j$. Entonces $\sigma_\Lambda^{i-1}(\beta_1\dots\beta_j\omega)\in\mathcal C_{\mathcal L(\Lambda)}$ y $\omega=\sigma_\Lambda^{j-i+1}\big(\sigma_\Lambda^{i-1}(\beta_1\dots\beta_j\omega)\big)\in\mathcal P_{\mathcal L(\Lambda)}$, donde $\sigma_\Lambda$ es el shift de $\Sigma(\Lambda)$.
+
+Aunque $\Lambda\neq W_m(S)$, a menudo $\mathcal P_{\mathcal L(\Lambda)}$ coincide con $\mathcal P_{\mathcal L}$, pero no siempre (Kigami [@kigami], ejercicios 1.6 y 1.7).
+
+## Estructuras postcríticamente finitas
+
+!!!def:#
+    Una estructura autosimilar $\mathcal L$ es *postcríticamente finita* (p.c.f.) si el conjunto postcrítico $\mathcal P_{\mathcal L}$ es finito.
+
+Si $\mathcal L$ es p.c.f., $V_m$ es finito para todo $m$. En particular, $K_w\cap K_v$ es finito para todo $w\neq v\in W_m$, por el apartado 2 de la proposición sobre $\pi^{-1}(V_0)$. Un conjunto autosimilar con esta propiedad se suele llamar *finitamente ramificado*. Todo conjunto p.c.f. es finitamente ramificado, pero el recíproco no es cierto. Los conjuntos p.c.f. son el marco en el que Kigami construye el laplaciano y las formas de Dirichlet sobre fractales.
+
+!!!lema:#
+    Sea $\mathcal L$ una estructura p.c.f. y sea $p\in K$. Si $f_w(p)=p$ para algún $w\in W_*$ con $w\neq\emptyset$, entonces $\pi^{-1}(p)=\{\dot w\}$.
+
+!!!demo
+    Es claro que $\dot w\in\pi^{-1}(p)$, pues $\pi(\dot w)$ es el único punto fijo de $f_w$ en $K$ (si $f_w(p)=p$, $p\in K_{w\dots w}$ para todo número de repeticiones, y por la proposición sobre la unicidad de $\pi$, $p=\pi(\dot w)$). Supongamos primero que $w=k\in S$ y que existe $\tau\neq\dot k$ con $\pi(\tau)=p$. Sustituyendo $\tau$ por $\sigma^j\tau$ para un $j$ adecuado (y usando que $f_k$ es inyectiva y fija $p$), podemos suponer $\tau_1\neq k$. Las sucesiones $\tau^n=k^n\tau$ ($n\geq0$) son distintas dos a dos y $\pi(\tau^n)=f_k^n(p)=p$, luego $\pi^{-1}(p)$ es infinito. Por otro lado $p=\pi(\dot k)=\pi(\tau)\in K_k\cap K_{\tau_1}\subset C_{\mathcal L,K}$, así que $\pi^{-1}(p)\subset\mathcal C$ y $\mathcal C$ es infinito. Como $\sigma$ es a lo sumo $\#S$ a $1$, $\sigma(\mathcal C)\subset\mathcal P$ es infinito, en contra de que $\mathcal L$ es p.c.f.
+
+    En general, sea $m=|w|$. Por la proposición anterior, $\mathcal L(W_m)$ es también p.c.f., y $w$ es un símbolo de $\Sigma(W_m)$. El caso anterior aplicado a $\mathcal L(W_m)$ da $\pi^{-1}(p)=\{\dot w\}$.
+
+!!!ejemplo:# Triángulo de Sierpinski
+    Sea $K$ el triángulo de Sierpinski del ejemplo de la sección anterior, con $S=\{1,2,3\}$, $f_j(z)=(z-p_j)/2+p_j$, $q_3$ el punto medio de $p_1p_2$, $q_1$ el de $p_2p_3$ y $q_2$ el de $p_1p_3$. Entonces $\mathcal L=(K,S,(f_j)_{j\in S})$ es p.c.f. En efecto, $C_{\mathcal L,K}=\{q_1,q_2,q_3\}$,
+
+    $$ \mathcal C=\{1\dot2,2\dot1,2\dot3,3\dot2,3\dot1,1\dot3\},\qquad \mathcal P=\{\dot1,\dot2,\dot3\}. $$
+
+    Así $V_0=\{p_1,p_2,p_3\}$ y $V_1=V_0\cup\{q_1,q_2,q_3\}$.
+
+!!!ejemplo:# Árbol de Hata
+    Sean $f_1,f_2$ y $K$ como en el ejemplo del árbol de Hata de la sección anterior. Entonces $\mathcal L=(K,\{1,2\},(f_1,f_2))$ es p.c.f. En efecto, $C_{\mathcal L,K}=\{|c|^2\}$, $\mathcal C=\{11\dot2,2\dot1\}$ y $\mathcal P=\{1\dot2,\dot2,\dot1\}$. Luego $V_0=\{c,0,1\}$ y $V_1=\{c,0,1,|c|^2,f_2(c)\}$. Las estructuras autosimilares son isomorfas para todo $c$ con $|c|,|1-c|\in(0,1)$.
+
+Hay muchos ejemplos de estructuras que no son p.c.f. Uno sencillo es el cuadrado unidad (ejercicio más abajo). Otro famoso es la alfombra de Sierpinski, que puede considerarse la estructura no p.c.f. no trivial más sencilla.
+
+!!!ejemplo:# Alfombra de Sierpinski
+    Sean $p_1=0$, $p_2=1/2$, $p_3=1$, $p_4=1+i/2$, $p_5=1+i$, $p_6=1/2+i$, $p_7=i$ y $p_8=i/2$, y sea $f_j(z)=(z-p_j)/3+p_j$ para $j=1,\dots,8$. El atractor $K$ es la alfombra de Sierpinski. La estructura autosimilar correspondiente no es p.c.f.: $C_{\mathcal L,K}$, $\mathcal C$ y $\mathcal P$ son infinitos, y $V_0$ es la frontera del cuadrado $[0,1]\times[0,1]$.
+
+
+
+
+!!!ejercicio:# El intervalo diádico
+    Sea $K=[0,1]$, $S=\{1,2\}$, $f_1(x)=x/2$ y $f_2(x)=x/2+1/2$.
+
+    1. Prueba que $\pi(\omega)=\sum_{n\geq1}(\omega_n-1)2^{-n}$.
+    2. Prueba que, si $\omega\neq\tau$, $\pi(\omega)=\pi(\tau)$ si y solo si $\{\omega,\tau\}=\{w1\dot2,w2\dot1\}$ para algún $w\in W_*$. Interpreta en términos de los desarrollos binarios de los diádicos.
+    3. Calcula $C_{\mathcal L,K}$, $\mathcal C$, $\mathcal P$, $V_0$ y $V_m$. Prueba que $V_*$ es el conjunto de los diádicos de $[0,1]$.
+
+!!!ejercicio:# Las curvas de Koch son isomorfas
+    Usando el ejercicio anterior y la caracterización de $\pi_\alpha(\omega)=\pi_\alpha(\tau)$, prueba que $\pi_\alpha\circ\pi_{1/2}^{-1}:[0,1]\to K(\alpha)$ está bien definida y es un homeomorfismo, y que las estructuras autosimilares $(K(\alpha),\{1,2\},(f_1,f_2))$ son isomorfas para todo $\alpha$ (con $\rho$ la identidad).
+
+!!!ejercicio:# El cuadrado no es p.c.f.
+    (Kigami [@kigami], ejercicio 1.3.)
+    Sean $p_1=0$, $p_2=1$, $p_3=1+i$, $p_4=i$ y $f_j(z)=(z-p_j)/2+p_j$, $j=1,2,3,4$.
+
+    1. Prueba que el atractor es el cuadrado $Q=[0,1]\times[0,1]$ y que $C_{\mathcal L,K}$ es la cruz $\{x=1/2\}\cup\{y=1/2\}$ (dentro de $Q$).
+    2. Prueba que $\pi(\sigma(\mathcal C))=\bigcup_jf_j^{-1}(C_{\mathcal L,K}\cap K_j)$ y que este conjunto es la frontera $\partial Q$.
+    3. Prueba que $\pi(\sigma^{n+1}(\mathcal C))\subset\bigcup_jf_j^{-1}(\pi(\sigma^n(\mathcal C))\cap K_j)$ y deduce que $V_0=\partial Q$. En particular, $\mathcal L$ no es p.c.f.
+
+!!!ejercicio:# Minimalidad en el intervalo
+    (Kigami [@kigami], ejercicio 1.4.)
+    Sea $K=[0,1]$, $S=\{1,\dots,N\}$ y $f_i(x)=a_ix+b_i$ con $0 < a_i < 1$ y $K=\bigcup_{i\in S}f_i(K)$. Prueba que $(K,S,(f_i)_{i\in S})$ es minimal si y solo si $\sum_{i=1}^Na_i=1$. Aplícalo a los dos ejemplos de símbolos innecesarios de esta sección.
+
+!!!ejercicio:# Un ejemplo no minimal
+    Sea $K=[0,1]$, $S=\{1,2,3\}$, $f_1(x)=x/2$, $f_2(x)=x/2+1/2$ y $f_3(x)=x/2+1/4$. Calcula $C_{\mathcal L,K}$ y comprueba directamente que $\operatorname{int}(\mathcal C)\neq\emptyset$ y que $V_0=K$.
+
+!!!ejercicio:# Las particiones conservan la propiedad p.c.f.
+    (Kigami [@kigami], ejercicio 1.8, una implicación.)
+    Prueba que si $\mathcal L$ es p.c.f., entonces $\mathcal L(\Lambda)$ es p.c.f. para toda partición $\Lambda$. Comprueba que en el triángulo de Sierpinski $\mathcal P_{\mathcal L(W_2)}=\{\dot1,\dot2,\dot3\}$, escribiendo $\dot1$ como $\dot{(11)}$, etc.
+
+!!!ejercicio:# El número de puntos de $V_m$ en el triángulo de Sierpinski
+    Prueba que en el triángulo de Sierpinski $\#V_m=\frac{3^{m+1}+3}{2}$.
+
+!!!note: Comentario
+    Algunos comentarios sobre esta sección:
+
+    - La noción de estructura autosimilar y la de conjunto p.c.f. aparecen en J. Kigami, *Harmonic calculus on p.c.f. self-similar sets* [@kigamitams], Trans. Amer. Math. Soc. 335 (1993), 721–755, donde se construyen el laplaciano, la función de Green y las formas de Dirichlet sobre conjuntos p.c.f. Kigami observa allí que la alfombra de Sierpinski no es p.c.f.
+    - El estudio topológico de los conjuntos autosimilares se remonta a M. Hata, *On the structure of self-similar sets* [@hata85a], Japan J. Appl. Math. 2 (1985), 381–414, donde aparece el árbol de Hata. Sus resultados sobre contracciones débiles y conexión del atractor se estudian en el trabajo [5](../Propuestas_de_Trabajos/index.html#mdp-tr-hata).
+    - A. Kameyama, *Distances on topological self-similar sets* [@kameyama], Proc. Sympos. Pure Math. 72.1 (2004), pregunta si toda estructura autosimilar topológica proviene de un sistema de contracciones. R. Atkins, M. F. Barnsley, A. Vince y D. C. Wilson, *A characterization of hyperbolic affine iterated function systems* [@abvw] (arXiv:0908.1416), responden afirmativamente para transformaciones afines de $\mathbb R^m$.
+

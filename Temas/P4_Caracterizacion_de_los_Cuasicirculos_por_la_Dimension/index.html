@@ -1,0 +1,63 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Caracterización de los cuasicírculos por la dimensión
+
+Hemos visto que para $c$ en el cardioide principal $\mathcal J(f_c)$ es una curva cerrada simple. Lo mismo ocurre para $f(z)=z^d+c$ con $c$ pequeño, y para $f(z)=z^2+g(z)$ con $g$ “pequeña” cerca del origen. Todas estas curvas son homeomorfas a la circunferencia, luego topológicamente iguales. La sección 14.4 de Falconer muestra que también son “iguales como fractales”, es decir, bi-lipschitz equivalentes, si y solo si tienen la misma dimensión de Hausdorff.
+
+Recordemos del tema 3 que si $\varphi\colon E\to F$ es bi-lipschitziana, $a|x-y|\leq|\varphi(x)-\varphi(y)|\le b|x-y|$, entonces $a^s\mathcal H^s(E)\leq\mathcal H^s(\varphi(E))\leq b^s\mathcal H^s(E)$, y por tanto $\dim_HE=\dim_H\varphi(E)$. Dos conjuntos con dimensiones distintas no pueden ser bi-lipschitz equivalentes. Para los cuasicírculos el recíproco también es cierto.
+
+!!!def:#
+    Un conjunto $F\subset\mathbb C$ es un *cuasicírculo autosemejante* (o simplemente *cuasicírculo*) si
+
+    1. $F$ es una curva de Jordan;
+    2. $0 < \mathcal H^s(F) < \infty$, donde $s=\dim_HF$;
+    3. existen constantes $a,b,r_0 > 0$ tales que para todo $U\subset F$ con $\operatorname{diam} U\leq r_0$ existe una aplicación $\varphi\colon U\to F$ con
+
+       $$ a|x-y|\leq\operatorname{diam} U\cdot|\varphi(x)-\varphi(y)|\leq b|x-y|\qquad(x,y\in U). $$
+
+La condición (3) dice que trozos arbitrariamente pequeños de $F$ son, salvo distorsión acotada, semejantes a trozos grandes de $F$: la aplicación $\varphi$ “amplía” $U$ por un factor $\approx1/\operatorname{diam} U$.
+
+!!!teorema:#thm-cuasicirculos Falconer, teorema 14.17; Falconer-Marsh [@falconermarsh]
+    Dos cuasicírculos $E$ y $F$ son bi-lipschitz equivalentes si y solo si $\dim_HE=\dim_HF$.
+
+!!!demo: Esbozo de la demostración
+    Ya hemos visto que la condición es necesaria. Supongamos que $\dim_HE=\dim_HF=s$. La idea es usar la medida $\mathcal H^s$ para “medir la longitud” a lo largo de las curvas, como se hace con la longitud de arco en las curvas rectificables. Fijamos un sentido de recorrido y denotamos por $E(x,y)$ el arco de $E$ que va de $x$ a $y$, y análogamente para $F$.
+
+    *Paso 1.* La función $(x,y)\mapsto\mathcal H^s(E(x,y))$ es continua y positiva si $x\ne y$. Que sea finita se sigue de (2). La positividad se sigue de (3): si un arco pequeño tuviese medida nula, su imagen por la $\varphi$ correspondiente, que es un trozo “grande” de $E$, también la tendría, y cubriendo $E$ con un número finito de esos trozos sería $\mathcal H^s(E)=0$. La continuidad usa que los puntos tienen medida nula.
+
+    *Paso 2.* Existen $c_1,c_2 > 0$ tales que
+
+    $$ c_1\leq\frac{\mathcal H^s(E(x,y))}{|x-y|^s}\leq c_2 $$
+
+    siempre que $E(x,y)$ sea el arco “corto” entre $x$ e $y$, es decir, $\mathcal H^s(E(x,y))\leq\mathcal H^s(E(y,x))$. Si $|x-y|\geq\varepsilon$, se sigue del paso 1 por compacidad. Si $|x-y| < \varepsilon$, la aplicación $\varphi$ de (3) aplicada a $U=E(x,y)$ produce puntos $\varphi(x),\varphi(y)$ con $|\varphi(x)-\varphi(y)|\geq\varepsilon$, y por la propiedad de escala de $\mathcal H^s$ el cociente cambia en un factor acotado (entre $a^s$ y $b^s$) al sustituir $x,y$ por $\varphi(x),\varphi(y)$.
+
+    *Paso 3.* Elegimos puntos base $p\in E$ y $q\in F$ y ponemos $\gamma=\mathcal H^s(E)/\mathcal H^s(F)$. Definimos $\psi\colon E\to F$ de modo que
+
+    $$ \mathcal H^s(E(p,x))=\gamma\,\mathcal H^s(F(q,\psi(x))), $$
+
+    es decir, $\psi$ es la “parametrización por la medida $\mathcal H^s$”. Por el paso 1, $\psi$ es una biyección continua y
+
+    $$ \mathcal H^s(E(x,y))=\gamma\,\mathcal H^s(F(\psi(x),\psi(y)))\qquad(x,y\in E). $$
+
+    Combinando esto con el paso 2 para $E$ y para $F$,
+
+    $$ c_3\leq\frac{|\psi(x)-\psi(y)|}{|x-y|}\leq c_4\qquad(x\neq y), $$
+
+    de modo que $\psi$ es bi-lipschitziana.
+
+!!!corolario:#cor-juliacuasi Falconer, corolario 14.18
+    Sean $f_1,f_2$ polinomios cuyos conjuntos de Julia $\mathcal J_1,\mathcal J_2$ son curvas de Jordan, y supongamos que $f_i$ es estrictamente repulsor en $\mathcal J_i$, es decir, $|f_i'(z)| > 1$ para $z\in\mathcal J_i$. Entonces $\mathcal J_1$ y $\mathcal J_2$ son bi-lipschitz equivalentes si y solo si $\dim_H\mathcal J_1=\dim_H\mathcal J_2$.
+
+!!!demo: Esbozo
+    Se prueba que, si $f$ es estrictamente repulsor en su conjunto de Julia $\mathcal J$, entonces $0 < \mathcal H^s(\mathcal J) < \infty$ con $s=\dim_H\mathcal J$ (es un resultado de la teoría de repulsores conformes, que generaliza el teorema de Moran del tema 3). Dado $U\subset\mathcal J$ pequeño, se elige $k$ tal que $f^k(U)$ tenga diámetro comparable al de $\mathcal J$. El “principio de distorsión acotada” de las funciones holomorfas (las ramas inversas de $f^k$ son casi semejanzas en discos de tamaño fijo, con distorsión controlada por el teorema de Koebe) dice que $\varphi=f^k$ cumple la condición (3). Así $\mathcal J_1$ y $\mathcal J_2$ son cuasicírculos y se aplica el teorema [[##thm-cuasicirculos]].
+
+!!!note: Comentario
+    Para $|c| < \frac14$, el polinomio $f_c$ es estrictamente repulsor en $\mathcal J(f_c)$, porque $|f_c'(z)|=2|z|\geq2\sqrt{\frac12-|c|} > 1$ fuera de $\Omega_1$ (paso 3 de la demostración del teorema [2](../P4_Conjuntos_de_Julia_de_los_Polinomios_Cuadraticos/index.html#mdp-thm-curva)). Por el corolario y la fórmula de Ruelle, *dos conjuntos de Julia $\mathcal J(f_c)$ y $\mathcal J(f_{c'})$ con $|c|,|c'| < \frac14$ son bi-lipschitz equivalentes si y solo si tienen la misma dimensión*. Por ejemplo, $\mathcal J(f_c)$ y $\mathcal J(f_{c'})$ con $|c|=|c'|$ pequeños tienen, al menos hasta el orden $|c|^2$, la misma dimensión. Ninguno de ellos es bi-lipschitz equivalente a la circunferencia unidad $\mathcal J(f_0)$ si $c\neq0$.
+
+!!!ejercicio:#
+    1. Prueba que la curva de Koch cerrada (el copo de nieve) es un cuasicírculo en el sentido de la definición. ¿Con qué conjuntos de Julia $\mathcal J(f_c)$, $c$ real y pequeño, es bi-lipschitz equivalente? (Usa la fórmula de Ruelle como aproximación y discute si la respuesta es rigurosa.)
+    2. Prueba que la circunferencia unidad y el segmento $[-2,2]=\mathcal J(z^2-2)$ tienen la misma dimensión y no son bi-lipschitz equivalentes. ¿Qué hipótesis del teorema [[##thm-cuasicirculos]] falla?
+    3. Completa los detalles del paso 3 de la demostración del teorema [[##thm-cuasicirculos]]: prueba que $\psi$ está bien definida, es continua y biyectiva, y deduce las desigualdades bi-lipschitzianas a partir del paso 2. (Indicación: si el arco $E(x,y)$ es el corto, ¿lo es también $F(\psi(x),\psi(y))$?)
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

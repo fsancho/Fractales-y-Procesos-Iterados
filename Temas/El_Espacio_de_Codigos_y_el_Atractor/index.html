@@ -1,0 +1,376 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# El espacio de códigos y el atractor
+
+Esta sección está sacada del libro de Jun Kigami, Analysis on fractals [@kigami], sección 1.2. del capítulo 1. y del libro de M. Lapidus, An Invitation to Fractal Geometry [@lapidus].
+
+Consideremos el conjunto de Cantor $\mathbf C$  descrito por el sistema iterado de funciones $f_1(x)=x/3$ y $f_2(x)=x/3+2/3$ definidos en $X=[0,1]$. Podemos considerar iteraciones de estas  transformaciones como por ejemplo  $f_1\circ f_2\circ f_2$, que obviamente al aplicarla sobre el conjunto $X=[0,1]$ nos llevaría al intervalo
+
+
+$$ f_1\circ f_2\circ f_2([0,1])=f_1\circ f_2 ([2/3,1])=f_1([8/9,1])=[8/27,9/27]. $$
+
+	Observemos que se obtiene un intervalo dentro del intervalo $[0,1/3]$, y dentro de él con el subintervalo $[2/9,3/9]$ y dentro de éste con el $[8/27,9/27]$.
+
+
+
+
+![](img/tikz-28.svg width=80%)
+
+
+
+	La estructura del atractor $K$ de un sistema iterado de funciones se puede describir usando un cierto código formado por cadenas o palabras infinitas de símbolos tomados en el alfabeto $\{1,2,\dots,N\}$ si el IFS está formado por $N$ contracciones.
+
+!!!def:#
+    Sea $N$ un número natural. Para $m\geq 1$ se define
+
+    $$ W_m^N=\{1,2\dots,N\}^m=\{\omega_1\dots \omega_m: \omega_j\in\{1,2,\dots,N\}\}. $$
+
+    	$\omega=\omega_1\dots\omega_m\in W_m^N$ se dirá una palabra de longitud $m$ con símbolos $\{1,2\dots,N\}.$ Para $m=0$ se define $W_0^N=\{\emptyset\}.$ Más aún, se define
+
+    $$ W_*^N=\bigcup_{m=0}^\infty W_m^N. $$
+
+
+
+	Las palabras de longitud $m$ se escribiran de forma indistinta como cadenas $\omega_1\dots \omega_m$  o como vectores $(\omega_1,\dots,\omega_m)$.
+
+$W_*^N$ es el conjunto formado por todas las palabras de longitud finita.  La longitud de un elemento $\omega\in W_*^N$ se denotará por $|\omega|$.
+
+
+!!!def:#
+    La colección de palabras infinitas a la derecha con los símbolos $\{1,2,\dots,N\}$ se denota por $\Sigma^N$ y se llama el espacio shift con $N$-símbolos. Esto es
+
+    $$ \Sigma^N=\{1,2\dots,N\}^\mathbb N=\{\omega_1\omega_2\dots: \omega_j\in\{1,2\dots,N\}  \forall j\in\mathbb N\}. $$
+
+Las palabras de longitud infinita    se representarán como cadenas $\omega_1\omega_2\dots$ o como vectores $(\omega_1,\omega_2,\dots)$ o poniendo $\omega\in \Sigma$ con $\omega=\omega_1,\omega_2\dots$.
+
+Para cada $k\in\{1,2,\dots,N\}$ definimos la aplicación
+
+$$ \sigma_k:\Sigma^N\to\Sigma^N $$
+
+definida como
+
+$$ \sigma_k(w_1w_2\dots)=kw_1w_2\dots $$
+
+También se define
+
+
+$$ \sigma:\Sigma^N\to\Sigma^N $$
+
+mediante la fórmula
+
+$$ \sigma(w_1w_2\dots)=w_2w_3\dots. $$
+
+Es la aplicación shift que prescinde de la primera posición.
+
+Como $N$ estará fijo a menudo, escribiremos $W_m,W_*,\Sigma$ en vez de $W_m^N,W_*^N$ y $\Sigma^N$.
+
+Si elegimos una distancia adecuada,  las aplicaciones $\sigma_k$ actuarán como contracciones en $\Sigma$ y el espacio $\Sigma$ es precisamente el conjunto autosimilar respecto del sistema de contracciones $\{\sigma_1,\dots,\sigma_N\}.$
+
+!!!teorema:#
+    Para $\omega,\tau\in \Sigma$ con $\omega\neq \tau$ y para $0 < r < 1$ definimos
+
+    $$ \delta_r(\omega,\tau)=r^{s(\omega,\tau)} $$
+
+    	donde
+
+    $$ s(\omega,\tau)=\min\{m: \omega_m\neq \tau_m\}-1. $$
+
+    	Ponemos $\delta_r(\omega,\tau)=0$ si $\omega=\tau$. La función $\delta_r$ es una métrica sobre $\Sigma$ y $(\Sigma,\delta_r)$ es un espacio métrico compacto. Más áun, $\sigma_k$ es una similitud con $\text{Lip}(\sigma_k)=r$ y $\Sigma$ es el conjunto autosimilar respecto de $\{\sigma_1,\dots,\sigma_N\}.$
+
+!!!demo
+    Por la definición está claro que $\delta_r(\omega,\tau)\geq 0$ y que $\delta_r(\omega,\tau)=0$ implica que $\omega=\tau$. Por otro lado,
+
+    $$ \min\{s(\omega,\tau),s(\tau,\kappa)\}\leq s(\omega,\kappa) $$
+
+    para cualesquiera $\omega,\tau,\kappa\in \Sigma$, luego tenemos que
+
+    $$ \delta_r(\omega,\kappa)\leq \delta_r(\omega,\tau)+\delta_r(\tau,\kappa). $$
+
+    	Sea ahora $(\omega^n)$ una sucesión en $\Sigma$. Podemos elegir $\tau_1\in\{1,\dots,N\}$ de tal modo que $A_1=\{n\in\mathbb N: \omega^n_1=\tau_1\}$ es infinito.  Podemos elegir ahora $\tau_2$ y $A_2\subset A_1$ de tal modo que $A_2=\{n\in A_1: \omega^n_2=\tau_2\}$ es un conjunto infinito. De este modo, podemos encontrar una subsucesión de $(\omega^n)$ de modo que es convergente a cierto $\tau=(\tau_1,\tau_2,\dots) \in\Sigma$.  Esto implica la compacidad de $(\Sigma,\delta_r)$.
+
+    	Finalmente, es obvio que $\sigma_k$ es una similitud con constante de Lipschitz $\text{Lip}(\sigma_k)=r$, esto es, para cualesquiera $\alpha,\beta\in\Sigma$:
+
+    $$ \delta_r(\sigma_k(\alpha),\sigma_k(\beta))=r\delta_r(\alpha,\beta). $$
+
+    	  También es claro que $\Sigma=\bigcup_{k=1}^N \sigma_k(\Sigma).$ Esto implica que es autosimilar respecto al IFS formado por las similitudes $\{\sigma_1,\dots,\sigma_k\}$.
+
+$\Sigma$ se llama espacio topológico de Cantor con $N$ símbolos. Asumiremos que $(X,d)$ es un espacio métrico completo, $f_j:X\to X$  contracciones respecto de $(X,d)$ para todo $j=1,\dots,N$ y $K$ es el compacto atractor para el IFS $(f_j)_{j=1}^N$.  También, para $A\subset X$ el diámetro de $A$  es
+
+$$ \text{diam}(A)=\sup\{d(x,y): x,y\in A\}. $$
+
+Para cada $\omega=\omega_1\dots \omega_n\in W_*$ pongamos
+
+$$ f_\omega=f_{\omega_1}\circ f_{\omega_2}\circ \dots \circ f_{\omega_n} $$
+
+y también, si $A\in \mathcal K(X)$ pongamos
+
+$$ A_\omega=f_\omega(A). $$
+
+!!!teorema:#
+    Sea $(f_j)_{j=1}^N$ un IFS sobre $(X,d)$ con vector de constantes de contracción
+    $(c_1,\dots,c_N)$ y atractor $K$.
+
+    1. Para todo $A\in\mathcal K(X)$ y toda $\omega\in\Sigma$ se tiene que
+
+       $$ \lim_{n\to+\infty}\text{diam}(A_{\omega_1\dots\omega_n})=0. $$
+    2. Para cada $\omega\in W_*$ tenemos que
+
+       $$ K_\omega=\bigcup_{j=1}^N K_{\omega j}. $$
+    3. Para cada $\omega\in \Sigma$ y $n\in\mathbb N$ se tiene que
+
+       $$ K_{\omega_1\dots\omega_n}\supset K_{\omega_1\dots\omega_n\omega_{n+1}}, $$
+
+        y
+       $\displaystyle \bigcap_{n=1}^\infty K_{\omega_1,\dots,\omega_n}$ es un único elemento $x(\omega)\in K$.
+    4. Para $\omega,\tau\in W_*$ y $\alpha\in \Sigma$ tenemos que
+       $f_\omega(K_\tau)=K_{\omega\tau}$ y $f_\omega(x(\alpha))=x_{\omega\alpha}.$
+    5. Para cada $A\in\mathcal K(X)$ y para cada $\omega\in \Sigma$ tenemos que
+
+       $$ \lim_{n\to+\infty} d(x_\omega, A_{\omega_1\dots\omega_n})=0, $$
+
+       y lo mismo con $h(\{x_\omega\},A_{\omega_1\dots\omega_n})$, esto es, $A_{\omega_1\dots\omega_n}\to \{x_\omega\}$ en $(\mathcal K(X),h)$.
+    6. Sea $A\in\mathcal K(X)$ tal que $F(A)\subset A$. Entonces
+
+       $$ K=\bigcap_{n=0}^\infty F^{(n)}(A). $$
+    7. Para cada $x\in K$ existe $\omega\in \Sigma$ tal que $x=x_\omega$. Esta $\omega$ es una dirección infinita del punto $x$. Se tiene que $\displaystyle K=\bigcup_{\omega\in \Sigma} \{x_\omega\}$.
+    8. Si $f_j(K)\cap f_k(K)=\emptyset$ siempre que $j\neq k$ entonces $K$ es totalmente disconexo.
+
+
+
+!!!demo
+    Observemos que para todo $A\in\mathcal K(X)$  y para todo $\omega\in \Sigma$ tenemos que
+
+    $$ \lim_{n\to+\infty} \text{diam}(A_{\omega_1\dots\omega_n})=0. $$
+
+    En efecto, basta observar que para cada $j=1,\dots,N$ tenemos que
+
+    $$ 0\leq \text{diam}f_j(A)\leq c_j\text{diam}(A) $$
+
+     y por lo tanto
+
+    $$ 0\leq \text{diam} A_{\omega_1\dots\omega_n}\leq c_1\dots c_n \text{diam}(A)\leq  c^n \text{diam}(A), $$
+
+    y de aquí es inmediato el apartado 1.
+
+    Ahora vamos a demostrar el punto 2. Observemos que para cada $n\in\mathbb N$ tenemos
+
+    $$ K=\bigcup_{i=1}^N f_i(K)=\bigcup_{i,j=1}^N f_i(f_j(K))=\bigcup_{i,j=1}^N K_{ij}=\dots=\bigcup_{\omega\in W_n} K_\omega. $$
+
+    Para $\tau\in \Sigma_*$, como $f_\tau\circ f_j=f_{\tau j}$,  tenemos
+
+    $$ K_\tau=f_\tau(K)=f_\tau\left(\bigcup_{j=1}^n f_j(K)\right)=\bigcup_{j=1}^N f_{\tau j}(K)=\bigcup_{j=1}^N K_{\tau j}. $$
+
+    Esto demuestra 2 y la siguiente parte de 3: para cada $\omega\in \Sigma$ y para cada $n\in\mathbb N$ se tiene que $K_{\omega_1\dots \omega_{n-1}}\supset K_{\omega_1\dots \omega_n}.$
+
+    Para completar 3, observemos que la sucesión $(K_{\omega_1\dots \omega_n})$ es una sucesión decreciente de compactos no vacíos y por ello su intersección es un compacto no vacío. Pero como tenemos que
+
+    $$ \text{diam}(K_{\omega_1\dots \omega_n})\leq c^n \text{diam}(K) $$
+
+    resulta que la intersección debe ser un único punto.  Es un único punto al que llamamos $x(\omega)$ o $x_\omega$ para notar su dependencia respecto de $\omega\in \Sigma$.  Para terminar el punto 3 tenemos que $K=\bigcup_{j=1}^N f_j(K)$ luego $f_j(K)\subset K$ y en general $K_{\omega_1\dots\omega_n}=f_{\omega_1\dots \omega_n}\subset K$ para toda palabra de longitud finita. Entonces, como $x(\omega)=\bigcap_{n=1}^\infty K_{\omega}$, entonces $x(\omega)\in K$.
+
+    Vamos con la propiedad 4. Supongamos que si $\omega,\tau\in W_*$ entonces
+
+    $$ f_\omega(K_\tau)=f_\omega(f_\tau(K))=f_{\omega\tau}(K)=K_{\omega\tau}. $$
+
+    Del mismo modo, para $\omega\in \Sigma, \tau \in W_*$ tenemos
+
+    $$ f_\tau(x(\omega))\in  f_\tau\left(\bigcap_{n=1}^\infty  K_{\omega_1\dots \omega_n}\right)=\bigcap_{n=1}^\infty f_\tau (K_{\omega_1\dots \omega_n})=x(\tau\omega). $$
+
+    Para demostrar 5 observemos que para cada $\omega\in \Sigma$ con $\omega=\omega_1\omega_2\dots$, para cada $A\in \mathcal K(X)$  y para cada $n\in\mathbb N$ tenemos
+
+    $$ \begin{aligned}
+d(x(\omega), A_{\omega_1\dots\omega_n})&=d(f_{\omega_1\dots \omega_n}(x(\omega_{n+1}\omega_{n+2}\dots)), A_{\omega_1\dots\omega_n})\\
+&\leq c^n  d(x(\omega_{n+1}\omega_{n+2}\dots), A)\leq c^n\, h(K,A)
+\end{aligned} $$
+
+    lo que demuestra que el límite pedido es cero. Los otros casos quedan como ejercicio.
+
+    Vamos con la propiedad 6. Si $A$ es un compacto y $F(A)\subset A$ ya sabemos que $F^{(n)}(A)$ es una sucesión decreciente de compactos cuya intersección es un compacto no vacío  que es invariante por $F$ y por ello es el atractor.
+
+    Para la propiedad 7, supongamos que $x\in K$ es un punto del atractor. y sea $A\in \mathcal K(X)$ tal que $F(A)\subset A$. Por la propiedad 6, existe $\omega$, no necesariamente único, de tal modo que $x\in f_{\omega_1\dots\omega_n}(A)$ y como esto es cierto para todo $n\in\mathbb N$, tenemos que $x=x(\omega)$.
+
+    Vamos a terminar viendo 8.    Si $\sigma, \tau \in W_m$ con $\sigma \neq \tau$, sea $\ell \in \{1, \dots, m\}$ el menor índice donde discrepan ($\sigma_i = \tau_i$ para $i < \ell$ y $\sigma_\ell \neq \tau_\ell$). Entonces:
+
+    $$ K_\sigma \subseteq f_{\sigma_1 \dots \sigma_{\ell-1}}(f_{\sigma_\ell}(K)) \quad \text{y} \quad K_\tau \subseteq f_{\sigma_1 \dots \sigma_{\ell-1}}(f_{\tau_\ell}(K)). $$
+
+        Como $f_{\sigma_\ell}(K) \cap f_{\tau_\ell}(K) = \emptyset$, se deduce inmediatamente que $K_\sigma \cap K_\tau = \emptyset$.
+        Cada $K_\sigma$ es imagen continua de un compacto, por lo que es compacto y, en consecuencia, cerrado en $K$. Además, su complementario en $K$,
+
+    $$ K \setminus K_\sigma = \bigcup_{\substack{\tau \in \{1, \dots, N\}^m \\ \tau \neq \sigma}} K_\tau, $$
+
+        es una unión finita de cerrados, luego es cerrado en $K$. Por tanto, cada $K_\sigma$ es un conjunto clopen (abierto y cerrado) en la topología inducida sobre $K$.
+
+    Sea ahora $C \subseteq K$ una componente conexa de $K$. Supongamos por reducción al absurdo que $C$ contiene al menos dos puntos distintos $x, y \in C$, con $x \neq y$.
+
+    Fijemos $\varepsilon = d(x, y) > 0$. Como $c \in (0, 1)$, existe $m \in \mathbb{N}$ suficientemente grande tal que:
+
+    $$ c^m \text{diam}(K) < \varepsilon. $$
+
+    Para dicho nivel $m$, la familia $\{K_\sigma \cap C\}_{\sigma \in \{1, \dots, N\}^m}$ constituye una colección disjunta de conjuntos clopen relativos en el subespacio $C$, cuya unión es $C$. Dado que $C$ es conexo, no admite escisiones no triviales por abiertos disjuntos, por lo que debe existir una única palabra $\sigma^* \in \{1, \dots, N\}^m$ tal que:
+
+    $$ C \subseteq K_{\sigma^*}. $$
+
+    En particular, ambos puntos pertenecen al mismo cilindro: $x, y \in K_{\sigma^*}$. De ello se sigue que:
+
+    $$ \varepsilon = d(x, y) \le \text{diam}(K_{\sigma^*}) \le c^m \text{diam}(K) < \varepsilon, $$
+
+    lo cual es una contradicción.
+
+    Por consiguiente, ninguna componente conexa de $K$ puede contener más de un punto, concluyendo que $K$ es totalmente disconexo.
+
+!!!note: Comentario
+    La aplicación canónica de codificación simbólica $\pi \colon \{1, \dots, N\}^{\mathbb{N}} \longrightarrow K$ dada por
+
+    $$ \pi(\omega) = \lim_{m \to \infty} f_{\omega_1} \circ \dots \circ f_{\omega_m}(x_0) $$
+
+    es continua y sobreyectiva. La condición de disjunción $f_j(K) \cap f_k(K) = \emptyset$ implica que $\pi$ es inyectiva. Al ser una biyección continua entre espacios métricos compactos, $\pi$ es un homeomorfismo, lo que dota a $K$ de la topología de un espacio de Cantor.
+
+¿Es todo espacio métrico homeomorfo al conjunto de Cantor el atractor de un IFS? La respuesta es no; véase el trabajo [11](../Propuestas_de_Trabajos/index.html#mdp-tr-crovisier).
+
+
+
+
+
+
+
+!!!teorema:#
+    Para cada $\omega\in \Sigma$, $\displaystyle \bigcap_{m=1}^\infty K_{\omega_1\omega_2\dots \omega_m}$ contiene solo un único punto $x(\omega)$. Si definimos la aplicación
+
+    $$ \pi:\Sigma\to K $$
+
+    mediante
+
+    $$ \pi(w)=\bigcap_{m\geq 0} K_{w_1\dots w_m}=x(\omega) $$
+
+    entonces $\pi$ es continua y sobreyectiva. Más aún, para cualquier $k\in\{1,\dots,N\}$ se tiene que
+    $\pi\circ \sigma_k=f_k\circ \pi.$
+
+!!!demo
+    Observemos que
+
+    $$ K_{\omega_1\dots \omega_n\omega_{n+1}}=f_{\omega_1\dots\omega_n}(f_{\omega_{n+1}}(K))\subset K_{\omega_1\dots \omega_n}. $$
+
+    Entonces la colección $K_{\omega_1\dots \omega_n}$ es una colección de compactos encajados y por lo tanto su intersección es no vacía. Como $\text{diam} f_j(A))\leq C \text{diam}(A)$ siendo $C$ el máximo de las constantes de contracción, sigue inmediatamente que esta intersección es un único punto.
+
+    Observemos ahora que si $\delta_r(\omega,\tau)\leq r^m$ entonces $\pi(\omega),\pi(\tau)\in K_{\omega_1\dots \omega_m}=K_{\tau_1\dots \tau_m}$. Por lo tanto, $d(\pi(\omega),\pi(\tau))\leq C^m \text{diam}(K).$ Esto prueba que $\pi$ es continua.
+
+    Observemos que
+
+    $$ \pi(\sigma_i(\omega))=\bigcap_{m=1}^\infty K_{i\omega_1\dots \omega_m}=\bigcap_{m=1}^\infty f_i(K_{\omega_1\dots\omega_m})=f_i(\pi(\omega)). $$
+
+    Esto prueba que $\pi\circ \sigma_i=f_i\circ \pi.$
+
+    Finalmente, Observemos que
+
+    $$ \begin{aligned}
+\pi(\Sigma)&=\pi(\sigma_1(\Sigma)\cup\dots\cup \sigma_N(\Sigma))\\
+&= \pi(\sigma_1(\Sigma))\cup\dots \cup \pi(\sigma_N(\sigma))\\
+&=f_1(\pi(\Sigma))\cup \dots \cup f_N(\pi(\Sigma)).
+\end{aligned} $$
+
+    Como $\pi(\Sigma)$ es un compacto, la unicidad del atractor nos dice que $\pi(\Sigma)=K$.
+
+
+
+!!!def:#
+    Definimos  $\dot{\omega}=\omega\omega\omega\dots \in \Sigma$ si $\omega \in W_*$ y $\omega\neq\emptyset$.
+
+!!!teorema:#
+    Entonces $\pi(\dot{\omega})$ es el único punto fijo de $f_\omega$.
+
+!!!demo
+    Es claro que $f_\omega$ es una contracción y por lo tanto tiene un único punto fijo. Por el teorema anterior tenemos
+
+    $$ \pi(\dot{\omega})=\pi(\omega\dot{\omega})=f_\omega(\pi(\dot{\omega})) $$
+
+    Esto demuestra que $\pi(\dot{\omega})$ es el punto fijo de $f_\omega$.
+
+Observemos que en general
+
+$$ \pi(\nu_1\dots\nu_k\dot{\omega})=f_\nu(p_\omega) $$
+
+donde $\omega\in W_*, \omega\neq \emptyset$ y $\nu=\nu_1\nu_2\dots\nu_k\in W_*$ y $p_\omega$ es el punto fijo de $f_\omega$.
+
+!!!teorema:#
+    $K=\overline{\{p_\omega: \omega\in W_*,\omega\neq \emptyset\}}.$
+
+!!!demo
+    Es fácil comprobar que las sucesiones periódicas son densas en $\Sigma$ y por lo tanto, tenemos
+
+    $$ K=\overline{\{p_\omega: \omega\in W_*,\omega\neq \emptyset\}}. $$
+
+De hecho, $\pi$ determina una estructura topológica en los conjuntos autosimilares.
+
+
+!!!proposicion:#
+    Supongamos que $f_j$ es inyectiva para todo $j=1,\dots,N$. Entonces $\pi(\omega)=\pi(\tau)$ para $\omega\neq \tau\in\Sigma$ si y solo si $\pi(\sigma^m\omega)=\pi(\sigma^m\tau)$ con $m=s(\omega,\tau)$.
+
+!!!demo
+    Sea $\omega=\omega_1\omega_2\dots$ y $\tau=\tau_1\tau_2\dots$. Supongamos que $\omega_1\omega_2\dots\omega_m=\tau_1\tau_2\dots\tau_m$ entonces
+    $\pi(\omega)=f_{\omega_1\omega_2\dots\omega_m}(\pi(\sigma^m \omega))$ y $\pi(\tau)=f_{\omega_1\dots\omega_m}(\pi(\sigma^m\tau))$. Como $f_{\omega_1\dots\omega_m}$ es inyectiva, tenemos que $\pi(\omega)=\pi(\tau)$ si y solo si $\pi(\sigma^m\omega)=\pi(\sigma^m\tau)$. La otra dirección es clara.
+
+!!!note: Comentario
+    Supongamos que las $f_j$ son inyectivas.
+    Observemos que si $\pi(\omega)=\pi(\tau)$, entonces $\pi(\sigma^m(\omega))=\pi(\sigma^m(\tau))\in C_K$, donde $m=s(\omega,\tau)$ y
+
+    $$ C_K=\bigcup_{1\leq i < j\leq N} K_i\cap K_j. $$
+
+!!!ejemplo:#
+    El conjunto de Cantor $\mathcal C$  se construye poniendo $X=[0,1]$ y tomando las contracciones $f_1(x)=x/3$ y $f_2(x)=x/3+2/3$. $\mathcal C=K$ es el atractor del sistema.
+
+    ![](img/tikz-29.svg)
+
+    Claramente aquí  $K_1\cap K_2=f_1(K)\cap f_2(K)=\emptyset$. La aplicación $\pi:\Sigma\to K$ es por ello  inyectiva y como también es sobreyectiva y es continua sobre un compacto, resulta que es un homeomorfismo.
+
+    La construcción se puede generalizar poniendo $f_1(x)=ax$ y $f_2(x)=b(x-1)+1$ con $a+b < 1$. El conjunto de Cantor clásico es el que se obtiene para $a=b=1/3$.
+    En esta generalización $C_K=K_1\cap K_2=\emptyset$ y por ello $\pi:\Sigma\to K$ sigue siendo inyectiva. Por el teorema anterior, $\pi$ también es sobreyectiva y por lo tanto $\pi$ es un homeomorfismo entre $\Sigma$ y $K$.
+
+!!!ejemplo:#ej-sierpinski
+    Consideremos el triángulo de Sierpinski. Sea $X=\mathbb C$ y sean $p_1,p_2,p_3$ los vértices del triángulo equilátero
+
+    $$ p_1=\Big(\frac12,\frac{\sqrt 3}2\Big),\qquad p_2=(0,0),\qquad p_3=(1,0). $$
+
+    Sea $T$ el triángulo equilátero relleno de vértices $p_1,p_2,p_3$. Consideramos las contracciones
+
+    $$ f_j(z)=\frac{z-p_j}{2}+p_j=\frac{z+p_j}{2},\qquad j=1,2,3, $$
+
+    es decir, $f_j$ es la homotecia de centro $p_j$ y razón $\frac12$. En coordenadas,
+
+    $$ f_1(x,y)=\Big(\frac x2,\frac y2\Big)+\Big(\frac14,\frac{\sqrt3}4\Big),\qquad f_2(x,y)=\Big(\frac x2,\frac y2\Big),\qquad f_3(x,y)=\Big(\frac x2,\frac y2\Big)+\Big(\frac12,0\Big). $$
+
+    Llamamos $q_1$, $q_2$ y $q_3$ a los puntos medios de los lados opuestos a $p_1$, $p_2$ y $p_3$:
+
+    $$ q_1=\Big(\frac12,0\Big),\qquad q_2=\Big(\frac34,\frac{\sqrt3}4\Big),\qquad q_3=\Big(\frac14,\frac{\sqrt3}4\Big). $$
+
+    Toda la combinatoria del ejemplo está en la igualdad
+
+    $$ f_i(p_j)=\frac{p_i+p_j}{2}=f_j(p_i)\qquad (i\neq j), $$
+
+    que es el punto medio del lado $p_ip_j$, es decir, $q_k$ con $\{i,j,k\}=\{1,2,3\}$.
+
+    Los conjuntos $f_1(T)$, $f_2(T)$ y $f_3(T)$ son tres copias de $T$ de lado $\frac12$ (figura [[##fig-sierpinski]](a)). Como $f_1(T)\cup f_2(T)\cup f_3(T)\subset T$, el atractor $K$ está contenido en $T$ y $K=\bigcap_nF^{(n)}(T)$. Además $f_i(T)\cap f_j(T)=\{q_k\}$, y por tanto
+
+    $$ f_1(K)\cap f_2(K)=\{q_3\},\qquad f_2(K)\cap f_3(K)=\{q_1\},\qquad f_3(K)\cap f_1(K)=\{q_2\}. $$
+
+    Resulta que $\pi^{-1}(p_j)=\{\dot j\}$ (el punto fijo de $f_j$ solo está en la pieza $f_j(K)$) y
+
+    $$ \pi^{-1}(q_3)=\{1\dot{2},2\dot{1}\},\qquad \pi^{-1}(q_1)=\{2\dot{3},3\dot{2}\},\qquad \pi^{-1}(q_2)=\{3\dot{1},1\dot{3}\}. $$
+
+    Si $\pi(\omega)=\pi(\tau)$ y $\omega\neq \tau$, entonces existe $\alpha\in W_*$ tal que
+     $\{\omega,\tau\}=\{\alpha1\dot{2},\alpha 2\dot{1}\}$ o $\{\alpha 2\dot{3},\alpha 3\dot{2}\}$ o $\{\alpha 1\dot{3},\alpha3\dot{1}\}$. En particular, cada punto de $K$ tiene uno o dos códigos, y tiene dos exactamente cuando es de la forma $f_\alpha(q_k)$, es decir, cuando es un vértice de alguna celda $K_\alpha$ distinto de $p_1,p_2,p_3$. Véase la figura  [[##fig-sierpinski]].
+
+![](img/tikz-30.svg) ![](img/tikz-31.svg) ![Figura [fig-sierpinski]: El triángulo de Sierpinski, atractor del IFS $f_j(z)=\frac{z+p_j}{2}$, $j=1,2,3$. Las piezas $K_i$ y $K_j$ solo se tocan en el punto medio $q_k$ del lado $p_ip_j$, que tiene dos códigos, $i\dot j$ y $j\dot i$. Los vértices $p_1,p_2,p_3$ tienen un único código.](img/tikz-32.svg)
+
+
+
+
+
+
+!!!ejemplo:#
+    El árbol de Hata. Sea $X=\mathbb C$. Sea $f_1(z)=c\overline z$, $f_2(z)=(1-|c|^2)\overline z +|c|^2$, donde $|c|,|1-c|\in (0,1)$. El conjunto atractor $K$ respecto del IFS formado por $\{f_1,f_2\}$ se llama árbol de Hata. Sea $A=[0,1]\cup [0,c]$. Entonces tenemos que $A\subset f_1(A)\cup f_2(A)$ y resulta que
+
+    $$ K=\overline{\bigcup_{m=0}^\infty A_m} $$
+
+      es el atractor del sistema. Se puede comprobar que $f_1(K)\cap f_2(K)=\{|c|^2\}$, $f_1(0)=0, f_2(1)=1$ y $f_{11}(1)=f_2(0)=|c|^2$. entonces $\pi^{-1}(0)=\{\dot{1}\}$, $\pi^{-1}(1)=\{\dot{2}\}$ y $\pi^{-1}(|c|^2)=\{11\dot{2},2\dot{1}\}$. Ver la página 17 del libro  de J. Kigami. Véase la figura [[##fig-hata]].
+
+![](img/tikz-33.svg) ![](img/tikz-34.svg) ![Figura [fig-hata]: El árbol de Hata para $c=\frac12+\frac{\sqrt3}{6}i$, atractor del IFS $f_1(z)=c\overline z$, $f_2(z)=(1-|c|^2)\overline z+|c|^2$. Aquí $|c|^2=\frac13$, $f_1([0,1])=[0,c]$, $f_1([0,c])=[0,\frac13]$, $f_2([0,1])=[\frac13,1]$ y $f_2([0,c])$ es el segmento de $\frac13$ a $f_2(c)=\frac23-\frac{\sqrt3}{9}i$. Las piezas $K_1$ y $K_2$ solo se tocan en $|c|^2=\frac13$, y $V_0=\{0,1,c\}$.](img/tikz-35.svg)
+

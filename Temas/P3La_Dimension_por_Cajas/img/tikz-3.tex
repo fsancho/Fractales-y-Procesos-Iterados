@@ -1,0 +1,13 @@
+\begin{tikzpicture}[x=0.75cm,y=0.42cm]
+\draw[->] (0,0) -- (10,0) node[right] {$k$};
+\draw[->] (0,0) -- (0,16) node[above] {$\log_2N_k$};
+\foreach \k in {1,...,9} \draw (\k,0.1)--(\k,-0.1) node[below,font=\scriptsize]{$\k$};
+\foreach \y in {2,4,...,14} \draw (0.08,\y)--(-0.08,\y) node[left,font=\scriptsize]{$\y$};
+\foreach \p in {(1,2.0000),(2,3.5850),(3,5.1699),(4,6.8329),(5,8.4676),(6,10.0634),(7,11.6321),(8,13.1991),(9,14.7336)} \fill[azulpetroleo] \p circle (2pt);
+\foreach \p in {(1,1.5850),(2,2.8074),(3,3.9069),(4,5.0444),(5,6.5078),(6,7.6511),(7,9.0741),(8,10.2935),(9,11.6371)} \fill[red!70!black] \p circle (2pt);
+\draw[azulpetroleo,thick] (0.5,1.3472) -- (9.5,15.5586);
+\draw[red!70!black,thick] (0.5,0.5262) -- (9.5,12.2889);
+
+\node[azulpetroleo,font=\scriptsize,anchor=east] at (5.6,13.0) {Sierpinski: pendiente $\approx1{,}579$};
+\node[red!70!black,font=\scriptsize,anchor=west] at (6.6,7.0) {Koch: pendiente $\approx1{,}307$};
+\end{tikzpicture}

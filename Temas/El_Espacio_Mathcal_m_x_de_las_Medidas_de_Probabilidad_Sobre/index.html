@@ -1,0 +1,446 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# El espacio $\mathcal M(X)$ de las medidas de probabilidad sobre $(X,d)$
+
+Para nosotros $(X,d)$ será siempre un **espacio métrico compacto**. Denotamos por  $\mathcal{M}(X)$ el conjunto de las medidas de probabilidad de Borel definidas en $X$, es decir, las medidas $\mu:\mathcal B(X)\to[0,1]$, $\sigma$-aditivas, definidas sobre la $\sigma$-álgebra de Borel $\mathcal B(X)$ y con $\mu(X)=1$. Como $X$ es compacto, toda función continua $h:X\to\mathbb R$ es acotada y medible Borel, luego $\int_X h\,d\mu$ existe y es finita para toda $\mu\in\mathcal M(X)$.
+
+Nótese que $\mathcal{M}(X)\ne \emptyset$. En efecto, si fijamos $x\in X$ y definimos $\delta_x(A)=1$ si $x\in A$ y $\delta_x(A)=0$ en otro caso, para todo Boreliano $A\subset X$, se comprueba trivialmente que $\delta_x\in\mathcal{M}(X)$. Es la *delta de Dirac* en $x$ y cumple $\int_X h\,d\delta_x=h(x)$.
+
+Además $\mathcal M(X)$ es *convexo*: si $\mu_1,\dots,\mu_m\in\mathcal M(X)$ y $t_1,\dots,t_m\geq 0$ con $t_1+\cdots+t_m=1$, entonces $t_1\mu_1+\cdots+t_m\mu_m\in\mathcal M(X)$. En particular, son medidas de probabilidad las *medidas de soporte finito* $\sum_{i=1}^m t_i\delta_{x_i}$. Las medidas de este tipo que más nos interesarán son las *medidas empíricas* del juego del caos,
+
+$$ \mu_n=\frac1n\sum_{k=1}^{n}\delta_{x_k}, $$
+
+que reparten la masa por igual entre los $n$ primeros puntos de la órbita: $\mu_n(B)$ es la proporción de esos puntos que caen en $B$. El objetivo de este tema es probar que estas medidas convergen, en un sentido que vamos a precisar ahora, a una medida que sólo depende del IFS probabilístico.
+
+Recordemos aquí que toda medida $\mu$  de Borel finita sobre un espacio métrico es automáticamente regular (Teorema 1.1.12 en el libro de G. Edgar [@edgar98]): para cualquier $A\subset X$ de Borel y para todo $\varepsilon > 0$, existen $F$ cerrado y $G$ abierto de tal modo que $F\subset A\subset G$ y $\mu(G\setminus F) < \varepsilon$. En particular,
+
+$$ \mu(A)=\sup\{\mu(F):\ F\subset A,\ F \text{ cerrado}\}=\inf\{\mu(G):\ A\subset G,\ G\text{ abierto}\}, $$
+
+de modo que una medida de $\mathcal M(X)$ queda determinada por sus valores sobre los cerrados (o sobre los abiertos).
+
+## Convergencia en $\mathcal M(X)$
+
+!!!def:#con
+    Diremos que $(\mu_n)\subset \mathcal M(X)$ converge a $\mu\in\mathcal M(X)$ si para toda función continua $h\in C(X,\mathbb R)$ se cumple:
+
+    $$ \lim_{n\to+\infty} \int_X h \, d\mu_n =\int_X h \, d\mu. $$
+
+    	Escribiremos simplemente $\mu_n\to \mu$.
+
+!!!note: Comentario
+    La convergencia que hemos considerado aquí es la llamada convergencia en la topología débil $*$ en el espacio dual de $C(X,\mathbb R)$ (lo veremos con detalle al final de esta sección). En el libro de G. Edgar *Integral, Probability, and Fractal Measures* [@edgar98] esta convergencia se llama *narrow convergence*; en Probabilidad se la suele llamar *convergencia débil* de medidas y, si las medidas son las leyes de variables aleatorias, *convergencia en ley* o *en distribución* (véase el libro de P. Billingsley [@billingsley99]). En [@edgar98] y [@billingsley99] el estudio se hace en espacios métricos no necesariamente compactos.
+
+!!!note: Comentario
+    Hay otros modos de convergencia. La más natural sería decir que $(\mu_n)$ converge a $\mu$ si y solo si $\mu_n(A)\to \mu(A)$ para todo $A$ Boreliano. Sería la llamada convergencia puntual (en inglés, *setwise convergence*). Es un ejercicio del libro de G. Edgar demostrar que si $\mu_n\to\mu$ puntualmente entonces
+
+    $$ \lim_{n\to+\infty} \int_X h\,d\mu_n=\int_X h\, d\mu $$
+
+    para toda $h:X\to\mathbb R$ función medible Borel y acotada, en particular para toda $h:X\to\mathbb R$ continua. (Basta aproximar $h$ uniformemente por funciones simples, para las que el resultado es inmediato.)  Por tanto, la convergencia considerada aquí es   más débil que la convergencia puntual.
+     En nuestro contexto, la convergencia puntual es demasiado fuerte y ocurre raramente: las medidas empíricas del juego del caos son de soporte finito, y casi nunca convergen puntualmente a la medida límite (véase el ejemplo siguiente).
+
+!!!ejemplo:#
+    $\delta_{1/n}\not\to \delta_{0}$ puntualmente en $[0,1]$ pues  $\delta_{1/n}((0,1])=1$ mientras que $\delta_{0}((0,1])=0.$ Sin embargo, $\delta_{1/n}\to \delta_{0}$ en nuestra convergencia, pues para toda $h$ continua $\int h\,d\delta_{1/n}=h(1/n)\to h(0)=\int h\,d\delta_0$.
+
+!!!ejemplo:#
+    Si $A_n=\{0,1/n,2/n,\dots,(n-1)/n,1\}$ entonces la medida de probabilidad uniforme sobre $A_n$
+
+    $$ \mu_n=\frac{1}{n+1}\sum_{j=0}^n \delta_{j/n} $$
+
+    no converge puntualmente a
+    la medida de Lebesgue $\mathcal L$ restringida a $[0,1]$. Basta tomar como Boreliano $E$ el conjunto de los racionales contenidos en el intervalo $[0,1]$: $\mu_n(E)=1$ para todo $n$ mientras que $\mathcal L(E)=0$.
+
+    Sin embargo $\mu_n\to\mathcal L$ en nuestra convergencia. Si $h$ es continua en $[0,1]$,
+
+    $$ \int h\,d\mu_n=\frac{1}{n+1}\sum_{j=0}^n h\Big(\frac jn\Big)=\frac{n}{n+1}\cdot\frac1n\sum_{j=1}^n h\Big(\frac jn\Big)+\frac{h(0)}{n+1}\longrightarrow \int_0^1 h(t)\,dt, $$
+
+    pues $\frac1n\sum_{j=1}^n h(j/n)$ es una suma de Riemann de $h$.
+
+!!!proposicion:#
+    Si $\mu_n\to \mu$ y $F\subset X$ es un cerrado, entonces
+
+    $$ \limsup_{n\to+\infty} \mu_n(F)\leq \mu(F). $$
+
+!!!demo
+    Para cada $k\in\mathbb N$ consideramos la función
+
+    $$ h_k(x)=\max\{0, 1-kd(x,F)\}. $$
+
+    	Es continua (de hecho, lipschitziana de constante $k$, por ser composición de $x\mapsto d(x,F)$, que es no expansiva, con $t\mapsto \max\{0,1-kt\}$), toma valores en $[0,1]$ y vale $1$ en $F$, luego $\chi_F\leq h_k$. Además $h_{k+1}\leq h_k$, y $h_k(x)\to\chi_F(x)$ para todo $x\in X$: si $x\in F$ es $h_k(x)=1$ para todo $k$, y si $x\notin F$ entonces $d(x,F) > 0$ por ser $F$ cerrado, y $h_k(x)=0$ en cuanto $k > 1/d(x,F)$ (véase la figura [[##fig-hk]]).
+
+    	Por el teorema de la convergencia dominada (las $h_k$ están acotadas por la constante $1$, que es integrable), $\displaystyle \lim_{k\to+\infty}\int h_k\, d\mu=\mu(F)$. Sea $\varepsilon > 0$ y fijemos $k$ tal que
+
+    $$ \int h_k\,d\mu < \mu(F)+\varepsilon. $$
+
+    	Como $\chi_F\leq h_k$, para todo $n$ se tiene que
+
+    $$ \mu_n(F)\leq \int h_k\, d\mu_n, $$
+
+    	y como $h_k$ es continua y $\mu_n\to\mu$, $\displaystyle\lim_{n\to+\infty}\int h_k\,d\mu_n=\int h_k\,d \mu$. Por lo tanto
+
+    $$ \limsup_{n\to+\infty} \mu_n(F)\leq \int h_k\,d\mu < \mu(F)+\varepsilon. $$
+
+    	Como $\varepsilon > 0$ es arbitrario, $\displaystyle\limsup_{n\to+\infty} \mu_n(F)\leq \mu(F)$.
+
+![Figura [fig-hk]: Las funciones $h_k(x)=\max\{0,1-k\,d(x,F)\}$ para $F=[0.35,\,0.6]\subset[0,1]$ y $k=2,4,8,16$. Son lipschitzianas de constante $k$, valen $1$ en $F$ y decrecen hacia la función característica $\chi_F$ (en negro).](img/tikz-7.svg width=60%)
+
+
+
+!!!proposicion:#
+    Supongamos que $\mu_n\to \mu$. Si $G$ es un abierto entonces
+
+    $$ \displaystyle \liminf_{n\to+\infty} \mu_n(G)\geq \mu(G). $$
+
+
+
+!!!demo
+    Sea $F=X\setminus G$, que es un cerrado. Como $\mu_n$ y $\mu$ son medidas de probabilidad
+
+    $$ \mu_n(G)=1-\mu_n(F), \qquad \mu(G)=1-\mu(F). $$
+
+    Entonces, por la proposición anterior,
+
+    $$ \liminf_n \mu_n(G)=\liminf_n (1-\mu_n(F))=1-\limsup_n \mu_n(F)\geq 1-\mu(F)=\mu(G). $$
+
+    Es clave ver que $\sup (-S)=-\inf S$ para todo $S\subset \mathbb R$ acotado.
+
+
+
+!!!teorema:#thm-portmanteau
+    Las dos condiciones siguientes son equivalentes:
+
+    1. $\mu_n\to \mu$.
+    2. $\displaystyle \lim_{n\to+\infty} \mu_n(E)=\mu(E)$
+        	para todo $E\subset X$ Boreliano tal que $\mu(\partial E)=0$.
+
+
+
+!!!demo
+    Está hecho en el libro de G. Edgar [@edgar98], teorema 2.5.11 en la página 103. Vamos con ella.
+
+     		  (1)$\Rightarrow$(2). Supongamos que $\mu_n\to \mu$ y sea $E\subset X$ Boreliano con $\mu(\partial E)=0$. El interior $E^o$ es abierto, $\overline E$ es cerrado, $E^o\subset E\subset \overline E$ y $\overline E=E^o\cup\partial E$ (unión disjunta). Como $\mu(\partial E)=0$,
+
+    $$ \mu(E^o)=\mu(E)=\mu(\overline E). $$
+
+     	Usando las dos proposiciones anteriores:
+
+    $$ \begin{aligned}
+ 		\limsup_n \mu_n(E)&\leq \limsup_n \mu_n(\overline E)\leq \mu(\overline E)=\mu(E)\\
+ 		&=\mu(E^o)\leq \liminf_n \mu_n(E^o)\leq \liminf_n \mu_n(E).
+ 	\end{aligned} $$
+
+     	Como siempre $\liminf_n\mu_n(E)\leq\limsup_n\mu_n(E)$, todas las desigualdades son igualdades y $\displaystyle \lim_{n\to+\infty}\mu_n(E)=\mu(E).$
+
+     	(2)$\Rightarrow$(1). Supongamos que $\mu_n(E)\to\mu(E)$ para todo Boreliano $E$ con $\mu(\partial E)=0$. Sea $h:X\to\mathbb R$ continua; queremos ver que
+
+    $$ \lim_{n\to+\infty} \int h\,d\mu_n= \int h\, d\mu. $$
+
+     	Sea $\varepsilon > 0$. Como $X$ es compacto, $h$ es acotada: $a\leq h(x)\leq b$ para todo $x\in X$. Para cada $\alpha\in\mathbb R$ ponemos
+
+    $$ L_\alpha=\{x\in X: h(x)=\alpha \}. $$
+
+     	Los conjuntos $L_\alpha$ son cerrados (luego medibles) y disjuntos dos a dos. Por ello, para cada $m\in\mathbb N$ hay como mucho $m$ valores de $\alpha$ con $\mu(L_\alpha)\geq 1/m$ (si hubiera $m+1$, la medida de su unión sería mayor que $1$). Así que el conjunto de los $\alpha$ con $\mu(L_\alpha) > 0$ es numerable y su complementario es denso en $\mathbb R$. Podemos elegir entonces números
+
+    $$ \alpha_0 < \alpha_1 < \cdots < \alpha_p $$
+
+     	con $\alpha_0 < a$, $\alpha_p\geq b$, $\alpha_j-\alpha_{j-1} < \varepsilon$ y $\mu(L_{\alpha_j})=0$ para todo $j=0,\dots,p$. Ahora ponemos
+
+    $$ A_j=\{x\in X: \alpha_{j-1} < h(x)\leq\alpha_j\},\qquad j=1,\dots,p. $$
+
+     	Los $A_j$ son Borelianos disjuntos cuya unión es $X$. Por la continuidad de $h$, el conjunto $\{\alpha_{j-1} < h < \alpha_j\}$ es abierto y está contenido en $A_j$, y el conjunto $\{\alpha_{j-1}\leq h\leq \alpha_j\}$ es cerrado y contiene a $A_j$. Por lo tanto
+
+    $$ \partial A_j\subset L_{\alpha_{j-1}}\cup L_{\alpha_j}\quad\text{y}\quad \mu(\partial A_j)=0. $$
+
+     	En cada $A_j$ se cumple que $|h(x)-\alpha_j| < \varepsilon$. Por lo tanto, para cualquier $\rho\in\mathcal M(X)$,
+
+    $$ \left|\int h\, d\rho-\sum_{j=1}^p \alpha_j\rho(A_j)\right|\leq \sum_{j=1}^p\int_{A_j}|h-\alpha_j|\,d\rho\leq \varepsilon. $$
+
+     		Lo aplicamos a $\rho=\mu_n$ y a $\rho=\mu$. Como $\mu_n(A_j)\to\mu(A_j)$ para todo $j$ por hipótesis, si $n$ es lo suficientemente grande vamos a tener que
+
+    $$ \left|\sum_{j=1}^p \alpha_j\mu_n(A_j)-\sum_{j=1}^p \alpha_j \mu(A_j)\right|\leq \sum_{j=1}^p|\alpha_j|\,|\mu_n(A_j)-\mu(A_j)| < \varepsilon. $$
+
+     		Por lo tanto, para todo $n$ lo suficientemente grande
+
+    $$ \left|\int h\, d\mu_n-\int h\,d\mu\right| < 3\varepsilon. $$
+
+     		Hemos probado que $\displaystyle \int h\,d\mu_n\to\int h\,d\mu.$
+
+!!!note: Comentario
+    Dado $\mu\in\mathcal{M}(X)$, los conjuntos de Borel $B$ que verifican $\mu(\partial B)=0$ se llaman conjuntos de continuidad de $\mu$. Esto se debe a que la función característica $\chi_B$ es continua en casi todo $X$ respecto de $\mu$ (es continua en $X\setminus \partial B$).
+    	La condición $\mu(\partial E)=0$ no se puede quitar: con $\mu_n=\delta_{1/n}$, $\mu=\delta_0$ y $E=(0,1]$ se tiene $\mu_n(E)=1$ para todo $n$ y $\mu(E)=0$, y aquí $\partial E=\{0\}$ tiene medida $\mu$ igual a $1$.
+
+
+
+!!!teorema:#thm-cerrados
+    Sea $(\mu_n)$ una sucesión en $\mathcal M(X)$ y sea $\mu\in\mathcal M(X)$.  Si $\displaystyle \limsup_{n} \mu_n(F)\leq \mu(F)$ para todos los $F$ cerrados, entonces $\mu_n\to \mu$.
+
+
+
+!!!demo
+    Por el teorema [[##thm-portmanteau]], basta demostrar que $\mu_n(E)\to \mu(E)$ para todo $E$ Boreliano tal que $\mu(\partial E)=0$. Si $E$ es de ese tipo, como $\overline E=E\cup\partial E$,
+
+    $$ \limsup_n \mu_n(E)\leq \limsup_n \mu_n(\overline E)\leq \mu(\overline E)= \mu(E). $$
+
+    		Por otro lado,  $\overline{X\setminus E}=(X\setminus E)\cup\partial E$ es cerrado (recuérdese que $\partial(X\setminus E)=\partial E$), así que $\mu(\overline{X\setminus E})=\mu(X\setminus E)$ y
+
+    $$ \begin{aligned}
+			\liminf_n \mu_n(E)&=1-\limsup_n \mu_n(X\setminus E)\\
+			&\geq 1-\limsup_n \mu_n(\overline{X\setminus E})\\
+			&\geq 1-\mu(\overline{X\setminus E})\\
+			&= 1-\mu(X\setminus E)= \mu(E).
+		\end{aligned} $$
+
+    		De aquí se deduce que $\mu_n(E)\to \mu(E)$. Es clave saber que $\sup (-S)=-\inf (S)$ para todo $S\subset \mathbb R$ acotado.
+
+!!!corolario:#
+    Sea $\mu_n$ una sucesión en $\mathcal M(X)$. Sea $\mu\in\mathcal M(X)$. Si $\displaystyle \liminf_n \mu_n(G)\geq \mu(G)$ para todo $G$ abierto, entonces $\mu_n\to \mu$.
+
+!!!demo
+    Si $F$ es cerrado, $G=X\setminus F$ es abierto y
+
+    $$ \limsup_n\mu_n(F)=1-\liminf_n\mu_n(G)\leq 1-\mu(G)=\mu(F). $$
+
+    Basta aplicar el teorema anterior.
+
+!!!note: Comentario
+    Juntando las dos proposiciones, el teorema [[##thm-portmanteau]], el teorema [[##thm-cerrados]] y su corolario, obtenemos que las cuatro condiciones siguientes son equivalentes: (a) $\mu_n\to\mu$; (b) $\limsup_n\mu_n(F)\leq\mu(F)$ para todo cerrado $F$; (c) $\liminf_n\mu_n(G)\geq\mu(G)$ para todo abierto $G$; (d) $\mu_n(E)\to\mu(E)$ para todo conjunto de continuidad $E$ de $\mu$. Es el llamado *teorema de Portmanteau*, debido esencialmente a A. D. Alexandrov (1940–1943); véase el teorema 2.1 de [@billingsley99].
+
+!!!ejercicio:#
+    1. Prueba que $\delta_{x_n}\to\delta_x$ si y solo si $x_n\to x$ en $(X,d)$.
+    2. Prueba que el límite es único: si $\mu_n\to\mu$ y $\mu_n\to\mu'$ entonces $\mu=\mu'$.
+    3. Sea $X=[0,1]$ y, para $\mu\in\mathcal M([0,1])$, sea $F_\mu(t)=\mu([0,t])$ su función de distribución. Prueba que $\mu_n\to\mu$ si y solo si $F_{\mu_n}(t)\to F_\mu(t)$ para todo $t\in[0,1]$ en el que $F_\mu$ es continua.
+    4. Con la notación del apartado anterior, prueba que $\mu_n=\frac1n\sum_{j=1}^n\delta_{j/n}$ converge a la medida de Lebesgue de $[0,1]$ comprobando que $F_{\mu_n}(t)=\lfloor nt\rfloor/n\to t$.
+
+## Una distancia sobre $\mathcal  M(X)$
+
+Queremos ahora dar una distancia manejable sobre $\mathcal M(X)$ para la que la convergencia sea equivalente a la convergencia narrow estudiada en la sección anterior. Como estamos en un espacio métrico compacto, las cosas son relativamente sencillas. En el libro de G. Edgar [@edgar98] se presenta el caso más general. Lo que yo hago aquí es una adaptación del mismo.
+
+!!!def:#
+    Dados dos espacios métricos $(X,d)$, $(Y,d^\prime)$, diremos que una función $f:X\to Y$ es no-expansiva si $d^\prime(f(x),f(y))\le d(x,y)$ para todo $x,y\in X$. Es lo mismo que decir que es Lipschitz de constante 1.
+
+!!!def:#
+    Se define la métrica de Hutchinson $d_H$ en $\mathcal{M}(X)$ como
+
+    $$ d_H(\mu,\nu)=\sup\left\{\left| \int_X f\  d\mu- \int_X f\ d\nu \right|; \ f:X\to \mathbb{R} \mbox{ no-expansiva}\right\}. $$
+
+El supremo es finito. En efecto, si $f$ es no expansiva, usando el teorema de Fubini en $X\times X$ con la medida producto $\mu\otimes\nu$,
+
+$$ \left|\int_X f\,d\mu-\int_X f\,d\nu\right|=\left|\int_X\int_X \big(f(x)-f(y)\big)\,d\mu(x)\,d\nu(y)\right|\leq \int_X\int_X d(x,y)\,d\mu(x)\,d\nu(y)\leq \operatorname{diam}(X). $$
+
+Así que $d_H(\mu,\nu)\leq\operatorname{diam}(X)$. Observemos también que, como $\int c\,d\mu=\int c\,d\nu=c$ para toda constante $c$, en la definición de $d_H$ podemos restringirnos a las funciones no expansivas que se anulan en un punto fijado $x_0\in X$.
+
+!!!teorema:#
+    $(\mathcal{M}(X), d_H)$ es un espacio métrico.
+
+
+
+!!!demo
+    Ya hemos visto que $0\leq d_H(\mu,\nu) < +\infty$. La simetría es clara. Para la desigualdad triangular, si $\mu,\nu,\rho\in\mathcal M(X)$ y $f$ es no expansiva,
+
+    $$ \left|\int f\,d\mu-\int f\,d\rho\right|\leq \left|\int f\,d\mu-\int f\,d\nu\right|+\left|\int f\,d\nu-\int f\,d\rho\right|\leq d_H(\mu,\nu)+d_H(\nu,\rho), $$
+
+    		y tomando el supremo en $f$ obtenemos $d_H(\mu,\rho)\leq d_H(\mu,\nu)+d_H(\nu,\rho)$.
+
+    		Supongamos ahora que $d_H(\mu,\nu)=0$ y veamos que $\mu=\nu$. Entonces $\int f\,d\mu=\int f\,d\nu$ para toda $f$ no expansiva y, multiplicando por constantes, para toda $f$ lipschitziana. Sea $F$ un cerrado. Las funciones
+
+    $$ h_k(x)=\max\{0,1-kd(x,F)\} $$
+
+    		son lipschitzianas (de constante $k$; recordemos que son composición de la función distancia a un cerrado, que es no expansiva, y de la función $t\mapsto\max\{0,1-kt\}$, que tiene constante de Lipschitz $k$), de modo que $\frac1k h_k$ es no expansiva y
+
+    $$ \int h_k\,d\mu=\int h_k\,d\nu \quad\text{para todo } k. $$
+
+    		Como $h_k$ decrece a $\chi_F$, por el teorema de la convergencia dominada $\mu(F)=\nu(F)$. Así que $\mu$ y $\nu$ coinciden sobre los cerrados y, por la regularidad,
+
+    $$ \mu(A)=\sup\{\mu(F): F\subset A \text{ cerrado}\}=\sup\{\nu(F): F\subset A \text{ cerrado}\}=\nu(A) $$
+
+    		para todo Boreliano $A$. (También se puede usar que los cerrados forman un $\pi$-sistema que genera la $\sigma$-álgebra de Borel, y el lema de unicidad de Dynkin.)
+
+
+
+!!!note: Comentario
+    Esta métrica se llama métrica de Hutchinson porque fue él quien la introdujo en la teoría de fractales [@hutchinson81]. En su artículo la llama simplemente “la métrica $L$” (sección 4.3) y la presenta como una modificación de una distancia de F. J. Almgren. Como veremos en el comentario siguiente, es la distancia de Kantorovich–Rubinstein, y por eso hoy se la llama también distancia de Monge–Kantorovich o de Wasserstein.
+
+!!!note: Comentario: Distancia de Wasserstein
+    Se llama *acoplamiento* (o *plan de transporte*) entre $\mu,\nu\in\mathcal M(X)$ a cualquier medida de probabilidad $\gamma$ sobre $X\times X$ cuyas marginales sean $\mu$ y $\nu$, es decir, $\gamma(A\times X)=\mu(A)$ y $\gamma(X\times B)=\nu(B)$. Por ejemplo, la medida producto $\mu\otimes\nu$ es un acoplamiento. Si $f$ es no expansiva y $\gamma$ es un acoplamiento,
+
+    $$ \int_X f\,d\mu-\int_X f\,d\nu=\int_{X\times X}\big(f(x)-f(y)\big)\,d\gamma(x,y)\leq \int_{X\times X} d(x,y)\,d\gamma(x,y), $$
+
+    así que $d_H(\mu,\nu)$ es menor o igual que el *coste mínimo de transporte*
+
+    $$ W_1(\mu,\nu)=\inf_{\gamma}\int_{X\times X} d(x,y)\,d\gamma(x,y). $$
+
+    El *teorema de dualidad de Kantorovich–Rubinstein* [@kr58] afirma que, de hecho, $d_H=W_1$; véase [@villani09, capítulos 5 y 6]. Por eso $d_H$ se llama también *distancia de Kantorovich–Rubinstein* o *de Wasserstein* $W_1$. La interpretación es la de Monge: si $\mu$ y $\nu$ son dos montones de arena de masa $1$, $d_H(\mu,\nu)$ es el mínimo trabajo (masa por distancia) necesario para transformar un montón en el otro. En los ejercicios del final de la sección se calcula $d_H$ en algunos casos sencillos.
+
+!!!note: Comentario
+    La inclusión $i: (X,d)\to (\mathcal{M}(X), d_H)$ dada por $x\in X\mapsto \delta_x\in \mathcal{M}(X)$ es una isometría. 	En efecto, si $x,y\in X$, para toda $f:X\to {\mathbb{R}}$ continua y no expansiva se cumple:
+
+    $$ \left| \int f\, d\delta_x-\int f\, d\delta_y\right| =|f(x)-f(y)|\le d(x,y). $$
+
+    	Tomando la función $f(z)=d(z,y)$, que es no expansiva, se cumple la igualdad en la condición anterior y por tanto $d_H(\delta_x,\delta_y)=d(x,y)$. Así, $(X,d)$ es un subespacio cerrado de $(\mathcal M(X),d_H)$ (imagen isométrica de un compacto). Por ejemplo, $d_H(\delta_{1/n},\delta_0)=1/n\to 0$, de acuerdo con el primer ejemplo de la sección anterior.
+
+!!!teorema:#thm-dH-narrow
+    Las siguientes condiciones son equivalentes:
+
+    1. $\displaystyle \lim_{n\to+\infty} d_H(\mu_n,\mu)=0$.
+    2. Se tiene que
+
+       $$ \lim_n\int h\, d\mu_n=\int h\, d\mu $$
+
+       		para toda $h$ lipschitziana.
+    3. $\mu_n\to \mu$ en la topología narrow.
+
+
+
+!!!demo
+    Ejercicio.
+
+!!!note: Comentario
+    El teorema anterior dice que $d_H$ *metriza* la convergencia narrow en $\mathcal M(X)$. Pero las dos distancias naturales que uno podría considerar no son equivalentes: por ejemplo, la *distancia en variación total* $\|\mu-\nu\|=\sup_A|\mu(A)-\nu(A)|$ cumple $\|\delta_{1/n}-\delta_0\|=1$ para todo $n$, mientras que $d_H(\delta_{1/n},\delta_0)=1/n$. La distancia $d_H$ ve la geometría de $X$; la variación total no.
+
+## Imagen de una medida por una aplicación
+
+Para estudiar los IFS probabilísticos necesitamos ver cómo actúa una aplicación continua sobre las medidas.
+
+!!!def:#
+    Sean $(X,d)$, $(Y,d')$ espacios métricos compactos, $f:X\to Y$ continua y $\mu\in\mathcal M(X)$. La *imagen* (o *medida imagen*, en inglés *push-forward*) de $\mu$ por $f$ es la medida $f_*\mu\in\mathcal M(Y)$ dada por
+
+    $$ f_*\mu(B)=\mu\big(f^{-1}(B)\big)\qquad\text{para todo Boreliano } B\subset Y. $$
+
+Es una medida de probabilidad porque $f^{-1}$ conserva uniones disjuntas numerables y $f^{-1}(Y)=X$, y está bien definida porque $f^{-1}(B)$ es de Borel si $B$ lo es ($f$ es continua). Por ejemplo, $f_*\delta_x=\delta_{f(x)}$ y, si $\mu$ es la ley de una variable aleatoria $Z$ con valores en $X$, $f_*\mu$ es la ley de $f(Z)$.
+
+!!!lema:#lem-cambio Cambio de variable
+    Para toda $h:Y\to\mathbb R$ medible Borel y acotada (o integrable respecto de $f_*\mu$),
+
+    $$ \int_Y h\,d(f_*\mu)=\int_X h\circ f\,d\mu. $$
+
+!!!demo
+    Si $h=\chi_B$, como $\chi_B\circ f=\chi_{f^{-1}(B)}$, los dos miembros valen $\mu(f^{-1}(B))$. Por linealidad se tiene para funciones simples; por el teorema de la convergencia monótona, para funciones medibles no negativas; y escribiendo $h=h^+-h^-$, para las integrables.
+
+!!!proposicion:#prop-lip-push
+    Sean $f,g:X\to X$ continuas, $\mu,\nu,\mu_1,\dots,\mu_N,\nu_1,\dots,\nu_N\in\mathcal M(X)$ y $p_1,\dots,p_N\geq 0$ con $\sum_j p_j=1$.
+
+    1. Si $f$ es lipschitziana de constante $c$, entonces $d_H(f_*\mu,f_*\nu)\leq c\, d_H(\mu,\nu)$.
+    2. $d_H(f_*\mu,g_*\mu)\leq \int_X d(f(x),g(x))\,d\mu(x)\leq \sup_{x\in X} d(f(x),g(x))$.
+    3. $d_H\Big(\sum_{j=1}^N p_j\mu_j,\ \sum_{j=1}^N p_j\nu_j\Big)\leq \sum_{j=1}^N p_j\, d_H(\mu_j,\nu_j)$.
+    4. Si $\mu_n\to\mu$ entonces $f_*\mu_n\to f_*\mu$.
+
+!!!demo
+    Sea $h$ no expansiva. Por el lema [[##lem-cambio]]:
+
+    1. $\left|\int h\,d f_*\mu-\int h\,d f_*\nu\right|=\left|\int h\circ f\,d\mu-\int h\circ f\,d\nu\right|\leq c\,d_H(\mu,\nu)$, porque $h\circ f$ es lipschitziana de constante $c$ (si $c > 0$, $\frac1c h\circ f$ es no expansiva; si $c=0$, $h\circ f$ es constante).
+    2. $\left|\int h\circ f\,d\mu-\int h\circ g\,d\mu\right|\leq\int |h(f(x))-h(g(x))|\,d\mu(x)\leq\int d(f(x),g(x))\,d\mu(x)$.
+    3. $\left|\sum_j p_j\big(\int h\,d\mu_j-\int h\,d\nu_j\big)\right|\leq \sum_jp_j\,d_H(\mu_j,\nu_j)$.
+    4. Si $h$ es continua, $h\circ f$ es continua y $\int h\,df_*\mu_n=\int h\circ f\,d\mu_n\to\int h\circ f\,d\mu=\int h\,df_*\mu$.
+
+    En los tres primeros apartados basta tomar el supremo en $h$.
+
+!!!note: Comentario
+    Con esta notación, el operador de Markov de un IFS probabilístico $\{f_1,\dots,f_N;p_1,\dots,p_N\}$, que estudiaremos en la sección siguiente, es simplemente
+
+    $$ M(\mu)=\sum_{j=1}^N p_j\,(f_j)_*\mu, $$
+
+    y los apartados 1 y 3 de la proposición anterior dan inmediatamente
+
+    $$ d_H\big(M(\mu),M(\nu)\big)\leq \Big(\sum_{j=1}^N p_jc_j\Big)\,d_H(\mu,\nu)\leq c\, d_H(\mu,\nu),\qquad c=\max_j c_j, $$
+
+    si $c_j$ es la constante de Lipschitz de $f_j$. Obsérvese que basta con que las $f_j$ sean *contractivas en media*, $\sum_jp_jc_j < 1$, para que $M$ sea contractivo; esta observación es el punto de partida de los IFS con alguna aplicación no contractiva (Barnsley y Elton [@be88]; Barnsley, Demko, Elton y Geronimo [@bdeg88]); véase el trabajo [5](../Propuestas_de_Trabajo/index.html#mdp-tr-media).
+
+## Compacidad de $(\mathcal M(X),d_H)$
+
+Queremos probar a continuación que $(\mathcal M(X),d_H)$ es un espacio métrico completo. Más aún probaremos que es un espacio métrico compacto. Se puede hacer usando teoremas de  Análisis Funcional (lo hacemos a continuación) o se puede hacer usando teoría de la medida (véase el ejercicio [[##ej-compacto-medida]]).
+
+Recordemos aquí que $C(X,\mathbb R)$, el espacio de funciones continuas de $X$ en $\mathbb R$, es un espacio de Banach con la norma infinito
+
+$$ \|f\|_\infty=\sup\{|f(x)|:x\in X\}. $$
+
+Además es *separable* por ser $X$ métrico compacto: si $\{x_i\}$ es denso en $X$, el álgebra generada por las funciones $d(x_i,\cdot)$ y las constantes con coeficientes racionales es numerable y, por el teorema de Stone–Weierstrass, densa.
+
+El teorema de Riesz–Markov–Kakutani afirma que para todo funcional lineal y continuo $\varphi$ sobre $C(X,\mathbb R)$ existe una única  medida $\mu$ real (con signo), finita, de Borel y regular sobre $X$ tal que
+
+$$ \varphi(f)=\int_X f\,d\mu $$
+
+para toda $f\in C(X,\mathbb R)$.  Por lo tanto, el dual $C(X,\mathbb R)^*$ es el espacio de Banach de las medidas de Borel con valores reales y finitas definidas sobre $(X,\mathcal B(X))$. Sabemos que para cada  $\mu\in C(X,\mathbb R)^*$,   su norma como elemento del dual es la variación total
+
+$$ \|\mu\|=|\mu|(X)=\mu^+(X)-\mu^-(X) $$
+
+donde, para cada $B\in\mathcal B(X)$,
+
+$$ \mu^+(B)=\sup\{\mu(B_1): B_1\subset B,\ B_1\in\mathcal B(X)\}\quad \text{y}\quad
+\mu^-(B)=\inf\{\mu(B_1): B_1\subset B,\ B_1\in\mathcal B(X)\}. $$
+
+Se tiene que $\mu^+(B)\geq 0\geq \mu^-(B)$ pues $\mu(\emptyset)=0$. Las aplicaciones $\mu^+$ y $-\mu^-$ son medidas positivas finitas y para toda $\mu$ en el dual se tiene la descomposición de Jordan
+
+$$ \mu(B)=\mu^+(B)+\mu^-(B) $$
+
+para todo $B\in\mathcal B(X)$.
+
+Recordemos que sobre el dual $C(X,\mathbb R)^*$ podemos definir la topología débil $*$. Para esta topología, una sucesión $(\mu_n)$ en el dual converge  a $\mu$  si y solo si  $\displaystyle \int_X f\,d\mu_n\to \int_X f\,d\mu$ para toda $f\in C(X,\mathbb R)$. Es decir, sobre $\mathcal M(X)$ la convergencia débil $*$ es exactamente la convergencia de la definición [[##con]].
+
+La bola unidad cerrada $B_{C(X,\mathbb R)^*}$ de $C(X,\mathbb R)^*$  es un compacto para la topología débil $*$ (teorema de Banach–Alaoglu). Como el espacio $C(X,\mathbb R)$ es separable, la topología débil $*$ sobre la bola unidad del dual es metrizable y podemos trabajar por sucesiones: toda sucesión de $B_{C(X,\mathbb R)^*}$ tiene una subsucesión convergente en la topología débil $*$.  Entonces me basta demostrar que $\mathcal M(X)$, el espacio de las medidas de probabilidad sobre $X$, es un cerrado de la bola unidad del dual. Pero es que
+
+$$ \mathcal M(X)=B_{C(X,\mathbb R)^*}\cap \Big\{\mu\in C(X,\mathbb R)^*: \int_X 1\, d\mu=1\Big\}, $$
+
+intersección de dos cerrados en la topología débil $*$ (el segundo lo es porque $\mu\mapsto\int_X 1\,d\mu$ es continua para esa topología), luego cerrado.
+Una contención es clara: si $\mu\in\mathcal M(X)$, $\|\mu\|=\mu(X)=1$. Para la otra, observemos que
+si $\mu$ está en la intersección de la derecha
+
+$$ 1\geq \|\mu\|=\mu^+(X)-\mu^-(X)\geq \mu^+(X)\geq \mu^+(X)+\mu^-(X)=\mu(X)=1, $$
+
+de donde deducimos que $\mu^-(X)=0$. Como $-\mu^-$ es una medida positiva, $0\leq -\mu^-(B)\leq -\mu^-(X)=0$ para todo $B$, y por ello $\mu(B)=\mu^+(B)\geq 0$ para todo $B$ de Borel. Así que $\mu\in\mathcal M(X)$.
+
+!!!teorema:#
+    $(\mathcal{M}(X),d_H)$ es un espacio métrico compacto, luego en particular es completo.
+
+!!!demo
+    Sea $(\mu_n)$ una sucesión en $\mathcal M(X)$. Por el párrafo anterior, $\mathcal M(X)$ es un cerrado del compacto metrizable $(B_{C(X,\mathbb R)^*},\text{d\'ebil }*)$, luego existen una subsucesión $(\mu_{n_k})$ y $\mu\in\mathcal M(X)$ tales que $\int f\,d\mu_{n_k}\to\int f\,d\mu$ para toda $f\in C(X,\mathbb R)$, es decir, $\mu_{n_k}\to\mu$. Por el teorema [[##thm-dH-narrow]], $d_H(\mu_{n_k},\mu)\to0$. Hemos probado que $(\mathcal M(X),d_H)$ es secuencialmente compacto y, por ser un espacio métrico, compacto. Todo espacio métrico compacto es completo.
+
+!!!note: Comentario
+    Si $X$ no es compacto (pero sí completo y separable), $\mathcal M(X)$ deja de ser compacto: en $\mathbb R$ la sucesión $\delta_n$ no tiene ninguna subsucesión convergente, la masa “se escapa al infinito”. El teorema de Prokhorov [@prokhorov56] caracteriza los subconjuntos relativamente compactos de $\mathcal M(X)$ como los *tensos*: para todo $\varepsilon > 0$ hay un compacto $K_\varepsilon$ con $\mu(K_\varepsilon) > 1-\varepsilon$ para todas las medidas del conjunto (véase [@billingsley99, sección 5]). En nuestros IFS esto no será un problema: aunque $X$ sea sólo completo, todo ocurrirá cerca del atractor $K$, que es compacto.
+
+## Ejercicios
+
+!!!ejercicio:#
+    Sea $(X,d)$ métrico compacto.
+
+    1. Prueba que $d_H(\delta_x,\mu)=\int_X d(x,y)\,d\mu(y)$ para todo $x\in X$ y $\mu\in\mathcal M(X)$.
+    2. Prueba que si $t_1,\dots,t_m\geq0$, $\sum_i t_i=1$, entonces
+
+       $$ d_H\Big(\sum_{i=1}^mt_i\delta_{x_i},\ \sum_{i=1}^m t_i\delta_{y_i}\Big)\leq\sum_{i=1}^m t_i\,d(x_i,y_i). $$
+    3. Sea $\mathcal L$ la medida de Lebesgue de $[0,1]$. Calcula $d_H(\delta_a,\mathcal L)$ para $a\in[0,1]$ y comprueba que es mínima para $a=1/2$, donde vale $1/4$.
+
+!!!ejercicio:#
+    (La distancia $d_H$ en $[0,1]$.) Sea $X=[0,1]$ y para $\mu\in\mathcal M([0,1])$ sea $F_\mu(t)=\mu([0,t])$ su función de distribución.
+
+    1. Sea $f:[0,1]\to\mathbb R$ lipschitziana. Recordando que $f$ es absolutamente continua, $f(x)=f(1)-\int_x^1f'(t)\,dt$, prueba usando el teorema de Fubini que
+
+       $$ \int_{[0,1]} f\,d\mu=f(1)-\int_0^1 f'(t)\,F_\mu(t)\,dt. $$
+    2. Deduce que
+
+       $$ d_H(\mu,\nu)=\int_0^1\big|F_\mu(t)-F_\nu(t)\big|\,dt. $$
+
+       Es decir, $d_H(\mu,\nu)$ es el área comprendida entre las gráficas de las dos funciones de distribución.
+    3. Sea $\mu_n=\frac1n\sum_{j=1}^n\delta_{(2j-1)/(2n)}$ la medida uniforme sobre los puntos medios de los intervalos $[\frac{j-1}{n},\frac jn]$. Prueba que $d_H(\mu_n,\mathcal L)=\frac1{4n}$ (véase la figura [[##fig-wasserstein]]).
+    4. Calcula $d_H\big(\frac1{n+1}\sum_{j=0}^n\delta_{j/n},\ \mathcal L\big)$ y comprueba que también tiende a $0$.
+
+![Figura [fig-wasserstein]: Función de distribución de la medida de Lebesgue en $[0,1]$ (en azul) y de la medida $\mu_4$ que pone masa $\frac14$ en cada uno de los puntos $\frac18,\frac38,\frac58,\frac78$ (en rojo; los átomos se marcan sobre el eje). El área sombreada es $d_H(\mu_4,\mathcal L)=\frac1{16}$.](img/tikz-8.svg width=40%)
+
+!!!ejercicio:#ej-compacto-medida
+    (Compacidad de $\mathcal M(X)$ sin Análisis Funcional.) Sea $(X,d)$ métrico compacto.
+
+    1. Sea $\varepsilon > 0$ y sea $X=A_1\cup\dots\cup A_m$ una partición de $X$ en Borelianos disjuntos de diámetro menor que $\varepsilon$ (¿por qué existe?). Sea $x_i\in A_i$. Prueba que para toda $\mu\in\mathcal M(X)$
+
+       $$ d_H\Big(\mu,\ \sum_{i=1}^m\mu(A_i)\,\delta_{x_i}\Big)\leq\varepsilon. $$
+
+       En particular, las medidas de soporte finito son densas en $\mathcal M(X)$.
+    2. Deduce que $(\mathcal M(X),d_H)$ es totalmente acotado. (Indicación: aproxima los pesos $\mu(A_i)$ por múltiplos de $1/L$ con $L$ grande.)
+    3. Sea $(\mu_n)$ de Cauchy en $(\mathcal M(X),d_H)$. Prueba que $\Lambda(f)=\lim_n\int f\,d\mu_n$ existe para toda $f$ lipschitziana y que $\Lambda$ se extiende a un funcional lineal positivo sobre $C(X,\mathbb R)$ con $\Lambda(1)=1$. Usando el teorema de representación de Riesz y el teorema [[##thm-dH-narrow]], prueba que $(\mu_n)$ converge en $(\mathcal M(X),d_H)$.
+    4. Concluye que $(\mathcal M(X),d_H)$ es compacto.
+
+!!!ejercicio:#
+    Sea $\mu_n=\frac1n\sum_{k=1}^{n}\delta_{x_k}$ la medida empírica de una sucesión $(x_k)$ en $X$.
+
+    1. Prueba que $d_H(\mu_n,\mu_{n+1})\leq \frac{\operatorname{diam}X}{n+1}$.
+    2. Prueba que si $y_k$ es otra sucesión con $d(x_k,y_k)\to0$, y $\nu_n$ es su medida empírica, entonces $d_H(\mu_n,\nu_n)\to0$. (Esto se usará para ver que el punto inicial del juego del caos no influye en el límite de las medidas empíricas.)
+    3. Sea $X=[0,1]$ y $x_k$ la parte fraccionaria de $k\alpha$ con $\alpha$ irracional. El teorema de equidistribución de Weyl dice que $\mu_n\to\mathcal L$. Prueba que si $\alpha=p/q$ es racional, $\mu_n$ converge a $\frac1q\sum_{j=0}^{q-1}\delta_{j/q}$.
+
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>

@@ -1,0 +1,15 @@
+\begin{tikzpicture}[scale=3.0]
+\coordinate (X1) at (0,0);
+\coordinate (X2) at (-1,0); \coordinate (X3) at (-0.5,0.866);
+\coordinate (X4) at (1,0); \coordinate (X5) at (0.5,-0.866);
+\coordinate (Y1) at (-0.75,0.433); \coordinate (Y2) at (-0.5,0); \coordinate (Y3) at (-0.25,0.433);
+\coordinate (Y4) at (0.5,0); \coordinate (Y5) at (0.25,-0.433); \coordinate (Y6) at (0.75,-0.433);
+\draw[thick] (X1)--(X2)--(X3)--cycle; \draw[thick] (X1)--(X4)--(X5)--cycle;
+\draw (Y1)--(Y2)--(Y3)--cycle; \draw (Y4)--(Y5)--(Y6)--cycle;
+\foreach \p in {X1,X2,X3,X4,X5} \fill (\p) circle (0.4pt);
+\foreach \p in {Y1,Y2,Y3,Y4,Y5,Y6} \filldraw[fill=white] (\p) circle (0.4pt);
+\node[below left] at (X1) {$x_1$};
+\node[left] at (X2) {$x_2$}; \node[above] at (X3) {$x_3$}; \node[right] at (X4) {$x_4$}; \node[below] at (X5) {$x_5$};
+\node[above left] at (Y1) {$y_1$}; \node[below] at (Y2) {$y_2$}; \node[right] at (Y3) {$y_3$};
+\node[above] at (Y4) {$y_4$}; \node[left] at (Y5) {$y_5$}; \node[right] at (Y6) {$y_6$};
+\end{tikzpicture}

@@ -1,0 +1,37 @@
+<meta charset="utf-8" lang="es"><script>libroLive = {folder: 'Julia/Librerias'};</script><script src="../../md/tema.js" markdeep="2"></script><plaintext>
+# Introducción
+
+Los sistemas de funciones iteradas  son una herramienta importante para la construcción de conjuntos con propiedades fractales interesantes.  Explicamos a continuación la idea a grandes rasgos.
+ Supongamos que $(X,d)$ es nuestro espacio métrico completo favorito (quizás $\mathbb R^n$ con la distancia euclídea) y $f_j:X\to X$, con $j=1,\dots,N$ funciones contractivas (por ejemplo similitudes de la forma $f_j(x)=a_jx+b_j$ con $a_j\in\mathbb R$, $|a_j| < 1$ y $b_j\in\mathbb R^n$).
+
+Sea $\mathcal K(X)$ la colección de conjuntos compactos no vacíos de $X$:
+
+$$ \mathcal K(X)=\{A\subset X: A \text{ compacto no vacío}\}. $$
+
+Consideramos la función de conjuntos $F:\mathcal K(X)\to\mathcal K(X)$  definida a partir de las funciones $(f_j)_{j=1}^N$ de la siguiente forma:
+
+$$ A\in \mathcal K(X)\to  F(A)=\bigcup_{j=1}^N f_j(A)\in \mathcal K(X). $$
+
+Como las funciones $f_j$ son continuas,   transforman compactos en compactos y por lo tanto la aplicación anterior está perfectamente definida pues la unión finita de compactos es un compacto. La aplicación de conjuntos $F:\mathcal K(X)\to\mathcal K(X)$ es el operador de Hutchinson asociado al sistema de funciones iteradas  $(f_j)_{j=1}^J$.
+
+ Fijado un compacto inicial $A\in\mathcal K(X)$, podemos iterar el operador $F$ obteniendo así una sucesión de conjuntos compactos $A=A_0$, $A_1=F(A_0)$, $A_2=F(F(A_0))=F^{(2)}(A_0)$ y en general
+
+$$ F^{(n)}(A)=F(F^{(n-1)}(A)) $$
+
+ para todo $n\in\mathbb N$.  La sucesión de compactos $(F^{(n)}(A))_{n=0}^\infty$ es  la órbita de $A$ dentro de $\mathcal K(X)$ por la acción de las iteradas de $F$. Demostraremos  en este primer tema que existe un único conjunto compacto $K\subset X$  de tal modo que:
+
+
+- $K=F(K)$, esto es, $K=f_1(K)\cup\dots\cup f_J(K)$  con lo que $K$ consiste en la unión finita de copias miniaturizadas de sí mismo.
+- Todas las órbitas $(F^{(n)}(A))$, sea cual sea el conjunto compacto inicial $A\subset X$, convergen respecto de una cierta distancia (la distancia de Hausdorff) en $\mathcal K(X)$  al  conjunto $K$.
+
+ Este compacto $K=K(f_1,\dots,f_N)$ se llama atractor del sistema de funciones  iteradas  $(f_j)_{j=1}^N$ sobre $X$.
+
+Por ejemplo, si considero el conjunto  $X=[0,1]$ con la distancia euclídea  y considero las aplicaciones contractivas $f_1(x)=x/3$ y $f_2(x)=x/3+2/3$, el único compacto invariante por el sistema de funciones iteradas $\{f_1,f_1\}$  es  el conjunto ternario de Cantor $\mathbf C$ que hemos estudiado en varias asignaturas del Grado en Matemáticas ($\mathbf C$ se define como el conjunto de puntos del intervalo $[0,1]$ que pueden escribirse en base $3$ sin utilizar el dígito $1$; aparece en un primer curso de teoría de la medida como ejemplo de conjunto no numerable cuya medida de Lebesgue es nula).     $\mathbf C$ es el único compacto  contenido en el intervalo $[0,1]$ tal que
+
+$$ F(\mathbf C)=f_1(\mathbf C)\cup f_2(\mathbf C)=\frac{1}{3}\mathbf C\cup\left(\frac{1}{3}\mathbf C+\frac{2}{3}\right)=\mathbf C $$
+
+ y además, si tomamos cualquier subconjunto compacto $A\subset [0,1]$, resulta que la sucesión de compactos $(F^{(n)}(A))$ converge a $\mathbf C$ cuando $n\to+\infty$ respecto de  la llamada distancia de Hausdorff que estudiaremos el la sección 2.3.
+
+En la figura 2 podemos ver el proceso de aproximación al conjunto de Cantor partiendo del intervalo compacto $[0,1]$ como conjunto inicial y partiendo del conjunto compacto $\{0\}$. Podemos ver el resultado de las dos primeras iteraciones $F^{(1)}(A)$ y $F^{(2)}(A)$ con $A=[0,1]$ y $A=\{0\}$.
+
+![](img/tikz-2.svg width=50% align=center) ![Las dos primeras iteraciones del IFS formado por $\{x/3,x/3+2/3\}$ aplicado al compacto $[0,1]$ a la izquierda y a $\{0\}$ a la derecha. La sucesión de iteraciones termina convergiendo en ambos casos al conjunto de Cantor $\mathbf C$ respecto de la distancia de Hausdorff entre conjuntos.](img/tikz-3.svg width=50% align=center)
