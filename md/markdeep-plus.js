@@ -30,6 +30,8 @@
        texto ^[contenido de la nota, con $fórmulas$ y [enlaces](url)] texto
    Se cambia por la llamada y la nota se escribe como bloque !!!side al acabar
    el párrafo (o el bloque !!! o la lista en la que está, que no se parten).
+   También en el título de un bloque (!!!ejercicio:# Logaritmos ^[nota]), igual
+   que $^#$ y $^{#etiqueta}$: la nota sale al acabar el bloque.
 
    Colocación: en pantallas anchas, cada nota sale del texto y se coloca en la
    columna de notas a la altura de su llamada, sin solaparse con la anterior
@@ -149,6 +151,14 @@ function procesar() {
     var idNota = 0;         // contador de notas de toda la página
     var notasPendientes = []; // notas en línea ^[...] que se escriben como bloque al acabar su párrafo
     var seccion    = [0, 0, 0, 0, 0, 0, 0];
+
+    // Copia de la función con la que markdeep 2 nombra sus anclas (mangle, en markdeep2.min.js)
+    function anclaMarkdeep(texto) {
+        var t = texto.toLowerCase().replace(/[^\p{L}\p{N}_\s]/gu, '');
+        var sinArticulos = t.replace(/(^|\s)(?:the|an|a)(?=\s|$)/g, '$1');
+        if (sinArticulos.trim()) { t = sinArticulos; }
+        return encodeURI(t.trim().replace(/\s+/g, '_'));
+    }
 
     function escapar(s) {
         return s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -475,9 +485,21 @@ function procesar() {
     }
     var RE_LISTA = /^[ \t]*([*+-]|\d+[.)])[ \t]/;
 
+    // La llamada $^#$: a la última nota al margen (!!!side) que se ha escrito antes
+    function llamadaUltima() {
+        if (ultimaNota === null) {
+            console.warn('markdeep-plus: $^#$ sin ninguna nota al margen anterior');
+            return '$^{?}$';
+        }
+        return llamada(ultimaNotaId, ultimaNota);
+    }
+
     // Pasada 1
     recorrer(function (linea, alInicio) {
-        // Las notas en línea pendientes se escriben como bloque al acabar su párrafo (línea vacía);
+        // Las notas en línea pendientes se escriben como bloque al acabar su párrafo (línea vacía, o
+        // lo que empieza otra cosa: un título, un bloque !!!, una valla de código o una lista; NO la
+        // línea siguiente del mismo párrafo, que lo partiría: «…la etiqueta ^[nota]. Usando esta⏎misma
+        // ventana…», el texto de un párrafo escrito en varias líneas, como el que viene de LaTeX);
         // las de un párrafo sangrado (dentro de un bloque !!!) o de una lista, al acabar el bloque
         // o la lista (primera línea sin sangría que no es de la lista), para no partirlos.
         var antes = '';
@@ -485,8 +507,9 @@ function procesar() {
             var vacia = linea.trim() === '';
             var sinSangria = !vacia && !/^[ \t]/.test(linea);
             var esLista = RE_LISTA.test(linea);
+            var otraCosa = esLista || RE_TITULO.test(linea) || /^[ \t]*!!!/.test(linea) || RE_VALLA.test(linea);
             var listas = function (n) {      // ¿ya ha terminado el párrafo, bloque o lista de la nota?
-                if (!n.enBloque) { return vacia || sinSangria; }
+                if (!n.enBloque) { return vacia || otraCosa; }
                 if (n.enBloque === 'lista') { return sinSangria && !esLista; }
                 return sinSangria;           // bloque sangrado: termina con cualquier línea sin sangría
             };
@@ -526,6 +549,13 @@ function procesar() {
                     etiquetas[etiqueta] = { tipo: tipo, numero: numero, id: id };
                     ancla = '<a class="mdplus-ancla" id="mdp-' + escapar(etiqueta) + '"></a>';
                 }
+                // Las notas del TÍTULO de un bloque («!!!ejercicio:# Logaritmos ^[nota]», o la llamada $^#$ de un
+                // !!!side anterior), como las del texto: la llamada en el título y la nota en línea, al margen, al
+                // acabar el bloque (como las de su cuerpo sangrado). No en el título de una nota (!!!side).
+                if (resto && tipo !== 'side') {
+                    resto = fueraDeCodigo(resto, function (s) { return s.replace(RE_NOTA_ULT, llamadaUltima); });
+                    if (resto.indexOf('^[') >= 0) { resto = notasEnLinea(resto, 'sangria'); }
+                }
                 var titulo;
                 if (tipo === 'side') {
                     ultimaNota = numero;
@@ -552,19 +582,13 @@ function procesar() {
                 }
                 etiquetas[etiqueta] = {
                     tipo: tipo, numero: String(n), nativa: true,
-                    // mismo nombre de ancla que genera markdeep (función mangle)
-                    ancla: tipo + '_' + encodeURI(etiqueta.replace(/\s/g, '').toLowerCase())
+                    // mismo nombre de ancla que genera markdeep (su función mangle: quita lo que no es letra,
+                    // cifra o «_», como los guiones de «fig-uno», y los artículos ingleses sueltos)
+                    ancla: tipo + '_' + anclaMarkdeep(etiqueta)
                 };
                 return todo;
             });
-            s = s.replace(RE_NOTA_ULT, function () {
-                if (ultimaNota === null) {
-                    console.warn('markdeep-plus: $^#$ sin ninguna nota al margen anterior');
-                    return '$^{?}$';
-                }
-                return llamada(ultimaNotaId, ultimaNota);
-            });
-            return s;
+            return s.replace(RE_NOTA_ULT, llamadaUltima);
         });
         // (las notas en línea, sobre la línea entera: su contenido puede llevar `código`)
         return antes + (hecha.indexOf('^[') < 0 ? hecha : notasEnLinea(hecha, enBloque));
@@ -844,6 +868,20 @@ trasDibujar(function () {
         fig.removeAttribute('style');
         fig.classList.add('figura-grupo');
         p.remove();
+    });
+
+    // 3. Un párrafo con SOLO imágenes sin leyenda («![](a) ![](b)», una fila), centrado como una imagen suelta
+    //    (markdeep centra la imagen sola de un párrafo, pero deja varias en un párrafo normal, a la izquierda).
+    document.querySelectorAll('.md p').forEach(function (p) {
+        var imagenes = 0, solo = true;
+        Array.prototype.forEach.call(p.childNodes, function (n) {
+            if (n.nodeType === 3) { if (n.textContent.replace(/​/g, '').trim()) { solo = false; } return; }
+            if (n.nodeType !== 1 || n.matches('a.target') || n.tagName === 'BR') { return; }
+            if (n.tagName === 'IMG' || (n.tagName === 'A' && n.children.length === 1 && n.firstElementChild.tagName === 'IMG')) {
+                imagenes++;
+            } else { solo = false; }
+        });
+        if (solo && imagenes > 1) { p.classList.add('fila-imagenes'); }
     });
 
     var medir = function (fig) {
