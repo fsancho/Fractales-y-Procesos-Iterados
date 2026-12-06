@@ -99,7 +99,7 @@ la oscilación de $f$ en $[t_1,t_2]$.
     1. La gráfica de $T_w$ es el atractor del IFS afín $\{(x/2,\ wy+x/2),\ ((x+1)/2,\ wy+(1-x)/2)\}$ (compruébalo usando $T_w(x)=\varphi(x)+wT_w(2x)$). Es un conjunto autoafín, y por eso la dimensión no es la de semejanza.
     2. La *función de Weierstrass* $W(x)=\sum_{k\geq0}a^k\cos(2\pi b^kx)$, con $b\ge2$ entero y $\frac1b < a < 1$, tiene $\dim_B\operatorname{graf}W=2+\frac{\log a}{\log b}$ (Kaplan, Mallet-Paret y Yorke [@kmy]). La demostración de la cota superior es la misma que para $T_w$. La inferior es más delicada, porque los términos no son lineales a trozos (trabajo [4](../P3Propuestas_de_Trabajo/index.html#mdp-tr-weierstrass)). Que la dimensión de Hausdorff coincide fue un problema abierto durante décadas, resuelto por W. Shen [@shen] en 2018, tras los trabajos de Barański, Bárány y Romanowska (2014).
     3. Para la dimensión de Hausdorff de la gráfica de $T_w$, F. Ledrappier (1992) relacionó el problema con las convoluciones de Bernoulli: $\dim_H\operatorname{graf}T_w=2+\log_2w$ si la convolución de Bernoulli de parámetro $1/(2w)$ es absolutamente continua, lo que ocurre para casi todo $w$ (Solomyak, 1995).
-    4. Una trayectoria del movimiento browniano en $\mathbb R$, como función de $t$, tiene casi seguro gráfica de dimensión $\frac32$ (Hausdorff y por cajas), y es hölderiana de todo exponente $ < \frac12$ (Falconer, capítulo 16).
+    4. Una trayectoria del movimiento browniano en $\mathbb R$, como función de $t$, tiene casi seguro gráfica de dimensión $\frac32$ (Hausdorff y por cajas), y es hölderiana de todo exponente $\lt \frac12$ (Falconer, capítulo 16).
 
 ## Dimensiones inferior y superior distintas
 
@@ -129,7 +129,7 @@ La dimensión de una suma $A+B=\{a+b:a\in A,b\in B\}$ o de una intersección $A\
 !!!demo
     $C$ es el conjunto de los $\sum_ka_k3^{-k}$ con $a_k\in\{0,2\}$, luego $\frac12C$ es el de los $\sum_kb_k3^{-k}$ con $b_k\in\{0,1\}$. Así $\frac12C+\frac12C$ es el conjunto de los $\sum_kc_k3^{-k}$ con $c_k\in\{0,1,2\}$, que es $[0,1]$. Multiplicando por $2$, $C+C=[0,2]$. Como $C=1-C$, $C-C=C+C-1=[-1,1]$.
 
-Así, $C\times C$ (de dimensión $1{,}26$) se proyecta, en la dirección de $45^\circ$, sobre un intervalo. Esto es coherente con el teorema de Marstrand, que asegura que casi todas las proyecciones tienen dimensión $\min\{1,\dim_H(C\times C)\}=1$. Pero también hay direcciones en las que la proyección tiene dimensión $ < 1$ (por ejemplo, la vertical, que da $C$).
+Así, $C\times C$ (de dimensión $1{,}26$) se proyecta, en la dirección de $45^\circ$, sobre un intervalo. Esto es coherente con el teorema de Marstrand, que asegura que casi todas las proyecciones tienen dimensión $\min\{1,\dim_H(C\times C)\}=1$. Pero también hay direcciones en las que la proyección tiene dimensión $\lt 1$ (por ejemplo, la vertical, que da $C$).
 
 !!!note: Comentario: Intersecciones
     Para $t\in[-1,1]$ escribimos $t=\sum_kt_k3^{-k}$ con $t_k\in\{-2,0,2\}$. Si este desarrollo es único, $C\cap(C+t)$ es el conjunto de los $\sum a_k3^{-k}\in C$ con $a_k=2$ si $t_k=2$, $a_k=0$ si $t_k=-2$, y $a_k$ libre si $t_k=0$. Es un conjunto de tipo Cantor con libertad en las posiciones en que $t_k=0$. Si la frecuencia de ceros en $(t_k)$ es $\gamma$, entonces $\dim_H(C\cap(C+t))=\gamma\frac{\log2}{\log3}$. Para casi todo $t\in[-1,1]$ (respecto de Lebesgue), las cifras $t_k$ son independientes y equiprobables, luego $\gamma=\frac13$ y

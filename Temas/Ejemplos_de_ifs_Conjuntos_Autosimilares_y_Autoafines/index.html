@@ -201,7 +201,7 @@ La función de Takagi es el punto fijo de un operador contractivo en $C([0,1])$,
     1. Prueba que $\{w_1^d,w_2^d\}$ es un IFS de contracciones para la métrica $\rho((x,y),(x',y'))=\theta|x-x'|+|y-y'|$ si $\theta > 0$ es suficientemente grande, y que su atractor es la gráfica de una función continua $T_d:[0,1]\to\mathbb R$ que cumple $T_d(\frac x2)=\frac x2+d\,T_d(x)$ y $T_d(1-x)=T_d(x)$.
     2. Prueba que para $d=\frac14$ el atractor es el arco de parábola $y=2x(1-x)$, $0\leq x\leq1$. Así, un conjunto tan “liso” como un arco de parábola es autoafín (la cuadratura de la parábola de Arquímedes descansa en esta misma propiedad).
 
-!!!ejemplo:#fig-helecho
+!!!ejemplo:#ej-helecho
     El helecho de Barnsley es ejemplo más famoso de IFS afín en $\mathbb{R}^2$ es el helecho de Barnsley, que aparece en el libro de M. F. Barnsley *Fractals Everywhere* [@barnsleyfe] (2.ª ed., Academic Press, 1993, p. 86). Barnsley lo diseñó para imitar un helecho real, el *Asplenium adiantum-nigrum*. Las cuatro aplicaciones afines son
 
     $$ f_1(x,y) =
@@ -263,7 +263,7 @@ La función de Takagi es el punto fijo de un operador contractivo en $C([0,1])$,
 
     ![](img/tikz-19.svg width=15%) ![](img/tikz-20.svg width=15%) ![](img/tikz-21.svg width=15%) ![](img/tikz-22.svg width=15%) ![Figura [fig-helecho]: El helecho de Barnsley. En (a)–(d), los primeros pasos del algoritmo determinista partiendo de la envolvente convexa $H$ del helecho. Los colores indican la pieza: $f_1$ (azul, el tallo), $f_2$ (rojo), $f_3$ (verde) y $f_4$ (naranja). En (e), cada punto $x_{k+1}=f_j(x_k)$ del juego del caos se ha coloreado según la aplicación $f_j$ usada, de modo que se ven las cuatro piezas $f_j(K)$.](img/helecho_caos.svg width=30%)
 
-!!!ejemplo:#fig-bm
+!!!ejemplo:#ej-bm
     Las alfombras de Bedford–McMullen son otro ejemplo especialmente interesante de conjuntos autoafines. Fijamos dos enteros $n > m\geq2$ y dividimos el cuadrado unidad en $n$ columnas y $m$ filas, es decir, en $nm$ rectángulos de anchura $\frac1n$ y altura $\frac1m$. Elegimos un conjunto $D\subset\{0,\dots,n-1\}\times\{0,\dots,m-1\}$ de rectángulos y, para cada $(i,j)\in D$, la aplicación afín
 
     $$ f_{(i,j)}(x,y)=\begin{pmatrix}1/n&0\\0&1/m\end{pmatrix}\begin{pmatrix}x\\y\end{pmatrix}+\begin{pmatrix}i/n\\j/m\end{pmatrix}, $$
@@ -329,3 +329,6 @@ f_3(x,y) &=
 
 Los *cuadrados fractales*, atractores de $\{\frac{x+d}{n}: d\in D\}$ con $D\subset\{0,\dots,n-1\}^2$, son el caso $n=m$ de estas alfombras; su topología se estudia en el trabajo [6](../Propuestas_de_Trabajos/index.html#mdp-tr-cuadrados), y un ejemplo sorprendente de componentes conexas no localmente conexas en el trabajo [7](../Propuestas_de_Trabajos/index.html#mdp-tr-xiao).
 
+## Referencias
+
+<div class="referencias" data-lecturas=""></div>
