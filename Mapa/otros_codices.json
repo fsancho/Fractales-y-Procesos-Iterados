@@ -1,0 +1,59 @@
+{
+ "en_portal": true,
+ "portal": "https://codicarium.eu/",
+ "nota": "",
+ "conceptos": {
+  "dim.medir_a_escalas": [
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Ley de potencias",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#fen%C3%B3menos_cr%C3%ADticos/la_pila_de_arena_criticidad_autoorganizada"
+   }
+  ],
+  "ifs.fractal": [
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Umbral de percolación",
+    "capitulo": "Sistemas Complejos y Emergencia",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#fen%C3%B3menos_cr%C3%ADticos/percolaci%C3%B3n"
+   }
+  ],
+  "med.ley_del_juego_del_caos": [
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Cadena de Markov",
+    "capitulo": "Razonamiento Probabilístico",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Razonamiento_Probabilistico/index.html#razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Distribución estacionaria",
+    "capitulo": "Razonamiento Probabilístico",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Razonamiento_Probabilistico/index.html#razonar_en_el_tiempo/cadenas_de_markov"
+   }
+  ],
+  "med.medida_invariante": [
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Distribución estacionaria",
+    "capitulo": "Razonamiento Probabilístico",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Razonamiento_Probabilistico/index.html#razonar_en_el_tiempo/cadenas_de_markov"
+   }
+  ],
+  "met.espacio_metrico": [
+   {
+    "tipo": "relacionado",
+    "libro": "Inteligencia Artificial en Julia",
+    "nombre": "Distancia o medida de similitud",
+    "capitulo": "Modelos Básicos",
+    "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Modelos_Basicos/index.html#knn_un_modelo_supervisado_basado_en_ejemplos"
+   }
+  ]
+ }
+}
