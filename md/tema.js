@@ -72,7 +72,7 @@ if (!PAGINA_DEL_SISTEMA) {
 
 // EL LIBRO: título, carpeta de las librerías, nombre del paquete, autor y licencias. NO se cambia aquí: lo escribe, desde libro.toml, la tarea
 // «Aplicar la configuración del libro» (herramientas/configuracion/aplicar.jl).
-var LIBRO = {titulo: 'Fractales y Procesos Iterados', librerias: 'Julia/Librerias', clave: 'FractalesYProcesos', autor: 'Juan Carlos García Vázquez', anio: '2026', licencia_textos: 'CC BY-NC-SA 4.0', licencia_textos_url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es', licencia_codigo: 'MIT'};
+var LIBRO = {titulo: 'Fractales y Procesos Iterados', librerias: 'Julia/Librerias', clave: 'FractalesYProcesos', autor: 'Juan Carlos García Vázquez', anio: '2026', licencia_textos: 'CC BY-NC-SA 4.0', licencia_textos_url: 'https://creativecommons.org/licenses/by-nc-sa/4.0/deed.es', licencia_codigo: 'MIT', web: 'https://fsancho.github.io/Fractales-y-Procesos-Iterados/', asistente: 'un libro con librerías propias en Julia'};
 window.LIBRO = LIBRO;
 // LENGUAJES DE CÓDIGO propios de un libro (los bloques «~~~~ milenguaje» con color): un script propio (abajo) añade
 //     (window.lenguajesCodigo ||= []).push({nombre: 'milenguaje', definicion: function (hljs) { return {…}; }});
