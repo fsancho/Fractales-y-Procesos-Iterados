@@ -3,6 +3,15 @@
  "portal": "https://codicarium.eu/",
  "nota": "",
  "conceptos": {
+  "dim.dimension_cajas": [
+   {
+    "tipo": "mismo",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Dimensión de cajas",
+    "capitulo": "Estirar y doblar",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Estirar_y_Doblar/index.html#la_teor%C3%ADa/el_hojaldre"
+   }
+  ],
   "dim.dimension_semejanza": [
    {
     "tipo": "relacionado",
@@ -10,6 +19,22 @@
     "nombre": "Multiplicación de Karatsuba",
     "capitulo": "Multiplicar con menos",
     "url": "https://fsancho.github.io/Algoritmos-y-complejidad/Temas/Multiplicar_con_Menos/index.html#la_teor%C3%ADa/tres_en_vez_de_cuatro"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "La dimensión, con los exponentes",
+    "capitulo": "Estirar y doblar",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Estirar_y_Doblar/index.html#la_teor%C3%ADa/el_hojaldre"
+   }
+  ],
+  "dim.estimacion_numerica_cajas": [
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Dimensión de cajas",
+    "capitulo": "Estirar y doblar",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Estirar_y_Doblar/index.html#la_teor%C3%ADa/el_hojaldre"
    }
   ],
   "dim.medir_a_escalas": [
@@ -21,6 +46,15 @@
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#fen%C3%B3menos_cr%C3%ADticos/la_pila_de_arena_criticidad_autoorganizada"
    }
   ],
+  "ifs.conjunto_cantor": [
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "El conjunto de los que no escapan",
+    "capitulo": "Escribirlo con dos letras",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Escribirlo_con_Dos_Letras/index.html#verificar/romper_otra_por_encima_de_cuatro"
+   }
+  ],
   "ifs.curva_koch": [
    {
     "tipo": "relacionado",
@@ -28,6 +62,15 @@
     "nombre": "Sistema de Lindenmayer (sistema-L)",
     "capitulo": "Propuesta de proyectos",
     "url": "https://fsancho.github.io/NetLogo-Una-herramienta-de-modelado/Temas/Proyectos/index.html#sistemas_de_lindenmayer_o_sistemasl"
+   }
+  ],
+  "ifs.direcciones_atractor": [
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Dinámica simbólica",
+    "capitulo": "Escribirlo con dos letras",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Escribirlo_con_Dos_Letras/index.html#la_teor%C3%ADa/una_regla_m%C3%A1s_f%C3%A1cil"
    }
   ],
   "ifs.fractal": [
@@ -49,10 +92,33 @@
   "ifs.palabras_codigos": [
    {
     "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Dinámica simbólica",
+    "capitulo": "Escribirlo con dos letras",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Escribirlo_con_Dos_Letras/index.html#la_teor%C3%ADa/una_regla_m%C3%A1s_f%C3%A1cil"
+   },
+   {
+    "tipo": "relacionado",
     "libro": "Teoría de la Computabilidad",
     "nombre": "Alfabeto",
     "capitulo": "Preliminares",
     "url": "https://fsancho.github.io/Teoria-de-la-Computabilidad/Temas/Preliminares/index.html#alfabetos_cadenas_y_lenguajes"
+   }
+  ],
+  "ifs.teorema_hutchinson": [
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Atractor extraño",
+    "capitulo": "El tiempo que hará",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/El_Tiempo_que_Hara/index.html#la_teor%C3%ADa/todo_acaba_en_el_mismo_sitio"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Contracción y un solo punto fijo",
+    "capitulo": "La tecla del coseno",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/La_Tecla_del_Coseno/index.html#la_teor%C3%ADa/desde_cualquier_sitio"
    }
   ],
   "ifs.triangulo_sierpinski": [
@@ -71,6 +137,40 @@
     "url": "https://fsancho.github.io/NetLogo-Una-herramienta-de-modelado/Temas/Proyectos/index.html#aut%C3%B3matas_celulares"
    }
   ],
+  "jul.caos_devaney": [
+   {
+    "tipo": "mismo",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Caos",
+    "capitulo": "Escribirlo con dos letras",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Escribirlo_con_Dos_Letras/index.html#la_teor%C3%ADa/qu%C3%A9_es_el_caos"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Dependencia sensible de las condiciones iniciales",
+    "capitulo": "Un decimal de menos",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Un_Decimal_de_Menos/index.html#la_teor%C3%ADa/una_regla_que_solo_separa"
+   }
+  ],
+  "jul.componentes_hiperbolicas": [
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Ventanas de orden dentro del caos",
+    "capitulo": "Una población que salta",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Una_Poblacion_que_Salta/index.html#m%C3%A1s_all%C3%A1_de_la_isla/una_ventana"
+   }
+  ],
+  "jul.conjugacion": [
+   {
+    "tipo": "mismo",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Reglas conjugadas",
+    "capitulo": "Escribirlo con dos letras",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Escribirlo_con_Dos_Letras/index.html#la_teor%C3%ADa/traducir_una_regla_en_otra"
+   }
+  ],
   "jul.cuenca_atraccion": [
    {
     "tipo": "relacionado",
@@ -78,6 +178,72 @@
     "nombre": "Memoria asociativa",
     "capitulo": "Sistemas Complejos y Emergencia",
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Sistemas_Complejos/index.html#del_aut%C3%B3mata_la_red_neuronal/redes_de_hopfield_memorias_que_son_atractores"
+   }
+  ],
+  "jul.disco_periodo2": [
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Duplicación del periodo",
+    "capitulo": "Una población que salta",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Una_Poblacion_que_Salta/index.html#la_teor%C3%ADa/la_cascada"
+   }
+  ],
+  "jul.ejemplo_z2": [
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "La regla de doblar",
+    "capitulo": "Un decimal de menos",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Un_Decimal_de_Menos/index.html#la_teor%C3%ADa/una_regla_que_solo_separa"
+   }
+  ],
+  "jul.familia_cuadratica": [
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "La regla logística",
+    "capitulo": "Una población que salta",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Una_Poblacion_que_Salta/index.html#el_problema"
+   }
+  ],
+  "jul.julia_cantor_ifs": [
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "El conjunto de los que no escapan",
+    "capitulo": "Escribirlo con dos letras",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Escribirlo_con_Dos_Letras/index.html#verificar/romper_otra_por_encima_de_cuatro"
+   }
+  ],
+  "jul.puntos_periodicos": [
+   {
+    "tipo": "mismo",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Ciclo y multiplicador",
+    "capitulo": "Una población que salta",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Una_Poblacion_que_Salta/index.html#la_teor%C3%ADa/ciclos"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "La pendiente decide si atrae",
+    "capitulo": "La tecla del coseno",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/La_Tecla_del_Coseno/index.html#la_teor%C3%ADa/lo_que_decide_la_pendiente"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Punto fijo",
+    "capitulo": "La tecla del coseno",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/La_Tecla_del_Coseno/index.html#la_teor%C3%ADa"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Órbita",
+    "capitulo": "La tecla del coseno",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/La_Tecla_del_Coseno/index.html#la_teor%C3%ADa"
    }
   ],
   "lap.laplaciano_discreto_media": [
@@ -194,6 +360,13 @@
     "nombre": "Distribución estacionaria",
     "capitulo": "Olvidar el principio",
     "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/Olvidar_el_Principio/index.html#la_teor%C3%ADa/el_reparto_que_no_cambia"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Reparto invariante",
+    "capitulo": "Dónde pasa el tiempo",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Donde_Pasa_el_Tiempo/index.html#la_teor%C3%ADa/el_reparto_que_no_se_mueve"
    }
   ],
   "med.operador_de_markov": [
@@ -203,6 +376,22 @@
     "nombre": "Cadena de Markov",
     "capitulo": "Razonamiento Probabilístico",
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Razonamiento_Probabilistico/index.html#razonar_en_el_tiempo/cadenas_de_markov"
+   }
+  ],
+  "med.shift_de_bernoulli_es_mezclante": [
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Sistema ergódico",
+    "capitulo": "Dónde pasa el tiempo",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Donde_Pasa_el_Tiempo/index.html#la_teor%C3%ADa/el_tiempo_de_una_%C3%B3rbita"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Una regla que mezcla",
+    "capitulo": "El gato que vuelve",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/El_Gato_que_Vuelve/index.html#la_teor%C3%ADa/por_qu%C3%A9_parece_ruido"
    }
   ],
   "med.sucesiones_disyuntivas": [
@@ -216,6 +405,13 @@
   ],
   "med.teorema_ergodico_de_birkhoff": [
    {
+    "tipo": "mismo",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Teorema ergódico de Birkhoff",
+    "capitulo": "Dónde pasa el tiempo",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/Donde_Pasa_el_Tiempo/index.html#la_teor%C3%ADa/el_tiempo_de_una_%C3%B3rbita"
+   },
+   {
     "tipo": "relacionado",
     "libro": "Probabilidad con simulación",
     "nombre": "Ley fuerte de los grandes números",
@@ -225,11 +421,27 @@
   ],
   "met.banach": [
    {
+    "tipo": "mismo",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Contracción y un solo punto fijo",
+    "capitulo": "La tecla del coseno",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/La_Tecla_del_Coseno/index.html#la_teor%C3%ADa/desde_cualquier_sitio"
+   },
+   {
     "tipo": "relacionado",
     "libro": "Inteligencia Artificial en Julia",
     "nombre": "Iteración del valor",
     "capitulo": "Procesos de Decisión de Markov",
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Procesos_Decision_Markov/index.html#algoritmos_para_toma_de_decisiones/iteraci%C3%B3n_del_valor"
+   }
+  ],
+  "met.contraccion": [
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Contracción y un solo punto fijo",
+    "capitulo": "La tecla del coseno",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/La_Tecla_del_Coseno/index.html#la_teor%C3%ADa/desde_cualquier_sitio"
    }
   ],
   "met.espacio_metrico": [
@@ -239,6 +451,22 @@
     "nombre": "Distancia o medida de similitud",
     "capitulo": "Modelos Básicos",
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Modelos_Basicos/index.html#knn_un_modelo_supervisado_basado_en_ejemplos"
+   }
+  ],
+  "met.iteracion_punto_fijo": [
+   {
+    "tipo": "mismo",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Órbita",
+    "capitulo": "La tecla del coseno",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/La_Tecla_del_Coseno/index.html#la_teor%C3%ADa"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Sistemas dinámicos y caos",
+    "nombre": "Punto fijo",
+    "capitulo": "La tecla del coseno",
+    "url": "https://fsancho.github.io/Sistemas-dinamicos-y-caos/Temas/La_Tecla_del_Coseno/index.html#la_teor%C3%ADa"
    }
   ]
  }
