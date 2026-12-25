@@ -80,6 +80,15 @@
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Comunicacion_entre_Agentes/index.html#coordinaci%C3%B3n_sin_negociaci%C3%B3n_el_consenso"
    }
   ],
+  "med.conjuntos_elementales_independencia": [
+   {
+    "tipo": "relacionado",
+    "libro": "Probabilidad con simulación",
+    "nombre": "Sucesos independientes",
+    "capitulo": "Un positivo que casi nunca lo es",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/Un_Positivo_que_Casi_Nunca_lo_Es/index.html#la_teor%C3%ADa/independencia"
+   }
+  ],
   "med.convergencia_del_juego_del_caos_a_la_medida": [
    {
     "tipo": "relacionado",
@@ -87,6 +96,33 @@
     "nombre": "Muestreo de Gibbs (MCMC)",
     "capitulo": "Razonamiento Probabilístico",
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Razonamiento_Probabilistico/index.html#inferencia_aproximada_por_muestreo/muestreo_de_gibbs"
+   }
+  ],
+  "med.distancia_de_wasserstein": [
+   {
+    "tipo": "relacionado",
+    "libro": "Probabilidad con simulación",
+    "nombre": "Acoplamiento",
+    "capitulo": "Olvidar el principio",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/Olvidar_el_Principio/index.html#la_teor%C3%ADa/olvidar"
+   }
+  ],
+  "med.existencia_y_unicidad_medida_invariante": [
+   {
+    "tipo": "relacionado",
+    "libro": "Probabilidad con simulación",
+    "nombre": "Las cadenas regulares olvidan",
+    "capitulo": "Olvidar el principio",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/Olvidar_el_Principio/index.html#la_teor%C3%ADa/olvidar"
+   }
+  ],
+  "med.lema_de_borel_cantelli": [
+   {
+    "tipo": "relacionado",
+    "libro": "Probabilidad con simulación",
+    "nombre": "Lema de Borel y Cantelli",
+    "capitulo": "Qué añade la teoría de la medida",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/Que_Anade_la_Medida/index.html#con_probabilidad_uno"
    }
   ],
   "med.ley_del_juego_del_caos": [
@@ -103,6 +139,20 @@
     "nombre": "Distribución estacionaria",
     "capitulo": "Razonamiento Probabilístico",
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Razonamiento_Probabilistico/index.html#razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Probabilidad con simulación",
+    "nombre": "Cadena de Márkov",
+    "capitulo": "Olvidar el principio",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/Olvidar_el_Principio/index.html#la_teor%C3%ADa/cadenas_de_m%C3%A1rkov"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Probabilidad con simulación",
+    "nombre": "Distribución estacionaria",
+    "capitulo": "Olvidar el principio",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/Olvidar_el_Principio/index.html#la_teor%C3%ADa/el_reparto_que_no_cambia"
    }
   ],
   "med.ley_fuerte_k_independientes": [
@@ -112,6 +162,13 @@
     "nombre": "Ley de los grandes números y teorema central del límite",
     "capitulo": "Fundamentos Matemáticos",
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Fundamentos_Matematicos/index.html#probabilidad_y_estad%C3%ADstica/la_ley_de_los_grandes_n%C3%BAmeros_y_el_teorema_central_del_l%C3%ADmite"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Probabilidad con simulación",
+    "nombre": "Ley fuerte de los grandes números",
+    "capitulo": "Por qué funciona simular",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/Por_que_Funciona_Simular/index.html#la_teor%C3%ADa/la_ley_fuerte"
    }
   ],
   "med.medida_invariante": [
@@ -121,6 +178,13 @@
     "nombre": "Distribución estacionaria",
     "capitulo": "Razonamiento Probabilístico",
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Razonamiento_Probabilistico/index.html#razonar_en_el_tiempo/cadenas_de_markov"
+   },
+   {
+    "tipo": "relacionado",
+    "libro": "Probabilidad con simulación",
+    "nombre": "Distribución estacionaria",
+    "capitulo": "Olvidar el principio",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/Olvidar_el_Principio/index.html#la_teor%C3%ADa/el_reparto_que_no_cambia"
    }
   ],
   "med.operador_de_markov": [
@@ -130,6 +194,24 @@
     "nombre": "Cadena de Markov",
     "capitulo": "Razonamiento Probabilístico",
     "url": "https://fsancho.github.io/Inteligencia-Artificial/Temas/Razonamiento_Probabilistico/index.html#razonar_en_el_tiempo/cadenas_de_markov"
+   }
+  ],
+  "med.sucesiones_disyuntivas": [
+   {
+    "tipo": "relacionado",
+    "libro": "Probabilidad con simulación",
+    "nombre": "Espera de un patrón",
+    "capitulo": "No hay sistema que gane",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/No_Hay_Sistema_que_Gane/index.html#m%C3%A1s_all%C3%A1_del_casino/esperar_una_palabra"
+   }
+  ],
+  "med.teorema_ergodico_de_birkhoff": [
+   {
+    "tipo": "relacionado",
+    "libro": "Probabilidad con simulación",
+    "nombre": "Ley fuerte de los grandes números",
+    "capitulo": "Por qué funciona simular",
+    "url": "https://fsancho.github.io/Probabilidad-con-simulacion/Temas/Por_que_Funciona_Simular/index.html#la_teor%C3%ADa/la_ley_fuerte"
    }
   ],
   "met.banach": [
