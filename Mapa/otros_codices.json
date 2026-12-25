@@ -3,6 +3,15 @@
  "portal": "https://codicarium.eu/",
  "nota": "",
  "conceptos": {
+  "dim.dimension_semejanza": [
+   {
+    "tipo": "relacionado",
+    "libro": "Algoritmos y complejidad",
+    "nombre": "Multiplicación de Karatsuba",
+    "capitulo": "Multiplicar con menos",
+    "url": "https://fsancho.github.io/Algoritmos-y-complejidad/Temas/Multiplicar_con_Menos/index.html#la_teor%C3%ADa/tres_en_vez_de_cuatro"
+   }
+  ],
   "dim.medir_a_escalas": [
    {
     "tipo": "relacionado",
